@@ -39,6 +39,8 @@ abstract interface class CollectionRepository {
     String? coverPhoto,
     int tint = 0,
   });
+
+  /// Only a new name or description counts as an update of the album.
   Future<void> update(Collection collection);
 
   /// The album's stamps become unsorted.

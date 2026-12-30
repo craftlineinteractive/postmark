@@ -284,11 +284,13 @@ class _MemoryCollections implements CollectionRepository {
 
   @override
   Future<void> update(Collection collection) async {
-    if (!_data._collections.containsKey(collection.id)) return;
+    final old = _data._collections[collection.id];
+    if (old == null) return;
+    final name = _albumName(collection.name), description = collection.description.trim();
     _data._collections[collection.id] = collection.copyWith(
-      name: _albumName(collection.name),
-      description: collection.description.trim(),
-      updatedAt: _data._now(),
+      name: name,
+      description: description,
+      updatedAt: name == old.name && description == old.description ? old.updatedAt : _data._now(),
     );
     _data._changes.add(null);
   }

@@ -349,7 +349,7 @@ class _DateField extends StatelessWidget {
   }
 }
 
-class _AlbumCard extends ConsumerWidget {
+class _AlbumCard extends StatelessWidget {
   const _AlbumCard(this.album, {super.key, required this.selected, required this.onTap});
 
   final CollectionSummary album;
@@ -357,7 +357,7 @@ class _AlbumCard extends ConsumerWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final c = context.pm;
     return PmPressable(
       onTap: onTap,
@@ -377,7 +377,7 @@ class _AlbumCard extends ConsumerWidget {
               borderRadius: BorderRadius.circular(PmRadius.sm),
               child: Stack(fit: StackFit.expand, children: [
                 ColoredBox(color: c.surfaceContainer),
-                Image(image: albumPhoto(ref, album), fit: BoxFit.cover, excludeFromSemantics: true),
+                albumFront(album),
                 if (selected)
                   Positioned(
                     top: 4,

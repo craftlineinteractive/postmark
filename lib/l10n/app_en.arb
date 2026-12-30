@@ -544,5 +544,151 @@
   },
   "stampSavedLocally": "Stamp saved locally",
   "stampNotSaved": "The stamp could not be saved. Try again.",
-  "collectionNotCreated": "The collection could not be created. Try again."
+  "collectionNotCreated": "The collection could not be created. Try again.",
+  "myCollections": "My Collections",
+  "createNewCollection": "Create new collection",
+  "searchCollections": "Search collections",
+  "gridView": "Grid view",
+  "listView": "List view",
+  "sortCollections": "Sort collections",
+  "sortRecent": "Recent",
+  "sortRecentLong": "Recently Updated",
+  "sortNewest": "Newest",
+  "sortAlphabetical": "Alphabetical",
+  "sortAlphabeticalShort": "A–Z",
+  "noAlbumsTitle": "Give your memories a home.",
+  "noAlbumsBody": "Group your favourite stamps into personal albums.",
+  "noAlbumsMatch": "No collections match \"{text}\".",
+  "@noAlbumsMatch": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "unsorted": "Unsorted",
+  "unsortedBody": "Waiting for an album",
+  "organize": "Organize",
+  "collectionOptions": "Collection options for {name}",
+  "@collectionOptions": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "favourited": "Favourited",
+  "rename": "Rename",
+  "changeCover": "Change cover",
+  "favourite": "Favourite",
+  "removeFavourite": "Remove favourite",
+  "deleteAlbum": "Delete album",
+  "addedToFavourites": "Added \"{name}\" to favourites",
+  "@addedToFavourites": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "renamedTo": "Renamed to \"{name}\"",
+  "@renamedTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "updatedCover": "Updated cover for \"{name}\"",
+  "@updatedCover": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newCollectionTitle": "New Collection",
+  "renameCollection": "Rename Collection",
+  "saveName": "Save Name",
+  "albumName": "Album name",
+  "albumNameHint": "e.g. Summer Postcards",
+  "coverPalette": "Cover palette",
+  "tintBlush": "Blush tint",
+  "tintSage": "Sage tint",
+  "tintButter": "Butter tint",
+  "tintPaper": "Paper tint",
+  "untitledAlbum": "Untitled Album",
+  "changeCoverTitle": "Change Cover",
+  "giveAlbumName": "Give your album a name",
+  "coverStyle": "Cover style",
+  "useYourOwnPhoto": "Use your own photo",
+  "addDescription": "Add description (optional)",
+  "descriptionHint": "Optional note about this album",
+  "coverFromGallery": "Choose a photograph from Gallery",
+  "coverCycle": "Cycle built-in album cover design",
+  "coverPhotoUpdated": "Cover photo updated",
+  "albumNotSaved": "The change could not be saved. Try again.",
+  "coverClassic": "Classic",
+  "coverTravel": "Travel",
+  "coverMinimal": "Minimal",
+  "coverFloral": "Floral",
+  "coverArtistic": "Artistic",
+  "coverVintage": "Vintage",
+  "justNow": "Just now",
+  "minutesAgo": "{n}m ago",
+  "@minutesAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgo": "{n}h ago",
+  "@hoursAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "daysAgo": "{n}d ago",
+  "@daysAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "weeksAgo": "{n}w ago",
+  "@weeksAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "monthsAgo": "{n}mo ago",
+  "@monthsAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "yearsAgo": "{n}y ago",
+  "@yearsAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "albumDeleted": "{n, plural, =0{Album deleted} =1{Album deleted · 1 stamp moved to Unsorted} other{Album deleted · {n} stamps moved to Unsorted}}",
+  "@albumDeleted": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

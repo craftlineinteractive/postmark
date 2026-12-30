@@ -9,6 +9,7 @@ import '../theme/pm_shadows.dart';
 import '../theme/pm_text.dart';
 import '../theme/pm_theme.dart';
 import 'pm_buttons.dart';
+import 'pm_pressable.dart';
 import 'pm_controls.dart';
 
 const _scrimOpacity = .35;
@@ -320,6 +321,35 @@ class _ToastState extends State<_Toast> {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// An icon and a line of text in an action sheet.
+class PmSheetRow extends StatelessWidget {
+  const PmSheetRow({super.key, required this.icon, required this.label, required this.onTap, this.iconColor, this.color});
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  final Color? iconColor;
+
+  /// Of the text, and of the icon unless [iconColor] is set.
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.pm;
+    return PmPressable(
+      onTap: onTap,
+      scale: 1,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        child: Row(spacing: 12, children: [
+          Icon(icon, size: 20, color: iconColor ?? color ?? c.onSurfaceVariant),
+          Expanded(child: Text(label, style: PmText.bodyMd.copyWith(color: color ?? c.onSurface))),
+        ]),
       ),
     );
   }

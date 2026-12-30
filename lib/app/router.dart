@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../core/widgets/pm_nav_bar.dart';
 import '../features/camera/camera_screen.dart';
+import '../features/collections/my_collections_screen.dart';
+import '../features/create_collection/create_collection_screen.dart';
 import '../features/editor/editor_screen.dart';
 import '../features/explore/explore_screen.dart';
 import '../features/home/home_screen.dart';
@@ -45,7 +47,7 @@ GoRouter createRouter({String initial = '/splash'}) {
       screen('/create/editor', (_) => const EditorScreen()),
       screen('/create/save', (_) => const SaveStampScreen()),
       // Before the shell, whose "/collections/:id" would match it too.
-      screen('/collections/new'),
+      screen('/collections/new', (_) => const CreateCollectionScreen()),
       screen('/backup'),
       screen('/premium'),
       StatefulShellRoute.indexedStack(
@@ -53,7 +55,7 @@ GoRouter createRouter({String initial = '/splash'}) {
         branches: [
           branch([screen('/home', (_) => const HomeScreen())]),
           branch([screen('/explore', (_) => const ExploreScreen())]),
-          branch([screen('/collections'), screen('/collections/:id'), screen('/stamps/:id')]),
+          branch([screen('/collections', (_) => const MyCollectionsScreen()), screen('/collections/:id'), screen('/stamps/:id')]),
           branch([screen('/settings')]),
         ],
       ),

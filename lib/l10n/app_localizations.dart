@@ -2055,6 +2055,378 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The collection could not be created. Try again.'**
   String get collectionNotCreated;
+
+  /// No description provided for @myCollections.
+  ///
+  /// In en, this message translates to:
+  /// **'My Collections'**
+  String get myCollections;
+
+  /// No description provided for @createNewCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Create new collection'**
+  String get createNewCollection;
+
+  /// No description provided for @searchCollections.
+  ///
+  /// In en, this message translates to:
+  /// **'Search collections'**
+  String get searchCollections;
+
+  /// No description provided for @gridView.
+  ///
+  /// In en, this message translates to:
+  /// **'Grid view'**
+  String get gridView;
+
+  /// No description provided for @listView.
+  ///
+  /// In en, this message translates to:
+  /// **'List view'**
+  String get listView;
+
+  /// No description provided for @sortCollections.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort collections'**
+  String get sortCollections;
+
+  /// No description provided for @sortRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get sortRecent;
+
+  /// No description provided for @sortRecentLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently Updated'**
+  String get sortRecentLong;
+
+  /// No description provided for @sortNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest'**
+  String get sortNewest;
+
+  /// No description provided for @sortAlphabetical.
+  ///
+  /// In en, this message translates to:
+  /// **'Alphabetical'**
+  String get sortAlphabetical;
+
+  /// No description provided for @sortAlphabeticalShort.
+  ///
+  /// In en, this message translates to:
+  /// **'A–Z'**
+  String get sortAlphabeticalShort;
+
+  /// No description provided for @noAlbumsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Give your memories a home.'**
+  String get noAlbumsTitle;
+
+  /// No description provided for @noAlbumsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Group your favourite stamps into personal albums.'**
+  String get noAlbumsBody;
+
+  /// No description provided for @noAlbumsMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No collections match \"{text}\".'**
+  String noAlbumsMatch(String text);
+
+  /// No description provided for @unsorted.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsorted'**
+  String get unsorted;
+
+  /// No description provided for @unsortedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for an album'**
+  String get unsortedBody;
+
+  /// No description provided for @organize.
+  ///
+  /// In en, this message translates to:
+  /// **'Organize'**
+  String get organize;
+
+  /// No description provided for @collectionOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection options for {name}'**
+  String collectionOptions(String name);
+
+  /// No description provided for @favourited.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourited'**
+  String get favourited;
+
+  /// No description provided for @rename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get rename;
+
+  /// No description provided for @changeCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Change cover'**
+  String get changeCover;
+
+  /// No description provided for @favourite.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourite'**
+  String get favourite;
+
+  /// No description provided for @removeFavourite.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove favourite'**
+  String get removeFavourite;
+
+  /// No description provided for @deleteAlbum.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete album'**
+  String get deleteAlbum;
+
+  /// No description provided for @addedToFavourites.
+  ///
+  /// In en, this message translates to:
+  /// **'Added \"{name}\" to favourites'**
+  String addedToFavourites(String name);
+
+  /// No description provided for @renamedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Renamed to \"{name}\"'**
+  String renamedTo(String name);
+
+  /// No description provided for @updatedCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated cover for \"{name}\"'**
+  String updatedCover(String name);
+
+  /// No description provided for @newCollectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New Collection'**
+  String get newCollectionTitle;
+
+  /// No description provided for @renameCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename Collection'**
+  String get renameCollection;
+
+  /// No description provided for @saveName.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Name'**
+  String get saveName;
+
+  /// No description provided for @albumName.
+  ///
+  /// In en, this message translates to:
+  /// **'Album name'**
+  String get albumName;
+
+  /// No description provided for @albumNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Summer Postcards'**
+  String get albumNameHint;
+
+  /// No description provided for @coverPalette.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover palette'**
+  String get coverPalette;
+
+  /// No description provided for @tintBlush.
+  ///
+  /// In en, this message translates to:
+  /// **'Blush tint'**
+  String get tintBlush;
+
+  /// No description provided for @tintSage.
+  ///
+  /// In en, this message translates to:
+  /// **'Sage tint'**
+  String get tintSage;
+
+  /// No description provided for @tintButter.
+  ///
+  /// In en, this message translates to:
+  /// **'Butter tint'**
+  String get tintButter;
+
+  /// No description provided for @tintPaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper tint'**
+  String get tintPaper;
+
+  /// No description provided for @untitledAlbum.
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled Album'**
+  String get untitledAlbum;
+
+  /// No description provided for @changeCoverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Cover'**
+  String get changeCoverTitle;
+
+  /// No description provided for @giveAlbumName.
+  ///
+  /// In en, this message translates to:
+  /// **'Give your album a name'**
+  String get giveAlbumName;
+
+  /// No description provided for @coverStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover style'**
+  String get coverStyle;
+
+  /// No description provided for @useYourOwnPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your own photo'**
+  String get useYourOwnPhoto;
+
+  /// No description provided for @addDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Add description (optional)'**
+  String get addDescription;
+
+  /// No description provided for @descriptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional note about this album'**
+  String get descriptionHint;
+
+  /// No description provided for @coverFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photograph from Gallery'**
+  String get coverFromGallery;
+
+  /// No description provided for @coverCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle built-in album cover design'**
+  String get coverCycle;
+
+  /// No description provided for @coverPhotoUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover photo updated'**
+  String get coverPhotoUpdated;
+
+  /// No description provided for @albumNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'The change could not be saved. Try again.'**
+  String get albumNotSaved;
+
+  /// No description provided for @coverClassic.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get coverClassic;
+
+  /// No description provided for @coverTravel.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel'**
+  String get coverTravel;
+
+  /// No description provided for @coverMinimal.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimal'**
+  String get coverMinimal;
+
+  /// No description provided for @coverFloral.
+  ///
+  /// In en, this message translates to:
+  /// **'Floral'**
+  String get coverFloral;
+
+  /// No description provided for @coverArtistic.
+  ///
+  /// In en, this message translates to:
+  /// **'Artistic'**
+  String get coverArtistic;
+
+  /// No description provided for @coverVintage.
+  ///
+  /// In en, this message translates to:
+  /// **'Vintage'**
+  String get coverVintage;
+
+  /// No description provided for @justNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Just now'**
+  String get justNow;
+
+  /// No description provided for @minutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}m ago'**
+  String minutesAgo(int n);
+
+  /// No description provided for @hoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}h ago'**
+  String hoursAgo(int n);
+
+  /// No description provided for @daysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}d ago'**
+  String daysAgo(int n);
+
+  /// No description provided for @weeksAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}w ago'**
+  String weeksAgo(int n);
+
+  /// No description provided for @monthsAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}mo ago'**
+  String monthsAgo(int n);
+
+  /// No description provided for @yearsAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}y ago'**
+  String yearsAgo(int n);
+
+  /// No description provided for @albumDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{Album deleted} =1{Album deleted · 1 stamp moved to Unsorted} other{Album deleted · {n} stamps moved to Unsorted}}'**
+  String albumDeleted(int n);
 }
 
 class _AppLocalizationsDelegate

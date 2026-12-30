@@ -1087,4 +1087,222 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get collectionNotCreated =>
       'The collection could not be created. Try again.';
+
+  @override
+  String get myCollections => 'My Collections';
+
+  @override
+  String get createNewCollection => 'Create new collection';
+
+  @override
+  String get searchCollections => 'Search collections';
+
+  @override
+  String get gridView => 'Grid view';
+
+  @override
+  String get listView => 'List view';
+
+  @override
+  String get sortCollections => 'Sort collections';
+
+  @override
+  String get sortRecent => 'Recent';
+
+  @override
+  String get sortRecentLong => 'Recently Updated';
+
+  @override
+  String get sortNewest => 'Newest';
+
+  @override
+  String get sortAlphabetical => 'Alphabetical';
+
+  @override
+  String get sortAlphabeticalShort => 'A–Z';
+
+  @override
+  String get noAlbumsTitle => 'Give your memories a home.';
+
+  @override
+  String get noAlbumsBody =>
+      'Group your favourite stamps into personal albums.';
+
+  @override
+  String noAlbumsMatch(String text) {
+    return 'No collections match \"$text\".';
+  }
+
+  @override
+  String get unsorted => 'Unsorted';
+
+  @override
+  String get unsortedBody => 'Waiting for an album';
+
+  @override
+  String get organize => 'Organize';
+
+  @override
+  String collectionOptions(String name) {
+    return 'Collection options for $name';
+  }
+
+  @override
+  String get favourited => 'Favourited';
+
+  @override
+  String get rename => 'Rename';
+
+  @override
+  String get changeCover => 'Change cover';
+
+  @override
+  String get favourite => 'Favourite';
+
+  @override
+  String get removeFavourite => 'Remove favourite';
+
+  @override
+  String get deleteAlbum => 'Delete album';
+
+  @override
+  String addedToFavourites(String name) {
+    return 'Added \"$name\" to favourites';
+  }
+
+  @override
+  String renamedTo(String name) {
+    return 'Renamed to \"$name\"';
+  }
+
+  @override
+  String updatedCover(String name) {
+    return 'Updated cover for \"$name\"';
+  }
+
+  @override
+  String get newCollectionTitle => 'New Collection';
+
+  @override
+  String get renameCollection => 'Rename Collection';
+
+  @override
+  String get saveName => 'Save Name';
+
+  @override
+  String get albumName => 'Album name';
+
+  @override
+  String get albumNameHint => 'e.g. Summer Postcards';
+
+  @override
+  String get coverPalette => 'Cover palette';
+
+  @override
+  String get tintBlush => 'Blush tint';
+
+  @override
+  String get tintSage => 'Sage tint';
+
+  @override
+  String get tintButter => 'Butter tint';
+
+  @override
+  String get tintPaper => 'Paper tint';
+
+  @override
+  String get untitledAlbum => 'Untitled Album';
+
+  @override
+  String get changeCoverTitle => 'Change Cover';
+
+  @override
+  String get giveAlbumName => 'Give your album a name';
+
+  @override
+  String get coverStyle => 'Cover style';
+
+  @override
+  String get useYourOwnPhoto => 'Use your own photo';
+
+  @override
+  String get addDescription => 'Add description (optional)';
+
+  @override
+  String get descriptionHint => 'Optional note about this album';
+
+  @override
+  String get coverFromGallery => 'Choose a photograph from Gallery';
+
+  @override
+  String get coverCycle => 'Cycle built-in album cover design';
+
+  @override
+  String get coverPhotoUpdated => 'Cover photo updated';
+
+  @override
+  String get albumNotSaved => 'The change could not be saved. Try again.';
+
+  @override
+  String get coverClassic => 'Classic';
+
+  @override
+  String get coverTravel => 'Travel';
+
+  @override
+  String get coverMinimal => 'Minimal';
+
+  @override
+  String get coverFloral => 'Floral';
+
+  @override
+  String get coverArtistic => 'Artistic';
+
+  @override
+  String get coverVintage => 'Vintage';
+
+  @override
+  String get justNow => 'Just now';
+
+  @override
+  String minutesAgo(int n) {
+    return '${n}m ago';
+  }
+
+  @override
+  String hoursAgo(int n) {
+    return '${n}h ago';
+  }
+
+  @override
+  String daysAgo(int n) {
+    return '${n}d ago';
+  }
+
+  @override
+  String weeksAgo(int n) {
+    return '${n}w ago';
+  }
+
+  @override
+  String monthsAgo(int n) {
+    return '${n}mo ago';
+  }
+
+  @override
+  String yearsAgo(int n) {
+    return '${n}y ago';
+  }
+
+  @override
+  String albumDeleted(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Album deleted · $n stamps moved to Unsorted',
+      one: 'Album deleted · 1 stamp moved to Unsorted',
+      zero: 'Album deleted',
+    );
+    return '$_temp0';
+  }
 }
