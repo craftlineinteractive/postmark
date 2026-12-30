@@ -10,10 +10,51 @@ import 'repositories.dart';
 /// The screens of a stamp in the making, each at `/create/<name>`.
 enum CreateStep { review, format, editor, save }
 
+/// What the user filled in on Save Stamp. Null is not touched yet, and follows
+/// the template, the photo or the stamp being edited.
+@immutable
+class SaveForm {
+  const SaveForm({this.name, this.location, this.date, this.album});
+
+  factory SaveForm.fromJson(Map<String, dynamic> json) => SaveForm(
+        name: json['name'] as String?,
+        location: json['location'] as String?,
+        date: json['date'] == null ? null : const DayConverter().fromSql(json['date'] as String),
+        album: json.containsKey('album') ? (id: json['album'] as String?) : null,
+      );
+
+  final String? name, location;
+  final DateTime? date;
+
+  /// The chosen album; its id is null for Unsorted.
+  final ({String? id})? album;
+
+  Map<String, dynamic> toJson() => {
+        'name': ?name,
+        'location': ?location,
+        if (date case final day?) 'date': const DayConverter().toSql(day),
+        if (album case (:final id)) 'album': id,
+      };
+
+  @override
+  bool operator ==(Object other) =>
+      other is SaveForm &&
+      (other.name, other.location, other.date, other.album) == (name, location, date, album);
+
+  @override
+  int get hashCode => Object.hash(name, location, date, album);
+}
+
 /// An unfinished stamp as it is kept on the phone.
 @immutable
 class SavedDraft {
-  const SavedDraft({required this.design, required this.step, required this.takenAt, this.editingStampId});
+  const SavedDraft({
+    required this.design,
+    required this.step,
+    required this.takenAt,
+    this.editingStampId,
+    this.form = const SaveForm(),
+  });
 
   final StampDesign design;
 
@@ -23,6 +64,7 @@ class SavedDraft {
 
   /// The saved stamp being changed; null for a new one.
   final String? editingStampId;
+  final SaveForm form;
 }
 
 /// Keeps one unfinished stamp.
@@ -47,6 +89,7 @@ class DriftDraftStore implements DraftStore {
       step: CreateStep.values.asNameMap()[row.step] ?? CreateStep.editor,
       takenAt: row.takenAt,
       editingStampId: row.editingStampId,
+      form: row.form == null ? const SaveForm() : SaveForm.fromJson(jsonDecode(row.form!) as Map<String, dynamic>),
     );
   }
 
@@ -58,6 +101,7 @@ class DriftDraftStore implements DraftStore {
         editingStampId: draft.editingStampId,
         takenAt: draft.takenAt,
         updatedAt: DateTime.now(),
+        form: jsonEncode(draft.form.toJson()),
       ));
 
   @override

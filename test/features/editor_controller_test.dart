@@ -183,4 +183,19 @@ void main() {
       expect(cycle(3), contains('${'X' * 39}👨‍👩‍👧'));
     });
   });
+
+  test('undo leaves what was filled in for saving, and a chosen date outlives a new photo', () {
+    editor.commit(bright(110));
+    final form = SaveForm(name: 'Lake Days', date: DateTime(2020, 2, 3));
+    drafts.fill(form);
+    editor.undo();
+    expect((brightness(), container.read(stampDraftProvider).form), (100, form));
+    editor.replacePhoto(photo: 'two', takenAt: DateTime(2026, 6, 1));
+    expect(container.read(stampDraftProvider).date, DateTime(2020, 2, 3));
+  });
+
+  test('without a chosen date the stamp takes the new photo\'s', () {
+    editor.replacePhoto(photo: 'two', takenAt: DateTime(2026, 6, 1, 15));
+    expect(container.read(stampDraftProvider).date, DateTime(2026, 6, 1));
+  });
 }

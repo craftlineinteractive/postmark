@@ -1,9 +1,11 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:postmark/data/database.dart';
+import 'package:postmark/data/draft_store.dart';
 import 'package:postmark/data/drift_repositories.dart';
 import 'package:postmark/data/models.dart';
 import 'package:postmark/stamp/stamp_design.dart';
@@ -105,5 +107,32 @@ void main() {
     await pumpEventQueue();
     await sub.cancel();
     expect(unsorted, 1);
+  });
+
+  test('a phone with version 1 keeps its stamps and its draft', () async {
+    final design = jsonEncode(const StampDesign(caption: 'OLD', photoHash: 'abc').toJson());
+    final schema = jsonDecode(File('drift_schemas/drift_schema_v1.json').readAsStringSync()) as Map<String, dynamic>;
+    // The file as version 1 left it, from its recorded schema.
+    final db = PostmarkDatabase(NativeDatabase.memory(setup: (old) {
+      for (final entity in (schema['fixed_sql'] as List).cast<Map<String, dynamic>>()) {
+        for (final sql in (entity['sql'] as List).cast<Map<String, dynamic>>()) {
+          old.execute(sql['sql'] as String);
+        }
+      }
+      old
+        ..execute('INSERT INTO stamps VALUES (?, 7, ?, ?, ?, NULL, 1, ?, 5, 6)', ['s', 'Steps', '2026-10-14', 'Amalfi', design])
+        ..execute('INSERT INTO drafts VALUES (?, ?, ?, NULL, 5, 6)', ['active', design, 'save'])
+        ..userVersion = 1;
+    }));
+    addTearDown(db.close);
+    final stamp = (await DriftStampRepository(db).watch('s').first)!;
+    expect((stamp.number, stamp.name, stamp.design.caption), (7, 'Steps', 'OLD'));
+    final drafts = DriftDraftStore(db);
+    final draft = (await drafts.load())!;
+    expect((draft.design.caption, draft.step, draft.form), ('OLD', CreateStep.save, const SaveForm()));
+
+    final form = SaveForm(name: 'Lake', location: 'Como', date: DateTime(2024, 5, 17), album: (id: null));
+    await drafts.save(SavedDraft(design: draft.design, step: draft.step, takenAt: draft.takenAt, form: form));
+    expect((await drafts.load())!.form, form);
   });
 }

@@ -147,7 +147,7 @@ class _StampFormatScreenState extends ConsumerState<StampFormatScreen> {
                     padding: const EdgeInsets.symmetric(vertical: 4),
                     alignment: Alignment.center,
                     child: _Preview(
-                      design.dated(draft.takenAt, l),
+                      design.dated(draft.date, l),
                       number: ref.watch(draftNumberProvider),
                       onAdjust: _adjusting ? _edit : null,
                     ),

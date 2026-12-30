@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/draft_store.dart';
@@ -13,18 +13,24 @@ import '../../stamp/template_catalog.dart';
 /// The stamp being made or edited, from choosing a photo to saving.
 @immutable
 class StampDraft {
-  const StampDraft({required this.design, required this.takenAt, this.original});
+  const StampDraft({required this.design, required this.takenAt, this.original, this.form = const SaveForm()});
 
   final StampDesign design;
 
-  /// When the photo was taken. The save form starts with this date.
+  /// When the photo was taken. The stamp has this date until another is chosen.
   final DateTime takenAt;
 
   /// The saved stamp being edited; null for a new one.
   final Stamp? original;
 
-  StampDraft copyWith({StampDesign? design}) =>
-      StampDraft(design: design ?? this.design, takenAt: takenAt, original: original);
+  /// Name, place, date and album as far as they were changed.
+  final SaveForm form;
+
+  /// The day the stamp is from.
+  DateTime get date => form.date ?? DateUtils.dateOnly(takenAt);
+
+  StampDraft copyWith({StampDesign? design, SaveForm? form}) =>
+      StampDraft(design: design ?? this.design, takenAt: takenAt, original: original, form: form ?? this.form);
 }
 
 /// Changes the stamp in the making and keeps a copy on the phone, so that it
@@ -102,6 +108,7 @@ class StampDraftController extends Notifier<StampDraft> {
               step: _step,
               takenAt: saving.takenAt,
               editingStampId: saving.original?.id,
+              form: saving.form,
             ));
         if (identical(state, saving)) _unsaved = false;
       });
@@ -128,7 +135,7 @@ class StampDraftController extends Notifier<StampDraft> {
   /// Goes on with a draft from the phone. [original] is the stamp it changes,
   /// if that still exists.
   void resume(SavedDraft draft, Stamp? original) => _begin(
-        StampDraft(design: draft.design, takenAt: draft.takenAt, original: original),
+        StampDraft(design: draft.design, takenAt: draft.takenAt, original: original, form: draft.form),
         draft.step,
         touched: true,
       );
@@ -147,8 +154,13 @@ class StampDraftController extends Notifier<StampDraft> {
     CreateStep step = CreateStep.format,
   }) {
     final template = templateById(templateId ?? templateCatalog.first.id);
+    final album = ref.read(targetAlbumProvider);
     _begin(
-      StampDraft(design: template.design.copyWith(photoHash: () => photo), takenAt: takenAt),
+      StampDraft(
+        design: template.design.copyWith(photoHash: () => photo),
+        takenAt: takenAt,
+        form: SaveForm(album: album == null ? null : (id: album)),
+      ),
       step,
       touched: true,
     );
@@ -176,9 +188,17 @@ class StampDraftController extends Notifier<StampDraft> {
         return typed ? styled.copyWith(caption: d.caption) : styled;
       });
 
-  /// Goes back to an earlier state of the same stamp.
-  void restore(StampDraft draft) {
-    state = draft;
+  /// What is on Save Stamp now.
+  void fill(SaveForm form) {
+    if (form == state.form) return;
+    state = state.copyWith(form: form);
+    _changed();
+  }
+
+  /// Goes back to an earlier state of the same stamp. What was filled in for
+  /// saving stays, unless [form] goes back too.
+  void restore(StampDraft draft, {bool form = false}) {
+    state = form ? draft : draft.copyWith(form: state.form);
     _changed();
   }
 
@@ -191,6 +211,7 @@ class StampDraftController extends Notifier<StampDraft> {
       design: state.design.withoutPhotoEdits().copyWith(photoHash: () => photo),
       takenAt: takenAt,
       original: state.original,
+      form: state.form,
     );
     _changed();
   }

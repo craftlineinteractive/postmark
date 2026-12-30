@@ -1256,6 +1256,15 @@ class $DraftsTable extends Drafts with TableInfo<$DraftsTable, DraftRow> {
         type: DriftSqlType.int,
         requiredDuringInsert: true,
       ).withConverter<DateTime>($DraftsTable.$converterupdatedAt);
+  static const VerificationMeta _formMeta = const VerificationMeta('form');
+  @override
+  late final GeneratedColumn<String> form = GeneratedColumn<String>(
+    'form',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -1264,6 +1273,7 @@ class $DraftsTable extends Drafts with TableInfo<$DraftsTable, DraftRow> {
     editingStampId,
     takenAt,
     updatedAt,
+    form,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1307,6 +1317,12 @@ class $DraftsTable extends Drafts with TableInfo<$DraftsTable, DraftRow> {
         ),
       );
     }
+    if (data.containsKey('form')) {
+      context.handle(
+        _formMeta,
+        form.isAcceptableOrUnknown(data['form']!, _formMeta),
+      );
+    }
     return context;
   }
 
@@ -1344,6 +1360,10 @@ class $DraftsTable extends Drafts with TableInfo<$DraftsTable, DraftRow> {
           data['${effectivePrefix}updated_at'],
         )!,
       ),
+      form: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}form'],
+      ),
     );
   }
 
@@ -1365,6 +1385,9 @@ class DraftRow extends DataClass implements Insertable<DraftRow> {
   final String? editingStampId;
   final DateTime takenAt;
   final DateTime updatedAt;
+
+  /// What was filled in on Save Stamp, as JSON. Since version 2.
+  final String? form;
   const DraftRow({
     required this.id,
     required this.designJson,
@@ -1372,6 +1395,7 @@ class DraftRow extends DataClass implements Insertable<DraftRow> {
     this.editingStampId,
     required this.takenAt,
     required this.updatedAt,
+    this.form,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1392,6 +1416,9 @@ class DraftRow extends DataClass implements Insertable<DraftRow> {
         $DraftsTable.$converterupdatedAt.toSql(updatedAt),
       );
     }
+    if (!nullToAbsent || form != null) {
+      map['form'] = Variable<String>(form);
+    }
     return map;
   }
 
@@ -1405,6 +1432,7 @@ class DraftRow extends DataClass implements Insertable<DraftRow> {
           : Value(editingStampId),
       takenAt: Value(takenAt),
       updatedAt: Value(updatedAt),
+      form: form == null && nullToAbsent ? const Value.absent() : Value(form),
     );
   }
 
@@ -1420,6 +1448,7 @@ class DraftRow extends DataClass implements Insertable<DraftRow> {
       editingStampId: serializer.fromJson<String?>(json['editingStampId']),
       takenAt: serializer.fromJson<DateTime>(json['takenAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      form: serializer.fromJson<String?>(json['form']),
     );
   }
   @override
@@ -1432,6 +1461,7 @@ class DraftRow extends DataClass implements Insertable<DraftRow> {
       'editingStampId': serializer.toJson<String?>(editingStampId),
       'takenAt': serializer.toJson<DateTime>(takenAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'form': serializer.toJson<String?>(form),
     };
   }
 
@@ -1442,6 +1472,7 @@ class DraftRow extends DataClass implements Insertable<DraftRow> {
     Value<String?> editingStampId = const Value.absent(),
     DateTime? takenAt,
     DateTime? updatedAt,
+    Value<String?> form = const Value.absent(),
   }) => DraftRow(
     id: id ?? this.id,
     designJson: designJson ?? this.designJson,
@@ -1451,6 +1482,7 @@ class DraftRow extends DataClass implements Insertable<DraftRow> {
         : this.editingStampId,
     takenAt: takenAt ?? this.takenAt,
     updatedAt: updatedAt ?? this.updatedAt,
+    form: form.present ? form.value : this.form,
   );
   DraftRow copyWithCompanion(DraftsCompanion data) {
     return DraftRow(
@@ -1464,6 +1496,7 @@ class DraftRow extends DataClass implements Insertable<DraftRow> {
           : this.editingStampId,
       takenAt: data.takenAt.present ? data.takenAt.value : this.takenAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      form: data.form.present ? data.form.value : this.form,
     );
   }
 
@@ -1475,14 +1508,22 @@ class DraftRow extends DataClass implements Insertable<DraftRow> {
           ..write('step: $step, ')
           ..write('editingStampId: $editingStampId, ')
           ..write('takenAt: $takenAt, ')
-          ..write('updatedAt: $updatedAt')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('form: $form')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, designJson, step, editingStampId, takenAt, updatedAt);
+  int get hashCode => Object.hash(
+    id,
+    designJson,
+    step,
+    editingStampId,
+    takenAt,
+    updatedAt,
+    form,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1492,7 +1533,8 @@ class DraftRow extends DataClass implements Insertable<DraftRow> {
           other.step == this.step &&
           other.editingStampId == this.editingStampId &&
           other.takenAt == this.takenAt &&
-          other.updatedAt == this.updatedAt);
+          other.updatedAt == this.updatedAt &&
+          other.form == this.form);
 }
 
 class DraftsCompanion extends UpdateCompanion<DraftRow> {
@@ -1502,6 +1544,7 @@ class DraftsCompanion extends UpdateCompanion<DraftRow> {
   final Value<String?> editingStampId;
   final Value<DateTime> takenAt;
   final Value<DateTime> updatedAt;
+  final Value<String?> form;
   final Value<int> rowid;
   const DraftsCompanion({
     this.id = const Value.absent(),
@@ -1510,6 +1553,7 @@ class DraftsCompanion extends UpdateCompanion<DraftRow> {
     this.editingStampId = const Value.absent(),
     this.takenAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
+    this.form = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   DraftsCompanion.insert({
@@ -1519,6 +1563,7 @@ class DraftsCompanion extends UpdateCompanion<DraftRow> {
     this.editingStampId = const Value.absent(),
     required DateTime takenAt,
     required DateTime updatedAt,
+    this.form = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        designJson = Value(designJson),
@@ -1532,6 +1577,7 @@ class DraftsCompanion extends UpdateCompanion<DraftRow> {
     Expression<String>? editingStampId,
     Expression<int>? takenAt,
     Expression<int>? updatedAt,
+    Expression<String>? form,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1541,6 +1587,7 @@ class DraftsCompanion extends UpdateCompanion<DraftRow> {
       if (editingStampId != null) 'editing_stamp_id': editingStampId,
       if (takenAt != null) 'taken_at': takenAt,
       if (updatedAt != null) 'updated_at': updatedAt,
+      if (form != null) 'form': form,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1552,6 +1599,7 @@ class DraftsCompanion extends UpdateCompanion<DraftRow> {
     Value<String?>? editingStampId,
     Value<DateTime>? takenAt,
     Value<DateTime>? updatedAt,
+    Value<String?>? form,
     Value<int>? rowid,
   }) {
     return DraftsCompanion(
@@ -1561,6 +1609,7 @@ class DraftsCompanion extends UpdateCompanion<DraftRow> {
       editingStampId: editingStampId ?? this.editingStampId,
       takenAt: takenAt ?? this.takenAt,
       updatedAt: updatedAt ?? this.updatedAt,
+      form: form ?? this.form,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1590,6 +1639,9 @@ class DraftsCompanion extends UpdateCompanion<DraftRow> {
         $DraftsTable.$converterupdatedAt.toSql(updatedAt.value),
       );
     }
+    if (form.present) {
+      map['form'] = Variable<String>(form.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1605,6 +1657,7 @@ class DraftsCompanion extends UpdateCompanion<DraftRow> {
           ..write('editingStampId: $editingStampId, ')
           ..write('takenAt: $takenAt, ')
           ..write('updatedAt: $updatedAt, ')
+          ..write('form: $form, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -2667,6 +2720,7 @@ typedef $$DraftsTableCreateCompanionBuilder =
       Value<String?> editingStampId,
       required DateTime takenAt,
       required DateTime updatedAt,
+      Value<String?> form,
       Value<int> rowid,
     });
 typedef $$DraftsTableUpdateCompanionBuilder =
@@ -2677,6 +2731,7 @@ typedef $$DraftsTableUpdateCompanionBuilder =
       Value<String?> editingStampId,
       Value<DateTime> takenAt,
       Value<DateTime> updatedAt,
+      Value<String?> form,
       Value<int> rowid,
     });
 
@@ -2720,6 +2775,11 @@ class $$DraftsTableFilterComposer
         column: $table.updatedAt,
         builder: (column) => ColumnWithTypeConverterFilters(column),
       );
+
+  ColumnFilters<String> get form => $composableBuilder(
+    column: $table.form,
+    builder: (column) => ColumnFilters(column),
+  );
 }
 
 class $$DraftsTableOrderingComposer
@@ -2760,6 +2820,11 @@ class $$DraftsTableOrderingComposer
     column: $table.updatedAt,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get form => $composableBuilder(
+    column: $table.form,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$DraftsTableAnnotationComposer
@@ -2792,6 +2857,9 @@ class $$DraftsTableAnnotationComposer
 
   GeneratedColumnWithTypeConverter<DateTime, int> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get form =>
+      $composableBuilder(column: $table.form, builder: (column) => column);
 }
 
 class $$DraftsTableTableManager
@@ -2831,6 +2899,7 @@ class $$DraftsTableTableManager
                 Value<String?> editingStampId = const Value.absent(),
                 Value<DateTime> takenAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
+                Value<String?> form = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => DraftsCompanion(
                 id: id,
@@ -2839,6 +2908,7 @@ class $$DraftsTableTableManager
                 editingStampId: editingStampId,
                 takenAt: takenAt,
                 updatedAt: updatedAt,
+                form: form,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -2849,6 +2919,7 @@ class $$DraftsTableTableManager
                 Value<String?> editingStampId = const Value.absent(),
                 required DateTime takenAt,
                 required DateTime updatedAt,
+                Value<String?> form = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => DraftsCompanion.insert(
                 id: id,
@@ -2857,6 +2928,7 @@ class $$DraftsTableTableManager
                 editingStampId: editingStampId,
                 takenAt: takenAt,
                 updatedAt: updatedAt,
+                form: form,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

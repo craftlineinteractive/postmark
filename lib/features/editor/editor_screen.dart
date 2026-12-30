@@ -72,12 +72,13 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
     _closing = true;
     try {
       _edits.settle();
-      if (_edits.design != _opened.design && !await _draft.kept()) {
+      final now = ref.read(stampDraftProvider);
+      if ((now.design != _opened.design || now.form != _opened.form) && !await _draft.kept()) {
         if (!mounted) return;
         final save = await _askToSave();
         if (save == null || !mounted) return;
         if (!save) {
-          _draft.restore(_opened);
+          _draft.restore(_opened, form: true);
         } else if (!await _saveDraft()) {
           return;
         }
@@ -214,7 +215,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
             _header(e, design, dark, history),
             Expanded(
               child: EditorCanvas(
-                design: design.dated(draft.takenAt, context.l10n),
+                design: design.dated(draft.date, context.l10n),
                 number: ref.watch(draftNumberProvider),
                 zoom: _zoom,
                 guides: _guides,

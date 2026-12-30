@@ -71,6 +71,9 @@ class Drafts extends Table {
   IntColumn get takenAt => integer().map(const InstantConverter())();
   IntColumn get updatedAt => integer().map(const InstantConverter())();
 
+  /// What was filled in on Save Stamp, as JSON. Since version 2.
+  TextColumn get form => text().nullable()();
+
   @override
   Set<Column> get primaryKey => {id};
 }
@@ -94,10 +97,13 @@ class PostmarkDatabase extends _$PostmarkDatabase {
       );
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
+        onUpgrade: (m, from, _) async {
+          if (from < 2) await m.addColumn(drafts, drafts.form);
+        },
         beforeOpen: (_) => customStatement('PRAGMA foreign_keys = ON'),
       );
 

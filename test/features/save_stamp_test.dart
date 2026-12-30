@@ -5,13 +5,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:postmark/data/draft_store.dart';
 import 'package:postmark/data/models.dart';
 import 'package:postmark/data/repositories.dart';
+import 'package:postmark/data/settings_store.dart';
 import 'package:postmark/features/create/stamp_draft.dart';
 import 'package:postmark/stamp/stamp_design.dart';
 
 import '../support/fixtures.dart';
 import '../support/harness.dart';
+import '../support/memory_drafts.dart';
 
 class _FailingStamps extends Mock implements StampRepository {}
 
@@ -190,6 +193,108 @@ void main() {
     expect((saved.name, saved.number, saved.collectionId), ('Renamed', stamp.number, stamp.collectionId));
     expect((await now(t, data.collections.watch(album.collection.id)))!.stampCount, album.stampCount);
     await t.pump(const Duration(seconds: 3));
+  });
+
+  group('what was filled in', () {
+    const photo = 'assets/samples/cafe_table.jpg';
+
+    /// Name, place, day and album all changed on the Save page of a new stamp.
+    Future<(GoRouter, MemoryDrafts, MemoryData)> fill(WidgetTester t) async {
+      final data = MemoryData.sample();
+      final drafts = MemoryDrafts();
+      final router = await pumpApp(t, initial: '/home', overrides: [
+        memoryDataProvider.overrideWithValue(data),
+        testDraftsProvider.overrideWithValue(drafts),
+      ]);
+      ProviderScope.containerOf(t.element(find.byType(Scaffold).first))
+          .read(stampDraftProvider.notifier)
+          .start(photo: photo, takenAt: DateTime(2024, 5, 9));
+      for (final step in ['editor', 'save']) {
+        unawaited(router.push('/create/$step'));
+        await t.pumpAndSettle();
+      }
+      await t.enterText(name(), 'Lake Days');
+      await t.enterText(place(), 'Como');
+      await t.tap(find.text('5/9/2024'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('17'));
+      await t.tap(find.text('OK'));
+      await t.pumpAndSettle();
+      await t.ensureVisible(find.text('Family Moments'));
+      await t.tap(find.text('Family Moments'));
+      await t.pumpAndSettle();
+      return (router, drafts, data);
+    }
+
+    Future<void> savesAll(WidgetTester t, MemoryData data) async {
+      expect(find.text('5/17/2024'), findsOneWidget);
+      await save(t);
+      final album = (await now(t, data.collections.watchAll(query: 'Family Moments'))).single;
+      final stamp = (await stampsIn(t, data, album.collection.id)).firstWhere((s) => s.name == 'Lake Days');
+      expect((stamp.location, stamp.date), ('Como', DateTime(2024, 5, 17)));
+      await t.pump(const Duration(seconds: 3));
+    }
+
+    testWidgets('is there again after going back to the editor', (t) async {
+      final (router, _, data) = await fill(t);
+      router.pop();
+      await t.pumpAndSettle();
+      expect(router.state.uri.path, '/create/editor');
+      unawaited(router.push('/create/save'));
+      await t.pumpAndSettle();
+      await savesAll(t, data);
+    });
+
+    testWidgets('is there again after the app was closed', (t) async {
+      final (_, drafts, data) = await fill(t);
+      leaveApp(t);
+      await t.pump();
+      returnToApp(t);
+      await pumpApp(t, initial: '/home', overrides: [
+        memoryDataProvider.overrideWithValue(data),
+        testDraftsProvider.overrideWithValue(MemoryDrafts(drafts.saved)),
+      ]);
+      await t.pumpAndSettle();
+      await t.tap(find.text('Create Stamp'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Continue'));
+      await t.pumpAndSettle();
+      await savesAll(t, data);
+    });
+
+    testWidgets('is asked about before the editor closes when nothing is kept by itself', (t) async {
+      final (router, drafts, _) = await fill(t);
+      final container = ProviderScope.containerOf(t.element(name()));
+      container.read(settingsProvider).autoSaveDrafts = false;
+      await t.pump(const Duration(seconds: 1));
+      router.pop();
+      await t.pumpAndSettle();
+      container.read(stampDraftProvider.notifier).fill(const SaveForm(name: 'Other'));
+      final before = drafts.writes;
+      await t.binding.handlePopRoute();
+      await t.pumpAndSettle();
+      expect(find.text('Save your changes?'), findsOneWidget);
+      await t.tap(find.text('Save Draft').last);
+      await t.pumpAndSettle();
+      expect((drafts.writes, drafts.saved!.form.name), (before + 1, 'Other'));
+      expect(router.state.uri.path, '/home');
+      await t.pump(const Duration(seconds: 3));
+    });
+
+    testWidgets('does not leak into the next stamp', (t) async {
+      final (router, _, _) = await fill(t);
+      ProviderScope.containerOf(t.element(name()))
+          .read(stampDraftProvider.notifier)
+          .start(photo: photo, takenAt: DateTime(2023, 1, 2));
+      router.pop();
+      await t.pumpAndSettle();
+      unawaited(router.push('/create/save'));
+      await t.pumpAndSettle();
+      expect(find.text('Lake Days'), findsNothing);
+      expect(find.text('Como'), findsNothing);
+      expect(find.text('1/2/2023'), findsOneWidget);
+      await t.pump(const Duration(seconds: 1));
+    });
   });
 
   for (final (size, scale) in [(const Size(390, 884), 1.0), (const Size(360, 640), 1.3)]) {

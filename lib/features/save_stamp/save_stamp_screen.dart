@@ -35,27 +35,41 @@ class SaveStampScreen extends ConsumerStatefulWidget {
 
 class _SaveStampScreenState extends ConsumerState<SaveStampScreen> {
   late final StampDraft _draft = ref.read(stampDraftProvider);
-  late final _name = TextEditingController(
-    text: _draft.original?.name ?? templateById(_draft.design.templateId).name,
-  );
-  late final _location = TextEditingController(text: _draft.original?.location);
+
+  /// The name and place until the user types others.
+  late final String _firstName = _draft.original?.name ?? templateById(_draft.design.templateId).name;
+  late final String _firstLocation = _draft.original?.location ?? '';
+  late final _name = TextEditingController(text: _draft.form.name ?? _firstName);
+  late final _location = TextEditingController(text: _draft.form.location ?? _firstLocation);
   final _nameFocus = FocusNode();
   final _albumScroll = ScrollController();
-  late DateTime _date = DateUtils.dateOnly(_draft.takenAt);
-
-  late final String? _target = ref.read(targetAlbumProvider);
+  late DateTime _date = _draft.date;
 
   /// Until the user chooses, a new stamp goes to the album it was started
   /// from, or the one used last.
-  late bool _albumChosen = _draft.original != null || _target != null;
-  late String? _albumId = _draft.original == null ? _target : _draft.original!.collectionId;
+  late ({String? id})? _album = _draft.form.album ??
+      (_draft.original == null ? null : (id: _draft.original!.collectionId));
   bool _saving = false;
 
   @override
   void initState() {
     super.initState();
     ref.read(stampDraftProvider.notifier).at(CreateStep.save);
+    _name.addListener(_keepText);
+    _location.addListener(_keepText);
   }
+
+  /// Puts what the user filled in into the draft, so that it is here again
+  /// after going back or closing the app.
+  void _keep(SaveForm Function(SaveForm form) change) =>
+      ref.read(stampDraftProvider.notifier).fill(change(ref.read(stampDraftProvider).form));
+
+  void _keepText() => _keep((form) => SaveForm(
+        name: _name.text == _firstName ? null : _name.text,
+        location: _location.text == _firstLocation ? null : _location.text,
+        date: form.date,
+        album: form.album,
+      ));
 
   @override
   void dispose() {
@@ -66,21 +80,24 @@ class _SaveStampScreenState extends ConsumerState<SaveStampScreen> {
     super.dispose();
   }
 
-  CollectionSummary? _selected(List<CollectionSummary> albums) => _albumChosen
-      ? albums.where((a) => a.collection.id == _albumId).firstOrNull
-      : albums.firstOrNull;
+  CollectionSummary? _selected(List<CollectionSummary> albums) => switch (_album) {
+        (:final id) => albums.where((a) => a.collection.id == id).firstOrNull,
+        null => albums.firstOrNull,
+      };
 
-  void _chooseAlbum(String? id) => setState(() {
-        _albumChosen = true;
-        _albumId = id;
-      });
+  void _chooseAlbum(String? id) {
+    setState(() => _album = (id: id));
+    _keep((form) => SaveForm(name: form.name, location: form.location, date: form.date, album: (id: id)));
+  }
 
   Future<void> _pickDate() async {
     final now = DateTime.now();
     final first = DateTime(1900), last = DateTime(now.year + 1, now.month, now.day);
     final initial = _date.isBefore(first) ? first : (_date.isAfter(last) ? last : _date);
     final date = await showDatePicker(context: context, initialDate: initial, firstDate: first, lastDate: last);
-    if (date != null && mounted) setState(() => _date = date);
+    if (date == null || !mounted) return;
+    setState(() => _date = date);
+    _keep((form) => SaveForm(name: form.name, location: form.location, date: date, album: form.album));
   }
 
   Future<void> _newAlbum() async {

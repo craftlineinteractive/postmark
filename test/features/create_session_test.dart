@@ -191,4 +191,15 @@ void main() {
     await draft.save();
     expect(drafts.saved, isNotNull);
   });
+
+  testWidgets('a stamp started from an album remembers it after the app was closed', (t) async {
+    final (container, draft) = launch(t);
+    container.read(targetAlbumProvider.notifier).set('italy');
+    draft.start(photo: photo, takenAt: taken);
+    await t.pump(wait);
+    expect(drafts.saved!.form.album, (id: 'italy'));
+    final (again, resumed) = launch(t);
+    resumed.resume(drafts.saved!, null);
+    expect(again.read(stampDraftProvider).form.album, (id: 'italy'));
+  });
 }
