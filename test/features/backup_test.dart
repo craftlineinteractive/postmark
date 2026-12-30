@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:postmark/backup/backup_service.dart' hide BackupEntry;
 import 'package:postmark/backup/backup_state.dart';
 import 'package:postmark/backup/drive_gateway.dart';
 import 'package:postmark/core/config.dart';
@@ -170,13 +171,16 @@ void main() {
   });
 
   testWidgets('restore dialog cannot be dismissed while restoring', (t) async {
-    await withBackup(t);
+    final backups = FakeBackupService(entries: [BackupEntry(id: 'a', time: DateTime(2026, 12), bytes: 9)], work: const Duration(seconds: 3));
+    await open(t, drive: FakeDrive(email: FakeDrive.account), backups: backups);
     await tap(t, find.bySemanticsLabel('Backup actions'));
     await tap(t, find.text('Restore'));
     expect(find.text('Restore Backup'), findsOneWidget);
     await t.tap(find.text('Restore'));
     await t.pump();
     expect(find.text('Restoring stamps & collections...'), findsOneWidget);
+    await t.pump(const Duration(milliseconds: 1600));
+    expect(find.text('40%'), findsOneWidget);
     expect(find.text('Cancel'), findsNothing);
 
     await t.tapAt(const Offset(10, 100));
@@ -186,10 +190,48 @@ void main() {
     await t.pump(const Duration(milliseconds: 400));
     expect(find.text('Restore Backup'), findsOneWidget);
 
-    await t.pump(wait);
+    await t.pump(const Duration(seconds: 2));
     await t.pumpAndSettle();
     expect(find.text('Restore Backup'), findsNothing);
     expect(find.text('Collection restored successfully'), findsOneWidget);
+  });
+
+  for (final (failure, text) in const <(Object, String)>[
+    (BackupTooNew(), 'Update POSTMARK to restore this backup'),
+    (BackupDamaged('x'), "This backup is damaged and can't be restored. Your collection is unchanged."),
+    (PhoneFull(), "There isn't enough free space on this phone."),
+    (DriveOffline(), 'No internet connection. Try again when you are online.'),
+  ]) {
+    testWidgets('a restore that fails: "$text"', (t) async {
+      final backups = FakeBackupService(entries: [BackupEntry(id: 'a', time: DateTime(2026, 12), bytes: 9)]);
+      await open(t, drive: FakeDrive(email: FakeDrive.account), backups: backups);
+      backups.failure = failure;
+      await tap(t, find.bySemanticsLabel('Backup actions'));
+      await tap(t, find.text('Restore'));
+      await tap(t, find.text('Restore'));
+      expect(find.text(text), findsOneWidget);
+      expect(find.text('Collection restored successfully'), findsNothing);
+      expect(find.text('Success'), findsNWidgets(2), reason: 'the backups themselves are fine');
+    });
+  }
+
+  testWidgets('while a backup runs, restoring says to wait', (t) async {
+    final backups = FakeBackupService(entries: [BackupEntry(id: 'a', time: DateTime(2026, 12), bytes: 9)]);
+    await open(t, drive: FakeDrive(email: FakeDrive.account), backups: backups);
+    await tap(t, find.bySemanticsLabel('Backup actions'));
+    await tap(t, find.text('Restore'));
+    backups.work = const Duration(seconds: 2);
+    final running = ProviderScope.containerOf(t.element(find.byType(Scaffold).first), listen: false)
+        .read(backupProvider.notifier)
+        .backUp();
+    await t.tap(find.text('Restore'));
+    await t.pump(const Duration(milliseconds: 500));
+    expect(find.text('Please wait until the backup is done.'), findsOneWidget);
+    expect(find.text('Collection restored successfully'), findsNothing);
+    expect(backups.restored, isEmpty);
+    await t.pump(const Duration(seconds: 2));
+    expect(await running, isTrue);
+    await t.pumpAndSettle(const Duration(seconds: 1));
   });
 
   testWidgets('Cancel leaves the collection alone', (t) async {

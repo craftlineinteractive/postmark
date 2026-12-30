@@ -26,6 +26,7 @@ class Phone {
       media: media,
       settings: settings,
       clock: clock ?? DateTime.now,
+      freeSpace: () async => free,
     );
     addTearDown(() async {
       await db.close();
@@ -37,6 +38,9 @@ class Phone {
   final Directory folder;
   final db = PostmarkDatabase(NativeDatabase.memory());
   final settings = MemorySettings();
+
+  /// Bytes left on the phone; null when it cannot tell.
+  int? free;
   late final MediaStore media;
   late final BackupService service;
   late final stamps = DriftStampRepository(db);

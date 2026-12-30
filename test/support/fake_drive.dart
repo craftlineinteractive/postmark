@@ -22,6 +22,7 @@ class FakeDrive implements DriveGateway {
 
   /// Called before each upload; throws to break it.
   void Function(String name)? onUpload;
+  void Function(String name)? onDownload;
 
   /// Ids that [list] does not show yet, as a new file may be missing at first.
   final unlisted = <String>{};
@@ -88,6 +89,7 @@ class FakeDrive implements DriveGateway {
   Future<void> download(String id, File to) async {
     _check();
     final (file, bytes) = files[id]!;
+    onDownload?.call(file.name);
     calls.add('download ${file.name}');
     to.writeAsBytesSync(bytes);
   }

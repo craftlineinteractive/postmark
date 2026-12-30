@@ -3226,6 +3226,30 @@ abstract class AppLocalizations {
   /// **'Restoring stamps & collections...'**
   String get restoringBackup;
 
+  /// No description provided for @phoneFull.
+  ///
+  /// In en, this message translates to:
+  /// **'There isn\'t enough free space on this phone.'**
+  String get phoneFull;
+
+  /// No description provided for @backupTooNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Update POSTMARK to restore this backup'**
+  String get backupTooNew;
+
+  /// No description provided for @backupDamaged.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup is damaged and can\'t be restored. Your collection is unchanged.'**
+  String get backupDamaged;
+
+  /// No description provided for @backupBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait until the backup is done.'**
+  String get backupBusy;
+
   /// No description provided for @backupRestored.
   ///
   /// In en, this message translates to:

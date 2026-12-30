@@ -25,6 +25,10 @@ String _explain(AppLocalizations l, BackupProblem problem) => switch (problem) {
       BackupProblem.offline => l.driveOffline,
       BackupProblem.driveFull => l.driveFull,
       BackupProblem.accessLost => l.driveAccessLost,
+      BackupProblem.phoneFull => l.phoneFull,
+      BackupProblem.tooNew => l.backupTooNew,
+      BackupProblem.damaged => l.backupDamaged,
+      BackupProblem.busy => l.backupBusy,
       BackupProblem.unknown => l.driveUnknown,
     };
 
@@ -317,7 +321,8 @@ class _RestoreDialog extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.pm;
     final l = context.l10n;
-    final restoring = ref.watch(backupProvider).busy == BackupWork.restore;
+    final BackupUiState(:busy, :progress) = ref.watch(backupProvider);
+    final restoring = busy == BackupWork.restore;
     return PopScope(
       canPop: !restoring,
       child: PmDialogCard(title: l.restoreBackup, gap: 8, children: [
@@ -337,6 +342,8 @@ class _RestoreDialog extends ConsumerWidget {
                     Expanded(
                       child: Text(l.restoringBackup, style: PmText.labelSm.copyWith(color: c.onSurface)),
                     ),
+                    if (progress != null && progress > 0)
+                      Text(formatPercent(l, progress), style: PmText.labelSm.copyWith(color: c.onSurfaceVariant)),
                   ]),
                 )
               : Wrap(alignment: WrapAlignment.end, spacing: 8, runSpacing: 8, children: [

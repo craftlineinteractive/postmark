@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:drift/drift.dart';
 import 'package:uuid/uuid.dart';
@@ -268,14 +269,34 @@ typedef Library = ({List<Collection> collections, List<Stamp> stamps, int lastNu
 
 /// The whole collection at once, for backups.
 class DriftLibrary {
-  DriftLibrary(this._db);
+  DriftLibrary(this.db);
 
-  final PostmarkDatabase _db;
+  final PostmarkDatabase db;
 
   /// All as it was at one moment.
-  Future<Library> read() => _db.transaction(() async => (
-        collections: (await _db.select(_db.collections).get()).map(_collection).toList(),
-        stamps: (await _db.select(_db.stamps).get()).map(_stamp).toList(),
-        lastNumber: await DriftStampRepository(_db)._nextNumber() - 1,
+  Future<Library> read() => db.transaction(() async => (
+        collections: (await db.select(db.collections).get()).map(_collection).toList(),
+        stamps: (await db.select(db.stamps).get()).map(_stamp).toList(),
+        lastNumber: await DriftStampRepository(db)._nextNumber() - 1,
       ));
+
+  /// Puts [library] in place of everything there is, or changes nothing if
+  /// that fails. No number given out on this phone is used again. A draft
+  /// stays, unless it changes a stamp that is gone.
+  Future<void> replaceAll(Library library) => db.transaction(() async {
+        final (:collections, :stamps, :lastNumber) = library;
+        final used = await DriftStampRepository(db)._nextNumber() - 1;
+        await db.delete(db.stamps).go();
+        await db.delete(db.collections).go();
+        await db.batch((b) => b
+          ..insertAll(db.collections, collections.map(_collectionRow))
+          ..insertAll(db.stamps, stamps.map(_stampRow)));
+        final highest = [used, lastNumber, for (final s in stamps) s.number].reduce(max);
+        await db.into(db.counters).insertOnConflictUpdate(Counter(name: _stampCounter, value: highest));
+        await (db.delete(db.drafts)
+              ..where((d) => d.editingStampId.isNotNull() & d.editingStampId.isNotInQuery(
+                    db.selectOnly(db.stamps)..addColumns([db.stamps.id]),
+                  )))
+            .go();
+      });
 }

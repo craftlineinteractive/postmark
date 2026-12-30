@@ -1763,6 +1763,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restoringBackup => 'Restoring stamps & collections...';
 
   @override
+  String get phoneFull => 'There isn\'t enough free space on this phone.';
+
+  @override
+  String get backupTooNew => 'Update POSTMARK to restore this backup';
+
+  @override
+  String get backupDamaged =>
+      'This backup is damaged and can\'t be restored. Your collection is unchanged.';
+
+  @override
+  String get backupBusy => 'Please wait until the backup is done.';
+
+  @override
   String get backupRestored => 'Collection restored successfully';
 
   @override

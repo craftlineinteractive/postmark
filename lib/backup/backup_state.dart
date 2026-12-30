@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/clock.dart';
 import '../data/settings_store.dart';
+import '../data/storage_usage.dart';
 import 'backup_service.dart';
 import 'drive_gateway.dart';
 
@@ -18,6 +19,12 @@ enum BackupProblem {
   offline,
   driveFull,
   accessLost,
+  phoneFull,
+  tooNew,
+  damaged,
+
+  /// Another piece of work is not done yet.
+  busy,
   unknown;
 
   static BackupProblem of(Object error) => switch (error) {
@@ -25,6 +32,9 @@ enum BackupProblem {
         DriveOffline() => offline,
         DriveFull() => driveFull,
         DriveAccessLost() => accessLost,
+        PhoneFull() => phoneFull,
+        BackupTooNew() => tooNew,
+        BackupDamaged() => damaged,
         _ => unknown,
       };
 }
@@ -134,7 +144,10 @@ class BackupController extends Notifier<BackupUiState> {
   }
 
   Future<bool> _run(BackupWork? kind, Future<bool> Function() work, {bool silent = false}) async {
-    if (_running) return false;
+    if (_running) {
+      if (!silent) state = state.copyWith(busy: state.busy, progress: state.progress, error: BackupProblem.busy);
+      return false;
+    }
     _running = true;
     state = state.copyWith(busy: kind);
     BackupProblem? problem;
@@ -223,6 +236,7 @@ class BackupController extends Notifier<BackupUiState> {
         await _service.restore(backup.id, onProgress: (progress) {
           if (ref.mounted) state = state.copyWith(busy: BackupWork.restore, progress: progress);
         });
+        if (ref.mounted) ref.invalidate(storageUsageProvider);
         return true;
       });
 

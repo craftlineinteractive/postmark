@@ -7,7 +7,9 @@ import '../data/models.dart';
 import '../stamp/stamp_design.dart';
 
 /// The backup comes from a newer Postmark.
-class BackupTooNew implements Exception {}
+class BackupTooNew implements Exception {
+  const BackupTooNew();
+}
 
 /// The backup cannot be read, or something in it is missing or wrong.
 class BackupDamaged implements Exception {
@@ -40,7 +42,7 @@ class BackupManifest {
   factory BackupManifest.decode(List<int> bytes) {
     try {
       final json = jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>;
-      if ((json['version'] as int) > currentVersion) throw BackupTooNew();
+      if ((json['version'] as int) > currentVersion) throw const BackupTooNew();
       List<T> list<T>(String key, T Function(Map<String, dynamic> json) read) =>
           [for (final item in json[key] as List) read(item as Map<String, dynamic>)];
       final manifest = BackupManifest(

@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraManager
 import android.os.Build
+import android.os.StatFs
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -17,6 +18,11 @@ class MainActivity : FlutterActivity() {
         super.configureFlutterEngine(flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "postmark/instagram")
             .setMethodCallHandler(InstagramShare(this))
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "postmark/storage")
+            .setMethodCallHandler { call, result ->
+                if (call.method == "free") result.success(StatFs(filesDir.path).availableBytes)
+                else result.notImplemented()
+            }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "postmark/camera")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
