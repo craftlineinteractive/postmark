@@ -1,0 +1,59 @@
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:postmark/app/app.dart';
+import 'package:postmark/core/theme/pm_colors.dart';
+import 'package:postmark/core/theme/pm_theme.dart';
+import 'package:postmark/l10n/app_localizations.dart';
+
+bool _fontsLoaded = false;
+
+/// Loads the bundled fonts, so text is measured as it is on a device.
+Future<void> loadAppFonts() async {
+  if (_fontsLoaded) return;
+  final manifest = jsonDecode(await rootBundle.loadString('FontManifest.json')) as List;
+  for (final family in manifest.cast<Map<String, dynamic>>()) {
+    final loader = FontLoader(family['family'] as String);
+    for (final font in (family['fonts'] as List).cast<Map<String, dynamic>>()) {
+      loader.addFont(rootBundle.load(font['asset'] as String));
+    }
+    await loader.load();
+  }
+  _fontsLoaded = true;
+}
+
+/// Sizes the test view and text scale, and restores both afterwards.
+void setTestView(WidgetTester t, {required Size size, required double textScale}) {
+  t.view.devicePixelRatio = 1;
+  t.view.physicalSize = size;
+  t.platformDispatcher.textScaleFactorTestValue = textScale;
+  addTearDown(t.view.reset);
+  addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+}
+
+/// Pumps one widget inside the app's theme, strings and providers.
+Future<void> pumpScreen(
+  WidgetTester t,
+  Widget child, {
+  Size size = const Size(390, 884),
+  double textScale = 1,
+  List<Override> overrides = const [],
+}) async {
+  setTestView(t, size: size, textScale: textScale);
+  await t.runAsync(loadAppFonts);
+  await t.pumpWidget(ProviderScope(
+    overrides: overrides,
+    child: MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: pmTheme(PmAccent.coral),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      builder: pmAppBuilder,
+      home: Scaffold(body: child),
+    ),
+  ));
+}
