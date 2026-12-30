@@ -1,4 +1,24 @@
 {
   "@@locale": "en",
-  "appTitle": "Postmark"
+  "appTitle": "Postmark",
+  "brandName": "POSTMARK",
+  "cancel": "Cancel",
+  "save": "Save",
+  "close": "Close",
+  "back": "Back",
+  "premium": "Premium",
+  "navHome": "Home",
+  "navExplore": "Explore",
+  "navCreate": "Create",
+  "navCollection": "Collection",
+  "navSettings": "Settings",
+  "createNewStamp": "Create new stamp",
+  "percentValue": "{value}%",
+  "@percentValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  }
 }

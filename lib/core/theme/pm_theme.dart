@@ -5,7 +5,7 @@ import 'pm_text.dart';
 
 /// Corner radii from the mockups.
 abstract final class PmRadius {
-  static const double xs = 2, sm = 4, base = 8, md = 14, lg = 18;
+  static const double xs = 2, sm = 4, base = 8, xl = 12, md = 14, lg = 18, full = 999;
 }
 
 ThemeData pmTheme(PmAccent accent) {
@@ -35,7 +35,7 @@ ThemeData pmTheme(PmAccent accent) {
       labelMedium: PmText.labelMd.copyWith(color: c.onSurface),
       labelSmall: PmText.labelSm.copyWith(color: c.onSurface),
     ),
-    iconTheme: IconThemeData(color: c.onSurface, size: 24, weight: 400, fill: 0),
+    iconTheme: IconThemeData(color: c.onSurface, size: 24, weight: 400, fill: 0, opticalSize: 24, grade: 0),
     textSelectionTheme: TextSelectionThemeData(
       cursorColor: c.primary,
       selectionColor: c.accentPeach,
