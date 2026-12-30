@@ -77,6 +77,7 @@ Catalogue is a constant in the app; nothing is downloaded. Sixteen templates: 10
 ### Editor
 - Photo: Replace, Rotate 90°, Flip H, Flip V, Brightness/Contrast/Saturation 50–150 (default 100), Warmth 0–80 (default 0), Restore original.
 - Effects set those four values (brightness, contrast, saturation, warmth): Natural 100/100/100/0, Warm Film 104/105/112/18, Soft Vintage 98/92/85/32, Matte 105/88/92/6, B&W 102/115/0/0.
+- Photo edits (the tools above, effects and crop) change only the captured or chosen photo. The stamp's paper, frame, edge, text, seal and stickers never take a filter, rotation or flip.
 - Frame: Classic, Minimal, Double, Ornate. Border: Classic Perf, Fine Perf, Scalloped, Straight. Paper: `#FFFFFF #FCFBF8 #FFF0EB #F5C3A8 #A8B99D #F0D995`.
 - Text: Instrument Serif, Manrope, Editorial Italic. Elements: Postmark Seal, Destination Badge (uses the location's first word, else the caption's), Botanical Pack. Layout: Classic Postage, Full Photo, Editorial.
 - Canvas zoom 75–130 % in steps of 10; Fit = 100 %. Zoom never affects the exported stamp.

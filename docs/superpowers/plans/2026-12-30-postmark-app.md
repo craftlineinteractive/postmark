@@ -227,7 +227,7 @@ test('brightness 50 halves', () => expect(apply(m(brightness: 50), grey200), clo
 
 ### Task 4: Stamp painter
 
-**Files:** Create `lib/stamp/{stamp_geometry,stamp_painter,stamp_view}.dart`; Test: `test/stamp/{stamp_geometry,stamp_view}_test.dart`
+**Files:** Create `lib/stamp/{stamp_geometry,stamp_painter,stamp_view}.dart`; Test: `test/stamp/{stamp_geometry,stamp_view,photo_edits}_test.dart`
 
 **Interfaces:**
 - Consumes: `StampDesign`, `photoColorMatrix`
@@ -245,6 +245,8 @@ test('photo window follows shape', () { /* landscape 4:3, square 1:1, circle out
 test('full layout removes the top row and hands its height to nothing else', () { … });
 test('perforations are evenly spaced and never cut a corner', () {
   /* on every shape and custom ratio: notch count n = round(edge/pitch), actual pitch = edge/n, first notch at pitch/2 */ });
+testWidgets('photo edits change only pixels inside the photo window', (t) async {
+  /* every shape, with B&W, rotate and flip: each pixel outside the photo window is identical to the unedited stamp; the seal and badge over the photo are not filtered */ });
 testWidgets('goldens', (t) async { /* 4 shapes; 4 edges; 4 frames; 3 layouts; 5 effects; fit + circle */ });
 ```
 - [ ] **Step 2: Run**; expected FAIL. **Step 3: Implement.** Portrait units from `stamp_editor/code.html` `#stampArtwork`: border 1, padding 10, frame border 1, padding 8, top row 12, gap 8, photo, gap 8, caption block 30. Stamp width for other shapes: landscape 300, square 231, circle 254. Classic Perf: notch radius 4, pitch 12.5 (splash and home proportions); Fine: 2.5 / 8; Scalloped: outward half-circles radius 6, pitch 12; Straight: none. Circle notches follow the circumference. Cut notches from the outline with `Path.combine` so whatever is behind shows through and exports stay transparent. Clip the photo to its window; apply framing, then scale and offset, then flips and quarter turns. Caption shrinks to 70 % and then ellipsises rather than overflow.
