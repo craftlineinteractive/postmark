@@ -3,8 +3,10 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Whether taps give haptic feedback. Settings overrides this.
-final hapticsProvider = Provider<bool>((ref) => true);
+import '../../data/settings_store.dart';
+
+/// Whether taps give haptic feedback.
+final hapticsProvider = Provider<bool>((ref) => ref.watch(settingsProvider.select((s) => s.haptics)));
 
 /// The mockups' press effect: the control shrinks a little while held.
 class PmPressable extends ConsumerStatefulWidget {

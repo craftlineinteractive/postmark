@@ -13,15 +13,16 @@ import '../../core/widgets/pm_buttons.dart';
 import '../../core/widgets/pm_logo.dart';
 import '../../core/widgets/pm_pressable.dart';
 import '../../core/widgets/pm_timeline.dart';
+import '../../data/settings_store.dart';
 import '../../l10n/l10n.dart';
 import 'onboarding_art.dart';
 
-/// Whether onboarding has been seen. Kept in memory until Phase 2.
+/// Whether onboarding has been seen.
 class OnboardingDone extends Notifier<bool> {
   @override
-  bool build() => false;
+  bool build() => ref.watch(settingsProvider.select((s) => s.onboardingDone));
 
-  void finish() => state = true;
+  void finish() => ref.read(settingsProvider).onboardingDone = true;
 }
 
 final onboardingDoneProvider = NotifierProvider<OnboardingDone, bool>(OnboardingDone.new);

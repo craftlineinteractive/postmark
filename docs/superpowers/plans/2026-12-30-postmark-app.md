@@ -17,6 +17,8 @@
 - Android first; `applicationId` stays `com.postmark.memory.postmark`. Portrait orientation only.
 - No login, no server, no analytics. Drive scope is `https://www.googleapis.com/auth/drive.file` and nothing wider.
 - Never name a colour, font size or radius in a screen: use `PmColors`, `PmText`, `PmRadius` (Task 1). Every user-visible string goes in `lib/l10n/app_en.arb`.
+- Layouts use `EdgeInsetsDirectional`, `AlignmentDirectional` and `PositionedDirectional`, so Arabic mirrors. Stamps are always laid out left to right and never mirrored.
+- Strings use ICU plurals for counts and are never built by joining pieces.
 - Fonts are bundled files, not `google_fonts` (which needs a newer Flutter and downloads at run time). Icons are `material_symbols_icons`, outlined, weight 400, fill 0 unless the mockup sets `FILL 1`.
 - Screens must not overflow at 360×640 dp or at text scale 1.3. Text scale is clamped to 1.0–1.3 in the app root.
 - Add packages with `flutter pub add <name>` so pub picks versions that fit the installed Flutter 3.44.9. Do not upgrade Flutter mid-plan.
@@ -640,7 +642,8 @@ test('card sizes: story 1080×1920, post 1080×1350', …);
 test('label present when free, absent when premium', …);
 test('story label sits above the bottom 250 px', …);
 test('every shape and a 1:2 custom size stay clear of the label', …);
-test('gallery save has no label', …);
+test('gallery save: free is 1080 px with the label; premium is 3000 px without it, in PNG and JPEG', …);
+test('after premium ends, new saves carry the label again; files already saved are untouched', …);
 testWidgets('Instagram missing hides both rows', …);
 testWidgets('no App ID hides Story', …);
 testWidgets('a refused intent falls back to the system sheet', …);
@@ -772,10 +775,17 @@ test('photos already on the phone are not downloaded again', …);
 
 ### Task 29: Languages
 
-**Files:** `lib/l10n/app_{fr,es,de,it}.arb`; Modify `app.dart`, Settings language sheet; Test: `test/l10n_test.dart`
+**Files:** `lib/l10n/app_{fr,es,de,it,pt,nl,pl,ru,tr,ar,hi,bn,id,vi,th,zh,zh_Hant,ja,ko}.arb`; Modify `app.dart`; Test: `test/l10n_test.dart`
 
-- [ ] **Step 1: Failing tests:** every key and placeholder in `app_en.arb` exists in the other four; every screen at 360×640 in German has no overflow; an unsupported phone language falls back to English; dates follow the chosen language. **Steps 2–4:** fail, translate, pass. Stamp artwork text and template names stay as designed.
-- [ ] **Step 5: Emulator check:** switch each language without restarting. **Step 6: Commit and push:** `feat: add French, Spanish, German and Italian`
+- [ ] **Step 1: Failing tests:**
+  - every key, placeholder and plural form in `app_en.arb` exists in the other 19;
+  - every screen at 360×640 has no overflow in every language;
+  - in Arabic the back arrow is on the right and the stamp's pixels are identical;
+  - a zh-TW phone gets Traditional and a zh-CN phone Simplified; an unsupported language falls back to English;
+  - Russian, Polish and Arabic plurals for 1, 2, 5 and 21;
+  - dates follow the chosen language.
+- [ ] **Steps 2–4:** fail, translate, pass. Stamp artwork text and template names stay as designed.
+- [ ] **Step 5: Emulator check:** switch to every language without restarting; no missing-letter boxes; Hindi and Arabic captions export correctly. **Step 6: Commit and push:** `feat: support 20 languages`
 
 ### Task 30: Support links, accessibility, release build
 

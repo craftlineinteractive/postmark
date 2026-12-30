@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../data/settings_store.dart';
 import '../../stamp/template_catalog.dart';
 
 export '../../premium/plans.dart' show isPremiumProvider;
@@ -27,12 +28,12 @@ final selectedTemplateProvider = NotifierProvider<SelectedTemplate, String?>(Sel
 
 class FavouriteTemplates extends Notifier<Set<String>> {
   @override
-  Set<String> build() => const {};
+  Set<String> build() => ref.watch(settingsProvider.select((s) => s.favouriteTemplates));
 
   /// Returns whether the template is a favourite now.
   bool toggle(String id) {
     final add = !state.contains(id);
-    state = add ? {...state, id} : state.difference({id});
+    ref.read(settingsProvider).favouriteTemplates = add ? {...state, id} : state.difference({id});
     return add;
   }
 }

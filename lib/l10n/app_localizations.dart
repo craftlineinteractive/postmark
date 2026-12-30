@@ -2697,6 +2697,636 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Image file unavailable'**
   String get imageUnavailable;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appearance;
+
+  /// No description provided for @accentColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Accent Colour'**
+  String get accentColour;
+
+  /// No description provided for @accentCoral.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm Coral'**
+  String get accentCoral;
+
+  /// No description provided for @accentLavender.
+  ///
+  /// In en, this message translates to:
+  /// **'Lavender'**
+  String get accentLavender;
+
+  /// No description provided for @accentSage.
+  ///
+  /// In en, this message translates to:
+  /// **'Sage'**
+  String get accentSage;
+
+  /// No description provided for @accentButter.
+  ///
+  /// In en, this message translates to:
+  /// **'Butter'**
+  String get accentButter;
+
+  /// No description provided for @accentRose.
+  ///
+  /// In en, this message translates to:
+  /// **'Rose'**
+  String get accentRose;
+
+  /// No description provided for @accentTeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Teal'**
+  String get accentTeal;
+
+  /// No description provided for @themeApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} theme applied'**
+  String themeApplied(String name);
+
+  /// No description provided for @editorAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Editor Appearance'**
+  String get editorAppearance;
+
+  /// No description provided for @editorAppearanceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Applies to Stamp Editor only'**
+  String get editorAppearanceNote;
+
+  /// No description provided for @lightMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get lightMode;
+
+  /// No description provided for @darkMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get darkMode;
+
+  /// No description provided for @editorSetLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Editor set to light mode'**
+  String get editorSetLight;
+
+  /// No description provided for @editorSetDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Editor set to dark mode'**
+  String get editorSetDark;
+
+  /// No description provided for @storageAndBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage & Backup'**
+  String get storageAndBackup;
+
+  /// No description provided for @backupAndRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup & Restore'**
+  String get backupAndRestore;
+
+  /// No description provided for @googleDrive.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Drive'**
+  String get googleDrive;
+
+  /// No description provided for @localStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Local Storage'**
+  String get localStorage;
+
+  /// No description provided for @calculating.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculating...'**
+  String get calculating;
+
+  /// No description provided for @storageUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} used'**
+  String storageUsed(String size);
+
+  /// No description provided for @storageRefreshed.
+  ///
+  /// In en, this message translates to:
+  /// **'Local storage usage refreshed'**
+  String get storageRefreshed;
+
+  /// No description provided for @preferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get preferences;
+
+  /// No description provided for @hapticFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Haptic Feedback'**
+  String get hapticFeedback;
+
+  /// No description provided for @hapticsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Haptic feedback enabled'**
+  String get hapticsOn;
+
+  /// No description provided for @hapticsOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Haptic feedback disabled'**
+  String get hapticsOff;
+
+  /// No description provided for @exportFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Default Export Format'**
+  String get exportFormat;
+
+  /// No description provided for @exportFormatSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Default export: {format}'**
+  String exportFormatSet(String format);
+
+  /// No description provided for @autoSaveDrafts.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-Save Drafts'**
+  String get autoSaveDrafts;
+
+  /// No description provided for @autoSaveOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-save drafts enabled'**
+  String get autoSaveOn;
+
+  /// No description provided for @autoSaveOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-save drafts disabled'**
+  String get autoSaveOff;
+
+  /// No description provided for @appLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'App Language'**
+  String get appLanguage;
+
+  /// No description provided for @languageSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Language: {name}'**
+  String languageSet(String name);
+
+  /// No description provided for @postmarkPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'POSTMARK Premium'**
+  String get postmarkPremium;
+
+  /// No description provided for @managePremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage Premium'**
+  String get managePremium;
+
+  /// No description provided for @aboutAndSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'About & Support'**
+  String get aboutAndSupport;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @termsOfService.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service'**
+  String get termsOfService;
+
+  /// No description provided for @contactSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Support'**
+  String get contactSupport;
+
+  /// No description provided for @ratePostmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate POSTMARK'**
+  String get ratePostmark;
+
+  /// No description provided for @appVersionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'App Version'**
+  String get appVersionLabel;
+
+  /// No description provided for @versionValue.
+  ///
+  /// In en, this message translates to:
+  /// **'v{version}'**
+  String versionValue(String version);
+
+  /// No description provided for @sizeBytes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} B'**
+  String sizeBytes(String n);
+
+  /// No description provided for @sizeKilobytes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} KB'**
+  String sizeKilobytes(String n);
+
+  /// No description provided for @sizeMegabytes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} MB'**
+  String sizeMegabytes(String n);
+
+  /// No description provided for @sizeGigabytes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} GB'**
+  String sizeGigabytes(String n);
+
+  /// No description provided for @notConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get notConnected;
+
+  /// No description provided for @driveConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get driveConnected;
+
+  /// No description provided for @connectDrive.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect Drive'**
+  String get connectDrive;
+
+  /// No description provided for @disconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect'**
+  String get disconnect;
+
+  /// No description provided for @driveNowConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Drive connected'**
+  String get driveNowConnected;
+
+  /// No description provided for @driveNowDisconnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Drive disconnected'**
+  String get driveNowDisconnected;
+
+  /// No description provided for @appDataBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'App Data Backup'**
+  String get appDataBackup;
+
+  /// No description provided for @lastBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Last backup'**
+  String get lastBackup;
+
+  /// No description provided for @never.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get never;
+
+  /// No description provided for @backupSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get backupSize;
+
+  /// No description provided for @backupStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get backupStatus;
+
+  /// No description provided for @notBackedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Not backed up'**
+  String get notBackedUp;
+
+  /// No description provided for @backupSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Success'**
+  String get backupSuccess;
+
+  /// No description provided for @backUpNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Back Up Now'**
+  String get backUpNow;
+
+  /// No description provided for @backingUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Backing up...'**
+  String get backingUp;
+
+  /// No description provided for @backupSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved to Google Drive'**
+  String get backupSaved;
+
+  /// No description provided for @connectDriveFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect Google Drive first to back up'**
+  String get connectDriveFirst;
+
+  /// No description provided for @automaticBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic Backup'**
+  String get automaticBackup;
+
+  /// No description provided for @automaticBackupOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic backup enabled'**
+  String get automaticBackupOn;
+
+  /// No description provided for @automaticBackupOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic backup disabled'**
+  String get automaticBackupOff;
+
+  /// No description provided for @frequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequency'**
+  String get frequency;
+
+  /// No description provided for @daily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get daily;
+
+  /// No description provided for @weekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get weekly;
+
+  /// No description provided for @frequencySet.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup frequency: {name}'**
+  String frequencySet(String name);
+
+  /// No description provided for @previousBackups.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous Backups'**
+  String get previousBackups;
+
+  /// No description provided for @backupCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 backup} other{{n} backups}}'**
+  String backupCount(int n);
+
+  /// No description provided for @noBackupsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No backups yet.'**
+  String get noBackupsYet;
+
+  /// No description provided for @backupActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup actions'**
+  String get backupActions;
+
+  /// No description provided for @backupOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup Options'**
+  String get backupOptions;
+
+  /// No description provided for @backupDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup deleted'**
+  String get backupDeleted;
+
+  /// No description provided for @restoreBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore Backup'**
+  String get restoreBackup;
+
+  /// No description provided for @restoreBackupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore this backup? Your current local collection will be replaced.'**
+  String get restoreBackupBody;
+
+  /// No description provided for @restoringBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Restoring stamps & collections...'**
+  String get restoringBackup;
+
+  /// No description provided for @backupRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection restored successfully'**
+  String get backupRestored;
+
+  /// No description provided for @closePremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Close Premium'**
+  String get closePremium;
+
+  /// No description provided for @premiumHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Make every\nmemory extraordinary.'**
+  String get premiumHeadline;
+
+  /// No description provided for @premiumSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock exclusive designs and more creative freedom.'**
+  String get premiumSubtitle;
+
+  /// No description provided for @benefitTemplates.
+  ///
+  /// In en, this message translates to:
+  /// **'Exclusive Templates'**
+  String get benefitTemplates;
+
+  /// No description provided for @benefitTemplatesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Full premium stamp library.'**
+  String get benefitTemplatesNote;
+
+  /// No description provided for @benefitDesigns.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced Designs'**
+  String get benefitDesigns;
+
+  /// No description provided for @benefitDesignsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Special frames & textures.'**
+  String get benefitDesignsNote;
+
+  /// No description provided for @benefitFreedom.
+  ///
+  /// In en, this message translates to:
+  /// **'Creative Freedom'**
+  String get benefitFreedom;
+
+  /// No description provided for @benefitFreedomNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom sizes & typography.'**
+  String get benefitFreedomNote;
+
+  /// No description provided for @benefitExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi-Res Export'**
+  String get benefitExport;
+
+  /// No description provided for @benefitExportNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Larger, sharper stamp images.'**
+  String get benefitExportNote;
+
+  /// No description provided for @bestValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Best Value'**
+  String get bestValue;
+
+  /// No description provided for @yearlyAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual recurring access'**
+  String get yearlyAccess;
+
+  /// No description provided for @monthlyAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly recurring access'**
+  String get monthlyAccess;
+
+  /// No description provided for @weeklyAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly recurring access'**
+  String get weeklyAccess;
+
+  /// No description provided for @yearlyBilling.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring annual billing via Google Play. Cancel anytime.'**
+  String get yearlyBilling;
+
+  /// No description provided for @monthlyBilling.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring monthly billing via Google Play. Cancel anytime.'**
+  String get monthlyBilling;
+
+  /// No description provided for @weeklyBilling.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring weekly billing via Google Play. Cancel anytime.'**
+  String get weeklyBilling;
+
+  /// No description provided for @openingBilling.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening Google Play Billing ({plan})'**
+  String openingBilling(String plan);
+
+  /// No description provided for @checkingPurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking Google Play purchases...'**
+  String get checkingPurchases;
+
+  /// No description provided for @restorePurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore Purchases'**
+  String get restorePurchases;
+
+  /// No description provided for @terms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms'**
+  String get terms;
+
+  /// No description provided for @openingTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening Terms of Service'**
+  String get openingTerms;
+
+  /// No description provided for @openingPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening Privacy Policy'**
+  String get openingPrivacy;
 }
 
 class _AppLocalizationsDelegate

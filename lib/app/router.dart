@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/widgets/pm_nav_bar.dart';
+import '../features/backup/backup_screen.dart';
 import '../features/camera/camera_screen.dart';
 import '../features/collection_details/collection_details_screen.dart';
 import '../features/collections/my_collections_screen.dart';
@@ -13,7 +14,9 @@ import '../features/home/home_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/photo_review/photo_review_screen.dart';
 import '../features/photo_selection/photo_selection_screen.dart';
+import '../features/premium/premium_screen.dart';
 import '../features/save_stamp/save_stamp_screen.dart';
+import '../features/settings/settings_screen.dart';
 import '../features/stamp_details/stamp_details_screen.dart';
 import '../features/stamp_format/stamp_format_screen.dart';
 import '../features/splash/splash_screen.dart';
@@ -28,10 +31,8 @@ final routerProvider = Provider<GoRouter>((ref) {
 GoRouter createRouter({String initial = '/splash'}) {
   final root = GlobalKey<NavigatorState>();
 
-  GoRoute screen(String path, [Widget Function(GoRouterState)? build]) => GoRoute(
-        path: path,
-        builder: (_, state) => build?.call(state) ?? _Placeholder(state.uri.path),
-      );
+  GoRoute screen(String path, Widget Function(GoRouterState) build) =>
+      GoRoute(path: path, builder: (_, state) => build(state));
 
   StatefulShellBranch branch(List<RouteBase> routes) => StatefulShellBranch(routes: routes);
 
@@ -50,21 +51,22 @@ GoRouter createRouter({String initial = '/splash'}) {
       screen('/create/save', (_) => const SaveStampScreen()),
       // Before the shell, whose "/collections/:id" would match it too.
       screen('/collections/new', (_) => const CreateCollectionScreen()),
-      screen('/backup'),
-      screen('/premium'),
+      screen('/backup', (_) => const BackupScreen()),
+      screen('/premium', (_) => const PremiumScreen()),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => _TabShell(shell),
         branches: [
           branch([screen('/home', (_) => const HomeScreen())]),
           branch([screen('/explore', (_) => const ExploreScreen())]),
-          branch([screen('/collections', (_) => const MyCollectionsScreen()), 
+          branch([
+            screen('/collections', (_) => const MyCollectionsScreen()),
             screen('/collections/:id', (s) {
               final id = s.pathParameters['id']!;
               return CollectionDetailsScreen(id == 'unsorted' ? null : id);
             }),
             screen('/stamps/:id', (s) => StampDetailsScreen(s.pathParameters['id']!)),
           ]),
-          branch([screen('/settings')]),
+          branch([screen('/settings', (_) => const SettingsScreen())]),
         ],
       ),
     ],
@@ -100,17 +102,5 @@ class _TabShell extends StatelessWidget {
             onCreate: () => context.push('/create/photo'),
           ),
         ),
-      );
-}
-
-/// Stands in for screens that are not built yet.
-class _Placeholder extends StatelessWidget {
-  const _Placeholder(this.path);
-
-  final String path;
-
-  @override
-  Widget build(BuildContext context) => Scaffold(
-        body: Center(child: Text(path)),
       );
 }

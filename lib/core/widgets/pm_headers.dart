@@ -104,6 +104,30 @@ class PmBackHeader extends StatelessWidget {
       );
 }
 
+/// A close button, the name and one action, over a screen that is not part of
+/// the way through the app.
+class PmCloseHeader extends StatelessWidget {
+  const PmCloseHeader({super.key, required this.closeLabel, required this.action});
+
+  final String closeLabel;
+  final Widget action;
+
+  @override
+  Widget build(BuildContext context) => _HeaderBar(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 47),
+          child: Padding(
+            padding: const EdgeInsets.only(left: 12, right: 16),
+            child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+              PmIconButton(icon: Symbols.close, label: closeLabel, onTap: () => pmGoBack(context)),
+              Text(context.l10n.brandName, style: PmText.labelMd.copyWith(color: context.pm.onSurface)),
+              action,
+            ]),
+          ),
+        ),
+      );
+}
+
 /// Leaves the screen, or opens Home when there is nothing to go back to.
 void pmGoBack(BuildContext context) {
   final navigator = Navigator.of(context);

@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../core/theme/pm_colors.dart';
 import '../core/theme/pm_theme.dart';
+import '../data/settings_store.dart';
 import '../l10n/app_localizations.dart';
 import 'router.dart';
 
@@ -18,17 +18,27 @@ Widget pmAppBuilder(BuildContext context, Widget? child) => AnnotatedRegion<Syst
       ),
     );
 
+Locale _locale(String code) {
+  final parts = code.split('_');
+  return Locale.fromSubtags(languageCode: parts.first, scriptCode: parts.elementAtOrNull(1));
+}
+
 class PostmarkApp extends ConsumerWidget {
   const PostmarkApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => MaterialApp.router(
+  Widget build(BuildContext context, WidgetRef ref) {
+    final accent = ref.watch(settingsProvider.select((s) => s.accent));
+    final locale = ref.watch(settingsProvider.select((s) => s.localeCode));
+    return MaterialApp.router(
         onGenerateTitle: (c) => AppLocalizations.of(c).appTitle,
         debugShowCheckedModeBanner: false,
-        theme: pmTheme(PmAccent.coral),
+        theme: pmTheme(accent),
+        locale: locale == null ? null : _locale(locale),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         builder: pmAppBuilder,
         routerConfig: ref.watch(routerProvider),
       );
+  }
 }

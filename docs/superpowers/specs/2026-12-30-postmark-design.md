@@ -96,11 +96,11 @@ Catalogue is a constant in the app; nothing is downloaded. Sixteen templates: 10
 
 ### Export
 - Share opens a sheet in the existing sheet style: Instagram Story, Instagram Post, More apps (the system share sheet). Free users see a fourth row, "Remove POSTMARK label", which opens Premium.
-- Every shared image carries a "Made with POSTMARK" label (logo plus text) below the stamp for free users, and none for premium. Copies saved to the gallery never carry it.
+- Every image that leaves the app, shared or saved to the gallery, carries the "Made with POSTMARK" label (logo plus text) below the stamp for free users and none for premium.
 - Instagram Story: 1080×1920 JPEG, the stamp centred on its paper colour, the label above the bottom 250 px. Instagram Post: 1080×1350 JPEG, same layout.
 - Both Instagram rows are hidden when Instagram is not installed. Story is also hidden until a Meta App ID is configured.
 - Save writes to the gallery album "POSTMARK". Format follows Settings (PNG default; JPEG gets a white background behind the perforations).
-- Longest side 1080 px free, 3000 px premium.
+- Longest side of the stamp: 1080 px free, 3000 px premium. PNG is lossless; JPEG quality is 90 free, 95 premium.
 
 ### Premium
 
@@ -111,7 +111,7 @@ Catalogue is a constant in the app; nothing is downloaded. Sixteen templates: 10
 | Weekly | `postmark_premium_weekly` | `<store price> / wk` |
 
 - Weekly copy: "Weekly recurring access"; note "Recurring weekly billing via Google Play. Cancel anytime."
-- Premium unlocks: six premium templates, Ornate frame, Scalloped border, Botanical Pack, B&W, Editorial layout, custom size, 3000 px export, sharing without the POSTMARK label. Everything else, including backup, is free.
+- Premium unlocks: six premium templates, Ornate frame, Scalloped border, Botanical Pack, B&W, Editorial layout, custom size, 3000 px export, sharing and saving without the POSTMARK label. Everything else, including backup, is free.
 - Tapping a locked item opens Premium; on purchase the user returns to where they were and the item is applied.
 - With no server, the store is asked on launch, on resume and after a purchase. The last good answer is trusted offline for 7 days.
 - When a plan ends, existing stamps still open, export (1080 px) and keep their premium parts. New premium parts cannot be added.
@@ -128,7 +128,14 @@ Catalogue is a constant in the app; nothing is downloaded. Sixteen templates: 10
 - Automatic Backup: Daily or Weekly, run when the app is opened or resumed and one is due. Android cannot promise background time, and the mockup promises none.
 
 ### Settings
-Six accents (Warm Coral, Lavender, Sage, Butter, Rose, Teal: hex values in `settings/code.html`) recolour the app, not saved stamps. Haptics, export format, auto-save, languages (English, Français, Español, Deutsch, Italiano; first launch follows the phone), used storage, privacy, terms, support email, store rating, version.
+Six accents (Warm Coral, Lavender, Sage, Butter, Rose, Teal: hex values in `settings/code.html`) recolour the app, not saved stamps. Haptics, export format, auto-save, language, used storage, privacy, terms, support email, store rating, version.
+
+### Languages
+- Twenty: English, Français, Español, Deutsch, Italiano, Português (Brasil), Nederlands, Polski, Русский, Türkçe, العربية, हिन्दी, বাংলা, Bahasa Indonesia, Tiếng Việt, ไทย, 简体中文, 繁體中文, 日本語, 한국어.
+- First launch follows the phone; a language not in the list gets English. Dates, plurals and numbers follow the language.
+- Arabic mirrors the layout, but never the stamp artwork.
+- Letters missing from Manrope or Instrument Serif use the phone's Noto fonts, in the app and in exports.
+- Template names and designed captions stay as drawn.
 
 ## 4. Data
 

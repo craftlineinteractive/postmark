@@ -1454,4 +1454,354 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get imageUnavailable => 'Image file unavailable';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get accentColour => 'Accent Colour';
+
+  @override
+  String get accentCoral => 'Warm Coral';
+
+  @override
+  String get accentLavender => 'Lavender';
+
+  @override
+  String get accentSage => 'Sage';
+
+  @override
+  String get accentButter => 'Butter';
+
+  @override
+  String get accentRose => 'Rose';
+
+  @override
+  String get accentTeal => 'Teal';
+
+  @override
+  String themeApplied(String name) {
+    return '$name theme applied';
+  }
+
+  @override
+  String get editorAppearance => 'Editor Appearance';
+
+  @override
+  String get editorAppearanceNote => 'Applies to Stamp Editor only';
+
+  @override
+  String get lightMode => 'Light';
+
+  @override
+  String get darkMode => 'Dark';
+
+  @override
+  String get editorSetLight => 'Editor set to light mode';
+
+  @override
+  String get editorSetDark => 'Editor set to dark mode';
+
+  @override
+  String get storageAndBackup => 'Storage & Backup';
+
+  @override
+  String get backupAndRestore => 'Backup & Restore';
+
+  @override
+  String get googleDrive => 'Google Drive';
+
+  @override
+  String get localStorage => 'Local Storage';
+
+  @override
+  String get calculating => 'Calculating...';
+
+  @override
+  String storageUsed(String size) {
+    return '$size used';
+  }
+
+  @override
+  String get storageRefreshed => 'Local storage usage refreshed';
+
+  @override
+  String get preferences => 'Preferences';
+
+  @override
+  String get hapticFeedback => 'Haptic Feedback';
+
+  @override
+  String get hapticsOn => 'Haptic feedback enabled';
+
+  @override
+  String get hapticsOff => 'Haptic feedback disabled';
+
+  @override
+  String get exportFormat => 'Default Export Format';
+
+  @override
+  String exportFormatSet(String format) {
+    return 'Default export: $format';
+  }
+
+  @override
+  String get autoSaveDrafts => 'Auto-Save Drafts';
+
+  @override
+  String get autoSaveOn => 'Auto-save drafts enabled';
+
+  @override
+  String get autoSaveOff => 'Auto-save drafts disabled';
+
+  @override
+  String get appLanguage => 'App Language';
+
+  @override
+  String languageSet(String name) {
+    return 'Language: $name';
+  }
+
+  @override
+  String get postmarkPremium => 'POSTMARK Premium';
+
+  @override
+  String get managePremium => 'Manage Premium';
+
+  @override
+  String get aboutAndSupport => 'About & Support';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get termsOfService => 'Terms of Service';
+
+  @override
+  String get contactSupport => 'Contact Support';
+
+  @override
+  String get ratePostmark => 'Rate POSTMARK';
+
+  @override
+  String get appVersionLabel => 'App Version';
+
+  @override
+  String versionValue(String version) {
+    return 'v$version';
+  }
+
+  @override
+  String sizeBytes(String n) {
+    return '$n B';
+  }
+
+  @override
+  String sizeKilobytes(String n) {
+    return '$n KB';
+  }
+
+  @override
+  String sizeMegabytes(String n) {
+    return '$n MB';
+  }
+
+  @override
+  String sizeGigabytes(String n) {
+    return '$n GB';
+  }
+
+  @override
+  String get notConnected => 'Not connected';
+
+  @override
+  String get driveConnected => 'Connected';
+
+  @override
+  String get connectDrive => 'Connect Drive';
+
+  @override
+  String get disconnect => 'Disconnect';
+
+  @override
+  String get driveNowConnected => 'Google Drive connected';
+
+  @override
+  String get driveNowDisconnected => 'Google Drive disconnected';
+
+  @override
+  String get appDataBackup => 'App Data Backup';
+
+  @override
+  String get lastBackup => 'Last backup';
+
+  @override
+  String get never => 'Never';
+
+  @override
+  String get backupSize => 'Size';
+
+  @override
+  String get backupStatus => 'Status';
+
+  @override
+  String get notBackedUp => 'Not backed up';
+
+  @override
+  String get backupSuccess => 'Success';
+
+  @override
+  String get backUpNow => 'Back Up Now';
+
+  @override
+  String get backingUp => 'Backing up...';
+
+  @override
+  String get backupSaved => 'Backup saved to Google Drive';
+
+  @override
+  String get connectDriveFirst => 'Connect Google Drive first to back up';
+
+  @override
+  String get automaticBackup => 'Automatic Backup';
+
+  @override
+  String get automaticBackupOn => 'Automatic backup enabled';
+
+  @override
+  String get automaticBackupOff => 'Automatic backup disabled';
+
+  @override
+  String get frequency => 'Frequency';
+
+  @override
+  String get daily => 'Daily';
+
+  @override
+  String get weekly => 'Weekly';
+
+  @override
+  String frequencySet(String name) {
+    return 'Backup frequency: $name';
+  }
+
+  @override
+  String get previousBackups => 'Previous Backups';
+
+  @override
+  String backupCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n backups',
+      one: '1 backup',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noBackupsYet => 'No backups yet.';
+
+  @override
+  String get backupActions => 'Backup actions';
+
+  @override
+  String get backupOptions => 'Backup Options';
+
+  @override
+  String get backupDeleted => 'Backup deleted';
+
+  @override
+  String get restoreBackup => 'Restore Backup';
+
+  @override
+  String get restoreBackupBody =>
+      'Restore this backup? Your current local collection will be replaced.';
+
+  @override
+  String get restoringBackup => 'Restoring stamps & collections...';
+
+  @override
+  String get backupRestored => 'Collection restored successfully';
+
+  @override
+  String get closePremium => 'Close Premium';
+
+  @override
+  String get premiumHeadline => 'Make every\nmemory extraordinary.';
+
+  @override
+  String get premiumSubtitle =>
+      'Unlock exclusive designs and more creative freedom.';
+
+  @override
+  String get benefitTemplates => 'Exclusive Templates';
+
+  @override
+  String get benefitTemplatesNote => 'Full premium stamp library.';
+
+  @override
+  String get benefitDesigns => 'Advanced Designs';
+
+  @override
+  String get benefitDesignsNote => 'Special frames & textures.';
+
+  @override
+  String get benefitFreedom => 'Creative Freedom';
+
+  @override
+  String get benefitFreedomNote => 'Custom sizes & typography.';
+
+  @override
+  String get benefitExport => 'Hi-Res Export';
+
+  @override
+  String get benefitExportNote => 'Larger, sharper stamp images.';
+
+  @override
+  String get bestValue => 'Best Value';
+
+  @override
+  String get yearlyAccess => 'Annual recurring access';
+
+  @override
+  String get monthlyAccess => 'Monthly recurring access';
+
+  @override
+  String get weeklyAccess => 'Weekly recurring access';
+
+  @override
+  String get yearlyBilling =>
+      'Recurring annual billing via Google Play. Cancel anytime.';
+
+  @override
+  String get monthlyBilling =>
+      'Recurring monthly billing via Google Play. Cancel anytime.';
+
+  @override
+  String get weeklyBilling =>
+      'Recurring weekly billing via Google Play. Cancel anytime.';
+
+  @override
+  String openingBilling(String plan) {
+    return 'Opening Google Play Billing ($plan)';
+  }
+
+  @override
+  String get checkingPurchases => 'Checking Google Play purchases...';
+
+  @override
+  String get restorePurchases => 'Restore Purchases';
+
+  @override
+  String get terms => 'Terms';
+
+  @override
+  String get openingTerms => 'Opening Terms of Service';
+
+  @override
+  String get openingPrivacy => 'Opening Privacy Policy';
 }

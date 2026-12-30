@@ -777,5 +777,194 @@
     }
   },
   "savedToGallery": "Saved to device gallery",
-  "imageUnavailable": "Image file unavailable"
+  "imageUnavailable": "Image file unavailable",
+  "settingsTitle": "Settings",
+  "appearance": "Appearance",
+  "accentColour": "Accent Colour",
+  "accentCoral": "Warm Coral",
+  "accentLavender": "Lavender",
+  "accentSage": "Sage",
+  "accentButter": "Butter",
+  "accentRose": "Rose",
+  "accentTeal": "Teal",
+  "themeApplied": "{name} theme applied",
+  "@themeApplied": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editorAppearance": "Editor Appearance",
+  "editorAppearanceNote": "Applies to Stamp Editor only",
+  "lightMode": "Light",
+  "darkMode": "Dark",
+  "editorSetLight": "Editor set to light mode",
+  "editorSetDark": "Editor set to dark mode",
+  "storageAndBackup": "Storage & Backup",
+  "backupAndRestore": "Backup & Restore",
+  "googleDrive": "Google Drive",
+  "localStorage": "Local Storage",
+  "calculating": "Calculating...",
+  "storageUsed": "{size} used",
+  "@storageUsed": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "storageRefreshed": "Local storage usage refreshed",
+  "preferences": "Preferences",
+  "hapticFeedback": "Haptic Feedback",
+  "hapticsOn": "Haptic feedback enabled",
+  "hapticsOff": "Haptic feedback disabled",
+  "exportFormat": "Default Export Format",
+  "exportFormatSet": "Default export: {format}",
+  "@exportFormatSet": {
+    "placeholders": {
+      "format": {
+        "type": "String"
+      }
+    }
+  },
+  "autoSaveDrafts": "Auto-Save Drafts",
+  "autoSaveOn": "Auto-save drafts enabled",
+  "autoSaveOff": "Auto-save drafts disabled",
+  "appLanguage": "App Language",
+  "languageSet": "Language: {name}",
+  "@languageSet": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "postmarkPremium": "POSTMARK Premium",
+  "managePremium": "Manage Premium",
+  "aboutAndSupport": "About & Support",
+  "privacyPolicy": "Privacy Policy",
+  "termsOfService": "Terms of Service",
+  "contactSupport": "Contact Support",
+  "ratePostmark": "Rate POSTMARK",
+  "appVersionLabel": "App Version",
+  "versionValue": "v{version}",
+  "@versionValue": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "sizeBytes": "{n} B",
+  "@sizeBytes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "sizeKilobytes": "{n} KB",
+  "@sizeKilobytes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "sizeMegabytes": "{n} MB",
+  "@sizeMegabytes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "sizeGigabytes": "{n} GB",
+  "@sizeGigabytes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "notConnected": "Not connected",
+  "driveConnected": "Connected",
+  "connectDrive": "Connect Drive",
+  "disconnect": "Disconnect",
+  "driveNowConnected": "Google Drive connected",
+  "driveNowDisconnected": "Google Drive disconnected",
+  "appDataBackup": "App Data Backup",
+  "lastBackup": "Last backup",
+  "never": "Never",
+  "backupSize": "Size",
+  "backupStatus": "Status",
+  "notBackedUp": "Not backed up",
+  "backupSuccess": "Success",
+  "backUpNow": "Back Up Now",
+  "backingUp": "Backing up...",
+  "backupSaved": "Backup saved to Google Drive",
+  "connectDriveFirst": "Connect Google Drive first to back up",
+  "automaticBackup": "Automatic Backup",
+  "automaticBackupOn": "Automatic backup enabled",
+  "automaticBackupOff": "Automatic backup disabled",
+  "frequency": "Frequency",
+  "daily": "Daily",
+  "weekly": "Weekly",
+  "frequencySet": "Backup frequency: {name}",
+  "@frequencySet": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "previousBackups": "Previous Backups",
+  "backupCount": "{n, plural, =1{1 backup} other{{n} backups}}",
+  "@backupCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "noBackupsYet": "No backups yet.",
+  "backupActions": "Backup actions",
+  "backupOptions": "Backup Options",
+  "backupDeleted": "Backup deleted",
+  "restoreBackup": "Restore Backup",
+  "restoreBackupBody": "Restore this backup? Your current local collection will be replaced.",
+  "restoringBackup": "Restoring stamps & collections...",
+  "backupRestored": "Collection restored successfully",
+  "closePremium": "Close Premium",
+  "premiumHeadline": "Make every\nmemory extraordinary.",
+  "premiumSubtitle": "Unlock exclusive designs and more creative freedom.",
+  "benefitTemplates": "Exclusive Templates",
+  "benefitTemplatesNote": "Full premium stamp library.",
+  "benefitDesigns": "Advanced Designs",
+  "benefitDesignsNote": "Special frames & textures.",
+  "benefitFreedom": "Creative Freedom",
+  "benefitFreedomNote": "Custom sizes & typography.",
+  "benefitExport": "Hi-Res Export",
+  "benefitExportNote": "Larger, sharper stamp images.",
+  "bestValue": "Best Value",
+  "yearlyAccess": "Annual recurring access",
+  "monthlyAccess": "Monthly recurring access",
+  "weeklyAccess": "Weekly recurring access",
+  "yearlyBilling": "Recurring annual billing via Google Play. Cancel anytime.",
+  "monthlyBilling": "Recurring monthly billing via Google Play. Cancel anytime.",
+  "weeklyBilling": "Recurring weekly billing via Google Play. Cancel anytime.",
+  "openingBilling": "Opening Google Play Billing ({plan})",
+  "@openingBilling": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "checkingPurchases": "Checking Google Play purchases...",
+  "restorePurchases": "Restore Purchases",
+  "terms": "Terms",
+  "openingTerms": "Opening Terms of Service",
+  "openingPrivacy": "Opening Privacy Policy"
 }

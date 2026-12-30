@@ -4,6 +4,7 @@ import '../theme/pm_colors.dart';
 import '../theme/pm_text.dart';
 import '../theme/pm_theme.dart';
 import 'pm_pressable.dart';
+import 'pm_spinner.dart';
 
 /// How a primary button looks while it cannot be pressed.
 enum PmButtonDisabled { grey, faded }
@@ -17,6 +18,7 @@ class PmPrimaryButton extends StatelessWidget {
     this.iconSize = 18,
     this.onPressed,
     this.busy = false,
+    this.spinner = false,
     this.radius = PmRadius.md,
     this.height = 56,
     this.gap = 8,
@@ -35,6 +37,9 @@ class PmPrimaryButton extends StatelessWidget {
 
   /// Keeps the normal look but ignores taps, while work is under way.
   final bool busy;
+
+  /// Turns a spinner in place of the icon while [busy].
+  final bool spinner;
   final Color? color;
   final TextStyle? textStyle;
   final List<BoxShadow> shadow;
@@ -64,6 +69,7 @@ class PmPrimaryButton extends StatelessWidget {
             label: label,
             icon: icon,
             iconAfter: iconAfter,
+            spinning: busy && spinner,
             iconSize: iconSize,
             gap: gap,
             style: (textStyle ?? PmText.labelLg).copyWith(color: ink),
@@ -134,6 +140,7 @@ class _ButtonContent extends StatelessWidget {
     required this.label,
     required this.icon,
     this.iconAfter = false,
+    this.spinning = false,
     required this.iconSize,
     required this.gap,
     required this.style,
@@ -142,7 +149,7 @@ class _ButtonContent extends StatelessWidget {
 
   final String label;
   final IconData? icon;
-  final bool iconAfter;
+  final bool iconAfter, spinning;
   final double iconSize, gap;
   final TextStyle style;
   final Color iconColor;
@@ -153,7 +160,9 @@ class _ButtonContent extends StatelessWidget {
       child: Text(label, style: style, textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis),
     );
     if (icon == null) return Row(mainAxisSize: MainAxisSize.min, children: [text]);
-    final image = Icon(icon, size: iconSize, color: iconColor);
+    final image = spinning
+        ? PmSpinner(size: iconSize, color: iconColor)
+        : Icon(icon, size: iconSize, color: iconColor);
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: iconAfter ? [text, SizedBox(width: gap), image] : [image, SizedBox(width: gap), text],

@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../data/settings_store.dart';
+
 /// The editor's own colours. They surround the stamp and never change it.
 @immutable
 class EditorPalette {
@@ -61,9 +63,9 @@ class EditorColors extends InheritedWidget {
 /// Shared with Settings, which has the same switch.
 class EditorDark extends Notifier<bool> {
   @override
-  bool build() => true;
+  bool build() => ref.watch(settingsProvider.select((s) => s.editorDark));
 
-  void set(bool dark) => state = dark;
+  void set(bool dark) => ref.read(settingsProvider).editorDark = dark;
 }
 
 final editorDarkProvider = NotifierProvider<EditorDark, bool>(EditorDark.new);
