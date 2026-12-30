@@ -3537,6 +3537,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This picture couldn\'t be made. Try again.'**
   String get imageNotMade;
+
+  /// No description provided for @bookView.
+  ///
+  /// In en, this message translates to:
+  /// **'Book view'**
+  String get bookView;
+
+  /// No description provided for @previousPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous page'**
+  String get previousPage;
+
+  /// No description provided for @nextPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Next page'**
+  String get nextPage;
+
+  /// No description provided for @openingOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} / {total}'**
+  String openingOf(String n, String total);
+
+  /// No description provided for @openingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages {n} of {total}'**
+  String openingLabel(String n, String total);
+
+  /// No description provided for @bookPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {n}'**
+  String bookPage(String n);
+
+  /// No description provided for @titlePage.
+  ///
+  /// In en, this message translates to:
+  /// **'Title page'**
+  String get titlePage;
+
+  /// No description provided for @bookImprint.
+  ///
+  /// In en, this message translates to:
+  /// **'{stamps} · {years}'**
+  String bookImprint(String stamps, String years);
+
+  /// No description provided for @yearRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from}–{to}'**
+  String yearRange(String from, String to);
 }
 
 class _AppLocalizationsDelegate

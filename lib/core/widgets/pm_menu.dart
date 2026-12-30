@@ -165,12 +165,22 @@ class PmSortButton<T> extends StatelessWidget {
   }
 }
 
-/// Grid or list.
-class PmViewSwitch extends StatelessWidget {
-  const PmViewSwitch({super.key, required this.list, required this.onChanged, this.small = false});
+/// The ways to look at albums and stamps.
+enum PmView { book, grid, list }
 
-  final bool list, small;
-  final ValueChanged<bool> onChanged;
+class PmViewSwitch extends StatelessWidget {
+  const PmViewSwitch({
+    super.key,
+    required this.views,
+    required this.value,
+    required this.onChanged,
+    this.small = false,
+  });
+
+  final List<PmView> views;
+  final PmView value;
+  final ValueChanged<PmView> onChanged;
+  final bool small;
 
   @override
   Widget build(BuildContext context) {
@@ -185,25 +195,32 @@ class PmViewSwitch extends StatelessWidget {
         borderRadius: BorderRadius.circular(PmRadius.md),
       ),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
-        for (final (value, icon, label) in [
-          (false, Symbols.grid_view, l.gridView),
-          (true, Symbols.view_list, l.listView),
+        for (final (view, (icon, label)) in [
+          for (final view in views)
+            (
+              view,
+              switch (view) {
+                PmView.book => (Symbols.menu_book, l.bookView),
+                PmView.grid => (Symbols.grid_view, l.gridView),
+                PmView.list => (Symbols.view_list, l.listView),
+              }
+            ),
         ])
           PmPressable(
-            onTap: () => onChanged(value),
+            onTap: () => onChanged(view),
             scale: 1,
             label: label,
-            selected: value == list,
+            selected: view == value,
             expandTarget: false,
             child: Container(
               width: small ? 28 : 32,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: value == list ? c.surface : null,
+                color: view == value ? c.surface : null,
                 borderRadius: BorderRadius.circular(PmRadius.sm),
-                boxShadow: value == list ? PmShadows.sm : const [],
+                boxShadow: view == value ? PmShadows.sm : const [],
               ),
-              child: Icon(icon, size: small ? 16 : 18, color: value == list ? c.onSurface : c.onSurfaceVariant),
+              child: Icon(icon, size: small ? 16 : 18, color: view == value ? c.onSurface : c.onSurfaceVariant),
             ),
           ),
       ]),

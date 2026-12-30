@@ -67,10 +67,10 @@ class TileSliver extends StatelessWidget {
 
 /// The two lines under a picture or beside a thumbnail.
 class TileText extends StatelessWidget {
-  const TileText({super.key, required this.title, required this.subtitle, this.favourite = false});
+  const TileText({super.key, required this.title, required this.subtitle, this.favourite = false, this.small = false});
 
   final String title, subtitle;
-  final bool favourite;
+  final bool favourite, small;
 
   @override
   Widget build(BuildContext context) {
@@ -82,7 +82,7 @@ class TileText extends StatelessWidget {
             title,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: PmText.titleMd.copyWith(color: c.onSurface),
+            style: (small ? PmText.labelMd.copyWith(letterSpacing: .1) : PmText.titleMd).copyWith(color: c.onSurface),
           ),
         ),
         if (favourite)

@@ -15,6 +15,7 @@ POSTMARK turns photos into collectible stamps, files them in albums on the phone
 | D5 | Hardcoded sample values: prices, `v1.4.2`, "8 styles" (four exist), sample albums, sample email | Replaced by real values: store price (`—` until loaded), real version, real count, the user's data. |
 | D6 | Platform: mockup copy names Google Play; development is on Windows | Android first. iOS code is kept compiling but is not verified or released by this plan. |
 | D7 | Two setup screens exist | Follow the mockup links. Gallery photo → Stamp Setup (`stamp_format_size`). Camera photo → New Stamp (`photo_review_stamp_setup`). Both → Editor. |
+| D8 | Collections as books | Prince asked for it. My Collections shows closed books in the grid, and Collection Details opens as a book with Grid and List still there. A deliberate change from the two collection mockups; everything not named under "Collections as books" stays as the mockup. |
 
 ## 2. Navigation
 
@@ -106,6 +107,13 @@ Catalogue is a constant in the app; nothing is downloaded. Sixteen templates: 10
 - Album tag: first word of the latest stamp's location (else of the album name), capitals, max 8 characters, then ` · ` and the two-digit year; empty album shows `NEW · yy`.
 - "Organize" opens Unsorted as a collection-style list, where the existing Move sheet files stamps.
 - Home: with no albums or stamps it matches the mockup, except that the Floral tile has no Premium crown, because Little Blooms is free. Afterwards the same card shows the latest stamp and "N albums · M stamps". Both there and on My Collections, M counts stamps in albums; Unsorted has its own count.
+
+### Collections as books
+- **Closed book (My Collections, grid):** a strong form of the album's colour, a 15 px spine at the start in a darker shade with a soft inner shadow, corners 3 at the spine and 9 at the other side, three thin cream page edges 3 px apart at the end and bottom. Photos, heart, menu, tag, title and count are as before. The list, search, sort and Unsorted card do not change.
+- **Open book (Collection Details, the default of Book, Grid and List):** two cream pages (#FFFEFA) with a shadow at the fold, edged in the spine colour. The first opening is a title page (name, accent line, description, "6 STAMPS · 2026" or a range of years) and two stamps; later ones hold four, two to a page, in the chosen order. Free places stay blank. An empty album keeps the empty state; Unsorted has no description.
+- **Turning:** a swipe turns the page around the fold and follows the finger; let go, it settles to the nearer side, and a flick is enough. Previous, "1 / 2" and next are below the book. With system animations off, pages change without the turn.
+- After sorting, adding, moving or deleting, the book shows an opening that exists; back from a stamp returns to the same one. Right to left the title page is on the right and pages turn the other way; stamps are never mirrored. Only the current opening and its neighbours are built.
+- Where a phone is too low for the book and its buttons above Add Stamp, the page scrolls and the buttons move to the start, so Add Stamp never covers them.
 
 ### Export
 - Share opens a sheet in the existing sheet style: Instagram Story, Instagram Post, More apps (the system share sheet). Free users see a fourth row, "Remove POSTMARK label", which opens Premium.

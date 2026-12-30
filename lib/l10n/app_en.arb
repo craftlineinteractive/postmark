@@ -1048,5 +1048,61 @@
   "preparingImage": "Preparing your stamp…",
   "galleryRefused": "To save stamps, allow POSTMARK to add photos in your phone's settings.",
   "noRoomForStamp": "There is no room for this stamp. Free some space and try again.",
-  "imageNotMade": "This picture couldn't be made. Try again."
+  "imageNotMade": "This picture couldn't be made. Try again.",
+  "bookView": "Book view",
+  "previousPage": "Previous page",
+  "nextPage": "Next page",
+  "openingOf": "{n} / {total}",
+  "@openingOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "openingLabel": "Pages {n} of {total}",
+  "@openingLabel": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "bookPage": "Page {n}",
+  "@bookPage": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "titlePage": "Title page",
+  "bookImprint": "{stamps} · {years}",
+  "@bookImprint": {
+    "placeholders": {
+      "stamps": {
+        "type": "String"
+      },
+      "years": {
+        "type": "String"
+      }
+    }
+  },
+  "yearRange": "{from}–{to}",
+  "@yearRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  }
 }

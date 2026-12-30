@@ -3,7 +3,6 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../core/widgets/left_to_right.dart';
@@ -20,7 +19,6 @@ import '../../core/widgets/pm_pressable.dart';
 import '../../data/models.dart';
 import '../../data/repositories.dart';
 import '../../l10n/l10n.dart';
-import '../../stamp/stamp_geometry.dart';
 import '../../stamp/stamp_view.dart';
 import '../collections/album_cover.dart';
 import '../collections/change_cover_sheet.dart';
@@ -28,6 +26,8 @@ import '../collections/collection_tiles.dart';
 import '../create/stamp_draft.dart';
 import '../create/start_stamp.dart';
 import '../stamp_details/stamp_actions.dart';
+import 'stamp_book.dart';
+import 'stamp_tile.dart';
 
 enum _StampAction { edit, move, duplicate, remove, delete }
 
@@ -43,7 +43,7 @@ class CollectionDetailsScreen extends ConsumerStatefulWidget {
 
 class _CollectionDetailsScreenState extends ConsumerState<CollectionDetailsScreen> {
   StampSort _sort = StampSort.newest;
-  bool _list = false;
+  PmView _view = PmView.book;
 
   /// Shown until the first result of a new sorting arrives.
   List<Stamp>? _last;
@@ -223,7 +223,12 @@ class _CollectionDetailsScreenState extends ConsumerState<CollectionDetailsScree
                         value: _sort,
                         onChanged: (sort) => setState(() => _sort = sort),
                       ),
-                      PmViewSwitch(small: true, list: _list, onChanged: (list) => setState(() => _list = list)),
+                      PmViewSwitch(
+                        small: true,
+                        views: PmView.values,
+                        value: _view,
+                        onChanged: (view) => setState(() => _view = view),
+                      ),
                     ]),
                   ),
                 ),
@@ -231,11 +236,26 @@ class _CollectionDetailsScreenState extends ConsumerState<CollectionDetailsScree
                   padding: EdgeInsetsDirectional.fromSTEB(20, 0, 20, navBar + 72),
                   sliver: stamps.isEmpty
                       ? SliverToBoxAdapter(child: _Empty(onCreate: _add))
-                      : TileSliver(
+                      : _view == PmView.book
+                          ? SliverLayoutBuilder(
+                              builder: (_, area) => SliverToBoxAdapter(
+                                child: StampBook(
+                                  title: album?.collection.name ?? l.unsorted,
+                                  description: album?.collection.description ?? '',
+                                  tint: album?.collection.tint ?? 5,
+                                  stamps: stamps,
+                                  // Down to Add Stamp, which floats over the page.
+                                  room: area.viewportMainAxisExtent - area.precedingScrollExtent - navBar - 72,
+                                  onOpen: open,
+                                  onOptions: _options,
+                                ),
+                              ),
+                            )
+                          : TileSliver(
                           count: stamps.length,
-                          list: _list,
+                          list: _view == PmView.list,
                           pictureAspect: 322 / 208,
-                          tile: (_, i) => _StampTile(
+                          tile: (_, i) => StampTile(
                             stamps[i],
                             onOpen: () => open(stamps[i]),
                             onOptions: () => _options(stamps[i]),
@@ -246,7 +266,7 @@ class _CollectionDetailsScreenState extends ConsumerState<CollectionDetailsScree
                               height: 56,
                               child: StampView.photoOnly(design: stamps[i].design),
                             ),
-                            text: _text(context, stamps[i]),
+                            text: stampText(context, stamps[i]),
                             optionsLabel: l.stampOptions(stamps[i].name),
                             onOpen: () => open(stamps[i]),
                             onOptions: () => _options(stamps[i]),
@@ -261,11 +281,6 @@ class _CollectionDetailsScreenState extends ConsumerState<CollectionDetailsScree
     );
   }
 }
-
-TileText _text(BuildContext context, Stamp stamp) => TileText(
-      title: stamp.name,
-      subtitle: DateFormat('dd MMM yyyy', Localizations.localeOf(context).toString()).format(stamp.date),
-    );
 
 /// The mockup's plain white print with a thin edge.
 class _Print extends StatelessWidget {
@@ -344,63 +359,6 @@ class _Summary extends StatelessWidget {
         ),
       ]),
     );
-  }
-}
-
-class _StampTile extends StatelessWidget {
-  const _StampTile(this.stamp, {required this.onOpen, required this.onOptions});
-
-  final Stamp stamp;
-  final VoidCallback onOpen, onOptions;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.pm;
-    return Stack(children: [
-      PmPressable(
-        onTap: onOpen,
-        scale: .98,
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, spacing: 6, children: [
-          Expanded(
-            child: LayoutBuilder(builder: (_, box) {
-              final size = StampGeometry.of(stamp.design).size;
-              final scale = min(box.maxWidth / size.width, box.maxHeight / size.height);
-              return Center(
-                child: StampView(
-                  design: stamp.design,
-                  number: stamp.number,
-                  width: size.width * scale,
-                  shadows: [
-                    cssShadow(8 / scale, 18 / scale, .14, spread: -6 / scale),
-                    cssShadow(2 / scale, 5 / scale, .06, spread: -1 / scale),
-                  ],
-                ),
-              );
-            }),
-          ),
-          Padding(padding: const EdgeInsets.symmetric(horizontal: 2), child: _text(context, stamp)),
-        ]),
-      ),
-      PositionedDirectional(
-        top: 11,
-        end: 11,
-        child: PmPressable(
-          onTap: onOptions,
-          scale: .95,
-          label: context.l10n.stampOptions(stamp.name),
-          child: Container(
-            width: 24,
-            height: 24,
-            decoration: BoxDecoration(
-              color: c.surface.withValues(alpha: .9),
-              border: Border.all(color: c.outlineVariant.withValues(alpha: .8)),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(Symbols.more_vert, size: 14, color: c.onSurface),
-          ),
-        ),
-      ),
-    ]);
   }
 }
 

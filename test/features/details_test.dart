@@ -72,6 +72,7 @@ void main() {
       final album = (await now(t, data.collections.watch(id)))!.collection;
       await data.collections.update(album.copyWith(description: long));
       await t.pumpAndSettle();
+      await tap(t, label('Grid view'));
       final text = t.widget<Text>(find.byKey(const Key('album-description')));
       expect((text.data, text.maxLines, text.style!.fontSize), (long, 2, PmText.bodyMd.fontSize));
       expect(t.getTopLeft(find.text(long)).dy, greaterThan(t.getBottomLeft(find.text('Lake')).dy - 1));
@@ -81,6 +82,7 @@ void main() {
     testWidgets('sort Newest/Oldest/Name', (t) async {
       final (data, id) = await lake();
       await open(t, data, at: '/collections/$id');
+      await tap(t, label('Grid view'));
       expect(find.text('3 stamps'), findsOneWidget);
       expect(find.text('03 May 2026'), findsOneWidget);
       expect(order(t), ['B', 'C', 'A']);
@@ -124,6 +126,7 @@ void main() {
     testWidgets('the album can be renamed and deleted', (t) async {
       final (data, id) = await lake();
       final router = await open(t, data, at: '/collections/$id');
+      await tap(t, label('Grid view'));
       await tap(t, label('Rename collection'));
       await t.enterText(find.byType(TextField), 'Lake Days');
       await tap(t, find.text('Save'));
@@ -139,6 +142,7 @@ void main() {
 
     testWidgets('unsorted list hides rename, cover and delete album', (t) async {
       await open(t, MemoryData.sample(), at: '/collections/unsorted');
+      await tap(t, label('Grid view'));
       expect(find.text('Unsorted'), findsOneWidget);
       expect(find.text('3 stamps'), findsOneWidget);
       expect(label('Rename collection'), findsNothing);

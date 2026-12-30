@@ -1926,4 +1926,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get imageNotMade => 'This picture couldn\'t be made. Try again.';
+
+  @override
+  String get bookView => 'Book view';
+
+  @override
+  String get previousPage => 'Previous page';
+
+  @override
+  String get nextPage => 'Next page';
+
+  @override
+  String openingOf(String n, String total) {
+    return '$n / $total';
+  }
+
+  @override
+  String openingLabel(String n, String total) {
+    return 'Pages $n of $total';
+  }
+
+  @override
+  String bookPage(String n) {
+    return 'Page $n';
+  }
+
+  @override
+  String get titlePage => 'Title page';
+
+  @override
+  String bookImprint(String stamps, String years) {
+    return '$stamps · $years';
+  }
+
+  @override
+  String yearRange(String from, String to) {
+    return '$from–$to';
+  }
 }

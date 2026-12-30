@@ -652,6 +652,15 @@ testWidgets('buying from Remove POSTMARK label returns to the sheet and shares w
 ```
 - [ ] **Steps 2–4:** fail, implement, pass. **Step 5: Emulator check:** the sheet, and both cards through More apps. **Step 6: Commit and push:** `feat: share stamps to Instagram`
 
+### Task 32: Collections as books
+
+Done after Task 31, before the Phase 2 gate. Spec: "Collections as books" (D8). No new package.
+
+**Files:** Create `lib/features/collections/album_book.dart` (`bookCover`, `bookSpine`, `AlbumBook`), `lib/features/collection_details/stamp_book.dart` (`StampBook`), `lib/features/collection_details/stamp_tile.dart` (`StampTile`, moved out of the screen); Modify `my_collections_screen.dart`, `collection_details_screen.dart`, `collection_tiles.dart`, `pm_menu.dart` (`PmViewSwitch` takes `PmView { book, grid, list }`); Test: `test/features/stamp_book_test.dart`
+
+- [ ] **Step 1: Failing tests:** 0, 1, 2, 3, 6, 7 and 200 stamps; swipe, half swipe, flick, buttons, both ends; sort, add and delete; tap and options; right to left; animations off; 320 px wide and large text.
+- [ ] **Steps 2–4:** fail, implement, pass. **Step 5: Emulator check:** turn both ways, 200 stamps without dropped frames, screenshots of the closed, open and half-turned book. **Step 6: Commit and push:** `feat: show collections as books`
+
 **Phase 2 gate:** in airplane mode on a fresh install, take a photo, make and edit a stamp, file it, force-stop, reopen, re-edit, export. Everything works.
 
 ---

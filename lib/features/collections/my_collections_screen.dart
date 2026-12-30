@@ -19,6 +19,7 @@ import '../../data/models.dart';
 import '../../data/repositories.dart';
 import '../../l10n/l10n.dart';
 import '../../stamp/stamp_view.dart';
+import 'album_book.dart';
 import 'album_cover.dart';
 import 'album_form_sheet.dart';
 import 'change_cover_sheet.dart';
@@ -38,7 +39,7 @@ class MyCollectionsScreen extends ConsumerStatefulWidget {
 class _MyCollectionsScreenState extends ConsumerState<MyCollectionsScreen> {
   final _search = TextEditingController();
   CollectionSort _sort = CollectionSort.recent;
-  bool _list = false;
+  PmView _view = PmView.grid;
 
   /// Shown until the first result of a new search or sorting arrives.
   List<CollectionSummary> _last = const [];
@@ -184,7 +185,11 @@ class _MyCollectionsScreenState extends ConsumerState<MyCollectionsScreen> {
                               ),
                       ),
                     ),
-                    PmViewSwitch(list: _list, onChanged: (list) => setState(() => _list = list)),
+                    PmViewSwitch(
+                      views: const [PmView.grid, PmView.list],
+                      value: _view,
+                      onChanged: (view) => setState(() => _view = view),
+                    ),
                     PmSortButton<CollectionSort>(
                       hint: l.sortCollections,
                       options: [
@@ -209,7 +214,7 @@ class _MyCollectionsScreenState extends ConsumerState<MyCollectionsScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 sliver: TileSliver(
                   count: albums.length,
-                  list: _list,
+                  list: _view == PmView.list,
                   pictureAspect: 5 / 4,
                   tile: (_, i) => _AlbumCard(
                     albums[i],
@@ -271,18 +276,10 @@ class _AlbumCard extends StatelessWidget {
         scale: .98,
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, spacing: 6, children: [
           Expanded(
-            child: Container(
-              width: double.infinity,
-              clipBehavior: Clip.antiAlias,
-              decoration: BoxDecoration(
-                color: albumTint(c, collection.tint),
-                borderRadius: BorderRadius.circular(PmRadius.md),
-              ),
-              foregroundDecoration: BoxDecoration(
-                border: Border.all(color: c.outlineVariant),
-                borderRadius: BorderRadius.circular(PmRadius.md),
-              ),
-              padding: const EdgeInsets.all(11),
+            child: AlbumBook(
+              tint: collection.tint,
+              child: Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(4, 9, 9, 9),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 SizedBox(
                   height: 28,
@@ -339,6 +336,7 @@ class _AlbumCard extends StatelessWidget {
                   ),
                 ),
               ]),
+              ),
             ),
           ),
           Padding(
@@ -348,8 +346,8 @@ class _AlbumCard extends StatelessWidget {
         ]),
       ),
       PositionedDirectional(
-        top: 11,
-        end: 11,
+        top: 9,
+        end: 9 + AlbumBook.pages,
         child: PmPressable(
           onTap: onOptions,
           scale: .95,
