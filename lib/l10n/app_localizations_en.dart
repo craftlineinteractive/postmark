@@ -1882,4 +1882,31 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get draftNotSaved =>
       'The draft could not be saved. Free some space and try again.';
+
+  @override
+  String get effectVivid => 'Vivid';
+
+  @override
+  String get effectCinema => 'Cinema';
+
+  @override
+  String get effectCoolMist => 'Cool Mist';
+
+  @override
+  String get effectRose => 'Rose';
+
+  @override
+  String get effectSepia => 'Sepia';
+
+  @override
+  String get effectDusk => 'Dusk';
+
+  @override
+  String get saveChangesTitle => 'Save your changes?';
+
+  @override
+  String get saveChangesBody => 'They are not kept as a draft yet.';
+
+  @override
+  String get discard => 'Discard';
 }

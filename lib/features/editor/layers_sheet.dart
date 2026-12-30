@@ -10,6 +10,7 @@ import '../../core/widgets/pm_pressable.dart';
 import '../../l10n/l10n.dart';
 import '../../stamp/stamp_design.dart';
 import '../create/stamp_draft.dart';
+import 'editor_controller.dart';
 import 'editor_palette.dart';
 
 Future<void> showLayersSheet(BuildContext context, EditorPalette palette) => showModalBottomSheet<void>(
@@ -59,7 +60,7 @@ class _LayersSheet extends ConsumerWidget {
     Widget layer(StampLayer layer, String name) => row(
           name,
           visible: design.shows(layer) && (layer != StampLayer.postmark || design.showPostmark),
-          onTap: () => ref.read(stampDraftProvider.notifier).edit((d) => d.toggled(layer)),
+          onTap: () => ref.read(editorControllerProvider.notifier).edit((d) => d.toggled(layer)),
         );
 
     return Container(

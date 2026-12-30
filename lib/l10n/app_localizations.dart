@@ -3453,6 +3453,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The draft could not be saved. Free some space and try again.'**
   String get draftNotSaved;
+
+  /// No description provided for @effectVivid.
+  ///
+  /// In en, this message translates to:
+  /// **'Vivid'**
+  String get effectVivid;
+
+  /// No description provided for @effectCinema.
+  ///
+  /// In en, this message translates to:
+  /// **'Cinema'**
+  String get effectCinema;
+
+  /// No description provided for @effectCoolMist.
+  ///
+  /// In en, this message translates to:
+  /// **'Cool Mist'**
+  String get effectCoolMist;
+
+  /// No description provided for @effectRose.
+  ///
+  /// In en, this message translates to:
+  /// **'Rose'**
+  String get effectRose;
+
+  /// No description provided for @effectSepia.
+  ///
+  /// In en, this message translates to:
+  /// **'Sepia'**
+  String get effectSepia;
+
+  /// No description provided for @effectDusk.
+  ///
+  /// In en, this message translates to:
+  /// **'Dusk'**
+  String get effectDusk;
+
+  /// No description provided for @saveChangesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your changes?'**
+  String get saveChangesTitle;
+
+  /// No description provided for @saveChangesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They are not kept as a draft yet.'**
+  String get saveChangesBody;
+
+  /// No description provided for @discard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get discard;
 }
 
 class _AppLocalizationsDelegate

@@ -25,11 +25,43 @@ import '../create/stamp_labels.dart';
 const _styles = ['vintage-air', 'coastal-post', 'botanical', 'clean-frame', 'atelier', 'keepsake'];
 
 /// "New Stamp": shape, size and style for a photo just taken.
-class PhotoReviewScreen extends ConsumerWidget {
+class PhotoReviewScreen extends ConsumerStatefulWidget {
   const PhotoReviewScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<PhotoReviewScreen> createState() => _PhotoReviewScreenState();
+}
+
+class _PhotoReviewScreenState extends ConsumerState<PhotoReviewScreen> {
+  /// Crop is on: the photo can be dragged and pinched in the preview.
+  bool _cropping = false;
+
+  Future<void> _editPhoto() async {
+    final l = context.l10n;
+    final drafts = ref.read(stampDraftProvider.notifier);
+    final before = _cropping;
+    await showPmSheet<void>(
+      context,
+      title: l.editPhoto,
+      action: _Pill(
+        label: l.reset,
+        onTap: () {
+          _cropping = false;
+          drafts.edit((d) => d.withoutPhotoEdits());
+        },
+      ),
+      builder: (_) => _EditSheet(onCrop: () {
+        _cropping = ref.read(stampDraftProvider).design.photoScale == 1;
+        drafts.edit((d) => d.copyWith(photoScale: _cropping ? 1.18 : 1, photoOffset: Offset.zero));
+      }),
+    );
+    if (!mounted) return;
+    setState(() {});
+    if (_cropping && !before) showPmToast(context, l.adjustPhotoHint, bottom: 112);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final c = context.pm;
     final l = context.l10n;
     final design = ref.watch(stampDraftProvider).design;
@@ -85,22 +117,17 @@ class PhotoReviewScreen extends ConsumerWidget {
                       border: Border.all(color: c.outlineVariant),
                       borderRadius: BorderRadius.circular(PmRadius.lg),
                     ),
-                    child: _Preview(design),
+                    child: _Preview(
+                      design,
+                      onAdjust: _cropping ? ref.read(stampDraftProvider.notifier).edit : null,
+                    ),
                   ),
                   Row(spacing: 10, children: [
                     _PhotoAction(
                       label: l.editPhoto,
                       icon: Symbols.tune,
                       iconColor: c.primary,
-                      onTap: () => showPmSheet<void>(
-                        context,
-                        title: l.editPhoto,
-                        action: _Pill(
-                          label: l.reset,
-                          onTap: () => update(ref.read(stampDraftProvider).design.withoutPhotoEdits()),
-                        ),
-                        builder: (_) => const _EditSheet(),
-                      ),
+                      onTap: _editPhoto,
                     ),
                     _PhotoAction(
                       label: l.replace,
@@ -203,9 +230,10 @@ class PhotoReviewScreen extends ConsumerWidget {
 
 /// The mockup's simple frame: paper, photo, and the style's name.
 class _Preview extends StatelessWidget {
-  const _Preview(this.design);
+  const _Preview(this.design, {required this.onAdjust});
 
   final StampDesign design;
+  final void Function(StampDesign Function(StampDesign design) change)? onAdjust;
 
   @override
   Widget build(BuildContext context) {
@@ -236,7 +264,7 @@ class _Preview extends StatelessWidget {
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(color: c.surfaceContainer, borderRadius: round),
           child: Stack(fit: StackFit.expand, children: [
-            StampView.photoOnly(design: design),
+            StampView.photoOnly(design: design, onAdjust: onAdjust),
             PositionedDirectional(
               end: 6,
               bottom: 6,
@@ -441,7 +469,9 @@ class _StyleCard extends StatelessWidget {
 }
 
 class _EditSheet extends ConsumerWidget {
-  const _EditSheet();
+  const _EditSheet({required this.onCrop});
+
+  final VoidCallback onCrop;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -452,9 +482,9 @@ class _EditSheet extends ConsumerWidget {
     void update(StampDesign d) => ref.read(stampDraftProvider.notifier).update(d);
     void adjust(PhotoAdjustments a) => update(design.copyWith(adjustments: a));
 
-    Widget action(String label, IconData icon, StampDesign Function() change) => Expanded(
+    Widget action(String label, IconData icon, VoidCallback onTap) => Expanded(
           child: PmPressable(
-            onTap: () => update(change()),
+            onTap: onTap,
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
               decoration: BoxDecoration(
@@ -472,9 +502,13 @@ class _EditSheet extends ConsumerWidget {
 
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Row(spacing: 8, children: [
-        action(l.crop, Symbols.crop, () => design.copyWith(photoScale: design.photoScale == 1 ? 1.18 : 1)),
-        action(l.rotate, Symbols.rotate_right, () => design.copyWith(quarterTurns: (design.quarterTurns + 1) % 4)),
-        action(l.flip, Symbols.flip, () => design.flipped(horizontal: true)),
+        action(l.crop, Symbols.crop, onCrop),
+        action(
+          l.rotate,
+          Symbols.rotate_right,
+          () => update(design.copyWith(quarterTurns: (design.quarterTurns + 1) % 4)),
+        ),
+        action(l.flip, Symbols.flip, () => update(design.flipped(horizontal: true))),
       ]),
       const SizedBox(height: 16),
       PmSliderRow(

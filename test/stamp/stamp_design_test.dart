@@ -17,6 +17,7 @@ const full = StampDesign(
   photoScale: 2.5,
   photoOffset: Offset(-.5, .25),
   adjustments: PhotoAdjustments(brightness: 104, contrast: 105, saturation: 112, warmth: 18),
+  tint: PhotoTint(gain: (1.02, .95, .98), offset: (9, 2, 6)),
   frame: FrameStyle.ornate,
   edge: EdgeStyle.scalloped,
   paper: Color(0xFFF0D995),

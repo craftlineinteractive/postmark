@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:postmark/core/widgets/pm_controls.dart';
 import 'package:postmark/features/create/stamp_draft.dart';
 import 'package:postmark/stamp/stamp_design.dart';
+import 'package:postmark/stamp/stamp_view.dart';
 
 import '../support/harness.dart';
 
@@ -78,6 +79,43 @@ void main() {
     expect(reset.flipH || reset.flipV, isFalse);
     expect(reset.photoScale, 1);
     expect(reset.adjustments, const PhotoAdjustments());
+  });
+
+  testWidgets('after Crop the photo can be dragged and pinched in the preview', (t) async {
+    await open(t);
+    final photo = find.byType(StampView);
+    Future<void> drag() async {
+      await t.timedDrag(photo, const Offset(25, 25), const Duration(milliseconds: 200));
+      await t.pumpAndSettle();
+    }
+
+    await drag();
+    expect(draft(t).design.photoOffset, Offset.zero, reason: 'not before Crop');
+    await press(t, 'Edit Photo');
+    await press(t, 'Crop');
+    await t.tapAt(const Offset(195, 20));
+    await t.pumpAndSettle();
+    expect(find.text('Drag or pinch the photo to position it'), findsOneWidget);
+    await t.pump(const Duration(seconds: 4));
+    await drag();
+    expect(draft(t).design.photoOffset.dx, greaterThan(0));
+    final a = await t.startGesture(t.getCenter(photo) - const Offset(20, 0));
+    final b = await t.startGesture(t.getCenter(photo) + const Offset(20, 0));
+    await b.moveBy(const Offset(40, 0));
+    await b.moveBy(const Offset(40, 0));
+    await a.up();
+    await b.up();
+    await t.pumpAndSettle();
+    expect(draft(t).design.photoScale, greaterThan(1.5));
+    // Crop again puts the whole photo back and lets the page scroll.
+    await press(t, 'Edit Photo');
+    await press(t, 'Crop');
+    await t.tapAt(const Offset(195, 20));
+    await t.pumpAndSettle();
+    final whole = draft(t).design;
+    expect((whole.photoScale, whole.photoOffset), (1, Offset.zero));
+    await drag();
+    expect(draft(t).design, whole);
   });
 
   testWidgets('Replace offers the gallery and the camera', (t) async {

@@ -21,11 +21,15 @@ class PhotoPanel extends ToolPanel {
     super.onLocked, {
     super.key,
     required super.premium,
+    required this.onPreview,
+    required this.onSettled,
     required this.onReplace,
     required this.onRestore,
   });
 
-  final VoidCallback onReplace, onRestore;
+  /// [onChanged] while a slider is still moving; [onSettled] when it stops.
+  final ValueChanged<StampDesign> onPreview;
+  final VoidCallback onSettled, onReplace, onRestore;
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +48,11 @@ class PhotoPanel extends ToolPanel {
           _Action(l.flipHorizontal, Symbols.flip, () => onChanged(design.flipped(horizontal: true))),
           _Action(l.flipVertical, Symbols.flip, () => onChanged(design.flipped(horizontal: false)), turned: true),
         ]),
-        _Sliders(design.adjustments, (a) => onChanged(design.copyWith(adjustments: a))),
+        _Sliders(
+          design.adjustments,
+          (a) => onPreview(design.copyWith(adjustments: a)),
+          onSettled,
+        ),
       ],
     );
   }
@@ -81,10 +89,11 @@ class _Action extends StatelessWidget {
 
 /// One slider for the four settings; the chips choose which one it moves.
 class _Sliders extends StatefulWidget {
-  const _Sliders(this.value, this.onChanged);
+  const _Sliders(this.value, this.onChanged, this.onChangeEnd);
 
   final PhotoAdjustments value;
   final ValueChanged<PhotoAdjustments> onChanged;
+  final VoidCallback onChangeEnd;
 
   @override
   State<_Sliders> createState() => _SlidersState();
@@ -150,6 +159,7 @@ class _SlidersState extends State<_Sliders> {
                 _Adjust.saturation => a.copyWith(saturation: v),
                 _Adjust.warmth => a.copyWith(warmth: v),
               }),
+              onChangeEnd: (_) => widget.onChangeEnd(),
             ),
           ),
           SizedBox(

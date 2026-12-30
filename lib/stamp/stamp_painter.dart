@@ -319,8 +319,8 @@ void paintStampPhoto(Canvas canvas, StampDesign design, Rect window, ui.Image im
   final paint = Paint()
     ..filterQuality = FilterQuality.medium
     ..isAntiAlias = true;
-  if (design.adjustments != const PhotoAdjustments()) {
-    paint.colorFilter = ColorFilter.matrix(photoColorMatrix(design.adjustments));
+  if (design.effect != PhotoEffect.natural) {
+    paint.colorFilter = ColorFilter.matrix(photoColorMatrix(design.adjustments, design.tint));
   }
   canvas
     ..save()

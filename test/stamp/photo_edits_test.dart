@@ -35,14 +35,12 @@ Future<ui.Image> _plain(Color color) =>
     _draw(const Size(120, 120), (canvas) => canvas.drawRect(const Rect.fromLTWH(0, 0, 120, 120), Paint()..color = color));
 
 void main() {
-  // B&W, a quarter turn and a flip.
-  StampDesign edited(StampDesign d) => d.copyWith(
-        adjustments: PhotoEffect.bw.adjustments,
-        quarterTurns: 1,
-        flipH: true,
-      );
-
-  for (final shape in StampShape.values) {
+  for (final (shape, effect) in [
+    for (final shape in StampShape.values) (shape, PhotoEffect.bw),
+    for (final shape in StampShape.values) (shape, PhotoEffect.cinema),
+  ]) {
+    // The filter, a quarter turn and a flip.
+    StampDesign edited(StampDesign d) => d.withEffect(effect).copyWith(quarterTurns: 1, flipH: true);
     final design = StampDesign(
       shape: shape,
       caption: 'Amalfi Steps',
@@ -53,7 +51,7 @@ void main() {
       badgeText: 'Amalfi',
     );
 
-    testWidgets('photo edits change only pixels inside the photo window (${shape.name})', (t) async {
+    testWidgets('photo edits change only pixels inside the photo window (${shape.name}, ${effect.name})', (t) async {
       await t.runAsync(() async {
         final photo = await _quarters();
         final before = await _pixels(design, photo);
@@ -74,7 +72,7 @@ void main() {
       });
     });
 
-    testWidgets('the seal, badge and sprigs over the photo are not edited (${shape.name})', (t) async {
+    testWidgets('the seal, badge and sprigs over the photo are not edited (${shape.name}, ${effect.name})', (t) async {
       await t.runAsync(() async {
         const orange = Color(0xFFE06020);
         // The photo's colour once edited, read from a stamp with nothing on it.

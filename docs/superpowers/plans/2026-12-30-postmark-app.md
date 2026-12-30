@@ -179,7 +179,8 @@ enum StampLayout { classic, full, editorial }
 enum StampLayer { postmark, title, frame, photo }
 
 class PhotoAdjustments { final int brightness, contrast, saturation, warmth; }   // 100,100,100,0
-enum PhotoEffect { natural, warm, vintage, matte, bw; PhotoAdjustments get adjustments; }
+class PhotoTint { gain, offset }  // per channel, after the four values
+enum PhotoEffect { natural, warm, vintage, matte, bw, vivid, cinema, coolMist, rose, sepia, dusk; PhotoAdjustments get adjustments; PhotoTint get tint; bool get premium; }
 class CustomSize { final double widthMm, heightMm; }
 class StampDesign {                              // immutable, ==, copyWith, toJson, fromJson
   String templateId; StampShape shape; StampSize size; CustomSize? customSize;
@@ -249,7 +250,7 @@ test('perforations are evenly spaced and never cut a corner', () {
   /* on every shape and custom ratio: notch count n = round(edge/pitch), actual pitch = edge/n, first notch at pitch/2 */ });
 testWidgets('photo edits change only pixels inside the photo window', (t) async {
   /* every shape, with B&W, rotate and flip: each pixel outside the photo window is identical to the unedited stamp; the seal and badge over the photo are not filtered */ });
-testWidgets('goldens', (t) async { /* 4 shapes; 4 edges; 4 frames; 3 layouts; 5 effects; fit + circle */ });
+testWidgets('goldens', (t) async { /* 4 shapes; 4 edges; 4 frames; 3 layouts; 11 effects; fit + circle */ });
 ```
 - [ ] **Step 2: Run**; expected FAIL. **Step 3: Implement.** Portrait units from `stamp_editor/code.html` `#stampArtwork`: border 1, padding 10, frame border 1, padding 8, top row 12, gap 8, photo, gap 8, caption block 30. Stamp width for other shapes: landscape 300, square 231, circle 254. Classic Perf: notch radius 4, pitch 12.5 (splash and home proportions); Fine: 2.5 / 8; Scalloped: outward half-circles radius 6, pitch 12; Straight: none. Circle notches follow the circumference. Cut notches from the outline with `Path.combine` so whatever is behind shows through and exports stay transparent. Clip the photo to its window; apply framing, then scale and offset, then flips and quarter turns. Caption shrinks to 70 % and then ellipsises rather than overflow.
 - [ ] **Step 4: Run** `flutter test --update-goldens test/stamp/stamp_view_test.dart`, open each golden and compare with `stamp_editor/screen.png`; then run without the flag. Expected: PASS.

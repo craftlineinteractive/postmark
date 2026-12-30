@@ -70,8 +70,12 @@ void main() {
       ]));
 
   testWidgets('golden: effects', (t) => golden(t, 'effects', [
-        for (final e in PhotoEffect.values) base.copyWith(adjustments: e.adjustments),
+        for (final e in PhotoEffect.values.take(5)) base.withEffect(e),
       ], width: 1200));
+
+  testWidgets('golden: added filters', (t) => golden(t, 'filters', [
+        for (final e in PhotoEffect.values.skip(5)) base.withEffect(e),
+      ], width: 1440));
 
   testWidgets('golden: photo, circle and decorations', (t) => golden(t, 'extras', [
         base.copyWith(framing: PhotoFraming.fit),

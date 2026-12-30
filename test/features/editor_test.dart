@@ -1,15 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:postmark/core/widgets/pm_buttons.dart';
 import 'package:postmark/core/widgets/pm_controls.dart';
+import 'package:postmark/data/settings_store.dart';
 import 'package:postmark/features/create/stamp_draft.dart';
 import 'package:postmark/features/editor/editor_palette.dart';
+import 'package:postmark/features/editor/panel_parts.dart';
 import 'package:postmark/premium/plans.dart';
 import 'package:postmark/stamp/stamp_design.dart';
 import 'package:postmark/stamp/stamp_view.dart';
 
 import '../support/harness.dart';
+import '../support/memory_drafts.dart';
 
 void main() {
   Future<GoRouter> open(
@@ -17,13 +22,14 @@ void main() {
     bool premium = false,
     Size size = const Size(390, 884),
     double scale = 1,
+    List<Override> more = const [],
   }) async {
     final router = await pumpApp(
       t,
       initial: '/create/editor',
       size: size,
       textScale: scale,
-      overrides: [isPremiumProvider.overrideWithValue(premium)],
+      overrides: [isPremiumProvider.overrideWithValue(premium), ...more],
     );
     await t.pumpAndSettle();
     return router;
@@ -126,6 +132,51 @@ void main() {
     }
   });
 
+  testWidgets('the effects row has all 11; four are locked and a filter marks its tile', (t) async {
+    const names = ['Natural', 'Warm Film', 'Soft Vintage', 'Matte', 'B&W', 'Vivid', 'Cinema', 'Cool Mist', 'Rose', 'Sepia', 'Dusk'];
+    final router = await open(t);
+    await press(t, 'Effects');
+    List<String> chosen() => [
+          for (final o in t.widgetList<PanelOption>(find.byType(PanelOption))) if (o.selected) o.label,
+        ];
+    expect([for (final o in t.widgetList<PanelOption>(find.byType(PanelOption))) o.label], names);
+    for (final (i, name) in names.indexed) {
+      final effect = PhotoEffect.values[i];
+      final before = design(t);
+      await press(t, name);
+      if (effect.premium) {
+        expect(router.state.uri.path, '/premium', reason: name);
+        router.pop();
+        await t.pumpAndSettle();
+        expect(design(t), before);
+      } else {
+        expect(design(t).effect, effect);
+        expect(chosen(), [name]);
+      }
+    }
+    // A slider keeps the tint, but the photo is then no longer the plain filter.
+    await press(t, 'Rose');
+    await press(t, 'Photo');
+    await t.tapAt(t.getCenter(find.byType(Slider)));
+    await t.pumpAndSettle();
+    expect(design(t).tint, PhotoEffect.rose.tint);
+    await press(t, 'Effects');
+    expect(chosen(), isEmpty);
+    await press(t, 'Photo');
+    await press(t, 'Restore original');
+    expect(design(t).tint, PhotoTint.none);
+    await t.pump(const Duration(seconds: 3));
+  });
+
+  testWidgets('Cinema, Sepia and Dusk apply with premium', (t) async {
+    await open(t, premium: true);
+    await press(t, 'Effects');
+    for (final (name, effect) in [('Cinema', PhotoEffect.cinema), ('Sepia', PhotoEffect.sepia), ('Dusk', PhotoEffect.dusk)]) {
+      await press(t, name);
+      expect(design(t).effect, effect);
+    }
+  });
+
   testWidgets('the same five apply with premium', (t) async {
     final router = await open(t, premium: true);
     for (final (tool, item) in locked) {
@@ -156,6 +207,120 @@ void main() {
     expect(design(t), design(t).withoutPhotoEdits());
     expect(find.text('Photo restored'), findsOneWidget);
     await t.pump(const Duration(seconds: 3));
+  });
+
+  testWidgets('undo and redo: off until there is something, a slider drag is one step', (t) async {
+    await open(t);
+    PmIconButton button(String label) =>
+        t.widget(find.byWidgetPredicate((w) => w is PmIconButton && w.label == label));
+    expect((button('Undo last edit').onTap, button('Redo edit').onTap), (null, null));
+    final before = design(t);
+    await t.timedDrag(find.byType(Slider), const Offset(60, 0), const Duration(milliseconds: 300));
+    await t.pumpAndSettle();
+    final slid = design(t);
+    expect(slid.adjustments.brightness, greaterThan(100));
+    await press(t, 'Rotate');
+    await pressIcon(t, 'Undo last edit');
+    expect(design(t), slid);
+    await pressIcon(t, 'Undo last edit');
+    expect(design(t), before);
+    expect(button('Undo last edit').onTap, isNull);
+    await pressIcon(t, 'Redo edit');
+    expect(design(t), slid);
+  });
+
+  testWidgets('dragging the photo, a layer and the caption are each one step', (t) async {
+    await open(t);
+    final start = design(t);
+    await t.timedDrag(
+      find.bySemanticsLabel('Select photograph layer'),
+      const Offset(60, 60),
+      const Duration(milliseconds: 200),
+    );
+    await t.pumpAndSettle();
+    final moved = design(t);
+    expect(moved, isNot(start));
+    await press(t, 'Layers');
+    await pressIcon(t, 'Hide Main Photo');
+    await t.tapAt(const Offset(195, 60));
+    await t.pumpAndSettle();
+    await pressIcon(t, 'Edit caption text');
+    await t.enterText(find.byType(TextField), 'x' * 50);
+    await press(t, 'Save');
+    expect(design(t).caption, 'x' * 40);
+    await pressIcon(t, 'Undo last edit');
+    expect((design(t).caption, design(t).shows(StampLayer.photo)), (start.caption, false));
+    await pressIcon(t, 'Undo last edit');
+    expect(design(t), moved);
+    await pressIcon(t, 'Undo last edit');
+    expect(design(t), start);
+  });
+
+  group('closing with changes', () {
+    Future<GoRouter> edited(WidgetTester t, {required bool autoSave, MemoryDrafts? drafts}) async {
+      final router = await open(t, more: [
+        if (drafts != null) testDraftsProvider.overrideWithValue(drafts),
+      ]);
+      container(t).read(settingsProvider).autoSaveDrafts = autoSave;
+      container(t).read(stampDraftProvider.notifier).start(photo: 'assets/samples/friends_pier.jpg', takenAt: DateTime(2026));
+      await container(t).read(stampDraftProvider.notifier).save();
+      await t.pumpAndSettle();
+      await press(t, 'Rotate');
+      return router;
+    }
+
+    testWidgets('auto-save on: closes without asking and the draft is on the phone', (t) async {
+      final drafts = MemoryDrafts();
+      final router = await edited(t, autoSave: true, drafts: drafts);
+      await pressIcon(t, 'Close editor');
+      expect(router.state.uri.path, '/create/format');
+      expect(drafts.saved!.design.quarterTurns, 1);
+    });
+
+    testWidgets('auto-save off: asks; outside the dialog stays, Discard undoes the changes', (t) async {
+      final drafts = MemoryDrafts();
+      final router = await edited(t, autoSave: false, drafts: drafts);
+      await pressIcon(t, 'Close editor');
+      expect(find.text('Save your changes?'), findsOneWidget);
+      await t.tapAt(const Offset(5, 5));
+      await t.pumpAndSettle();
+      expect((router.state.uri.path, design(t).quarterTurns), ('/create/editor', 1));
+      final app = container(t);
+      await t.binding.handlePopRoute();
+      await t.pumpAndSettle();
+      await press(t, 'Discard');
+      expect(router.state.uri.path, '/create/format');
+      expect((app.read(stampDraftProvider).design.quarterTurns, drafts.saved!.design.quarterTurns), (0, 0));
+    });
+
+    testWidgets('auto-save off: Save Draft keeps the changes and closes', (t) async {
+      final drafts = MemoryDrafts();
+      final router = await edited(t, autoSave: false, drafts: drafts);
+      await pressIcon(t, 'Close editor');
+      await press(t, 'Save Draft');
+      expect(router.state.uri.path, '/create/format');
+      expect(drafts.saved!.design.quarterTurns, 1);
+    });
+
+    testWidgets('a full phone: auto-save could not keep them, so it asks', (t) async {
+      final drafts = MemoryDrafts();
+      final router = await edited(t, autoSave: true, drafts: drafts);
+      drafts.fails = true;
+      await press(t, 'Rotate');
+      await pressIcon(t, 'Close editor');
+      expect(find.text('Save your changes?'), findsOneWidget);
+      await press(t, 'Save Draft');
+      expect(find.text('Save your changes?'), findsNothing);
+      expect(router.state.uri.path, '/create/editor', reason: 'still not saved, so nothing is lost');
+      await t.pump(const Duration(seconds: 4));
+    });
+
+    testWidgets('nothing changed: closes at once', (t) async {
+      final router = await open(t);
+      container(t).read(settingsProvider).autoSaveDrafts = false;
+      await pressIcon(t, 'Close editor');
+      expect(router.state.uri.path, '/create/format');
+    });
   });
 
   testWidgets('dragging the photo on the canvas moves it', (t) async {

@@ -1034,5 +1034,14 @@
   "startNew": "Start new",
   "editThisOne": "Edit this one",
   "startOver": "Start over",
-  "draftNotSaved": "The draft could not be saved. Free some space and try again."
+  "draftNotSaved": "The draft could not be saved. Free some space and try again.",
+  "effectVivid": "Vivid",
+  "effectCinema": "Cinema",
+  "effectCoolMist": "Cool Mist",
+  "effectRose": "Rose",
+  "effectSepia": "Sepia",
+  "effectDusk": "Dusk",
+  "saveChangesTitle": "Save your changes?",
+  "saveChangesBody": "They are not kept as a draft yet.",
+  "discard": "Discard"
 }

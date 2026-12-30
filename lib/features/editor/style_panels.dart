@@ -7,7 +7,6 @@ import '../../core/widgets/dashed_border.dart';
 import '../../core/widgets/pm_pressable.dart';
 import '../../l10n/l10n.dart';
 import '../../stamp/stamp_design.dart';
-import '../../stamp/template_catalog.dart';
 import 'editor_palette.dart';
 import 'panel_parts.dart';
 
@@ -149,19 +148,16 @@ class BackgroundPanel extends ToolPanel {
 }
 
 class TextPanel extends ToolPanel {
-  const TextPanel(super.design, super.onChanged, super.onLocked, {super.key, required super.premium});
+  const TextPanel(
+    super.design,
+    super.onChanged,
+    super.onLocked, {
+    super.key,
+    required super.premium,
+    required this.onCycle,
+  });
 
-  void _cycle() {
-    final template = templateById(design.templateId);
-    final captions = {
-      template.design.caption,
-      ?template.alternateCaption,
-      template.name.toUpperCase(),
-    }.where((c) => c.isNotEmpty).toList();
-    // A caption the user typed is not in the list, so the first one follows.
-    final next = captions[(captions.indexOf(design.caption) + 1) % captions.length];
-    apply(design.copyWith(caption: next));
-  }
+  final VoidCallback onCycle;
 
   @override
   Widget build(BuildContext context) {
@@ -169,7 +165,7 @@ class TextPanel extends ToolPanel {
     final serif = PmText.headlineMd.copyWith(fontSize: 14, height: 1.5, letterSpacing: 0);
     return PanelLayout(
       title: l.typographyCaptions,
-      action: PanelLink(l.cycleCaption, onTap: _cycle),
+      action: PanelLink(l.cycleCaption, onTap: onCycle),
       children: [
         PanelRow(children: [
           for (final (font, label, style) in [
@@ -240,15 +236,18 @@ class EffectsPanel extends ToolPanel {
           (PhotoEffect.vintage, l.effectVintage),
           (PhotoEffect.matte, l.effectMatte),
           (PhotoEffect.bw, l.effectBw),
+          (PhotoEffect.vivid, l.effectVivid),
+          (PhotoEffect.cinema, l.effectCinema),
+          (PhotoEffect.coolMist, l.effectCoolMist),
+          (PhotoEffect.rose, l.effectRose),
+          (PhotoEffect.sepia, l.effectSepia),
+          (PhotoEffect.dusk, l.effectDusk),
         ])
           PanelOption(
             label: label,
-            selected: effect.adjustments == design.adjustments,
-            locked: effect == PhotoEffect.bw,
-            onTap: () => apply(
-              design.copyWith(adjustments: effect.adjustments),
-              locked: effect == PhotoEffect.bw,
-            ),
+            selected: effect == design.effect,
+            locked: effect.premium,
+            onTap: () => apply(design.withEffect(effect), locked: effect.premium),
           ),
       ]),
     ]);

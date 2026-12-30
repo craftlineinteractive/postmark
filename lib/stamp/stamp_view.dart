@@ -28,15 +28,16 @@ class StampView extends ConsumerStatefulWidget {
     this.photo,
     this.shadows = const [],
     this.onAdjust,
+    this.onAdjustEnd,
     this.adjustFirst = true,
   }) : photoOnly = false;
 
   /// Only the photo, as large as its parent allows.
-  const StampView.photoOnly({super.key, required this.design, this.width = 208})
+  const StampView.photoOnly({super.key, required this.design, this.width = 208, this.onAdjust})
       : number = 0,
         photo = null,
         shadows = const [],
-        onAdjust = null,
+        onAdjustEnd = null,
         adjustFirst = true,
         photoOnly = true;
 
@@ -55,6 +56,9 @@ class StampView extends ConsumerStatefulWidget {
   /// When set, dragging and pinching move and zoom the photo in its window.
   /// Called with a change to apply to the newest design.
   final void Function(StampDesign Function(StampDesign design) change)? onAdjust;
+
+  /// The fingers have left the photo.
+  final VoidCallback? onAdjustEnd;
 
   /// Takes every touch before the page can scroll. Turn off where taps on the
   /// stamp matter and nothing scrolls.
@@ -108,9 +112,11 @@ class _StampViewState extends ConsumerState<StampView> {
     final natural = Size(image.width.toDouble(), image.height.toDouble());
     widget.onAdjust?.call((design) {
       final geometry = StampGeometry.of(design);
+      final (window, unit) = widget.photoOnly
+          ? (Offset.zero & context.size!, 1.0)
+          : (geometry.photo, geometry.size.width / widget.width);
       final zoomed = design.copyWith(photoScale: (_pinchStart * d.scale).clamp(1.0, 4.0));
-      final moved = d.focalPointDelta * (geometry.size.width / widget.width);
-      return zoomed.copyWith(photoOffset: panPhoto(zoomed, geometry.photo, natural, moved));
+      return zoomed.copyWith(photoOffset: panPhoto(zoomed, window, natural, d.focalPointDelta * unit));
     });
   }
 
@@ -127,7 +133,7 @@ class _StampViewState extends ConsumerState<StampView> {
     _resolve(geometry);
     if (widget.photoOnly) {
       if (_missing) return const _MissingPhoto(text: false);
-      return CustomPaint(size: Size.infinite, painter: StampPhotoPainter(widget.design, _info?.image));
+      return _adjustable(CustomPaint(size: Size.infinite, painter: StampPhotoPainter(widget.design, _info?.image)));
     }
     final scale = widget.width / geometry.size.width;
     final stamp = RepaintBoundary(
@@ -150,7 +156,11 @@ class _StampViewState extends ConsumerState<StampView> {
             : null,
       ),
     );
-    if (widget.onAdjust == null) return stamp;
+    return _adjustable(stamp);
+  }
+
+  Widget _adjustable(Widget child) {
+    if (widget.onAdjust == null) return child;
     return RawGestureDetector(
       behavior: HitTestBehavior.opaque,
       gestures: {
@@ -158,10 +168,11 @@ class _StampViewState extends ConsumerState<StampView> {
           () => _PhotoScale(eager: widget.adjustFirst),
           (g) => g
             ..onStart = ((_) => _pinchStart = widget.design.photoScale)
-            ..onUpdate = _adjust,
+            ..onUpdate = _adjust
+            ..onEnd = ((_) => widget.onAdjustEnd?.call()),
         ),
       },
-      child: stamp,
+      child: child,
     );
   }
 }

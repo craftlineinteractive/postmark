@@ -76,7 +76,19 @@ Catalogue is a constant in the app; nothing is downloaded. Sixteen templates: 10
 
 ### Editor
 - Photo: Replace, Rotate 90°, Flip H, Flip V, Brightness/Contrast/Saturation 50–150 (default 100), Warmth 0–80 (default 0), Restore original.
-- Effects set those four values (brightness, contrast, saturation, warmth): Natural 100/100/100/0, Warm Film 104/105/112/18, Soft Vintage 98/92/85/32, Matte 105/88/92/6, B&W 102/115/0/0.
+- Effects set those four values (brightness, contrast, saturation, warmth): Natural 100/100/100/0, Warm Film 104/105/112/18, Soft Vintage 98/92/85/32, Matte 105/88/92/6, B&W 102/115/0/0 (Premium).
+- Six more filters follow in the same row (added at Prince's request; not in the mockup). Each also has a tint, applied after the four values: every channel times its gain, plus its offset (0–255).
+
+  | Filter | Values | Gain R, G, B | Offset R, G, B | Access |
+  |---|---|---|---|---|
+  | Vivid | 102/114/142/0 | none | none | Free |
+  | Cinema | 98/108/105/0 | 1.10, 1.00, 0.86 | -14, 2, 24 | Premium |
+  | Cool Mist | 106/88/78/0 | 0.93, 1.00, 1.08 | 0, 4, 14 | Free |
+  | Rose | 103/94/94/0 | 1.02, 0.95, 0.98 | 9, 2, 6 | Free |
+  | Sepia | 98/98/0/0 | 1.03, 0.94, 0.80 | 10, 4, 0 | Premium |
+  | Dusk | 94/104/98/0 | 1.00, 0.92, 1.00 | 4, 0, 18 | Premium |
+
+- A filter replaces the one before it. Sliders keep the tint. Natural and Reset clear it. The tint is saved with the design; designs saved without one have none.
 - Photo edits (the tools above, effects and crop) change only the captured or chosen photo. The stamp's paper, frame, edge, text, seal and stickers never take a filter, rotation or flip.
 - Frame: Classic, Minimal, Double, Ornate. Border: Classic Perf, Fine Perf, Scalloped, Straight. Paper: `#FFFFFF #FCFBF8 #FFF0EB #F5C3A8 #A8B99D #F0D995`.
 - Text: Instrument Serif, Manrope, Editorial Italic. Elements: Postmark Seal, Destination Badge (uses the location's first word, else the caption's), Botanical Pack. Layout: Classic Postage, Full Photo, Editorial.

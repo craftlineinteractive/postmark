@@ -42,6 +42,9 @@ class StampDraftController extends Notifier<StampDraft> {
   /// is not.
   bool _touched = false;
 
+  /// True while the phone's copy is older than what is on screen.
+  bool _unsaved = false;
+
   /// Writes wait for each other, so that a slow one never lands last.
   Future<void> _last = Future.value();
 
@@ -63,11 +66,12 @@ class StampDraftController extends Notifier<StampDraft> {
     _step = step;
     _open = true;
     _touched = touched;
+    _unsaved = false;
   }
 
   void _changed() {
     if (!_open) return;
-    _touched = true;
+    _touched = _unsaved = true;
     if (!ref.read(settingsProvider).autoSaveDrafts) return;
     _timer?.cancel();
     _timer = Timer(_quiet, _autoSave);
@@ -92,13 +96,24 @@ class StampDraftController extends Notifier<StampDraft> {
   Future<void> save() => _inTurn(() async {
         if (!_open) return;
         _timer?.cancel();
+        final saving = state;
         await ref.read(draftStoreProvider).save(SavedDraft(
-              design: state.design,
+              design: saving.design,
               step: _step,
-              takenAt: state.takenAt,
-              editingStampId: state.original?.id,
+              takenAt: saving.takenAt,
+              editingStampId: saving.original?.id,
             ));
+        if (identical(state, saving)) _unsaved = false;
       });
+
+  /// Whether the changes are on the phone, or could be put there now because
+  /// auto-save is on.
+  Future<bool> kept() async {
+    if (!_open || !_unsaved) return true;
+    if (!ref.read(settingsProvider).autoSaveDrafts) return false;
+    await _autoSave();
+    return !_unsaved;
+  }
 
   /// The stamp is saved: its draft is no longer needed.
   Future<void> finish() {
@@ -160,6 +175,12 @@ class StampDraftController extends Notifier<StampDraft> {
         final typed = d.caption != templateById(d.templateId).design.caption;
         return typed ? styled.copyWith(caption: d.caption) : styled;
       });
+
+  /// Goes back to an earlier state of the same stamp.
+  void restore(StampDraft draft) {
+    state = draft;
+    _changed();
+  }
 
   /// For changes that can come faster than the screen rebuilds.
   void edit(StampDesign Function(StampDesign design) change) => update(change(state.design));

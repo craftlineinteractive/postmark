@@ -1,8 +1,8 @@
 import 'stamp_design.dart';
 
 /// The CSS filters `brightness contrast saturate sepia`, applied in that order,
-/// as one matrix for `ColorFilter.matrix`.
-List<double> photoColorMatrix(PhotoAdjustments a) {
+/// then the [tint], as one matrix for `ColorFilter.matrix`.
+List<double> photoColorMatrix(PhotoAdjustments a, [PhotoTint tint = PhotoTint.none]) {
   final b = a.brightness / 100, c = a.contrast / 100, s = a.saturation / 100, w = a.warmth / 100;
   final shift = 127.5 * (1 - c);
 
@@ -23,8 +23,16 @@ List<double> photoColorMatrix(PhotoAdjustments a) {
   ];
 
   final m = _apply(sepia, _apply(saturate, contrast));
+  final (red, green, blue) = tint.gain;
+  final (dr, dg, db) = tint.offset;
   return [
-    for (final row in m) ...[row[0], row[1], row[2], 0, row[3]],
+    for (final (row, gain, offset) in [(m[0], red, dr), (m[1], green, dg), (m[2], blue, db)]) ...[
+      row[0] * gain,
+      row[1] * gain,
+      row[2] * gain,
+      0,
+      row[3] * gain + offset,
+    ],
     0, 0, 0, 1, 0, //
   ];
 }

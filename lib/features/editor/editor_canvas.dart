@@ -27,6 +27,7 @@ class EditorCanvas extends StatelessWidget {
     required this.guides,
     required this.selected,
     required this.onAdjust,
+    required this.onAdjustEnd,
     required this.onPhoto,
     required this.onCaption,
     required this.onZoom,
@@ -41,7 +42,7 @@ class EditorCanvas extends StatelessWidget {
   final bool guides;
   final CanvasLayer selected;
   final void Function(StampDesign Function(StampDesign design) change) onAdjust;
-  final VoidCallback onPhoto, onCaption, onLayers;
+  final VoidCallback onAdjustEnd, onPhoto, onCaption, onLayers;
   final ValueChanged<int> onZoom;
 
   static final _shadows = [
@@ -85,6 +86,7 @@ class EditorCanvas extends StatelessWidget {
                 shadows: _shadows,
                 adjustFirst: false,
                 onAdjust: design.shows(StampLayer.photo) ? onAdjust : null,
+                onAdjustEnd: onAdjustEnd,
               ),
             ),
             if (design.shows(StampLayer.photo))

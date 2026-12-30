@@ -19,6 +19,7 @@ import '../../stamp/template_catalog.dart';
 import '../create/pick_photo.dart';
 import '../create/stamp_draft.dart';
 import 'editor_canvas.dart';
+import 'editor_controller.dart';
 import 'editor_palette.dart';
 import 'layers_sheet.dart';
 import 'photo_panel.dart';
@@ -40,26 +41,71 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
   CanvasLayer _selected = CanvasLayer.photo;
   int _zoom = 100;
   bool _guides = false;
+  bool _closing = false;
+  late final StampDraft _opened;
 
   @override
   void initState() {
     super.initState();
+    _opened = ref.read(stampDraftProvider);
     _draft.at(CreateStep.editor);
   }
 
-  Future<void> _saveDraft() async {
+  /// Whether it worked.
+  Future<bool> _saveDraft() async {
     final l = context.l10n;
-    String message;
+    var saved = true;
     try {
       await _draft.save();
-      message = l.draftSaved;
     } catch (_) {
-      message = l.draftNotSaved;
+      saved = false;
     }
-    if (mounted) _toast(message);
+    if (mounted) _toast(saved ? l.draftSaved : l.draftNotSaved);
+    return saved;
+  }
+
+  /// Asks first if changes made here would be lost.
+  Future<void> _close() async {
+    if (_closing) return;
+    _closing = true;
+    try {
+      _edits.settle();
+      if (_edits.design != _opened.design && !await _draft.kept()) {
+        if (!mounted) return;
+        final save = await _askToSave();
+        if (save == null || !mounted) return;
+        if (!save) {
+          _draft.restore(_opened);
+        } else if (!await _saveDraft()) {
+          return;
+        }
+      }
+      if (!mounted) return;
+      context.canPop() ? context.pop() : context.go('/create/format');
+    } finally {
+      _closing = false;
+    }
+  }
+
+  /// Null to stay.
+  Future<bool?> _askToSave() {
+    final l = context.l10n;
+    return showPmDialog<bool>(
+      context,
+      builder: (context) => PmDialogCard(title: l.saveChangesTitle, children: [
+        Text(l.saveChangesBody, style: PmText.bodyMd.copyWith(color: context.pm.onSurfaceVariant)),
+        PmButtonPair(
+          cancel: l.discard,
+          confirm: l.saveDraft,
+          onCancel: () => Navigator.pop(context, false),
+          onConfirm: () => Navigator.pop(context, true),
+        ),
+      ]),
+    );
   }
 
   StampDraftController get _draft => ref.read(stampDraftProvider.notifier);
+  EditorController get _edits => ref.read(editorControllerProvider.notifier);
   EditorPalette get _palette => ref.read(editorDarkProvider) ? EditorPalette.dark : EditorPalette.light;
 
   void _toast(String message) => showPmToast(context, message, bottom: 80, color: context.pm.primary);
@@ -78,16 +124,16 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
       initial: ref.read(stampDraftProvider).design.caption,
       maxLength: 40,
     );
-    if (text != null && mounted) _draft.edit((d) => d.copyWith(caption: text.trim()));
+    if (text != null && mounted) _edits.edit((d) => d.copyWith(caption: text.trim()));
   }
 
   Future<void> _replace() async {
     final photo = await pickAndImport(context, ref);
-    if (photo != null && mounted) _draft.replacePhoto(photo: photo.photo, takenAt: photo.takenAt);
+    if (photo != null && mounted) _edits.replacePhoto(photo: photo.photo, takenAt: photo.takenAt);
   }
 
   void _restore() {
-    _draft.edit((d) => d.withoutPhotoEdits());
+    _edits.restorePhoto();
     _toast(context.l10n.photoRestored);
   }
 
@@ -110,7 +156,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
       case _More.layers:
         _layers();
       case _More.reset:
-        _draft.edit((d) => d.withoutPhotoEdits().withStyleOf(templateById(d.templateId).design));
+        _edits.resetDesign();
       case _More.save:
         await _saveDraft();
       case null:
@@ -123,6 +169,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
   Widget build(BuildContext context) {
     final draft = ref.watch(stampDraftProvider);
     final design = draft.design;
+    final history = ref.watch(editorControllerProvider);
     final premium = ref.watch(isPremiumProvider);
     final dark = ref.watch(editorDarkProvider);
     final e = dark ? EditorPalette.dark : EditorPalette.light;
@@ -130,23 +177,30 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
     final panel = switch (_tool) {
       _Tool.photo => PhotoPanel(
           design,
-          _draft.update,
+          _edits.commit,
           locked,
           premium: premium,
+          onPreview: _edits.preview,
+          onSettled: _edits.settle,
           onReplace: _replace,
           onRestore: _restore,
         ),
-      _Tool.frame => FramePanel(design, _draft.update, locked, premium: premium),
-      _Tool.border => BorderPanel(design, _draft.update, locked, premium: premium),
-      _Tool.background => BackgroundPanel(design, _draft.update, locked, premium: premium),
-      _Tool.text => TextPanel(design, _draft.update, locked, premium: premium),
-      _Tool.elements => ElementsPanel(design, _draft.update, locked, premium: premium),
-      _Tool.effects => EffectsPanel(design, _draft.update, locked, premium: premium),
-      _Tool.layout => LayoutPanel(design, _draft.update, locked, premium: premium),
+      _Tool.frame => FramePanel(design, _edits.commit, locked, premium: premium),
+      _Tool.border => BorderPanel(design, _edits.commit, locked, premium: premium),
+      _Tool.background => BackgroundPanel(design, _edits.commit, locked, premium: premium),
+      _Tool.text => TextPanel(design, _edits.commit, locked, premium: premium, onCycle: _edits.cycleCaption),
+      _Tool.elements => ElementsPanel(design, _edits.commit, locked, premium: premium),
+      _Tool.effects => EffectsPanel(design, _edits.commit, locked, premium: premium),
+      _Tool.layout => LayoutPanel(design, _edits.commit, locked, premium: premium),
     };
     final line = BorderSide(color: e.border);
 
-    return AnnotatedRegion<SystemUiOverlayStyle>(
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (popped, _) {
+        if (!popped) _close();
+      },
+      child: AnnotatedRegion<SystemUiOverlayStyle>(
       value: (dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark)
           .copyWith(statusBarColor: Colors.transparent),
       child: EditorColors(
@@ -155,7 +209,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
           backgroundColor: e.workspace,
           resizeToAvoidBottomInset: false,
           body: Column(children: [
-            _header(e, design, dark),
+            _header(e, design, dark, history),
             Expanded(
               child: EditorCanvas(
                 design: design,
@@ -163,7 +217,8 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
                 zoom: _zoom,
                 guides: _guides,
                 selected: _selected,
-                onAdjust: _draft.edit,
+                onAdjust: _edits.adjust,
+                onAdjustEnd: _edits.settle,
                 onPhoto: () => _choose(_Tool.photo),
                 onCaption: _editCaption,
                 onZoom: (zoom) => setState(() => _zoom = zoom),
@@ -219,10 +274,11 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
           ]),
         ),
       ),
+    ),
     );
   }
 
-  Widget _header(EditorPalette e, StampDesign design, bool dark) {
+  Widget _header(EditorPalette e, StampDesign design, bool dark, EditHistory edits) {
     final l = context.l10n;
     final template = templateById(design.templateId);
     Widget mode(IconData icon, String label, bool value) => PmPressable(
@@ -238,9 +294,9 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
             child: Icon(icon, size: 14, color: dark == value ? e.accent : e.textMuted),
           ),
         );
-    Widget history(IconData icon, String label) => Opacity(
-          opacity: .4,
-          child: PmIconButton(icon: icon, label: label, size: 32, iconSize: 18, color: e.textMuted, onTap: null),
+    Widget history(IconData icon, String label, VoidCallback? onTap) => Opacity(
+          opacity: onTap == null ? .4 : 1,
+          child: PmIconButton(icon: icon, label: label, size: 32, iconSize: 18, color: e.textMuted, onTap: onTap),
         );
     return Container(
       padding: EdgeInsetsDirectional.fromSTEB(12, MediaQuery.viewPaddingOf(context).top, 12, 0),
@@ -249,7 +305,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
         height: 47,
         child: Row(spacing: 8, children: [
           PmPressable(
-            onTap: () => context.canPop() ? context.pop() : context.go('/create/format'),
+            onTap: _close,
             label: l.closeEditor,
             child: Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(0, 6, 4, 6),
@@ -284,8 +340,8 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
             ),
           ),
           Row(mainAxisSize: MainAxisSize.min, spacing: 2, children: [
-            history(Symbols.undo, l.undo),
-            history(Symbols.redo, l.redo),
+            history(Symbols.undo, l.undo, edits.past.isEmpty ? null : _edits.undo),
+            history(Symbols.redo, l.redo, edits.future.isEmpty ? null : _edits.redo),
             const SizedBox(),
             Container(
               padding: const EdgeInsets.all(2),

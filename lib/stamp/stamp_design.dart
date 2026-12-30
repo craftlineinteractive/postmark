@@ -48,16 +48,63 @@ class PhotoAdjustments {
   String toString() => 'PhotoAdjustments($brightness, $contrast, $saturation, $warmth)';
 }
 
+/// A colour cast over the photo: each channel is multiplied by its gain, then
+/// its offset (0–255) is added.
+@immutable
+class PhotoTint {
+  const PhotoTint({this.gain = (1, 1, 1), this.offset = (0, 0, 0)});
+
+  static const none = PhotoTint();
+
+  final (double r, double g, double b) gain, offset;
+
+  @override
+  bool operator ==(Object other) => other is PhotoTint && other.gain == gain && other.offset == offset;
+
+  @override
+  int get hashCode => Object.hash(gain, offset);
+
+  @override
+  String toString() => 'PhotoTint($gain, $offset)';
+}
+
+/// The ready-made filters. The first five are the mockup's.
 enum PhotoEffect {
   natural(PhotoAdjustments()),
   warm(PhotoAdjustments(brightness: 104, contrast: 105, saturation: 112, warmth: 18)),
   vintage(PhotoAdjustments(brightness: 98, contrast: 92, saturation: 85, warmth: 32)),
   matte(PhotoAdjustments(brightness: 105, contrast: 88, saturation: 92, warmth: 6)),
-  bw(PhotoAdjustments(brightness: 102, contrast: 115, saturation: 0));
+  bw(PhotoAdjustments(brightness: 102, contrast: 115, saturation: 0), premium: true),
+  vivid(PhotoAdjustments(brightness: 102, contrast: 114, saturation: 142)),
+  cinema(
+    PhotoAdjustments(brightness: 98, contrast: 108, saturation: 105),
+    tint: PhotoTint(gain: (1.10, 1, .86), offset: (-14, 2, 24)),
+    premium: true,
+  ),
+  coolMist(
+    PhotoAdjustments(brightness: 106, contrast: 88, saturation: 78),
+    tint: PhotoTint(gain: (.93, 1, 1.08), offset: (0, 4, 14)),
+  ),
+  rose(
+    PhotoAdjustments(brightness: 103, contrast: 94, saturation: 94),
+    tint: PhotoTint(gain: (1.02, .95, .98), offset: (9, 2, 6)),
+  ),
+  sepia(
+    PhotoAdjustments(brightness: 98, contrast: 98, saturation: 0),
+    tint: PhotoTint(gain: (1.03, .94, .80), offset: (10, 4, 0)),
+    premium: true,
+  ),
+  dusk(
+    PhotoAdjustments(brightness: 94, contrast: 104, saturation: 98),
+    tint: PhotoTint(gain: (1, .92, 1), offset: (4, 0, 18)),
+    premium: true,
+  );
 
-  const PhotoEffect(this.adjustments);
+  const PhotoEffect(this.adjustments, {this.tint = PhotoTint.none, this.premium = false});
 
   final PhotoAdjustments adjustments;
+  final PhotoTint tint;
+  final bool premium;
 }
 
 @immutable
@@ -91,6 +138,7 @@ class StampDesign {
     this.photoScale = 1,
     this.photoOffset = Offset.zero,
     this.adjustments = const PhotoAdjustments(),
+    this.tint = PhotoTint.none,
     this.frame = FrameStyle.classic,
     this.edge = EdgeStyle.classicPerf,
     this.paper = const Color(0xFFFFFFFF),
@@ -127,6 +175,7 @@ class StampDesign {
     final custom = numbers('customSize', 2);
     final offset = numbers('photoOffset', 2);
     final adjust = numbers('adjustments', 4);
+    final tint = numbers('tint', 6)?.map((v) => v.toDouble()).toList();
     final hidden = json['hiddenLayers'];
     return StampDesign(
       templateId: read('templateId', d.templateId),
@@ -148,6 +197,9 @@ class StampDesign {
               saturation: adjust[2].round(),
               warmth: adjust[3].round(),
             ),
+      tint: tint == null
+          ? d.tint
+          : PhotoTint(gain: (tint[0], tint[1], tint[2]), offset: (tint[3], tint[4], tint[5])),
       frame: pick(FrameStyle.values, 'frame', d.frame),
       edge: pick(EdgeStyle.values, 'edge', d.edge),
       paper: color('paper', d.paper),
@@ -191,6 +243,7 @@ class StampDesign {
   /// Position inside the window: −1…1 of the spare room on each axis.
   final Offset photoOffset;
   final PhotoAdjustments adjustments;
+  final PhotoTint tint;
   final FrameStyle frame;
   final EdgeStyle edge;
   final Color paper, rule, dot;
@@ -249,6 +302,13 @@ class StampDesign {
     );
   }
 
+  /// The filter in use: null once a slider was moved.
+  PhotoEffect? get effect =>
+      PhotoEffect.values.where((e) => e.adjustments == adjustments && e.tint == tint).firstOrNull;
+
+  /// Replaces the filter and slider values there were.
+  StampDesign withEffect(PhotoEffect effect) => copyWith(adjustments: effect.adjustments, tint: effect.tint);
+
   StampDesign withoutPhotoEdits() => copyWith(
         quarterTurns: 0,
         flipH: false,
@@ -256,6 +316,7 @@ class StampDesign {
         photoScale: 1,
         photoOffset: Offset.zero,
         adjustments: const PhotoAdjustments(),
+        tint: PhotoTint.none,
       );
 
   /// Takes another template's look and wording, keeping the photo, its edits,
@@ -272,6 +333,7 @@ class StampDesign {
         photoScale: photoScale,
         photoOffset: photoOffset,
         adjustments: adjustments,
+        tint: tint,
       );
 
   /// Nullable fields take a function, so they can be set back to null.
@@ -288,6 +350,7 @@ class StampDesign {
     double? photoScale,
     Offset? photoOffset,
     PhotoAdjustments? adjustments,
+    PhotoTint? tint,
     FrameStyle? frame,
     EdgeStyle? edge,
     Color? paper,
@@ -318,6 +381,7 @@ class StampDesign {
         photoScale: photoScale ?? this.photoScale,
         photoOffset: photoOffset ?? this.photoOffset,
         adjustments: adjustments ?? this.adjustments,
+        tint: tint ?? this.tint,
         frame: frame ?? this.frame,
         edge: edge ?? this.edge,
         paper: paper ?? this.paper,
@@ -354,6 +418,7 @@ class StampDesign {
           adjustments.saturation,
           adjustments.warmth,
         ],
+        'tint': [tint.gain.$1, tint.gain.$2, tint.gain.$3, tint.offset.$1, tint.offset.$2, tint.offset.$3],
         'frame': frame.name,
         'edge': edge.name,
         'paper': paper.toARGB32(),
@@ -377,7 +442,7 @@ class StampDesign {
 
   List<Object?> get _fields => [
         templateId, shape, size, customSize, framing, photoHash, quarterTurns, flipH, flipV, //
-        photoScale, photoOffset, adjustments, frame, edge, paper, rule, dot, captionFont, layout,
+        photoScale, photoOffset, adjustments, tint, frame, edge, paper, rule, dot, captionFont, layout,
         topLeft, topRight, caption, dateMark, showPostmark, showBadge, showBotanical, badgeText,
       ];
 
