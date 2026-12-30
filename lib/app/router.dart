@@ -10,6 +10,7 @@ import '../features/home/home_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/photo_review/photo_review_screen.dart';
 import '../features/photo_selection/photo_selection_screen.dart';
+import '../features/save_stamp/save_stamp_screen.dart';
 import '../features/stamp_format/stamp_format_screen.dart';
 import '../features/splash/splash_screen.dart';
 import '../features/template_preview/template_preview_screen.dart';
@@ -42,7 +43,7 @@ GoRouter createRouter({String initial = '/splash'}) {
       screen('/create/review', (_) => const PhotoReviewScreen()),
       screen('/create/format', (_) => const StampFormatScreen()),
       screen('/create/editor', (_) => const EditorScreen()),
-      for (final step in ['save']) screen('/create/$step'),
+      screen('/create/save', (_) => const SaveStampScreen()),
       // Before the shell, whose "/collections/:id" would match it too.
       screen('/collections/new'),
       screen('/backup'),

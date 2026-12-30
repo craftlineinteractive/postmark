@@ -1025,4 +1025,66 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get saveStamp => 'Save Stamp';
+
+  @override
+  String get saving => 'Saving...';
+
+  @override
+  String get stampName => 'Stamp name';
+
+  @override
+  String get stampNameHint => 'Give your stamp a name';
+
+  @override
+  String get clearStampName => 'Clear stamp name';
+
+  @override
+  String get date => 'Date';
+
+  @override
+  String get location => 'Location';
+
+  @override
+  String get addLocation => 'Add location';
+
+  @override
+  String get saveToCollection => 'Save to collection';
+
+  @override
+  String get newCollection => 'New collection';
+
+  @override
+  String get collectionName => 'Collection name';
+
+  @override
+  String get collectionNameHint => 'e.g., Summer 2026';
+
+  @override
+  String get createCollectionButton => 'Create Collection';
+
+  @override
+  String get untitledStamp => 'Untitled Stamp';
+
+  @override
+  String createdNamed(String name) {
+    return 'Created \"$name\"';
+  }
+
+  @override
+  String savedTo(String name) {
+    return 'Saved to $name';
+  }
+
+  @override
+  String get stampSavedLocally => 'Stamp saved locally';
+
+  @override
+  String get stampNotSaved => 'The stamp could not be saved. Try again.';
+
+  @override
+  String get collectionNotCreated =>
+      'The collection could not be created. Try again.';
 }

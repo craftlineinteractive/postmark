@@ -1941,6 +1941,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n, plural, one{{n} style} other{{n} styles}}'**
   String styleCount(int n);
+
+  /// No description provided for @saveStamp.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Stamp'**
+  String get saveStamp;
+
+  /// No description provided for @saving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving...'**
+  String get saving;
+
+  /// No description provided for @stampName.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamp name'**
+  String get stampName;
+
+  /// No description provided for @stampNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Give your stamp a name'**
+  String get stampNameHint;
+
+  /// No description provided for @clearStampName.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear stamp name'**
+  String get clearStampName;
+
+  /// No description provided for @date.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get date;
+
+  /// No description provided for @location.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get location;
+
+  /// No description provided for @addLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Add location'**
+  String get addLocation;
+
+  /// No description provided for @saveToCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to collection'**
+  String get saveToCollection;
+
+  /// No description provided for @newCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'New collection'**
+  String get newCollection;
+
+  /// No description provided for @collectionName.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection name'**
+  String get collectionName;
+
+  /// No description provided for @collectionNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g., Summer 2026'**
+  String get collectionNameHint;
+
+  /// No description provided for @createCollectionButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Collection'**
+  String get createCollectionButton;
+
+  /// No description provided for @untitledStamp.
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled Stamp'**
+  String get untitledStamp;
+
+  /// No description provided for @createdNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Created \"{name}\"'**
+  String createdNamed(String name);
+
+  /// No description provided for @savedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to {name}'**
+  String savedTo(String name);
+
+  /// No description provided for @stampSavedLocally.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamp saved locally'**
+  String get stampSavedLocally;
+
+  /// No description provided for @stampNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'The stamp could not be saved. Try again.'**
+  String get stampNotSaved;
+
+  /// No description provided for @collectionNotCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'The collection could not be created. Try again.'**
+  String get collectionNotCreated;
 }
 
 class _AppLocalizationsDelegate

@@ -12,7 +12,6 @@ import '../../l10n/l10n.dart';
 import '../../stamp/stamp_design.dart';
 import '../../stamp/stamp_geometry.dart';
 import '../../stamp/stamp_view.dart';
-import '../create/stamp_draft.dart';
 import 'editor_palette.dart';
 
 /// The two parts of the stamp that can be tapped.
@@ -23,6 +22,7 @@ class EditorCanvas extends StatelessWidget {
   const EditorCanvas({
     super.key,
     required this.design,
+    required this.number,
     required this.zoom,
     required this.guides,
     required this.selected,
@@ -34,6 +34,7 @@ class EditorCanvas extends StatelessWidget {
   });
 
   final StampDesign design;
+  final int number;
 
   /// Percent. Only changes what is on screen.
   final int zoom;
@@ -79,7 +80,7 @@ class EditorCanvas extends StatelessWidget {
               rect: stamp,
               child: StampView(
                 design: design,
-                number: draftNumber,
+                number: number,
                 width: stamp.width,
                 shadows: _shadows,
                 adjustFirst: false,

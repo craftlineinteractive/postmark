@@ -20,6 +20,8 @@ ThemeData pmTheme(PmAccent accent) {
       primary: c.primary,
       onPrimary: c.onPrimary,
       surface: c.surface,
+      // The date picker sits on this one.
+      surfaceContainerHigh: c.surface,
       onSurface: c.onSurface,
       onSurfaceVariant: c.onSurfaceVariant,
       outlineVariant: c.outlineVariant,

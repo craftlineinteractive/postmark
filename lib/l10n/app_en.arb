@@ -511,5 +511,38 @@
         "type": "int"
       }
     }
-  }
+  },
+  "saveStamp": "Save Stamp",
+  "saving": "Saving...",
+  "stampName": "Stamp name",
+  "stampNameHint": "Give your stamp a name",
+  "clearStampName": "Clear stamp name",
+  "date": "Date",
+  "location": "Location",
+  "addLocation": "Add location",
+  "saveToCollection": "Save to collection",
+  "newCollection": "New collection",
+  "collectionName": "Collection name",
+  "collectionNameHint": "e.g., Summer 2026",
+  "createCollectionButton": "Create Collection",
+  "untitledStamp": "Untitled Stamp",
+  "createdNamed": "Created \"{name}\"",
+  "@createdNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "savedTo": "Saved to {name}",
+  "@savedTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stampSavedLocally": "Stamp saved locally",
+  "stampNotSaved": "The stamp could not be saved. Try again.",
+  "collectionNotCreated": "The collection could not be created. Try again."
 }

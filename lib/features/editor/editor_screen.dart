@@ -102,7 +102,8 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final design = ref.watch(stampDraftProvider).design;
+    final draft = ref.watch(stampDraftProvider);
+    final design = draft.design;
     final premium = ref.watch(isPremiumProvider);
     final dark = ref.watch(editorDarkProvider);
     final e = dark ? EditorPalette.dark : EditorPalette.light;
@@ -139,6 +140,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
             Expanded(
               child: EditorCanvas(
                 design: design,
+                number: draft.number,
                 zoom: _zoom,
                 guides: _guides,
                 selected: _selected,

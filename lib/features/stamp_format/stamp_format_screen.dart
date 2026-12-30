@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../core/theme/pm_colors.dart';
-import '../../core/theme/pm_shadows.dart';
 import '../../core/theme/pm_text.dart';
 import '../../core/theme/pm_theme.dart';
 import '../../core/widgets/pm_buttons.dart';
@@ -16,9 +15,8 @@ import '../../core/widgets/pm_pressable.dart';
 import '../../l10n/l10n.dart';
 import '../../premium/plans.dart';
 import '../../stamp/stamp_design.dart';
-import '../../stamp/stamp_geometry.dart';
-import '../../stamp/stamp_view.dart';
 import '../../stamp/template_catalog.dart';
+import '../create/draft_stamp.dart';
 import '../create/shape_icon.dart';
 import '../create/stamp_draft.dart';
 import '../create/stamp_labels.dart';
@@ -79,7 +77,8 @@ class _StampFormatScreenState extends ConsumerState<StampFormatScreen> {
   Widget build(BuildContext context) {
     final c = context.pm;
     final l = context.l10n;
-    final design = ref.watch(stampDraftProvider).design;
+    final draft = ref.watch(stampDraftProvider);
+    final design = draft.design;
     final shape = shapeName(l, design.shape), size = sizeLabel(l, design);
     Widget title(String text) => Semantics(
           header: true,
@@ -142,7 +141,7 @@ class _StampFormatScreenState extends ConsumerState<StampFormatScreen> {
                     constraints: const BoxConstraints(minHeight: 224),
                     padding: const EdgeInsets.symmetric(vertical: 4),
                     alignment: Alignment.center,
-                    child: _Preview(design, onAdjust: _adjusting ? _edit : null),
+                    child: _Preview(design, number: draft.number, onAdjust: _adjusting ? _edit : null),
                   ),
                 ]),
               ),
@@ -283,38 +282,24 @@ class _StampFormatScreenState extends ConsumerState<StampFormatScreen> {
 }
 
 class _Preview extends StatelessWidget {
-  const _Preview(this.design, {required this.onAdjust});
+  const _Preview(this.design, {required this.number, required this.onAdjust});
 
   final StampDesign design;
+  final int number;
   final void Function(StampDesign Function(StampDesign) change)? onAdjust;
 
   @override
   Widget build(BuildContext context) {
-    final stamp = StampGeometry.of(design).size;
-    // The mockup's widths; a custom size gets the largest that fits the stage.
-    final width = design.customSize != null
-        ? min(208.0, 224 * stamp.width / stamp.height)
-        : switch (design.shape) {
-            StampShape.portrait => 144.0,
-            StampShape.landscape => 208.0,
-            StampShape.square => 160.0,
-            StampShape.circle => 176.0,
-          };
-    final units = stamp.width / width;
     return AnimatedScale(
       scale: design.customSize != null
           ? 1
           : switch (design.size) { StampSize.small => .9, StampSize.medium => 1, StampSize.large => 1.05 },
       duration: const Duration(milliseconds: 200),
-      child: StampView(
+      child: DraftStamp(
         design: design,
-        number: draftNumber,
-        width: width,
+        number: number,
         onAdjust: onAdjust,
-        shadows: [
-          cssShadow(16 * units, 32 * units, .16, spread: -12 * units),
-          cssShadow(4 * units, 10 * units, .06, spread: -2 * units),
-        ],
+        shadows: const [(16, 32, .16, -12), (4, 10, .06, -2)],
       ),
     );
   }

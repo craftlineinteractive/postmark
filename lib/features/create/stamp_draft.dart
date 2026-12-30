@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../data/models.dart';
 import '../../stamp/stamp_design.dart';
 import '../../stamp/template_catalog.dart';
 
@@ -10,18 +11,20 @@ const draftNumber = 24;
 /// The stamp being made or edited, from choosing a photo to saving.
 @immutable
 class StampDraft {
-  const StampDraft({required this.design, required this.takenAt, this.stampId});
+  const StampDraft({required this.design, required this.takenAt, this.original});
 
   final StampDesign design;
 
   /// When the photo was taken. The save form starts with this date.
   final DateTime takenAt;
 
-  /// Set when an existing stamp is being edited.
-  final String? stampId;
+  /// The saved stamp being edited; null for a new one.
+  final Stamp? original;
+
+  int get number => original?.number ?? draftNumber;
 
   StampDraft copyWith({StampDesign? design}) =>
-      StampDraft(design: design ?? this.design, takenAt: takenAt, stampId: stampId);
+      StampDraft(design: design ?? this.design, takenAt: takenAt, original: original);
 }
 
 class StampDraftController extends Notifier<StampDraft> {
@@ -33,6 +36,9 @@ class StampDraftController extends Notifier<StampDraft> {
     state = StampDraft(design: template.design.copyWith(photoHash: () => photo), takenAt: takenAt);
   }
 
+  /// Starts editing a saved stamp.
+  void open(Stamp stamp) => state = StampDraft(design: stamp.design, takenAt: stamp.date, original: stamp);
+
   void update(StampDesign design) => state = state.copyWith(design: design);
 
   /// For changes that can come faster than the screen rebuilds.
@@ -42,7 +48,7 @@ class StampDraftController extends Notifier<StampDraft> {
   void replacePhoto({required String photo, required DateTime takenAt}) => state = StampDraft(
         design: state.design.withoutPhotoEdits().copyWith(photoHash: () => photo),
         takenAt: takenAt,
-        stampId: state.stampId,
+        original: state.original,
       );
 }
 
