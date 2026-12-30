@@ -1889,6 +1889,24 @@ class AppLocalizationsAr extends AppLocalizations {
   String get alreadyYourPlan => 'هذه خطتك بالفعل';
 
   @override
+  String get haveCode => 'هل لديك رمز؟';
+
+  @override
+  String get reviewCode => 'الرمز';
+
+  @override
+  String get wrongCode => 'هذا الرمز غير صحيح. تحقق منه وحاول مرة أخرى.';
+
+  @override
+  String get reviewAccessOn => 'ميزات Premium مفعّلة (وصول للمراجعة)';
+
+  @override
+  String get turnOff => 'إيقاف';
+
+  @override
+  String get reviewAccessOff => 'تم إيقاف وصول المراجعة';
+
+  @override
   String get noPurchasesFound => 'لم يُعثر على مشتريات';
 
   @override

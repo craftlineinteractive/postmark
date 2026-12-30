@@ -75,6 +75,11 @@ class MemorySettings extends ChangeNotifier implements SettingsStore {
   set favouriteTemplates(Set<String> value) => _set(#favouriteTemplates, value);
 
   @override
+  bool get reviewAccess => _get(#reviewAccess, false);
+  @override
+  set reviewAccess(bool value) => _set(#reviewAccess, value);
+
+  @override
   PremiumRecord? get premium => _get(#premium, null);
   @override
   set premium(PremiumRecord? value) => _set(#premium, value);

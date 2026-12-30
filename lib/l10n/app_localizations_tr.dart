@@ -1859,6 +1859,24 @@ class AppLocalizationsTr extends AppLocalizations {
   String get alreadyYourPlan => 'Bu zaten senin planın';
 
   @override
+  String get haveCode => 'Kodun var mı?';
+
+  @override
+  String get reviewCode => 'Kod';
+
+  @override
+  String get wrongCode => 'Bu kod doğru değil. Kontrol edip yeniden dene.';
+
+  @override
+  String get reviewAccessOn => 'Premium açık (inceleme erişimi)';
+
+  @override
+  String get turnOff => 'Kapat';
+
+  @override
+  String get reviewAccessOff => 'İnceleme erişimi kapalı';
+
+  @override
   String get noPurchasesFound => 'Satın alım bulunamadı';
 
   @override

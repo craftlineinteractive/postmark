@@ -1870,6 +1870,25 @@ class AppLocalizationsDe extends AppLocalizations {
   String get alreadyYourPlan => 'Das ist schon dein Abo';
 
   @override
+  String get haveCode => 'Hast du einen Code?';
+
+  @override
+  String get reviewCode => 'Code';
+
+  @override
+  String get wrongCode =>
+      'Dieser Code stimmt nicht. Prüfe ihn und versuche es erneut.';
+
+  @override
+  String get reviewAccessOn => 'Premium ist aktiv (Prüfzugang)';
+
+  @override
+  String get turnOff => 'Ausschalten';
+
+  @override
+  String get reviewAccessOff => 'Der Prüfzugang ist aus';
+
+  @override
   String get noPurchasesFound => 'Keine Käufe gefunden';
 
   @override

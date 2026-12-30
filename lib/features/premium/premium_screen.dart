@@ -20,6 +20,7 @@ import '../../l10n/l10n.dart';
 import '../../premium/plans.dart';
 import '../../premium/premium_controller.dart';
 import '../links/links.dart';
+import 'review_code.dart';
 
 String _access(AppLocalizations l, PremiumPlan plan) => switch (plan) {
       PremiumPlan.yearly => l.yearlyAccess,
@@ -183,6 +184,7 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                     onTap: () => setState(() => _picked = plan),
                   ),
               ]),
+              ReviewCodeLine(tell: _toast),
             ]),
           ),
         ),

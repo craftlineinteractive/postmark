@@ -55,6 +55,10 @@ abstract interface class SettingsStore extends ChangeNotifier {
   Set<String> get favouriteTemplates;
   set favouriteTemplates(Set<String> value);
 
+  /// Whether a review code opened Premium on this phone. Apart from the store.
+  bool get reviewAccess;
+  set reviewAccess(bool value);
+
   /// What the store last said about Premium.
   PremiumRecord? get premium;
   set premium(PremiumRecord? value);
@@ -144,6 +148,11 @@ class PrefsSettingsStore extends ChangeNotifier implements SettingsStore {
   Set<String> get favouriteTemplates => {...?_prefs.getStringList('favouriteTemplates')};
   @override
   set favouriteTemplates(Set<String> value) => _write('favouriteTemplates', value);
+
+  @override
+  bool get reviewAccess => _flag('reviewAccess', initial: false);
+  @override
+  set reviewAccess(bool value) => _write('reviewAccess', value);
 
   @override
   PremiumRecord? get premium => switch (_prefs.getString('premium')?.split(' ')) {

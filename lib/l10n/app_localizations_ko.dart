@@ -1834,6 +1834,24 @@ class AppLocalizationsKo extends AppLocalizations {
   String get alreadyYourPlan => '이미 사용 중인 요금제예요';
 
   @override
+  String get haveCode => '코드가 있나요?';
+
+  @override
+  String get reviewCode => '코드';
+
+  @override
+  String get wrongCode => '코드가 맞지 않아요. 확인하고 다시 시도하세요.';
+
+  @override
+  String get reviewAccessOn => 'Premium이 켜져 있어요 (검토용 액세스)';
+
+  @override
+  String get turnOff => '끄기';
+
+  @override
+  String get reviewAccessOff => '검토용 액세스를 껐어요';
+
+  @override
   String get noPurchasesFound => '구매 내역이 없어요';
 
   @override

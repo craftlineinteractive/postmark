@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/clock.dart';
 import '../data/settings_store.dart';
 import 'plans.dart';
+import 'review_access.dart';
 import 'store_gateway.dart';
 
 /// Something to tell the user on the Premium screen.
@@ -230,7 +231,10 @@ class PremiumController extends Notifier<PremiumState> {
 
 final premiumProvider = NotifierProvider<PremiumController, PremiumState>(PremiumController.new);
 
-final isPremiumProvider = Provider<bool>((ref) => ref.watch(premiumProvider.select((p) => p.isPremium)));
+/// Bought, or opened with a review code.
+final isPremiumProvider = Provider<bool>(
+  (ref) => ref.watch(premiumProvider.select((p) => p.isPremium)) || ref.watch(reviewAccessProvider),
+);
 
 /// Prices as the store words them.
 final planPricesProvider =

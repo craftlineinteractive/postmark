@@ -994,6 +994,12 @@
     }
   },
   "alreadyYourPlan": "This is already your plan",
+  "haveCode": "Have a code?",
+  "reviewCode": "Code",
+  "wrongCode": "This code is not right. Check it and try again.",
+  "reviewAccessOn": "Premium is on (review access)",
+  "turnOff": "Turn off",
+  "reviewAccessOff": "Review access is off",
   "noPurchasesFound": "No purchases found",
   "purchasePending": "Your payment is pending. Premium unlocks when it arrives.",
   "purchaseFailed": "The purchase did not go through. You can try again.",

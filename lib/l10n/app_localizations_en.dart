@@ -1864,6 +1864,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get alreadyYourPlan => 'This is already your plan';
 
   @override
+  String get haveCode => 'Have a code?';
+
+  @override
+  String get reviewCode => 'Code';
+
+  @override
+  String get wrongCode => 'This code is not right. Check it and try again.';
+
+  @override
+  String get reviewAccessOn => 'Premium is on (review access)';
+
+  @override
+  String get turnOff => 'Turn off';
+
+  @override
+  String get reviewAccessOff => 'Review access is off';
+
+  @override
   String get noPurchasesFound => 'No purchases found';
 
   @override

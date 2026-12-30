@@ -1866,6 +1866,25 @@ class AppLocalizationsPt extends AppLocalizations {
   String get alreadyYourPlan => 'Este já é o seu plano';
 
   @override
+  String get haveCode => 'Tem um código?';
+
+  @override
+  String get reviewCode => 'Código';
+
+  @override
+  String get wrongCode =>
+      'Este código não está certo. Confira e tente de novo.';
+
+  @override
+  String get reviewAccessOn => 'O Premium está ativado (acesso de análise)';
+
+  @override
+  String get turnOff => 'Desativar';
+
+  @override
+  String get reviewAccessOff => 'O acesso de análise está desativado';
+
+  @override
   String get noPurchasesFound => 'Nenhuma compra encontrada';
 
   @override

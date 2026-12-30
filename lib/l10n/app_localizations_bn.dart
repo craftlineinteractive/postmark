@@ -1856,6 +1856,24 @@ class AppLocalizationsBn extends AppLocalizations {
   String get alreadyYourPlan => 'এটিই আপনার প্ল্যান';
 
   @override
+  String get haveCode => 'কোড আছে?';
+
+  @override
+  String get reviewCode => 'কোড';
+
+  @override
+  String get wrongCode => 'কোডটি ঠিক নয়। দেখে আবার চেষ্টা করুন।';
+
+  @override
+  String get reviewAccessOn => 'Premium চালু আছে (পর্যালোচনার জন্য)';
+
+  @override
+  String get turnOff => 'বন্ধ করুন';
+
+  @override
+  String get reviewAccessOff => 'পর্যালোচনার অ্যাক্সেস বন্ধ হয়েছে';
+
+  @override
   String get noPurchasesFound => 'কোনো কেনাকাটা পাওয়া যায়নি';
 
   @override

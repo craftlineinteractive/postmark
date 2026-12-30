@@ -1885,6 +1885,24 @@ class AppLocalizationsRu extends AppLocalizations {
   String get alreadyYourPlan => 'Это уже ваш план';
 
   @override
+  String get haveCode => 'Есть код?';
+
+  @override
+  String get reviewCode => 'Код';
+
+  @override
+  String get wrongCode => 'Код неверный. Проверьте его и попробуйте ещё раз.';
+
+  @override
+  String get reviewAccessOn => 'Premium включён (доступ для проверки)';
+
+  @override
+  String get turnOff => 'Выключить';
+
+  @override
+  String get reviewAccessOff => 'Доступ для проверки выключен';
+
+  @override
   String get noPurchasesFound => 'Покупки не найдены';
 
   @override

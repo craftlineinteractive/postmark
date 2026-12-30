@@ -1843,6 +1843,24 @@ class AppLocalizationsTh extends AppLocalizations {
   String get alreadyYourPlan => 'นี่คือแพ็กเกจของคุณอยู่แล้ว';
 
   @override
+  String get haveCode => 'มีรหัสไหม';
+
+  @override
+  String get reviewCode => 'รหัส';
+
+  @override
+  String get wrongCode => 'รหัสนี้ไม่ถูกต้อง ตรวจสอบแล้วลองอีกครั้ง';
+
+  @override
+  String get reviewAccessOn => 'Premium เปิดอยู่ (สิทธิ์สำหรับตรวจสอบ)';
+
+  @override
+  String get turnOff => 'ปิด';
+
+  @override
+  String get reviewAccessOff => 'ปิดสิทธิ์สำหรับตรวจสอบแล้ว';
+
+  @override
   String get noPurchasesFound => 'ไม่พบการซื้อ';
 
   @override

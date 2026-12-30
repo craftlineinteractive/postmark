@@ -1855,6 +1855,24 @@ class AppLocalizationsHi extends AppLocalizations {
   String get alreadyYourPlan => 'यह पहले से आपका प्लान है';
 
   @override
+  String get haveCode => 'कोड है?';
+
+  @override
+  String get reviewCode => 'कोड';
+
+  @override
+  String get wrongCode => 'यह कोड सही नहीं है। जाँचकर फिर कोशिश करें।';
+
+  @override
+  String get reviewAccessOn => 'Premium चालू है (समीक्षा एक्सेस)';
+
+  @override
+  String get turnOff => 'बंद करें';
+
+  @override
+  String get reviewAccessOff => 'समीक्षा एक्सेस बंद है';
+
+  @override
   String get noPurchasesFound => 'कोई खरीदारी नहीं मिली';
 
   @override

@@ -1851,6 +1851,24 @@ class AppLocalizationsVi extends AppLocalizations {
   String get alreadyYourPlan => 'Đây đã là gói của bạn';
 
   @override
+  String get haveCode => 'Bạn có mã?';
+
+  @override
+  String get reviewCode => 'Mã';
+
+  @override
+  String get wrongCode => 'Mã này không đúng. Hãy kiểm tra và thử lại.';
+
+  @override
+  String get reviewAccessOn => 'Premium đang bật (quyền truy cập đánh giá)';
+
+  @override
+  String get turnOff => 'Tắt';
+
+  @override
+  String get reviewAccessOff => 'Đã tắt quyền truy cập đánh giá';
+
+  @override
   String get noPurchasesFound => 'Không tìm thấy giao dịch mua';
 
   @override

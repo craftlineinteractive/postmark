@@ -1871,6 +1871,25 @@ class AppLocalizationsNl extends AppLocalizations {
   String get alreadyYourPlan => 'Dit is al je abonnement';
 
   @override
+  String get haveCode => 'Heb je een code?';
+
+  @override
+  String get reviewCode => 'Code';
+
+  @override
+  String get wrongCode =>
+      'Deze code klopt niet. Controleer hem en probeer het opnieuw.';
+
+  @override
+  String get reviewAccessOn => 'Premium staat aan (toegang voor beoordeling)';
+
+  @override
+  String get turnOff => 'Uitzetten';
+
+  @override
+  String get reviewAccessOff => 'Toegang voor beoordeling staat uit';
+
+  @override
   String get noPurchasesFound => 'Geen aankopen gevonden';
 
   @override

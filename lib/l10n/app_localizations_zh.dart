@@ -1830,6 +1830,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String get alreadyYourPlan => '这已是你的方案';
 
   @override
+  String get haveCode => '有代码吗？';
+
+  @override
+  String get reviewCode => '代码';
+
+  @override
+  String get wrongCode => '代码不正确。请检查后重试。';
+
+  @override
+  String get reviewAccessOn => 'Premium 已开启（审核访问）';
+
+  @override
+  String get turnOff => '关闭';
+
+  @override
+  String get reviewAccessOff => '审核访问已关闭';
+
+  @override
   String get noPurchasesFound => '没有找到购买记录';
 
   @override
@@ -3966,6 +3984,24 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get alreadyYourPlan => '這已是你的方案';
+
+  @override
+  String get haveCode => '有代碼嗎？';
+
+  @override
+  String get reviewCode => '代碼';
+
+  @override
+  String get wrongCode => '代碼不正確。請檢查後重試。';
+
+  @override
+  String get reviewAccessOn => 'Premium 已開啟（審核存取）';
+
+  @override
+  String get turnOff => '關閉';
+
+  @override
+  String get reviewAccessOff => '審核存取已關閉';
 
   @override
   String get noPurchasesFound => '找不到購買紀錄';

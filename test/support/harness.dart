@@ -38,8 +38,8 @@ import 'sample_links.dart';
 import 'sample_share.dart';
 
 /// The app's stores, in memory.
-List<Override> _stores([String? language]) => [
-      settingsProvider.overrideWith((_) => MemorySettings()..localeCode = language),
+List<Override> _stores([String? language, MemorySettings? settings]) => [
+      settingsProvider.overrideWith((_) => settings ?? (MemorySettings()..localeCode = language)),
       stampRepositoryProvider.overrideWith((ref) => ref.watch(testStampsProvider)),
       collectionRepositoryProvider.overrideWith((ref) => ref.watch(memoryDataProvider).collections),
       draftStoreProvider.overrideWith((ref) => ref.watch(testDraftsProvider)),
@@ -122,6 +122,7 @@ Future<GoRouter> pumpApp(
   double textScale = 1,
   bool rightToLeft = false,
   String? language,
+  MemorySettings? settings,
   List<Override> overrides = const [],
 }) async {
   setTestView(t, size: size, textScale: textScale);
@@ -132,7 +133,7 @@ Future<GoRouter> pumpApp(
     key: UniqueKey(),
     overrides: [
       routerProvider.overrideWithValue(router),
-      ..._stores(language),
+      ..._stores(language, settings),
       ...overrides,
     ],
     // Mirrored English, so tests can find their texts.

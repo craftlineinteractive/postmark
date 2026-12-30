@@ -1854,6 +1854,24 @@ class AppLocalizationsId extends AppLocalizations {
   String get alreadyYourPlan => 'Ini sudah paket Anda';
 
   @override
+  String get haveCode => 'Punya kode?';
+
+  @override
+  String get reviewCode => 'Kode';
+
+  @override
+  String get wrongCode => 'Kode ini salah. Periksa dan coba lagi.';
+
+  @override
+  String get reviewAccessOn => 'Premium aktif (akses peninjauan)';
+
+  @override
+  String get turnOff => 'Nonaktifkan';
+
+  @override
+  String get reviewAccessOff => 'Akses peninjauan nonaktif';
+
+  @override
   String get noPurchasesFound => 'Pembelian tidak ditemukan';
 
   @override

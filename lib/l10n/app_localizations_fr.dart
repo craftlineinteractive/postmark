@@ -1875,6 +1875,24 @@ class AppLocalizationsFr extends AppLocalizations {
   String get alreadyYourPlan => 'C’est déjà votre forfait';
 
   @override
+  String get haveCode => 'Vous avez un code ?';
+
+  @override
+  String get reviewCode => 'Code';
+
+  @override
+  String get wrongCode => 'Ce code est incorrect. Vérifiez-le et réessayez.';
+
+  @override
+  String get reviewAccessOn => 'Premium est activé (accès d’évaluation)';
+
+  @override
+  String get turnOff => 'Désactiver';
+
+  @override
+  String get reviewAccessOff => 'L’accès d’évaluation est désactivé';
+
+  @override
   String get noPurchasesFound => 'Aucun achat trouvé';
 
   @override

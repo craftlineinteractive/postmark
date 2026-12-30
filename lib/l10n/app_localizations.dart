@@ -3439,6 +3439,42 @@ abstract class AppLocalizations {
   /// **'This is already your plan'**
   String get alreadyYourPlan;
 
+  /// No description provided for @haveCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a code?'**
+  String get haveCode;
+
+  /// No description provided for @reviewCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get reviewCode;
+
+  /// No description provided for @wrongCode.
+  ///
+  /// In en, this message translates to:
+  /// **'This code is not right. Check it and try again.'**
+  String get wrongCode;
+
+  /// No description provided for @reviewAccessOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium is on (review access)'**
+  String get reviewAccessOn;
+
+  /// No description provided for @turnOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get turnOff;
+
+  /// No description provided for @reviewAccessOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Review access is off'**
+  String get reviewAccessOff;
+
   /// No description provided for @noPurchasesFound.
   ///
   /// In en, this message translates to:

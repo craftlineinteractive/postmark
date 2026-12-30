@@ -1832,6 +1832,24 @@ class AppLocalizationsJa extends AppLocalizations {
   String get alreadyYourPlan => 'すでにこのプランです';
 
   @override
+  String get haveCode => 'コードをお持ちですか？';
+
+  @override
+  String get reviewCode => 'コード';
+
+  @override
+  String get wrongCode => 'コードが正しくありません。確認してもう一度お試しください。';
+
+  @override
+  String get reviewAccessOn => 'Premiumが有効です（審査用アクセス）';
+
+  @override
+  String get turnOff => 'オフにする';
+
+  @override
+  String get reviewAccessOff => '審査用アクセスをオフにしました';
+
+  @override
   String get noPurchasesFound => '購入が見つかりません';
 
   @override
