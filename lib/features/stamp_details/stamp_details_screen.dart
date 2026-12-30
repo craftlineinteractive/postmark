@@ -113,7 +113,7 @@ class StampDetailsScreen extends ConsumerWidget {
         Expanded(
           child: LayoutBuilder(
             builder: (context, constraints) => SingleChildScrollView(
-              padding: EdgeInsets.fromLTRB(20, 16, 20, MediaQuery.paddingOf(context).bottom + 12),
+              padding: EdgeInsetsDirectional.fromSTEB(20, 16, 20, MediaQuery.paddingOf(context).bottom + 12),
               child: ConstrainedBox(
                 constraints: BoxConstraints(
                   minHeight: max(0, constraints.maxHeight - MediaQuery.paddingOf(context).bottom - 28),
@@ -202,7 +202,7 @@ class _About extends ConsumerWidget {
           ),
         ),
         Text(
-          [date, if (stamp.location.isNotEmpty) stamp.location].join(' · '),
+          stamp.location.isEmpty ? date : context.l10n.dateAndPlace(date, stamp.location),
           textAlign: TextAlign.center,
           style: PmText.labelSm.copyWith(
             color: c.onSurfaceVariant,
@@ -217,7 +217,7 @@ class _About extends ConsumerWidget {
         },
         scale: .95,
         child: Container(
-          padding: EdgeInsets.fromLTRB(album == null ? 10 : 6, 4, 10, 4),
+          padding: EdgeInsetsDirectional.fromSTEB(album == null ? 10 : 6, 4, 10, 4),
           decoration: BoxDecoration(
             color: c.surfaceLow,
             border: Border.all(color: c.outlineVariant),
@@ -322,9 +322,9 @@ class _FullScreenState extends State<_FullScreen> {
             ),
           ),
         ),
-        Positioned(
+        PositionedDirectional(
           top: 16 + MediaQuery.viewPaddingOf(context).top,
-          right: 20,
+          end: 20,
           child: PmPressable(
             onTap: () => Navigator.pop(context),
             label: l.closeFullScreen,

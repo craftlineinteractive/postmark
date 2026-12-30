@@ -159,7 +159,7 @@ class _PhotoSelectionScreenState extends ConsumerState<PhotoSelectionScreen> {
             PmPressable(
               onTap: _cancel,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(8, 6, 0, 6),
+                padding: const EdgeInsetsDirectional.fromSTEB(8, 6, 0, 6),
                 child: Text(l.cancel, style: PmText.labelSm.copyWith(color: c.onSurfaceVariant)),
               ),
             ),
@@ -173,7 +173,7 @@ class _PhotoSelectionScreenState extends ConsumerState<PhotoSelectionScreen> {
             },
             child: CustomScrollView(slivers: [
               SliverPadding(
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+                padding: const EdgeInsetsDirectional.fromSTEB(20, 12, 20, 0),
                 sliver: SliverToBoxAdapter(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 14, children: [
                     PmTimeline(
@@ -245,7 +245,7 @@ class _PhotoSelectionScreenState extends ConsumerState<PhotoSelectionScreen> {
                 ),
               ),
               SliverPadding(
-                padding: const EdgeInsets.fromLTRB(20, 10, 20, 24),
+                padding: const EdgeInsetsDirectional.fromSTEB(20, 10, 20, 24),
                 sliver: photos == null || photos.isNotEmpty
                     ? SliverGrid.builder(
                         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -330,7 +330,7 @@ class _ChosenTemplate extends StatelessWidget {
         PmPressable(
           onTap: onChange,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(8, 4, 0, 4),
+            padding: const EdgeInsetsDirectional.fromSTEB(8, 4, 0, 4),
             child: Text(l.change, style: PmText.labelSm.copyWith(color: c.primary)),
           ),
         ),
@@ -361,7 +361,7 @@ class _Source extends StatelessWidget {
         onTap: onTap,
         child: Container(
           padding: const EdgeInsets.all(12),
-          alignment: Alignment.topLeft,
+          alignment: AlignmentDirectional.topStart,
           decoration: BoxDecoration(
             color: c.surface,
             border: Border.all(color: c.outlineVariant),
@@ -481,10 +481,10 @@ class _PhotoTile extends StatelessWidget {
           ),
         ),
         if (selected) ...[
-          Positioned(
-            left: -3,
+          PositionedDirectional(
+            start: -3,
             top: -3,
-            right: -3,
+            end: -3,
             bottom: -3,
             child: DecoratedBox(
               decoration: BoxDecoration(
@@ -493,9 +493,9 @@ class _PhotoTile extends StatelessWidget {
               ),
             ),
           ),
-          Positioned(
+          PositionedDirectional(
             top: 6,
-            right: 6,
+            end: 6,
             child: Container(
               width: 20,
               height: 20,
@@ -579,7 +579,7 @@ class _Footer extends StatelessWidget {
     final l = context.l10n;
     final photo = chosen;
     return Container(
-      padding: EdgeInsets.fromLTRB(20, 12, 20, 16 + MediaQuery.viewPaddingOf(context).bottom * .5),
+      padding: EdgeInsetsDirectional.fromSTEB(20, 12, 20, 16 + MediaQuery.viewPaddingOf(context).bottom * .5),
       decoration: BoxDecoration(
         color: c.surface,
         border: Border(top: BorderSide(color: c.outlineVariant)),

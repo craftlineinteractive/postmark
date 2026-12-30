@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
+import '../../core/widgets/left_to_right.dart';
 import '../../core/theme/pm_colors.dart';
 import '../../core/theme/pm_shadows.dart';
 import '../../core/theme/pm_text.dart';
@@ -77,9 +78,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   controller: _pages,
                   onPageChanged: (page) => setState(() => _page = page),
                   children: [
-                    _Page(art: const CreateArt(), copyStart: 620, title: l.onboarding1Title, body: l.onboarding1Body),
-                    _Page(art: const CollectArt(), copyStart: 450, title: l.onboarding2Title, body: l.onboarding2Body),
-                    _Page(art: const BackupArt(), copyStart: 550, title: l.onboarding3Title, body: l.onboarding3Body),
+                    _Page(art: const LeftToRight(child: CreateArt()), copyStart: 620, title: l.onboarding1Title, body: l.onboarding1Body),
+                    _Page(art: const LeftToRight(child: CollectArt()), copyStart: 450, title: l.onboarding2Title, body: l.onboarding2Body),
+                    _Page(art: const LeftToRight(child: BackupArt()), copyStart: 550, title: l.onboarding3Title, body: l.onboarding3Body),
                   ],
                 ),
               ),
@@ -120,12 +121,14 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.pm;
     final l = context.l10n;
+    // Towards the start of the line.
+    final start = Directionality.of(context) == TextDirection.ltr ? 1.0 : -1.0;
     return SizedBox(
       height: 44,
       child: Row(children: [
         if (onBack != null)
           Transform.translate(
-            offset: const Offset(-6, 0),
+            offset: Offset(-6 * start, 0),
             child: PmIconButton(
               icon: Symbols.arrow_back,
               label: l.back,
@@ -136,7 +139,7 @@ class _Header extends StatelessWidget {
           ),
         // The back button's −6 margin pulls the logo along with it.
         Transform.translate(
-          offset: Offset(onBack == null ? 0 : 2, 0),
+          offset: Offset(onBack == null ? 0 : 2 * start, 0),
           child: Row(children: [
             const PmLogo(width: 24),
             const SizedBox(width: 8),
@@ -212,7 +215,7 @@ class _Dots extends StatelessWidget {
     return Row(mainAxisAlignment: MainAxisAlignment.center, children: [
       for (var i = 0; i < 3; i++)
         Padding(
-          padding: EdgeInsets.only(left: i == 0 ? 0 : 8),
+          padding: EdgeInsetsDirectional.only(start: i == 0 ? 0 : 8),
           child: PmPressable(
             onTap: () => onTap(i),
             label: context.l10n.onboardingStep(i + 1, 3),

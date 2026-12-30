@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
+import '../../core/widgets/left_to_right.dart';
 import '../../core/theme/pm_colors.dart';
 import '../../core/theme/pm_shadows.dart';
 import '../../core/theme/pm_text.dart';
@@ -90,7 +91,7 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
         ),
         Expanded(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
+            padding: const EdgeInsetsDirectional.fromSTEB(20, 12, 20, 12),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 14, children: [
               const _Hero(),
               Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 4, children: [
@@ -143,7 +144,7 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
         DecoratedBox(
           decoration: BoxDecoration(border: Border(top: BorderSide(color: c.outlineVariant))),
           child: Padding(
-            padding: EdgeInsets.fromLTRB(20, 11, 20, 14 + MediaQuery.viewPaddingOf(context).bottom),
+            padding: EdgeInsetsDirectional.fromSTEB(20, 11, 20, 14 + MediaQuery.viewPaddingOf(context).bottom),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 8, children: [
               PmPrimaryButton(
                 label: l.continueLabel,
@@ -290,8 +291,8 @@ class _Hero extends StatelessWidget {
             child: ClipRect(
               child: Stack(children: [
                 const Positioned.fill(child: SamplePhoto('amalfi_steps')),
-                Positioned(
-                  right: -8,
+                PositionedDirectional(
+                  end: -8,
                   bottom: -8,
                   child: CustomPaint(
                     size: const Size.square(40),
@@ -327,7 +328,7 @@ class _Hero extends StatelessWidget {
       ),
     );
 
-    return ExcludeSemantics(
+    return LeftToRight(child: ExcludeSemantics(
       child: SizedBox(
         height: 176,
         child: ClipRRect(
@@ -352,7 +353,7 @@ class _Hero extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ));
   }
 
   static Widget _print(PmColors c, String text, double size) => Text(

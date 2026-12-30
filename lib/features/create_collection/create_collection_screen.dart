@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
+import '../../core/widgets/left_to_right.dart';
 import '../../core/theme/pm_colors.dart';
 import '../../core/theme/pm_shadows.dart';
 import '../../core/theme/pm_text.dart';
@@ -106,7 +107,7 @@ class _CreateCollectionScreenState extends ConsumerState<CreateCollectionScreen>
         ]),
         Expanded(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(0, 14, 0, 24),
+            padding: const EdgeInsetsDirectional.fromSTEB(0, 14, 0, 24),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 14, children: [
               Column(spacing: 10, children: [
                 ValueListenableBuilder(
@@ -174,7 +175,7 @@ class _CreateCollectionScreenState extends ConsumerState<CreateCollectionScreen>
                 ),
               ]),
               Padding(
-                padding: const EdgeInsets.fromLTRB(20, 2, 20, 0),
+                padding: const EdgeInsetsDirectional.fromSTEB(20, 2, 20, 0),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, spacing: 8, children: [
                   _IconLine(
                     icon: Symbols.notes,
@@ -199,7 +200,7 @@ class _CreateCollectionScreenState extends ConsumerState<CreateCollectionScreen>
           ),
         ),
         Container(
-          padding: EdgeInsets.fromLTRB(20, 12, 20, 16 + MediaQuery.viewPaddingOf(context).bottom * .5),
+          padding: EdgeInsetsDirectional.fromSTEB(20, 12, 20, 16 + MediaQuery.viewPaddingOf(context).bottom * .5),
           decoration: BoxDecoration(
             color: c.surface,
             border: Border(top: BorderSide(color: c.outlineVariant)),
@@ -262,7 +263,7 @@ class _Cover extends StatelessWidget {
       left: Radius.circular(PmRadius.sm),
       right: Radius.circular(PmRadius.lg),
     );
-    return Semantics(
+    return LeftToRight(child: Semantics(
       image: true,
       label: title,
       // A picture of a cover, so its print does not grow with the text size.
@@ -283,8 +284,8 @@ class _Cover extends StatelessWidget {
           child: DotGrid(
             step: 12,
             child: Stack(children: [
-              Positioned(
-                left: 1,
+              PositionedDirectional(
+                start: 1,
                 top: 1,
                 bottom: 1,
                 width: 8,
@@ -299,7 +300,7 @@ class _Cover extends StatelessWidget {
                 padding: const EdgeInsets.all(13),
                 child: Column(children: [
                   Padding(
-                    padding: const EdgeInsets.only(left: 6),
+                    padding: const EdgeInsetsDirectional.only(start: 6),
                     child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text(
                         coverStyleName(context.l10n, style).toUpperCase(),
@@ -313,7 +314,7 @@ class _Cover extends StatelessWidget {
                   ),
                   Expanded(
                     child: Padding(
-                      padding: const EdgeInsets.only(left: 4),
+                      padding: const EdgeInsetsDirectional.only(start: 4),
                       child: Stack(alignment: Alignment.center, clipBehavior: Clip.none, children: [
                         MiniPrint(
                           width: 80,
@@ -335,7 +336,7 @@ class _Cover extends StatelessWidget {
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.only(left: 6),
+                    padding: const EdgeInsetsDirectional.only(start: 6),
                     child: Row(spacing: 4, children: [
                       Expanded(
                         child: Text(
@@ -358,7 +359,7 @@ class _Cover extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ));
   }
 }
 

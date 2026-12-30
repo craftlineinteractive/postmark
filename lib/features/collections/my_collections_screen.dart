@@ -135,7 +135,7 @@ class _MyCollectionsScreenState extends ConsumerState<MyCollectionsScreen> {
         Expanded(
           child: CustomScrollView(slivers: [
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 14, 20, 14),
+              padding: const EdgeInsetsDirectional.fromSTEB(20, 14, 20, 14),
               sliver: SliverToBoxAdapter(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 14, children: [
                   Wrap(
@@ -169,7 +169,7 @@ class _MyCollectionsScreenState extends ConsumerState<MyCollectionsScreen> {
                         height: 40,
                         fill: c.surfaceLow,
                         style: PmText.bodyMd.copyWith(fontSize: 14, height: 20 / 14),
-                        padding: EdgeInsets.fromLTRB(33, 10, query.isEmpty ? 10 : 36, 10),
+                        padding: EdgeInsetsDirectional.fromSTEB(33, 10, query.isEmpty ? 10 : 36, 10),
                         textInputAction: TextInputAction.search,
                         onChanged: (_) => setState(() {}),
                         trailing: _search.text.isEmpty
@@ -201,7 +201,7 @@ class _MyCollectionsScreenState extends ConsumerState<MyCollectionsScreen> {
             ),
             if (found != null && albums.isEmpty)
               SliverPadding(
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+                padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 20, 0),
                 sliver: SliverToBoxAdapter(child: _NoAlbums(query: query, onCreate: _create)),
               )
             else
@@ -226,7 +226,7 @@ class _MyCollectionsScreenState extends ConsumerState<MyCollectionsScreen> {
                 ),
               ),
             SliverPadding(
-              padding: EdgeInsets.fromLTRB(20, 16, 20, MediaQuery.paddingOf(context).bottom + 24),
+              padding: EdgeInsetsDirectional.fromSTEB(20, 16, 20, MediaQuery.paddingOf(context).bottom + 24),
               sliver: SliverToBoxAdapter(
                 child: unsorted.isEmpty
                     ? null
@@ -347,9 +347,9 @@ class _AlbumCard extends StatelessWidget {
           ),
         ]),
       ),
-      Positioned(
+      PositionedDirectional(
         top: 11,
-        right: 11,
+        end: 11,
         child: PmPressable(
           onTap: onOptions,
           scale: .95,
@@ -476,8 +476,8 @@ class _Unsorted extends StatelessWidget {
             height: 44,
             child: Stack(clipBehavior: Clip.none, children: [
               for (var i = min(stamps.length, 2) - 1; i >= 0; i--)
-                Positioned(
-                  left: i == 0 ? 14 : 0,
+                PositionedDirectional(
+                  start: i == 0 ? 14 : 0,
                   top: i == 0 ? 0 : 4,
                   child: MiniPrint(
                     width: 32,

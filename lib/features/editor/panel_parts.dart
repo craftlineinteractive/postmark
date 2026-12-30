@@ -89,7 +89,7 @@ class PanelOption extends StatelessWidget {
   final String label;
   final bool selected, locked;
   final VoidCallback onTap;
-  final EdgeInsets padding;
+  final EdgeInsetsGeometry padding;
   final TextStyle? style;
 
   @override

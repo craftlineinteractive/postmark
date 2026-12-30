@@ -3327,6 +3327,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Opening Privacy Policy'**
   String get openingPrivacy;
+
+  /// No description provided for @dateAndTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} · {time}'**
+  String dateAndTime(String date, String time);
+
+  /// No description provided for @dateAndPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} · {place}'**
+  String dateAndPlace(String date, String place);
 }
 
 class _AppLocalizationsDelegate

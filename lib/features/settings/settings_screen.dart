@@ -100,7 +100,7 @@ class SettingsScreen extends ConsumerWidget {
         ),
         Expanded(
           child: SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(20, 16, 20, MediaQuery.paddingOf(context).bottom + 24),
+            padding: EdgeInsetsDirectional.fromSTEB(20, 16, 20, MediaQuery.paddingOf(context).bottom + 24),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 20, children: [
               Semantics(
                 header: true,

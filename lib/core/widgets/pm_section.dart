@@ -41,7 +41,7 @@ class PmCard extends StatelessWidget {
 
   /// On the slightly darker paper.
   final bool low;
-  final EdgeInsets padding;
+  final EdgeInsetsGeometry padding;
   final Widget child;
 
   @override

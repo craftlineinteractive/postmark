@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
+import '../../core/widgets/left_to_right.dart';
 import '../../core/theme/pm_colors.dart';
 import '../../core/theme/pm_shadows.dart';
 import '../../core/theme/pm_text.dart';
@@ -197,7 +198,7 @@ class _CollectionDetailsScreenState extends ConsumerState<CollectionDetailsScree
                   ),
                 ),
                 SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(20, 14, 20, 12),
+                  padding: const EdgeInsetsDirectional.fromSTEB(20, 14, 20, 12),
                   sliver: SliverToBoxAdapter(
                     child: Row(spacing: 8, children: [
                       Expanded(
@@ -224,7 +225,7 @@ class _CollectionDetailsScreenState extends ConsumerState<CollectionDetailsScree
                   ),
                 ),
                 SliverPadding(
-                  padding: EdgeInsets.fromLTRB(20, 0, 20, navBar + 72),
+                  padding: EdgeInsetsDirectional.fromSTEB(20, 0, 20, navBar + 72),
                   sliver: stamps.isEmpty
                       ? SliverToBoxAdapter(child: _Empty(onCreate: _add))
                       : TileSliver(
@@ -252,7 +253,7 @@ class _CollectionDetailsScreenState extends ConsumerState<CollectionDetailsScree
               ]),
             ),
         ]),
-        if (ready) Positioned(right: 20, bottom: navBar + 12, child: _AddButton(onTap: _add)),
+        if (ready) PositionedDirectional(end: 20, bottom: navBar + 12, child: _AddButton(onTap: _add)),
       ]),
     );
   }
@@ -363,9 +364,9 @@ class _StampTile extends StatelessWidget {
           Padding(padding: const EdgeInsets.symmetric(horizontal: 2), child: _text(context, stamp)),
         ]),
       ),
-      Positioned(
+      PositionedDirectional(
         top: 11,
-        right: 11,
+        end: 11,
         child: PmPressable(
           onTap: onOptions,
           scale: .95,
@@ -416,7 +417,7 @@ class _Empty extends StatelessWidget {
       child: Column(spacing: 14, children: [
         SizedBox(
           height: 96,
-          child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          child: LeftToRight(child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
             space(
               -1,
               c.outlineVariant,
@@ -427,7 +428,7 @@ class _Empty extends StatelessWidget {
               ),
             ),
             space(1, c.accentPeach, Icon(Symbols.add, size: 20, color: c.accent)),
-          ]),
+          ])),
         ),
         Text(
           l.nothingCollected,

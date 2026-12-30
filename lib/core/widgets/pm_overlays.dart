@@ -72,7 +72,7 @@ class _PmSheet extends StatelessWidget {
           boxShadow: handle ? PmShadows.xl : const [],
         ),
         child: SingleChildScrollView(
-          padding: EdgeInsets.fromLTRB(20, handle ? 12 : 20, 20, below > bottom ? below : bottom),
+          padding: EdgeInsetsDirectional.fromSTEB(20, handle ? 12 : 20, 20, below > bottom ? below : bottom),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             if (handle)
               Center(
@@ -298,9 +298,9 @@ class _ToastState extends State<_Toast> {
   @override
   Widget build(BuildContext context) {
     final c = context.pm;
-    return Positioned(
-      left: 20,
-      right: 20,
+    return PositionedDirectional(
+      start: 20,
+      end: 20,
       bottom: widget.bottom + MediaQuery.viewInsetsOf(context).bottom,
       child: IgnorePointer(
         child: Center(

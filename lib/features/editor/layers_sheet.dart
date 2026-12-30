@@ -70,7 +70,7 @@ class _LayersSheet extends ConsumerWidget {
         borderRadius: const BorderRadius.vertical(top: Radius.circular(PmRadius.lg)),
       ),
       child: SingleChildScrollView(
-        padding: EdgeInsets.fromLTRB(20, 20, 20, below > 24 ? below : 24),
+        padding: EdgeInsetsDirectional.fromSTEB(20, 20, 20, below > 24 ? below : 24),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           Row(children: [
             Expanded(

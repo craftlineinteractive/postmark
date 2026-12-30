@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
+import '../../core/widgets/left_to_right.dart';
 import '../../core/theme/pm_colors.dart';
 import '../../core/theme/pm_shadows.dart';
 import '../../core/theme/pm_text.dart';
@@ -85,7 +86,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                   hint: l.searchTemplatesHint,
                   label: l.searchTemplatesLabel,
                   fill: c.surfaceLow,
-                  padding: const EdgeInsets.fromLTRB(40, 13, 40, 13),
+                  padding: const EdgeInsetsDirectional.fromSTEB(40, 13, 40, 13),
                   textInputAction: TextInputAction.search,
                   onChanged: (text) => _change((q) => q.copyWith(text: text)),
                   trailing: query.text.isEmpty
@@ -173,7 +174,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
               ),
             for (var i = 0; i < found.length; i += 2)
               Padding(
-                padding: EdgeInsets.fromLTRB(20, 0, 20, i + 2 < found.length ? 12 : 0),
+                padding: EdgeInsetsDirectional.fromSTEB(20, 0, 20, i + 2 < found.length ? 12 : 0),
                 child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   for (var j = i; j < i + 2; j++) ...[
                     if (j > i) const SizedBox(width: 12),
@@ -198,7 +199,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               clipBehavior: Clip.none,
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 4),
+              padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 20, 4),
               child: Row(crossAxisAlignment: CrossAxisAlignment.start, spacing: 12, children: [
                 for (final t in templateCatalog.where((t) => t.fresh))
                   PmPressable(
@@ -371,9 +372,9 @@ class _EditorsPick extends StatelessWidget {
         SizedBox(
           width: 124,
           height: 128,
-          child: Stack(clipBehavior: Clip.none, children: [
-            Positioned(
-              right: -8,
+          child: LeftToRight(child: Stack(clipBehavior: Clip.none, children: [
+            PositionedDirectional(
+              end: -8,
               top: -8,
               child: CustomPaint(
                 size: const Size.square(64),
@@ -386,8 +387,8 @@ class _EditorsPick extends StatelessWidget {
                 ),
               ),
             ),
-            Positioned(
-              left: 0,
+            PositionedDirectional(
+              start: 0,
               top: 8,
               child: stamp(
                 id: 'somewhere-beautiful',
@@ -405,7 +406,7 @@ class _EditorsPick extends StatelessWidget {
             ),
             Center(
               child: Padding(
-                padding: const EdgeInsets.only(left: 24, top: 16),
+                padding: const EdgeInsetsDirectional.only(start: 24, top: 16),
                 child: stamp(
                   id: 'coastal-post',
                   width: 80,
@@ -421,7 +422,7 @@ class _EditorsPick extends StatelessWidget {
                 ),
               ),
             ),
-          ]),
+          ])),
         ),
       ]),
     );

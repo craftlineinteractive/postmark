@@ -155,7 +155,7 @@ class _SaveStampScreenState extends ConsumerState<SaveStampScreen> {
         ),
         Expanded(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(0, 16, 0, 24),
+            padding: const EdgeInsetsDirectional.fromSTEB(0, 16, 0, 24),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 16, children: [
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
@@ -188,7 +188,7 @@ class _SaveStampScreenState extends ConsumerState<SaveStampScreen> {
                       label: l.stampName,
                       hint: l.stampNameHint,
                       maxLength: 60,
-                      padding: const EdgeInsets.fromLTRB(14, 11, 40, 11),
+                      padding: const EdgeInsetsDirectional.fromSTEB(14, 11, 40, 11),
                       textInputAction: TextInputAction.done,
                       trailing: value.text.isEmpty
                           ? null
@@ -230,7 +230,7 @@ class _SaveStampScreenState extends ConsumerState<SaveStampScreen> {
                         icon: Symbols.location_on,
                         style: small,
                         maxLength: 60,
-                        padding: const EdgeInsets.fromLTRB(36, 11, 12, 11),
+                        padding: const EdgeInsetsDirectional.fromSTEB(36, 11, 12, 11),
                         textInputAction: TextInputAction.done,
                       ),
                     ),
@@ -286,7 +286,7 @@ class _SaveStampScreenState extends ConsumerState<SaveStampScreen> {
           ),
         ),
         Container(
-          padding: EdgeInsets.fromLTRB(20, 12, 20, 16 + MediaQuery.viewPaddingOf(context).bottom * .5),
+          padding: EdgeInsetsDirectional.fromSTEB(20, 12, 20, 16 + MediaQuery.viewPaddingOf(context).bottom * .5),
           decoration: BoxDecoration(
             color: c.surface,
             border: Border(top: BorderSide(color: c.outlineVariant)),
@@ -333,7 +333,7 @@ class _DateField extends StatelessWidget {
               Expanded(
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   child: Text(
                     text,
                     style: style.copyWith(
@@ -383,9 +383,9 @@ class _AlbumCard extends StatelessWidget {
                 ColoredBox(color: c.surfaceContainer),
                 albumFront(album),
                 if (selected)
-                  Positioned(
+                  PositionedDirectional(
                     top: 4,
-                    right: 4,
+                    end: 4,
                     child: Container(
                       width: 16,
                       height: 16,

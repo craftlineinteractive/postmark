@@ -157,7 +157,7 @@ class _SlidersState extends State<_Sliders> {
             child: Text(
               l.percentValue(value),
               maxLines: 1,
-              textAlign: TextAlign.right,
+              textAlign: TextAlign.end,
               style: PmText.bodyTiny.copyWith(color: e.text),
             ),
           ),

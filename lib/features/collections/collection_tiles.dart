@@ -131,7 +131,7 @@ class TileRow extends StatelessWidget {
             onTap: onOpen,
             scale: 1,
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(10, 10, 0, 10),
+              padding: const EdgeInsetsDirectional.fromSTEB(10, 10, 0, 10),
               child: Row(spacing: 12, children: [thumbnail, Expanded(child: text)]),
             ),
           ),

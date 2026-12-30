@@ -68,7 +68,7 @@ class PmNavBar extends StatelessWidget {
         ),
       ),
       Padding(
-        padding: EdgeInsets.fromLTRB(16, 0, 16, inset > 20 ? inset : 20),
+        padding: EdgeInsetsDirectional.fromSTEB(16, 0, 16, inset > 20 ? inset : 20),
         child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
           tab(PmTab.home, l.navHome),
           tab(PmTab.explore, l.navExplore),

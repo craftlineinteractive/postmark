@@ -226,7 +226,7 @@ class BackupScreen extends ConsumerWidget {
         PmBackHeader(title: l.backupAndRestore),
         Expanded(
           child: SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(20, 16, 20, 40 + MediaQuery.viewPaddingOf(context).bottom),
+            padding: EdgeInsetsDirectional.fromSTEB(20, 16, 20, 40 + MediaQuery.viewPaddingOf(context).bottom),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 16, children: [
               PmSection(title: l.googleDrive, child: drive),
               PmSection(title: l.appDataBackup, child: appData),
@@ -303,7 +303,7 @@ class _PillButton extends StatelessWidget {
   final bool primary;
 
   /// Inside the border, which only the plain button has.
-  final EdgeInsets padding;
+  final EdgeInsetsGeometry padding;
   final VoidCallback onTap;
   final TextStyle? style;
 

@@ -60,12 +60,13 @@ Future<void> pumpScreen(
   ));
 }
 
-/// Pumps the whole app at [initial] and returns its router.
+/// Pumps the whole app at [initial], mirrored if [rightToLeft], and returns its router.
 Future<GoRouter> pumpApp(
   WidgetTester t, {
   required String initial,
   Size size = const Size(390, 884),
   double textScale = 1,
+  bool rightToLeft = false,
   List<Override> overrides = const [],
 }) async {
   setTestView(t, size: size, textScale: textScale);
@@ -75,7 +76,17 @@ Future<GoRouter> pumpApp(
   await t.pumpWidget(ProviderScope(
     key: UniqueKey(),
     overrides: [routerProvider.overrideWithValue(router), ...overrides],
-    child: const PostmarkApp(),
+    // No right-to-left language is translated yet, so the direction is forced.
+    child: rightToLeft
+        ? MaterialApp.router(
+            theme: pmTheme(PmAccent.coral),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            builder: (context, child) =>
+                Directionality(textDirection: TextDirection.rtl, child: pmAppBuilder(context, child)),
+            routerConfig: router,
+          )
+        : const PostmarkApp(),
   ));
   await t.pump();
   return router;

@@ -234,7 +234,7 @@ class _TemplatePreviewScreenState extends ConsumerState<TemplatePreviewScreen> {
                   SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
                     clipBehavior: Clip.none,
-                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 4),
+                    padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 20, 4),
                     child: Row(crossAxisAlignment: CrossAxisAlignment.start, spacing: 12, children: [
                       for (final other in others)
                         _Suggestion(other, onTap: () {
@@ -252,7 +252,7 @@ class _TemplatePreviewScreenState extends ConsumerState<TemplatePreviewScreen> {
               color: c.surface,
               border: Border(top: BorderSide(color: c.outlineVariant)),
             ),
-            padding: EdgeInsets.fromLTRB(20, 12, 20, 20 + MediaQuery.viewPaddingOf(context).bottom * .5),
+            padding: EdgeInsetsDirectional.fromSTEB(20, 12, 20, 20 + MediaQuery.viewPaddingOf(context).bottom * .5),
             child: Column(children: [
               PmPrimaryButton(
                 label: locked ? l.unlockPremium : l.useThisTemplate,
@@ -301,9 +301,9 @@ class _Hero extends StatelessWidget {
         border: Border(bottom: BorderSide(color: c.outlineVariant.withValues(alpha: .7))),
       ),
       child: Stack(alignment: Alignment.center, children: [
-        Positioned(
+        PositionedDirectional(
           top: -24,
-          right: -24,
+          end: -24,
           child: CustomPaint(
             size: const Size.square(128),
             painter: InkPainter(
@@ -318,7 +318,7 @@ class _Hero extends StatelessWidget {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(24, 20, 24, 24),
+          padding: const EdgeInsetsDirectional.fromSTEB(24, 20, 24, 24),
           child: PmReveal(
             start: 0,
             length: 420,

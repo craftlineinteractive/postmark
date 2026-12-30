@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/widgets/left_to_right.dart';
 import '../../core/theme/pm_colors.dart';
 import '../../core/theme/pm_shadows.dart';
 import '../../core/theme/pm_text.dart';
@@ -35,7 +36,7 @@ class SplashScreen extends ConsumerWidget {
               child: PmReveal(
                 start: 0,
                 length: 300,
-                child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: _Artwork())),
+                child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: LeftToRight(child: _Artwork()))),
               ),
             ),
             PmReveal(
@@ -82,7 +83,7 @@ class _LoadingBar extends StatelessWidget {
         width: 96,
         height: 2,
         color: c.surfaceHigh,
-        alignment: Alignment.centerLeft,
+        alignment: AlignmentDirectional.centerStart,
         child: AnimatedBuilder(
           animation: fill,
           builder: (_, _) => FractionallySizedBox(widthFactor: fill.value, child: ColoredBox(color: c.primary, child: const SizedBox.expand())),

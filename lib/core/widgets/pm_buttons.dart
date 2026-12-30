@@ -313,7 +313,7 @@ class PmTextLink extends StatelessWidget {
           ? Stack(children: [
               label,
               // Lower than Flutter's own underline, which cannot be moved.
-              Positioned(left: 0, right: 0, bottom: 3, height: 1, child: ColoredBox(color: c.outlineVariant)),
+              PositionedDirectional(start: 0, end: 0, bottom: 3, height: 1, child: ColoredBox(color: c.outlineVariant)),
             ])
           : label,
     );

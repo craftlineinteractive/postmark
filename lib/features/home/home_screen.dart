@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
+import '../../core/widgets/left_to_right.dart';
 import '../../core/theme/pm_colors.dart';
 import '../../core/theme/pm_shadows.dart';
 import '../../core/theme/pm_text.dart';
@@ -111,7 +112,7 @@ class _Hero extends StatelessWidget {
         borderRadius: BorderRadius.circular(PmRadius.lg),
       ),
       child: Row(children: [
-        const SizedBox(width: 136, height: 164, child: _HeroArt()),
+        const SizedBox(width: 136, height: 164, child: LeftToRight(child: _HeroArt())),
         const SizedBox(width: 14),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -147,8 +148,8 @@ class _HeroArt extends StatelessWidget {
         Container(width: size, height: size, decoration: BoxDecoration(color: color, shape: BoxShape.circle));
 
     return Stack(clipBehavior: Clip.none, children: [
-      Positioned(
-        left: -8,
+      PositionedDirectional(
+        start: -8,
         top: -8,
         child: CustomPaint(
           size: const Size.square(96),
@@ -172,7 +173,7 @@ class _HeroArt extends StatelessWidget {
               angle: -2 * _degree,
               child: PaperStamp(
                 width: 104,
-                padding: const EdgeInsets.fromLTRB(8, 8, 8, 10),
+                padding: const EdgeInsetsDirectional.fromSTEB(8, 8, 8, 10),
                 pitch: 10,
                 notchRadius: 2.6,
                 frameColor: c.accentPeach,
@@ -189,8 +190,8 @@ class _HeroArt extends StatelessWidget {
           ),
         ),
       ),
-      Positioned(
-        right: 0,
+      PositionedDirectional(
+        end: 0,
         bottom: 8,
         child: PmReveal(
           start: 260,
@@ -200,7 +201,7 @@ class _HeroArt extends StatelessWidget {
             angle: 6 * _degree,
             child: PaperStamp(
               width: 76,
-              padding: const EdgeInsets.fromLTRB(6, 6, 6, 8),
+              padding: const EdgeInsetsDirectional.fromSTEB(6, 6, 6, 8),
               pitch: 10,
               notchRadius: 2.2,
               photoAspect: 4 / 3,
@@ -272,7 +273,7 @@ class _Styles extends StatelessWidget {
       SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         clipBehavior: Clip.none,
-        padding: const EdgeInsets.fromLTRB(20, 0, 20, 4),
+        padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 20, 4),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, spacing: 12, children: [
           _StyleTile(
             name: l.styleVintage,
@@ -346,7 +347,7 @@ class _StyleTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.pm;
     Widget line(List<Widget> children) =>
-        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: children);
+        LeftToRight(child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: children));
 
     Widget image = SamplePhoto(photo);
     if (photoAspect != null) image = AspectRatio(aspectRatio: photoAspect!, child: image);

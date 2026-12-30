@@ -1804,4 +1804,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get openingPrivacy => 'Opening Privacy Policy';
+
+  @override
+  String dateAndTime(String date, String time) {
+    return '$date · $time';
+  }
+
+  @override
+  String dateAndPlace(String date, String place) {
+    return '$date · $place';
+  }
 }

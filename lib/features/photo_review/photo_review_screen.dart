@@ -163,7 +163,7 @@ class PhotoReviewScreen extends ConsumerWidget {
                 ),
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 4),
+                  padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 20, 4),
                   child: Row(spacing: 10, children: [
                     for (final t in styles)
                       _StyleCard(
@@ -180,7 +180,7 @@ class PhotoReviewScreen extends ConsumerWidget {
           ),
         ),
         Container(
-          padding: EdgeInsets.fromLTRB(20, 12, 20, 20 + MediaQuery.viewPaddingOf(context).bottom * .5),
+          padding: EdgeInsetsDirectional.fromSTEB(20, 12, 20, 20 + MediaQuery.viewPaddingOf(context).bottom * .5),
           decoration: BoxDecoration(
             color: c.surface,
             border: Border(top: BorderSide(color: c.outlineVariant.withValues(alpha: .6))),
@@ -237,8 +237,8 @@ class _Preview extends StatelessWidget {
           decoration: BoxDecoration(color: c.surfaceContainer, borderRadius: round),
           child: Stack(fit: StackFit.expand, children: [
             StampView.photoOnly(design: design),
-            Positioned(
-              right: 6,
+            PositionedDirectional(
+              end: 6,
               bottom: 6,
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),

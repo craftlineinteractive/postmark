@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
+import '../../core/widgets/left_to_right.dart';
 import '../../core/theme/pm_colors.dart';
 import '../../core/theme/pm_shadows.dart';
 import '../../core/theme/pm_text.dart';
@@ -102,7 +103,7 @@ class TemplateArt extends StatelessWidget {
       child: Stack(children: [Positioned.fill(child: photo)]),
     );
 
-    return MediaQuery.withNoTextScaling(
+    return LeftToRight(child: MediaQuery.withNoTextScaling(
       child: LayoutBuilder(builder: (context, box) {
         final inner = box.maxWidth - 2 * (padding + 1);
         final photoHeight = (inner - 2 * (inset + edge)) / art.photoAspect + 2 * (inset + edge);
@@ -138,7 +139,7 @@ class TemplateArt extends StatelessWidget {
           ),
         );
       }),
-    );
+    ));
   }
 }
 

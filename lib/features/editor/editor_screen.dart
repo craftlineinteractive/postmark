@@ -162,7 +162,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
               child: panel,
             ),
             Container(
-              padding: EdgeInsets.fromLTRB(16, 12, 16, 12 + MediaQuery.viewPaddingOf(context).bottom * .5),
+              padding: EdgeInsetsDirectional.fromSTEB(16, 12, 16, 12 + MediaQuery.viewPaddingOf(context).bottom * .5),
               decoration: BoxDecoration(color: e.header, border: Border(top: line)),
               child: Row(spacing: 12, children: [
                 PmPressable(
@@ -224,7 +224,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
           child: PmIconButton(icon: icon, label: label, size: 32, iconSize: 18, color: e.textMuted, onTap: null),
         );
     return Container(
-      padding: EdgeInsets.fromLTRB(12, MediaQuery.viewPaddingOf(context).top, 12, 0),
+      padding: EdgeInsetsDirectional.fromSTEB(12, MediaQuery.viewPaddingOf(context).top, 12, 0),
       decoration: BoxDecoration(color: e.header, border: Border(bottom: BorderSide(color: e.border))),
       child: SizedBox(
         height: 47,
@@ -233,7 +233,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
             onTap: () => context.canPop() ? context.pop() : context.go('/create/format'),
             label: l.closeEditor,
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(0, 6, 4, 6),
+              padding: const EdgeInsetsDirectional.fromSTEB(0, 6, 4, 6),
               child: ExcludeSemantics(
                 child: Row(spacing: 4, children: [
                   Icon(Symbols.close, size: 20, color: e.text),
@@ -361,9 +361,9 @@ class _MoreMenu extends StatelessWidget {
           ),
         );
     return Stack(children: [
-      Positioned(
+      PositionedDirectional(
         top: 48 + MediaQuery.viewPaddingOf(context).top,
-        right: 12,
+        end: 12,
         width: 208,
         child: Material(
           type: MaterialType.transparency,

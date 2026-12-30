@@ -29,7 +29,7 @@ class PmSegmented<T> extends StatelessWidget {
   final ValueChanged<T> onChanged;
   final Map<T, IconData> icons;
   final PmSegmentedStyle style;
-  final EdgeInsets? itemPadding;
+  final EdgeInsetsGeometry? itemPadding;
   final double padding;
 
   /// Fills the width with equal parts.
@@ -96,7 +96,7 @@ class PmChip extends StatelessWidget {
   final String label;
   final bool selected;
   final VoidCallback? onTap;
-  final EdgeInsets padding;
+  final EdgeInsetsGeometry padding;
 
   @override
   Widget build(BuildContext context) {
@@ -150,7 +150,7 @@ class PmSwitch extends StatelessWidget {
           ),
           child: AnimatedAlign(
             duration: time,
-            alignment: value ? Alignment.centerRight : Alignment.centerLeft,
+            alignment: value ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart,
             child: Container(
               width: 20,
               height: 20,
@@ -201,7 +201,7 @@ class PmTextField extends StatelessWidget {
   final int maxLines;
   final Color? fill;
   final TextStyle? style;
-  final EdgeInsets? padding;
+  final EdgeInsetsGeometry? padding;
   final bool autofocus;
   final TextInputType? keyboardType;
   final List<TextInputFormatter> inputFormatters;
@@ -243,7 +243,7 @@ class PmTextField extends StatelessWidget {
         hintStyle: text.copyWith(color: c.onSurfaceVariant),
         hintMaxLines: 1,
         contentPadding: padding ??
-            EdgeInsets.fromLTRB(icon == null ? 14 : 36, 10, trailing == null ? 12 : 40, 10),
+            EdgeInsetsDirectional.fromSTEB(icon == null ? 14 : 36, 10, trailing == null ? 12 : 40, 10),
         enabledBorder: border(c.outlineVariant),
         focusedBorder: border(c.primary),
       ),
@@ -252,14 +252,14 @@ class PmTextField extends StatelessWidget {
       label: label,
       child: ConstrainedBox(
         constraints: BoxConstraints(minHeight: height),
-        child: Stack(alignment: Alignment.centerLeft, children: [
+        child: Stack(alignment: AlignmentDirectional.centerStart, children: [
           field,
           if (icon != null)
-            Positioned(
-              left: iconLeft,
+            PositionedDirectional(
+              start: iconLeft,
               child: IgnorePointer(child: Icon(icon, size: iconSize, color: c.onSurfaceVariant)),
             ),
-          if (trailing != null) Positioned(right: 8, child: trailing!),
+          if (trailing != null) PositionedDirectional(end: 8, child: trailing!),
         ]),
       ),
     );
@@ -384,10 +384,13 @@ class _FullWidthTrack extends RoundedRectSliderTrackShape {
     final track = getPreferredRect(parentBox: parentBox, offset: offset, sliderTheme: sliderTheme);
     final full = Rect.fromLTRB(track.left - thumbRadius, track.top, track.right + thumbRadius, track.bottom);
     final radius = Radius.circular(full.height / 2);
+    final active = textDirection == TextDirection.ltr
+        ? Rect.fromLTRB(full.left, full.top, thumbCenter.dx, full.bottom)
+        : Rect.fromLTRB(thumbCenter.dx, full.top, full.right, full.bottom);
     context.canvas
       ..drawRRect(RRect.fromRectAndRadius(full, radius), Paint()..color = sliderTheme.inactiveTrackColor!)
       ..drawRRect(
-        RRect.fromRectAndRadius(Rect.fromLTRB(full.left, full.top, thumbCenter.dx, full.bottom), radius),
+        RRect.fromRectAndRadius(active, radius),
         Paint()..color = sliderTheme.activeTrackColor!,
       );
   }

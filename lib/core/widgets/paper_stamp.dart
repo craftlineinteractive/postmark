@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'left_to_right.dart';
 import '../theme/pm_colors.dart';
 import '../theme/pm_text.dart';
 import 'perforated_paper.dart';
@@ -27,7 +28,7 @@ class PaperStamp extends StatelessWidget {
   });
 
   final double width, footerGap, pitch, notchRadius, framePadding, photoAspect;
-  final EdgeInsets padding;
+  final EdgeInsetsGeometry padding;
   final Widget photo, footer;
   final Color frameColor;
   final Color? paper, mat, edgeColor;
@@ -39,7 +40,7 @@ class PaperStamp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.pm;
-    return SizedBox(
+    return LeftToRight(child: SizedBox(
       width: width,
       child: PerforatedPaper(
         color: paper ?? c.surface,
@@ -72,7 +73,7 @@ class PaperStamp extends StatelessWidget {
           ]),
         ),
       ),
-    );
+    ));
   }
 }
 

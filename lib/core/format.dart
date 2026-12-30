@@ -14,4 +14,4 @@ String formatBytes(AppLocalizations l, int bytes) {
 
 /// "Dec 30, 2026 · 3:50 PM".
 String formatDateTime(AppLocalizations l, DateTime time) =>
-    '${DateFormat.yMMMd(l.localeName).format(time)} · ${DateFormat.jm(l.localeName).format(time)}';
+    l.dateAndTime(DateFormat.yMMMd(l.localeName).format(time), DateFormat.jm(l.localeName).format(time));

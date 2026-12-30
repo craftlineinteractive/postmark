@@ -36,7 +36,7 @@ class PmBrandHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) => _HeaderBar(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 10),
+          padding: const EdgeInsetsDirectional.fromSTEB(20, 16, 20, 10),
           child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             PmPressable(
               scale: 1,
@@ -75,7 +75,7 @@ class PmBackHeader extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 47),
           child: Padding(
-            padding: EdgeInsets.only(left: small ? inset - 6 : 12, right: small ? inset : 12),
+            padding: EdgeInsetsDirectional.only(start: small ? inset - 6 : 12, end: small ? inset : 12),
             child: Row(children: [
               PmIconButton(
                 icon: Symbols.arrow_back,
@@ -117,7 +117,7 @@ class PmCloseHeader extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 47),
           child: Padding(
-            padding: const EdgeInsets.only(left: 12, right: 16),
+            padding: const EdgeInsetsDirectional.only(start: 12, end: 16),
             child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               PmIconButton(icon: Symbols.close, label: closeLabel, onTap: () => pmGoBack(context)),
               Text(context.l10n.brandName, style: PmText.labelMd.copyWith(color: context.pm.onSurface)),

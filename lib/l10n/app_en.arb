@@ -966,5 +966,27 @@
   "restorePurchases": "Restore Purchases",
   "terms": "Terms",
   "openingTerms": "Opening Terms of Service",
-  "openingPrivacy": "Opening Privacy Policy"
+  "openingPrivacy": "Opening Privacy Policy",
+  "dateAndTime": "{date} · {time}",
+  "@dateAndTime": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dateAndPlace": "{date} · {place}",
+  "@dateAndPlace": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -197,10 +197,10 @@ class _CameraScreenState extends ConsumerState<CameraScreen> {
             Expanded(
               child: Stack(fit: StackFit.expand, children: [
                 if (_allowed == true) _viewfinder(s),
-                Positioned(top: 0, left: 0, right: 0, child: _topBar(s)),
-                Positioned(
-                  left: 0,
-                  right: 0,
+                PositionedDirectional(top: 0, start: 0, end: 0, child: _topBar(s)),
+                PositionedDirectional(
+                  start: 0,
+                  end: 0,
                   bottom: 12,
                   child: Center(child: _ZoomPill(value: _zoom, onChanged: _setZoom)),
                 ),
@@ -208,7 +208,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen> {
               ]),
             ),
             Padding(
-              padding: EdgeInsets.fromLTRB(24, 16, 24, 24 + MediaQuery.viewPaddingOf(context).bottom * .5),
+              padding: EdgeInsetsDirectional.fromSTEB(24, 16, 24, 24 + MediaQuery.viewPaddingOf(context).bottom * .5),
               child: Column(children: [
                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                   PmPressable(
@@ -355,7 +355,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen> {
           ),
         );
     return Container(
-      padding: EdgeInsets.fromLTRB(16, 16 + MediaQuery.viewPaddingOf(context).top, 16, 8),
+      padding: EdgeInsetsDirectional.fromSTEB(16, 16 + MediaQuery.viewPaddingOf(context).top, 16, 8),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,

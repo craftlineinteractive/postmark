@@ -97,7 +97,7 @@ class _StampFormatScreenState extends ConsumerState<StampFormatScreen> {
             PmPressable(
               onTap: _reset,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(8, 6, 0, 6),
+                padding: const EdgeInsetsDirectional.fromSTEB(8, 6, 0, 6),
                 child: Text(l.reset, style: PmText.labelSm.copyWith(color: c.onSurfaceVariant)),
               ),
             ),
@@ -120,7 +120,7 @@ class _StampFormatScreenState extends ConsumerState<StampFormatScreen> {
               ),
               Container(
                 key: _preview,
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
+                padding: const EdgeInsetsDirectional.fromSTEB(20, 12, 20, 16),
                 decoration: BoxDecoration(
                   color: c.surfaceLow,
                   border: Border.symmetric(
@@ -260,7 +260,7 @@ class _StampFormatScreenState extends ConsumerState<StampFormatScreen> {
           ),
         ),
         Container(
-          padding: EdgeInsets.fromLTRB(20, 12, 20, max(16, MediaQuery.viewPaddingOf(context).bottom)),
+          padding: EdgeInsetsDirectional.fromSTEB(20, 12, 20, max(16, MediaQuery.viewPaddingOf(context).bottom)),
           decoration: BoxDecoration(
             color: c.surface,
             border: Border(top: BorderSide(color: c.outlineVariant)),
@@ -495,7 +495,7 @@ class _Detail extends StatelessWidget {
           Flexible(
             child: FittedBox(
               fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.baseline,
                 textBaseline: TextBaseline.alphabetic,
