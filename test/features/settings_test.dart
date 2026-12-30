@@ -150,8 +150,8 @@ void main() {
   group('links', () {
     const links = AppLinks(privacy: 'https://example.test/privacy', terms: 'https://example.test/terms', support: 'help@example.test');
 
-    Future<SampleLinks> start(WidgetTester t, {AppLinks? to = links, String at = '/settings'}) async {
-      await pumpApp(t, initial: at, overrides: [if (to != null) appLinksProvider.overrideWithValue(to)]);
+    Future<SampleLinks> start(WidgetTester t, {AppLinks to = links, String at = '/settings'}) async {
+      await pumpApp(t, initial: at, overrides: [appLinksProvider.overrideWithValue(to)]);
       await t.pumpAndSettle();
       return ProviderScope.containerOf(t.element(find.byType(Scaffold).first), listen: false).read(testLinksProvider);
     }
@@ -167,7 +167,7 @@ void main() {
     });
 
     testWidgets('that are not set up yet say so, and open nothing', (t) async {
-      final opener = await start(t, to: null);
+      final opener = await start(t, to: const AppLinks(privacy: '', terms: '', support: ''));
       for (final row in ['Privacy Policy', 'Terms of Service', 'Contact Support']) {
         await tap(t, find.text(row));
         expect(find.text("This isn't available in this version yet."), findsOneWidget, reason: row);

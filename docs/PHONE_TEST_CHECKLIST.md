@@ -54,11 +54,14 @@ This test app is signed with a test key. Before you install Postmark from Google
 
 - [ ] Turn on airplane mode, close the app and open it. Your stamps are there, and you can make a new one.
 
-## Backup, only after Google Drive is set up
+## Backup to Google Drive
 
-- [ ] Connect Google Drive and tap **Back Up Now**. The backup shows in the list.
+Use a Google account that is a test user of the Postmark project in Google Cloud. Google says that it has not verified the app; that is expected before publishing.
+
+- [ ] In Settings, open **Backup & Restore** and connect Google Drive. Google asks only for the files you use with this app.
+- [ ] Tap **Back Up Now**. The backup shows in the list, and in your Drive there is a folder **POSTMARK Backups**.
 - [ ] Delete a stamp, then restore the backup. The stamp is back.
-- [ ] Until it is set up, the app says that backup is not available in this version.
+- [ ] Turn on airplane mode and back up. The app says that there is no internet.
 
 ## Not in this test: Premium
 

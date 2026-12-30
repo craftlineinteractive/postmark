@@ -129,7 +129,7 @@ void main() {
 
     testWidgets('no App ID hides Story', (t) async {
       phone.hasInstagram = true;
-      await open(t);
+      await open(t, more: [metaAppIdProvider.overrideWithValue('')]);
       await tap(t, find.text('Share'));
       expect(find.text('Instagram Story'), findsNothing);
       expect(find.text('Instagram Post'), findsOneWidget);

@@ -11,4 +11,4 @@ const metaAppId = '';
 
 /// The id of the *web* client in Postmark's Google Cloud project, which is
 /// public. While it is empty, Google Drive cannot be connected.
-const googleServerClientId = '';
+const googleServerClientId = '654946510491-spk9vah3hgerp69aii9snjjoimqak5hf.apps.googleusercontent.com';

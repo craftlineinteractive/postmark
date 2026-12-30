@@ -2,7 +2,6 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:postmark/core/config.dart';
 import 'package:postmark/data/instagram_share.dart';
 
 void main() {
@@ -32,6 +31,4 @@ void main() {
     messenger.setMockMethodCallHandler(channel, (_) async => throw PlatformException(code: 'refused'));
     await expectLater(instagram.sharePost(File('a.jpg')), throwsA(isA<PlatformException>()));
   });
-
-  test('Story stays off until there is an App ID', () => expect(metaAppId, isEmpty));
 }

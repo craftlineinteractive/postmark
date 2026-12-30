@@ -4,14 +4,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:postmark/backup/backup_service.dart' hide BackupEntry;
 import 'package:postmark/backup/backup_state.dart';
 import 'package:postmark/backup/drive_gateway.dart';
-import 'package:postmark/core/config.dart';
 import 'package:postmark/core/widgets/pm_controls.dart';
 import 'package:postmark/data/settings_store.dart';
 
 import '../support/fake_backup_service.dart';
 import '../support/fake_drive.dart';
 import '../support/harness.dart';
-import '../support/memory_settings.dart';
 
 void main() {
   const wait = Duration(seconds: 1);
@@ -92,13 +90,6 @@ void main() {
       expect(find.text('Google Drive connected'), findsNothing);
     });
   }
-
-  testWidgets('the app as built, without a client id, cannot connect', (t) async {
-    expect(googleServerClientId, isEmpty, reason: 'once it is set, delete this test');
-    final app = ProviderContainer(overrides: [settingsProvider.overrideWith((_) => MemorySettings())]);
-    addTearDown(app.dispose);
-    await expectLater(app.read(driveGatewayProvider).connect(), throwsA(isA<DriveNotSetUp>()));
-  });
 
   testWidgets('a backup shows its progress, then joins the list once', (t) async {
     final scope = await open(t);
