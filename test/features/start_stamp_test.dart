@@ -143,4 +143,40 @@ void main() {
     expect(path(router), startsWith('/stamps/'));
     expect(drafts.saved, isNull);
   });
+
+  testWidgets('Retake on a continued draft opens the camera, and the new photo goes into that draft', (t) async {
+    final (router, _, container) = await open(
+      t,
+      '/home',
+      SavedDraft(
+        design: design.copyWith(shape: StampShape.square, quarterTurns: 1),
+        step: CreateStep.review,
+        takenAt: DateTime(2026, 5, 18),
+      ),
+    );
+    await tap(t, find.text('Create Stamp'));
+    await goOn(t);
+    expect(path(router), '/create/review');
+    await tap(t, find.text('Retake'));
+    expect(path(router), '/create/camera');
+    await tap(t, find.bySemanticsLabel('Capture photo'));
+    expect(path(router), '/create/review');
+    final now = container.read(stampDraftProvider).design;
+    expect((now.shape, now.caption, now.quarterTurns), (StampShape.square, 'HALF DONE', 0));
+    // From here on it is as after any photo: Retake again, and back leaves.
+    await tap(t, find.text('Retake'));
+    expect(path(router), '/create/camera');
+    router.pop();
+    await t.pumpAndSettle();
+    expect(path(router), '/home');
+  });
+
+  testWidgets('back on a continued draft leaves without opening the camera', (t) async {
+    final (router, drafts, _) = await open(t, '/home', saved(step: CreateStep.review));
+    await tap(t, find.text('Create Stamp'));
+    await goOn(t);
+    await tap(t, find.bySemanticsLabel('Back'));
+    expect(path(router), '/home');
+    expect(drafts.saved, isNotNull);
+  });
 }

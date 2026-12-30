@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -66,7 +68,13 @@ class _PhotoReviewScreenState extends ConsumerState<PhotoReviewScreen> {
     final l = context.l10n;
     final design = ref.watch(stampDraftProvider).design;
     void update(StampDesign d) => ref.read(stampDraftProvider.notifier).update(d);
-    void retake() => context.canPop() ? context.pop() : context.go('/create/camera');
+    void back() => context.canPop() ? context.pop() : context.go('/create/camera');
+    // A draft that was continued has no camera behind this screen.
+    void retake() {
+      final router = GoRouter.of(context);
+      final camera = router.routerDelegate.currentConfiguration.matches.any((m) => m.matchedLocation == '/create/camera');
+      camera ? router.pop() : unawaited(router.pushReplacement('/create/camera?retake'));
+    }
 
     Future<void> replace() async {
       final gallery = await showPmSheet<bool>(context, title: l.replacePhoto, builder: (_) => const _ReplaceSheet());
@@ -93,7 +101,7 @@ class _PhotoReviewScreenState extends ConsumerState<PhotoReviewScreen> {
       body: Column(children: [
         PmBackHeader(
           title: l.newStamp,
-          onBack: retake,
+          onBack: back,
           actions: [
             _Pill(label: l.retake, icon: Symbols.photo_camera, onTap: retake),
             const SizedBox(width: 8),

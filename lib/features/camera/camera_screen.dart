@@ -43,7 +43,10 @@ enum _Ratio {
 typedef _Settings = ({CameraFlash flash, bool grid, int timer, _Ratio ratio});
 
 class CameraScreen extends ConsumerStatefulWidget {
-  const CameraScreen({super.key});
+  const CameraScreen({super.key, this.retake = false});
+
+  /// Whether the photo is for the stamp already in the making.
+  final bool retake;
 
   @override
   ConsumerState<CameraScreen> createState() => _CameraScreenState();
@@ -61,9 +64,9 @@ class _CameraScreenState extends ConsumerState<CameraScreen> {
   bool? _allowed;
   bool _capturing = false;
 
-  /// True once this screen has started a stamp. Retake then only swaps the
-  /// photo.
-  bool _started = false;
+  /// True once there is a stamp in the making. A photo then only takes the
+  /// place of its old one.
+  late bool _started = widget.retake;
   int? _countdown;
   Timer? _timer;
   Offset? _focus;
