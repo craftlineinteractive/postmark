@@ -21,6 +21,7 @@ import '../../stamp/template_catalog.dart';
 import '../create/pick_photo.dart';
 import '../create/stamp_draft.dart';
 import '../explore/template_query.dart';
+import '../explore/template_words.dart';
 
 final _small = PmText.bodyMd.copyWith(fontSize: 11, height: 1.25, letterSpacing: 0);
 
@@ -378,7 +379,7 @@ class _ChosenTemplate extends StatelessWidget {
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(
-              l.yourSelectedTemplate.toUpperCase(),
+              l.upper(l.yourSelectedTemplate),
               style: PmText.labelSm.copyWith(
                 fontSize: 10,
                 height: 1.5,
@@ -387,7 +388,7 @@ class _ChosenTemplate extends StatelessWidget {
               ),
             ),
             Text(template.name, style: PmText.titleMd.copyWith(color: c.onSurface)),
-            Text(template.category, style: PmText.labelSm.copyWith(color: c.onSurfaceVariant)),
+            Text(templateWord(context.l10n, template.category), style: PmText.labelSm.copyWith(color: c.onSurfaceVariant)),
           ]),
         ),
         PmPressable(

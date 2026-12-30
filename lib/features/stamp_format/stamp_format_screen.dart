@@ -114,7 +114,7 @@ class _StampFormatScreenState extends ConsumerState<StampFormatScreen> {
               Padding(
                 padding: _side,
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, spacing: 2, children: [
-                  Text(l.makeItYours.toUpperCase(), style: PmText.labelTiny.copyWith(color: c.primary)),
+                  Text(l.upper(l.makeItYours), style: PmText.labelTiny.copyWith(color: c.primary)),
                   Semantics(
                     header: true,
                     child: Text(l.shapeYourStamp, style: PmText.headlineLg.copyWith(color: c.onSurface)),
@@ -135,7 +135,7 @@ class _StampFormatScreenState extends ConsumerState<StampFormatScreen> {
                   Row(spacing: 8, children: [
                     Expanded(
                       child: Text(
-                        l.livePreview.toUpperCase(),
+                        l.upper(l.livePreview),
                         style: PmText.labelTiny.copyWith(color: c.onSurfaceVariant),
                       ),
                     ),
@@ -505,7 +505,7 @@ class _Detail extends StatelessWidget {
                 textBaseline: TextBaseline.alphabetic,
                 spacing: 6,
                 children: [
-                  Text(label.toUpperCase(), style: PmText.labelTiny.copyWith(color: c.onSurfaceVariant, letterSpacing: 0)),
+                  Text(context.l10n.upper(label), style: PmText.labelTiny.copyWith(color: c.onSurfaceVariant, letterSpacing: 0)),
                   Text(value, style: PmText.labelSm.copyWith(color: c.onSurface)),
                 ],
               ),

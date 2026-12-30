@@ -344,7 +344,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen> {
                       scale: 1,
                       selected: portrait == _portrait,
                       child: Text(
-                        label.toUpperCase(),
+                        context.l10n.upper(label),
                         style: PmText.labelSm.copyWith(
                           color: portrait == _portrait ? c.accent : _white.withValues(alpha: .75),
                         ),

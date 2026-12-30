@@ -91,11 +91,11 @@ class _PmSheet extends StatelessWidget {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, spacing: 4, children: [
                   if (eyebrow != null)
                     eyebrowIcon == null
-                        ? Text(eyebrow!.toUpperCase(), style: PmText.labelMd.copyWith(color: c.primary))
+                        ? Text(context.l10n.upper(eyebrow!), style: PmText.labelMd.copyWith(color: c.primary))
                         : Row(spacing: 4, children: [
                             Icon(eyebrowIcon, size: 12, color: c.primary),
                             Flexible(
-                              child: Text(eyebrow!.toUpperCase(), style: PmText.labelTiny.copyWith(color: c.primary)),
+                              child: Text(context.l10n.upper(eyebrow!), style: PmText.labelTiny.copyWith(color: c.primary)),
                             ),
                           ]),
                   Semantics(

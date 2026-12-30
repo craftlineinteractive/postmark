@@ -143,14 +143,6 @@
   "savedToFavourites": "Saved to favourites",
   "removedFromFavourites": "Removed from favourites",
   "shareTemplatePreview": "Share template preview",
-  "sharingPreview": "Sharing {name} preview",
-  "@sharingPreview": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "designPreview": "Design preview",
   "original": "Original",
   "alternate": "Alternate",
@@ -302,7 +294,6 @@
   "sizeSmall": "Small",
   "sizeMedium": "Medium",
   "sizeLarge": "Large",
-  "sizeCustom": "Custom",
   "sizeInMm": "{width}×{height} mm",
   "@sizeInMm": {
     "placeholders": {
@@ -416,7 +407,6 @@
   "zoomIn": "Zoom in",
   "zoomOut": "Zoom out",
   "fit": "Fit",
-  "fitCanvas": "Fit canvas",
   "layers": "Layers",
   "showGuides": "Show guides",
   "hideGuides": "Hide guides",
@@ -768,14 +758,6 @@
   "instagramPost": "Instagram Post",
   "moreApps": "More apps",
   "removeLabel": "Remove POSTMARK label",
-  "readyToShare": "Ready to share \"{name}\"",
-  "@readyToShare": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "savedToGallery": "Saved to device gallery",
   "imageUnavailable": "Image file unavailable",
   "settingsTitle": "Settings",
@@ -1008,8 +990,6 @@
   "purchaseFailed": "The purchase did not go through. You can try again.",
   "storeUnavailable": "Google Play is not available right now. Please try again later.",
   "terms": "Terms",
-  "openingTerms": "Opening Terms of Service",
-  "openingPrivacy": "Opening Privacy Policy",
   "dateAndTime": "{date} · {time}",
   "@dateAndTime": {
     "placeholders": {
@@ -1144,6 +1124,67 @@
         "type": "String"
       },
       "to": {
+        "type": "String"
+      }
+    }
+  },
+  "styleArtistic": "Artistic",
+  "styleMemories": "Memories",
+  "styleCute": "Cute",
+  "styleSpecialMoments": "Special Moments",
+  "styleNature": "Nature",
+  "styleDecorative": "Decorative",
+  "styleModern": "Modern",
+  "styleWarm": "Warm",
+  "styleEditorial": "Editorial",
+  "styleClean": "Clean",
+  "shapeRectangular": "Rectangular",
+  "orientationVertical": "Vertical",
+  "orientationHorizontal": "Horizontal",
+  "layoutFramed": "Framed",
+  "layoutFullFrame": "Full-frame",
+  "layoutDoubleFrame": "Double-frame",
+  "borderPerforated": "Perforated",
+  "featureBorder": "Perforated border",
+  "featurePostmark": "Postmark decoration",
+  "featureDate": "Custom date",
+  "featureText": "Editable text",
+  "featurePhoto": "Photo replacement",
+  "featureSerif": "Serif caption",
+  "featureTravelType": "Travel typography",
+  "featureAtelierType": "Atelier typography",
+  "sortPopular": "Popular",
+  "sortRecentlyAdded": "Recently Added",
+  "templateCollection": "{category} Collection",
+  "@templateCollection": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutSundayMemories": "Warm weekend mornings, sunlit café tables, and quiet timeless framing.",
+  "aboutSomewhereBeautiful": "Made for the places, journeys and moments you never want to forget.",
+  "aboutLittleBlooms": "Fresh stems and soft light, pressed gently onto the page.",
+  "aboutModernMoments": "Clean lines and open space for the everyday scenes you love.",
+  "aboutDearSummer": "Long days, salty hair and the friends who made them golden.",
+  "aboutGoldenHour": "Soft evening light framed by fine editorial rules and gallery proportions.",
+  "aboutPressedLinen": "Quiet greens on soft linen, for slow and simple days.",
+  "aboutEveningToast": "Candlelit tables and raised glasses, kept for years to come.",
+  "aboutWildflowerPost": "A walk through tall grass, sent home with love.",
+  "aboutSomewhereNew": "Clean alpine air, open roads, and crisp postage markings for your next trip.",
+  "aboutVintageAir": "Sun-faded tones from the golden days of air mail.",
+  "aboutCoastalPost": "Bright steps, blue water and a postcard from the shore.",
+  "aboutBotanical": "A pressed-flower page for gardens, markets and bouquets.",
+  "aboutCleanFrame": "Just your photo, a fine line and plenty of room to breathe.",
+  "aboutAtelier": "Gallery tones and warm paper for your most striking photos.",
+  "aboutKeepsake": "For the evenings you will still be talking about next year.",
+  "linkUnavailable": "This isn't available in this version yet.",
+  "linkNotOpened": "This page could not be opened. Try again.",
+  "supportAddress": "Write to us at {address}",
+  "@supportAddress": {
+    "placeholders": {
+      "address": {
         "type": "String"
       }
     }

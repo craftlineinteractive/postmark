@@ -5,7 +5,25 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_ar.dart';
+import 'app_localizations_bn.dart';
+import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_fr.dart';
+import 'app_localizations_hi.dart';
+import 'app_localizations_id.dart';
+import 'app_localizations_it.dart';
+import 'app_localizations_ja.dart';
+import 'app_localizations_ko.dart';
+import 'app_localizations_nl.dart';
+import 'app_localizations_pl.dart';
+import 'app_localizations_pt.dart';
+import 'app_localizations_ru.dart';
+import 'app_localizations_th.dart';
+import 'app_localizations_tr.dart';
+import 'app_localizations_vi.dart';
+import 'app_localizations_zh.dart';
 
 // ignore_for_file: type=lint
 
@@ -92,7 +110,28 @@ abstract class AppLocalizations {
       ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('ar'),
+    Locale('bn'),
+    Locale('de'),
+    Locale('en'),
+    Locale('es'),
+    Locale('fr'),
+    Locale('hi'),
+    Locale('id'),
+    Locale('it'),
+    Locale('ja'),
+    Locale('ko'),
+    Locale('nl'),
+    Locale('pl'),
+    Locale('pt'),
+    Locale('ru'),
+    Locale('th'),
+    Locale('tr'),
+    Locale('vi'),
+    Locale('zh'),
+    Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
+  ];
 
   /// No description provided for @appTitle.
   ///
@@ -622,12 +661,6 @@ abstract class AppLocalizations {
   /// **'Share template preview'**
   String get shareTemplatePreview;
 
-  /// No description provided for @sharingPreview.
-  ///
-  /// In en, this message translates to:
-  /// **'Sharing {name} preview'**
-  String sharingPreview(String name);
-
   /// No description provided for @designPreview.
   ///
   /// In en, this message translates to:
@@ -1144,12 +1177,6 @@ abstract class AppLocalizations {
   /// **'Large'**
   String get sizeLarge;
 
-  /// No description provided for @sizeCustom.
-  ///
-  /// In en, this message translates to:
-  /// **'Custom'**
-  String get sizeCustom;
-
   /// No description provided for @sizeInMm.
   ///
   /// In en, this message translates to:
@@ -1491,12 +1518,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fit'**
   String get fit;
-
-  /// No description provided for @fitCanvas.
-  ///
-  /// In en, this message translates to:
-  /// **'Fit canvas'**
-  String get fitCanvas;
 
   /// No description provided for @layers.
   ///
@@ -2680,12 +2701,6 @@ abstract class AppLocalizations {
   /// **'Remove POSTMARK label'**
   String get removeLabel;
 
-  /// No description provided for @readyToShare.
-  ///
-  /// In en, this message translates to:
-  /// **'Ready to share \"{name}\"'**
-  String readyToShare(String name);
-
   /// No description provided for @savedToGallery.
   ///
   /// In en, this message translates to:
@@ -3442,18 +3457,6 @@ abstract class AppLocalizations {
   /// **'Terms'**
   String get terms;
 
-  /// No description provided for @openingTerms.
-  ///
-  /// In en, this message translates to:
-  /// **'Opening Terms of Service'**
-  String get openingTerms;
-
-  /// No description provided for @openingPrivacy.
-  ///
-  /// In en, this message translates to:
-  /// **'Opening Privacy Policy'**
-  String get openingPrivacy;
-
   /// No description provided for @dateAndTime.
   ///
   /// In en, this message translates to:
@@ -3717,6 +3720,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{from}–{to}'**
   String yearRange(String from, String to);
+
+  /// No description provided for @styleArtistic.
+  ///
+  /// In en, this message translates to:
+  /// **'Artistic'**
+  String get styleArtistic;
+
+  /// No description provided for @styleMemories.
+  ///
+  /// In en, this message translates to:
+  /// **'Memories'**
+  String get styleMemories;
+
+  /// No description provided for @styleCute.
+  ///
+  /// In en, this message translates to:
+  /// **'Cute'**
+  String get styleCute;
+
+  /// No description provided for @styleSpecialMoments.
+  ///
+  /// In en, this message translates to:
+  /// **'Special Moments'**
+  String get styleSpecialMoments;
+
+  /// No description provided for @styleNature.
+  ///
+  /// In en, this message translates to:
+  /// **'Nature'**
+  String get styleNature;
+
+  /// No description provided for @styleDecorative.
+  ///
+  /// In en, this message translates to:
+  /// **'Decorative'**
+  String get styleDecorative;
+
+  /// No description provided for @styleModern.
+  ///
+  /// In en, this message translates to:
+  /// **'Modern'**
+  String get styleModern;
+
+  /// No description provided for @styleWarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm'**
+  String get styleWarm;
+
+  /// No description provided for @styleEditorial.
+  ///
+  /// In en, this message translates to:
+  /// **'Editorial'**
+  String get styleEditorial;
+
+  /// No description provided for @styleClean.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean'**
+  String get styleClean;
+
+  /// No description provided for @shapeRectangular.
+  ///
+  /// In en, this message translates to:
+  /// **'Rectangular'**
+  String get shapeRectangular;
+
+  /// No description provided for @orientationVertical.
+  ///
+  /// In en, this message translates to:
+  /// **'Vertical'**
+  String get orientationVertical;
+
+  /// No description provided for @orientationHorizontal.
+  ///
+  /// In en, this message translates to:
+  /// **'Horizontal'**
+  String get orientationHorizontal;
+
+  /// No description provided for @layoutFramed.
+  ///
+  /// In en, this message translates to:
+  /// **'Framed'**
+  String get layoutFramed;
+
+  /// No description provided for @layoutFullFrame.
+  ///
+  /// In en, this message translates to:
+  /// **'Full-frame'**
+  String get layoutFullFrame;
+
+  /// No description provided for @layoutDoubleFrame.
+  ///
+  /// In en, this message translates to:
+  /// **'Double-frame'**
+  String get layoutDoubleFrame;
+
+  /// No description provided for @borderPerforated.
+  ///
+  /// In en, this message translates to:
+  /// **'Perforated'**
+  String get borderPerforated;
+
+  /// No description provided for @featureBorder.
+  ///
+  /// In en, this message translates to:
+  /// **'Perforated border'**
+  String get featureBorder;
+
+  /// No description provided for @featurePostmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Postmark decoration'**
+  String get featurePostmark;
+
+  /// No description provided for @featureDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom date'**
+  String get featureDate;
+
+  /// No description provided for @featureText.
+  ///
+  /// In en, this message translates to:
+  /// **'Editable text'**
+  String get featureText;
+
+  /// No description provided for @featurePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo replacement'**
+  String get featurePhoto;
+
+  /// No description provided for @featureSerif.
+  ///
+  /// In en, this message translates to:
+  /// **'Serif caption'**
+  String get featureSerif;
+
+  /// No description provided for @featureTravelType.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel typography'**
+  String get featureTravelType;
+
+  /// No description provided for @featureAtelierType.
+  ///
+  /// In en, this message translates to:
+  /// **'Atelier typography'**
+  String get featureAtelierType;
+
+  /// No description provided for @sortPopular.
+  ///
+  /// In en, this message translates to:
+  /// **'Popular'**
+  String get sortPopular;
+
+  /// No description provided for @sortRecentlyAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently Added'**
+  String get sortRecentlyAdded;
+
+  /// No description provided for @templateCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'{category} Collection'**
+  String templateCollection(String category);
+
+  /// No description provided for @aboutSundayMemories.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm weekend mornings, sunlit café tables, and quiet timeless framing.'**
+  String get aboutSundayMemories;
+
+  /// No description provided for @aboutSomewhereBeautiful.
+  ///
+  /// In en, this message translates to:
+  /// **'Made for the places, journeys and moments you never want to forget.'**
+  String get aboutSomewhereBeautiful;
+
+  /// No description provided for @aboutLittleBlooms.
+  ///
+  /// In en, this message translates to:
+  /// **'Fresh stems and soft light, pressed gently onto the page.'**
+  String get aboutLittleBlooms;
+
+  /// No description provided for @aboutModernMoments.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean lines and open space for the everyday scenes you love.'**
+  String get aboutModernMoments;
+
+  /// No description provided for @aboutDearSummer.
+  ///
+  /// In en, this message translates to:
+  /// **'Long days, salty hair and the friends who made them golden.'**
+  String get aboutDearSummer;
+
+  /// No description provided for @aboutGoldenHour.
+  ///
+  /// In en, this message translates to:
+  /// **'Soft evening light framed by fine editorial rules and gallery proportions.'**
+  String get aboutGoldenHour;
+
+  /// No description provided for @aboutPressedLinen.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet greens on soft linen, for slow and simple days.'**
+  String get aboutPressedLinen;
+
+  /// No description provided for @aboutEveningToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Candlelit tables and raised glasses, kept for years to come.'**
+  String get aboutEveningToast;
+
+  /// No description provided for @aboutWildflowerPost.
+  ///
+  /// In en, this message translates to:
+  /// **'A walk through tall grass, sent home with love.'**
+  String get aboutWildflowerPost;
+
+  /// No description provided for @aboutSomewhereNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean alpine air, open roads, and crisp postage markings for your next trip.'**
+  String get aboutSomewhereNew;
+
+  /// No description provided for @aboutVintageAir.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun-faded tones from the golden days of air mail.'**
+  String get aboutVintageAir;
+
+  /// No description provided for @aboutCoastalPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Bright steps, blue water and a postcard from the shore.'**
+  String get aboutCoastalPost;
+
+  /// No description provided for @aboutBotanical.
+  ///
+  /// In en, this message translates to:
+  /// **'A pressed-flower page for gardens, markets and bouquets.'**
+  String get aboutBotanical;
+
+  /// No description provided for @aboutCleanFrame.
+  ///
+  /// In en, this message translates to:
+  /// **'Just your photo, a fine line and plenty of room to breathe.'**
+  String get aboutCleanFrame;
+
+  /// No description provided for @aboutAtelier.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery tones and warm paper for your most striking photos.'**
+  String get aboutAtelier;
+
+  /// No description provided for @aboutKeepsake.
+  ///
+  /// In en, this message translates to:
+  /// **'For the evenings you will still be talking about next year.'**
+  String get aboutKeepsake;
+
+  /// No description provided for @linkUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This isn\'t available in this version yet.'**
+  String get linkUnavailable;
+
+  /// No description provided for @linkNotOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'This page could not be opened. Try again.'**
+  String get linkNotOpened;
+
+  /// No description provided for @supportAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Write to us at {address}'**
+  String supportAddress(String address);
 }
 
 class _AppLocalizationsDelegate
@@ -3729,18 +4014,85 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'ar',
+    'bn',
+    'de',
+    'en',
+    'es',
+    'fr',
+    'hi',
+    'id',
+    'it',
+    'ja',
+    'ko',
+    'nl',
+    'pl',
+    'pt',
+    'ru',
+    'th',
+    'tr',
+    'vi',
+    'zh',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when language+script codes are specified.
+  switch (locale.languageCode) {
+    case 'zh':
+      {
+        switch (locale.scriptCode) {
+          case 'Hant':
+            return AppLocalizationsZhHant();
+        }
+        break;
+      }
+  }
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'ar':
+      return AppLocalizationsAr();
+    case 'bn':
+      return AppLocalizationsBn();
+    case 'de':
+      return AppLocalizationsDe();
     case 'en':
       return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'hi':
+      return AppLocalizationsHi();
+    case 'id':
+      return AppLocalizationsId();
+    case 'it':
+      return AppLocalizationsIt();
+    case 'ja':
+      return AppLocalizationsJa();
+    case 'ko':
+      return AppLocalizationsKo();
+    case 'nl':
+      return AppLocalizationsNl();
+    case 'pl':
+      return AppLocalizationsPl();
+    case 'pt':
+      return AppLocalizationsPt();
+    case 'ru':
+      return AppLocalizationsRu();
+    case 'th':
+      return AppLocalizationsTh();
+    case 'tr':
+      return AppLocalizationsTr();
+    case 'vi':
+      return AppLocalizationsVi();
+    case 'zh':
+      return AppLocalizationsZh();
   }
 
   throw FlutterError(

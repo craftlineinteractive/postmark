@@ -83,7 +83,7 @@ class _PhotoReviewScreenState extends ConsumerState<PhotoReviewScreen> {
     ];
     Widget heading(String title, Widget value) => Row(spacing: 8, children: [
           Expanded(
-            child: Text(title.toUpperCase(), style: PmText.labelSm.copyWith(color: c.onSurfaceVariant)),
+            child: Text(context.l10n.upper(title), style: PmText.labelSm.copyWith(color: c.onSurfaceVariant)),
           ),
           value,
         ]);

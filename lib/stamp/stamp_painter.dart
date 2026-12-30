@@ -2,6 +2,7 @@ import 'dart:math';
 import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
+import 'package:intl/intl.dart' show Bidi;
 
 import '../core/theme/pm_colors.dart';
 import '../core/theme/pm_text.dart';
@@ -221,7 +222,8 @@ class StampPainter extends CustomPainter {
       design.captionFont == CaptionFont.sans ? design.caption.toUpperCase() : design.caption;
 
   /// One line that shrinks to 70 % and is then cut with an ellipsis.
-  static TextPainter _line(String text, TextStyle style, double maxWidth) {
+  static TextPainter _line(String text, TextStyle wanted, double maxWidth) {
+    final style = wanted.copyWith(letterSpacing: letterSpacingFor(text, wanted.letterSpacing));
     final painter = TextPainter(
       text: TextSpan(text: text, style: style),
       textDirection: TextDirection.ltr,
@@ -280,10 +282,10 @@ class StampPainter extends CustomPainter {
     final line = _line(text, style, radius * pi * .8);
     final fitted = line.text!.style!;
     // Where the line was cut, the letters that fit are drawn and then "…".
-    var letters = text.characters.toList();
+    var letters = arcPieces(text);
     if (line.didExceedMaxLines) {
-      final end = line.getPositionForOffset(Offset(line.width - fitted.fontSize!, 1)).offset;
-      letters = [...text.substring(0, end).trimRight().characters, '…'];
+      final end = line.getPositionForOffset(Offset(Bidi.detectRtlDirectionality(text) ? fitted.fontSize! : line.width - fitted.fontSize!, 1)).offset;
+      letters = arcPieces('${text.substring(0, end).trimRight()}…');
     }
     final glyphs = [
       for (final c in letters)
@@ -354,4 +356,15 @@ class StampPhotoPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(StampPhotoPainter old) => old.design != design || old.photo != photo;
+}
+
+final _joined = RegExp(r'[\u0590-\u0DFF\u0F00-\u109F\uFB1D-\uFDFF\uFE70-\uFEFF]');
+
+/// What is turned as one piece along a circle, from left to right: a letter,
+/// or a whole word where letters join.
+@visibleForTesting
+List<String> arcPieces(String text) {
+  if (!_joined.hasMatch(text)) return text.characters.toList();
+  final words = [for (final m in RegExp(r'\s+|\S+').allMatches(text)) m[0]!];
+  return Bidi.detectRtlDirectionality(text) ? words.reversed.toList() : words;
 }

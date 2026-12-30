@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
+import '../../l10n/l10n.dart';
 import '../../core/theme/pm_text.dart';
 import '../../core/theme/pm_theme.dart';
 import '../../core/widgets/pm_pressable.dart';
@@ -40,7 +41,7 @@ class PanelLayout extends StatelessWidget {
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: Row(spacing: 8, children: [
-          Expanded(child: Text(title.toUpperCase(), style: PmText.labelTiny.copyWith(color: e.textMuted))),
+          Expanded(child: Text(context.l10n.upper(title), style: PmText.labelTiny.copyWith(color: e.textMuted))),
           action ?? Text(note!, style: PmText.bodyTiny.copyWith(color: e.textMuted)),
         ]),
       ),

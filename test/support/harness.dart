@@ -36,8 +36,8 @@ import 'sample_library.dart';
 import 'sample_share.dart';
 
 /// The app's stores, in memory.
-List<Override> _stores() => [
-      settingsProvider.overrideWith((_) => MemorySettings()),
+List<Override> _stores([String? language]) => [
+      settingsProvider.overrideWith((_) => MemorySettings()..localeCode = language),
       stampRepositoryProvider.overrideWith((ref) => ref.watch(testStampsProvider)),
       collectionRepositoryProvider.overrideWith((ref) => ref.watch(memoryDataProvider).collections),
       draftStoreProvider.overrideWith((ref) => ref.watch(testDraftsProvider)),
@@ -110,13 +110,14 @@ Future<void> pumpScreen(
   ));
 }
 
-/// Pumps the whole app at [initial], mirrored if [rightToLeft], and returns its router.
+/// Pumps the whole app at [initial], in [language], mirrored if [rightToLeft], and returns its router.
 Future<GoRouter> pumpApp(
   WidgetTester t, {
   required String initial,
   Size size = const Size(390, 884),
   double textScale = 1,
   bool rightToLeft = false,
+  String? language,
   List<Override> overrides = const [],
 }) async {
   setTestView(t, size: size, textScale: textScale);
@@ -125,8 +126,12 @@ Future<GoRouter> pumpApp(
   addTearDown(router.dispose);
   await t.pumpWidget(ProviderScope(
     key: UniqueKey(),
-    overrides: [routerProvider.overrideWithValue(router), ..._stores(), ...overrides],
-    // No right-to-left language is translated yet, so the direction is forced.
+    overrides: [
+      routerProvider.overrideWithValue(router),
+      ..._stores(language),
+      ...overrides,
+    ],
+    // Mirrored English, so tests can find their texts.
     child: rightToLeft
         ? MaterialApp.router(
             theme: pmTheme(PmAccent.coral),

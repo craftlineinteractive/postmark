@@ -88,7 +88,7 @@ class _Greeting extends StatelessWidget {
     final c = context.pm;
     final l = context.l10n;
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(l.yourMemoryStudio.toUpperCase(), style: PmText.labelMd.copyWith(color: c.onSurfaceVariant)),
+      Text(l.upper(l.yourMemoryStudio), style: PmText.labelMd.copyWith(color: c.onSurfaceVariant)),
       const SizedBox(height: 4),
       BalancedText(l.homeTitle, style: PmText.headlineLg.copyWith(color: c.onSurface)),
       const SizedBox(height: 4),

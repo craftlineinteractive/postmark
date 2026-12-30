@@ -100,10 +100,11 @@ void main() {
     await t.pumpAndSettle();
     expect(settings.localeCode, 'fr');
     expect(find.text('Français'), findsOneWidget);
-    expect(find.text('Language: Français'), findsOneWidget);
+    expect(find.text('Langue : Français'), findsOneWidget);
+    expect(find.text('Langue de l’appli'), findsOneWidget);
   });
 
-  testWidgets('the last language can be reached, and is remembered while the text stays English', (t) async {
+  testWidgets('the last language can be reached, and changes the text at once', (t) async {
     final (_, settings) = await open(t, size: const Size(360, 640));
     await tap(t, find.text('App Language'));
     await t.ensureVisible(find.text('繁體中文'));
@@ -112,7 +113,7 @@ void main() {
     await t.pumpAndSettle();
     expect(settings.localeCode, 'zh_Hant');
     expect(find.text('繁體中文'), findsOneWidget);
-    expect(find.text('App Language'), findsOneWidget);
+    expect(find.text('應用程式語言'), findsOneWidget);
     expect(t.takeException(), isNull);
   });
 

@@ -303,7 +303,7 @@ class _Cover extends StatelessWidget {
                     padding: const EdgeInsetsDirectional.only(start: 6),
                     child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text(
-                        coverStyleName(context.l10n, style).toUpperCase(),
+                        context.l10n.upper(coverStyleName(context.l10n, style)),
                         style: PmText.labelTiny.copyWith(fontSize: 8, letterSpacing: .4, color: c.onSurface),
                       ),
                       CustomPaint(

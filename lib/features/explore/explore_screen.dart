@@ -19,6 +19,7 @@ import '../../l10n/l10n.dart';
 import '../../stamp/template_catalog.dart';
 import 'template_card.dart';
 import 'template_query.dart';
+import 'template_words.dart';
 
 const _categories = [
   'All', 'Vintage', 'Travel', 'Floral', 'Minimal', 'Artistic', 'Memories', 'Cute', 'Special Moments', 'Nature', //
@@ -57,7 +58,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
     ref.listen(templateQueryProvider, (_, next) {
       if (next.text != _search.text) _search.text = next.text;
     });
-    final found = query.apply(templateCatalog);
+    final found = query.apply(templateCatalog, word: (w) => templateWord(l, w));
 
     return Column(children: [
       PmBrandHeader(
@@ -71,7 +72,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
             Padding(
               padding: _side,
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(l.stampLibrary.toUpperCase(), style: PmText.labelMd.copyWith(color: c.onSurfaceVariant)),
+                Text(l.upper(l.stampLibrary), style: PmText.labelMd.copyWith(color: c.onSurfaceVariant)),
                 const SizedBox(height: 2),
                 Text(l.exploreTitle, style: PmText.headlineLg.copyWith(color: c.onSurface)),
                 const SizedBox(height: 2),
@@ -109,7 +110,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
               child: Row(spacing: 8, children: [
                 for (final name in _categories)
                   PmChip(
-                    label: name == 'All' ? l.filterAll : name,
+                    label: templateWord(l, name),
                     selected: query.category == name,
                     onTap: () => _change((q) => q.copyWith(category: name)),
                   ),
@@ -359,7 +360,7 @@ class _EditorsPick extends StatelessWidget {
       child: Row(children: [
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(l.editorsPick.toUpperCase(), style: PmText.labelMd.copyWith(color: c.primary)),
+            Text(l.upper(l.editorsPick), style: PmText.labelMd.copyWith(color: c.primary)),
             const SizedBox(height: 6),
             BalancedText(l.editorsPickTitle, style: PmText.headlineMd.copyWith(color: c.onSurface)),
             const SizedBox(height: 6),
@@ -454,12 +455,12 @@ class _FilterSheetState extends State<_FilterSheet> {
     Widget group(String title, List<String> options, String value, TemplateQuery Function(String) pick) => Padding(
           padding: const EdgeInsets.only(bottom: 16),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(title.toUpperCase(), style: PmText.labelMd.copyWith(color: c.onSurfaceVariant)),
+            Text(context.l10n.upper(title), style: PmText.labelMd.copyWith(color: c.onSurfaceVariant)),
             const SizedBox(height: 6),
             Wrap(spacing: 8, runSpacing: 8, children: [
               for (final option in options)
                 PmChip(
-                  label: option,
+                  label: templateWord(l, option),
                   selected: option == value,
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                   onTap: () => setState(() => _draft = pick(option)),

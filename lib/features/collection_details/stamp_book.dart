@@ -381,7 +381,7 @@ class _TitlePage extends StatelessWidget {
         FittedBox(
           fit: BoxFit.scaleDown,
           child: Text(
-            l.bookImprint(l.stampCount(stamps.length).toUpperCase(), _years(context)),
+            l.bookImprint(l.upper(l.stampCount(stamps.length)), _years(context)),
             style: PmText.labelSm.copyWith(color: c.onSurfaceVariant),
           ),
         ),

@@ -310,11 +310,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareTemplatePreview => 'Share template preview';
 
   @override
-  String sharingPreview(String name) {
-    return 'Sharing $name preview';
-  }
-
-  @override
   String get designPreview => 'Design preview';
 
   @override
@@ -605,9 +600,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sizeLarge => 'Large';
 
   @override
-  String get sizeCustom => 'Custom';
-
-  @override
   String sizeInMm(String width, String height) {
     return '$width×$height mm';
   }
@@ -788,9 +780,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fit => 'Fit';
-
-  @override
-  String get fitCanvas => 'Fit canvas';
 
   @override
   String get layers => 'Layers';
@@ -1445,11 +1434,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get removeLabel => 'Remove POSTMARK label';
 
   @override
-  String readyToShare(String name) {
-    return 'Ready to share \"$name\"';
-  }
-
-  @override
   String get savedToGallery => 'Saved to device gallery';
 
   @override
@@ -1883,12 +1867,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get terms => 'Terms';
 
   @override
-  String get openingTerms => 'Opening Terms of Service';
-
-  @override
-  String get openingPrivacy => 'Opening Privacy Policy';
-
-  @override
   String dateAndTime(String date, String time) {
     return '$date · $time';
   }
@@ -2045,5 +2023,166 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String yearRange(String from, String to) {
     return '$from–$to';
+  }
+
+  @override
+  String get styleArtistic => 'Artistic';
+
+  @override
+  String get styleMemories => 'Memories';
+
+  @override
+  String get styleCute => 'Cute';
+
+  @override
+  String get styleSpecialMoments => 'Special Moments';
+
+  @override
+  String get styleNature => 'Nature';
+
+  @override
+  String get styleDecorative => 'Decorative';
+
+  @override
+  String get styleModern => 'Modern';
+
+  @override
+  String get styleWarm => 'Warm';
+
+  @override
+  String get styleEditorial => 'Editorial';
+
+  @override
+  String get styleClean => 'Clean';
+
+  @override
+  String get shapeRectangular => 'Rectangular';
+
+  @override
+  String get orientationVertical => 'Vertical';
+
+  @override
+  String get orientationHorizontal => 'Horizontal';
+
+  @override
+  String get layoutFramed => 'Framed';
+
+  @override
+  String get layoutFullFrame => 'Full-frame';
+
+  @override
+  String get layoutDoubleFrame => 'Double-frame';
+
+  @override
+  String get borderPerforated => 'Perforated';
+
+  @override
+  String get featureBorder => 'Perforated border';
+
+  @override
+  String get featurePostmark => 'Postmark decoration';
+
+  @override
+  String get featureDate => 'Custom date';
+
+  @override
+  String get featureText => 'Editable text';
+
+  @override
+  String get featurePhoto => 'Photo replacement';
+
+  @override
+  String get featureSerif => 'Serif caption';
+
+  @override
+  String get featureTravelType => 'Travel typography';
+
+  @override
+  String get featureAtelierType => 'Atelier typography';
+
+  @override
+  String get sortPopular => 'Popular';
+
+  @override
+  String get sortRecentlyAdded => 'Recently Added';
+
+  @override
+  String templateCollection(String category) {
+    return '$category Collection';
+  }
+
+  @override
+  String get aboutSundayMemories =>
+      'Warm weekend mornings, sunlit café tables, and quiet timeless framing.';
+
+  @override
+  String get aboutSomewhereBeautiful =>
+      'Made for the places, journeys and moments you never want to forget.';
+
+  @override
+  String get aboutLittleBlooms =>
+      'Fresh stems and soft light, pressed gently onto the page.';
+
+  @override
+  String get aboutModernMoments =>
+      'Clean lines and open space for the everyday scenes you love.';
+
+  @override
+  String get aboutDearSummer =>
+      'Long days, salty hair and the friends who made them golden.';
+
+  @override
+  String get aboutGoldenHour =>
+      'Soft evening light framed by fine editorial rules and gallery proportions.';
+
+  @override
+  String get aboutPressedLinen =>
+      'Quiet greens on soft linen, for slow and simple days.';
+
+  @override
+  String get aboutEveningToast =>
+      'Candlelit tables and raised glasses, kept for years to come.';
+
+  @override
+  String get aboutWildflowerPost =>
+      'A walk through tall grass, sent home with love.';
+
+  @override
+  String get aboutSomewhereNew =>
+      'Clean alpine air, open roads, and crisp postage markings for your next trip.';
+
+  @override
+  String get aboutVintageAir =>
+      'Sun-faded tones from the golden days of air mail.';
+
+  @override
+  String get aboutCoastalPost =>
+      'Bright steps, blue water and a postcard from the shore.';
+
+  @override
+  String get aboutBotanical =>
+      'A pressed-flower page for gardens, markets and bouquets.';
+
+  @override
+  String get aboutCleanFrame =>
+      'Just your photo, a fine line and plenty of room to breathe.';
+
+  @override
+  String get aboutAtelier =>
+      'Gallery tones and warm paper for your most striking photos.';
+
+  @override
+  String get aboutKeepsake =>
+      'For the evenings you will still be talking about next year.';
+
+  @override
+  String get linkUnavailable => 'This isn\'t available in this version yet.';
+
+  @override
+  String get linkNotOpened => 'This page could not be opened. Try again.';
+
+  @override
+  String supportAddress(String address) {
+    return 'Write to us at $address';
   }
 }

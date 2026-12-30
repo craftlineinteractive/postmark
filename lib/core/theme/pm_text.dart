@@ -44,3 +44,11 @@ extension PmTextStyle on TextStyle {
   TextStyle weight(FontWeight w) =>
       copyWith(fontWeight: w, fontVariations: [FontVariation('wght', w.value.toDouble())]);
 }
+
+/// Languages whose marks above and below the letters come loose when letters are spaced.
+const unspacedLanguages = {'ar', 'hi', 'bn', 'th'};
+
+final _marks = RegExp(r'[\u0590-\u109F\uFB1D-\uFDFF\uFE70-\uFEFF]');
+
+/// The [spacing] a [text] can take: none in scripts from Hebrew to Burmese.
+double? letterSpacingFor(String text, double? spacing) => spacing != null && _marks.hasMatch(text) ? 0 : spacing;

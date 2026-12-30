@@ -18,3 +18,11 @@ String formatDateTime(AppLocalizations l, DateTime time) =>
 
 /// "40%".
 String formatPercent(AppLocalizations l, double part) => NumberFormat.percentPattern(l.localeName).format(part);
+
+/// "5 December 2026", or in the language's own order.
+String formatLongDate(AppLocalizations l, DateTime day) =>
+    (l.localeName == 'en' ? DateFormat('d MMMM yyyy', 'en') : DateFormat.yMMMMd(l.localeName)).format(day);
+
+/// "05 Dec 2026", or in the language's own order.
+String formatShortDate(AppLocalizations l, DateTime day) =>
+    (l.localeName == 'en' ? DateFormat('dd MMM yyyy', 'en') : DateFormat.yMMMd(l.localeName)).format(day);

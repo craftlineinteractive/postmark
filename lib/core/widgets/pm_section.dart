@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/l10n.dart';
 import '../theme/pm_colors.dart';
 import '../theme/pm_text.dart';
 import '../theme/pm_theme.dart';
@@ -19,7 +20,7 @@ class PmSection extends StatelessWidget {
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: 4),
         child: Row(children: [
-          Expanded(child: Semantics(header: true, child: Text(title.toUpperCase(), style: style))),
+          Expanded(child: Semantics(header: true, child: Text(context.l10n.upper(title), style: style))),
           if (trailing != null) Text(trailing!, style: style),
         ]),
       ),

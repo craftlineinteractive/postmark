@@ -3,9 +3,9 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
+import '../../core/format.dart';
 import '../../core/theme/pm_colors.dart';
 import '../../core/theme/pm_shadows.dart';
 import '../../core/theme/pm_text.dart';
@@ -191,7 +191,7 @@ class _About extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.pm;
     final album = stamp.collectionId == null ? null : ref.watch(albumProvider(stamp.collectionId!)).value;
-    final date = DateFormat('d MMMM yyyy', Localizations.localeOf(context).toString()).format(stamp.date);
+    final date = formatLongDate(context.l10n, stamp.date);
     return Column(spacing: 8, children: [
       Column(spacing: 2, children: [
         Semantics(

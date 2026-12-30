@@ -107,7 +107,7 @@ class _CustomSizeFormState extends State<_CustomSizeForm> {
     Widget field(String label, TextEditingController controller, ValueChanged<String> onChanged) => Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, spacing: 4, children: [
             ExcludeSemantics(
-              child: Text(label.toUpperCase(), style: PmText.labelTiny.copyWith(color: c.onSurfaceVariant)),
+              child: Text(context.l10n.upper(label), style: PmText.labelTiny.copyWith(color: c.onSurfaceVariant)),
             ),
             PmTextField(
               controller: controller,

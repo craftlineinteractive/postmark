@@ -206,8 +206,8 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                 children: [
                   for (final (i, (label, onTap)) in [
                     (l.restorePurchases, restore),
-                    (l.terms, () => _toast(l.openingTerms)),
-                    (l.privacyPolicy, () => _toast(l.openingPrivacy)),
+                    (l.terms, () => _toast(l.linkUnavailable)),
+                    (l.privacyPolicy, () => _toast(l.linkUnavailable)),
                   ].indexed) ...[
                     if (i > 0) Text('·', style: tiny),
                     PmPressable(onTap: onTap, child: Text(label, style: tiny)),

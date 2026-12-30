@@ -206,7 +206,7 @@ class _CollectionDetailsScreenState extends ConsumerState<CollectionDetailsScree
                     child: Row(spacing: 8, children: [
                       Expanded(
                         child: Text(
-                          l.stampsHeading.toUpperCase(),
+                          l.upper(l.stampsHeading),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: PmText.labelMd.copyWith(color: c.onSurfaceVariant),

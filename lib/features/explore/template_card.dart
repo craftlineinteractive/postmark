@@ -9,6 +9,7 @@ import '../../core/widgets/dashed_border.dart';
 import '../../core/widgets/pm_pressable.dart';
 import '../../l10n/l10n.dart';
 import '../../stamp/template_catalog.dart';
+import 'template_words.dart';
 
 /// `gallery` is Explore's grid, `suggestion` the preview's "You might also
 /// like", `fresh` the "Freshly added" strip.
@@ -60,10 +61,10 @@ class TemplateArt extends StatelessWidget {
     Widget? top, bottom;
     if (fresh) {
       bottom = line(
-        label(l.newLabel.toUpperCase(), c.primary),
+        label(l.upper(l.newLabel), c.primary),
         template.premium
             ? Icon(Symbols.workspace_premium, size: 11, color: c.primary, semanticLabel: l.premium)
-            : label(l.free.toUpperCase(), c.onSurfaceVariant),
+            : label(l.upper(l.free), c.onSurfaceVariant),
       );
     } else {
       // The dot takes the first right-hand corner without text.
@@ -205,7 +206,7 @@ class TemplateGalleryCard extends StatelessWidget {
             Row(children: [
               Expanded(
                 child: Text(
-                  template.category,
+                  templateWord(context.l10n, template.category),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: ink.copyWith(color: c.onSurfaceVariant),

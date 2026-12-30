@@ -96,4 +96,14 @@ void main() {
     }
     expect(painter().photo, isNotNull);
   });
+
+  test('around a circle, joined scripts keep their words whole', () {
+    expect(arcPieces('Été 24'), ['É', 't', 'é', ' ', '2', '4']);
+    expect(arcPieces('मेरी यादें'), ['मेरी', ' ', 'यादें']);
+    // Read from the right: the first word is the last one along the circle.
+    expect(arcPieces('ذكريات الصيف'), ['الصيف', ' ', 'ذكريات']);
+    // Thai has no spaces to split at, and its letters do not join.
+    expect(arcPieces('จดจำ'), ['จ', 'ด', 'จำ']);
+    expect(arcPieces(''), isEmpty);
+  });
 }

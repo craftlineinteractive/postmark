@@ -253,7 +253,7 @@ class CollectArt extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       color: c.surface,
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text(l.travelCollection.toUpperCase(), style: small.copyWith(color: c.primary)),
+        Text(l.upper(l.travelCollection), style: small.copyWith(color: c.primary)),
         const SizedBox(height: 2),
         Text(l.momentsAndPlaces, style: PmText.headlineMd.copyWith(color: c.onSurface)),
         const SizedBox(height: 8),
@@ -264,7 +264,7 @@ class CollectArt extends StatelessWidget {
           swatch(c.surfaceContainer, c.accentSage),
           swatch(c.surfaceContainer, c.accentButter),
           const SizedBox(width: 2),
-          Expanded(child: Text(l.memoriesCount('08').toUpperCase(), style: small)),
+          Expanded(child: Text(l.upper(l.memoriesCount('08')), style: small)),
         ]),
         const SizedBox(height: 12),
         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
@@ -375,7 +375,7 @@ class BackupArt extends StatelessWidget {
                 ),
                 child: Column(children: [
                   Row(children: [
-                    Expanded(child: Text(l.privateAlbum.toUpperCase(), style: small.copyWith(color: c.onSurface))),
+                    Expanded(child: Text(l.upper(l.privateAlbum), style: small.copyWith(color: c.onSurface))),
                     Icon(Symbols.folder_special, size: 16, color: c.accent),
                   ]),
                   const SizedBox(height: 10),

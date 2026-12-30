@@ -27,6 +27,7 @@ import '../../stamp/template_catalog.dart';
 import '../create/start_stamp.dart';
 import '../explore/template_card.dart';
 import '../explore/template_query.dart';
+import '../explore/template_words.dart';
 import '../share/share_stamp.dart';
 
 const _side = EdgeInsets.symmetric(horizontal: 20);
@@ -159,7 +160,7 @@ class _TemplatePreviewScreenState extends ConsumerState<TemplatePreviewScreen> {
                       child: Row(children: [
                         Expanded(
                           child: Text(
-                            l.designPreview.toUpperCase(),
+                            l.upper(l.designPreview),
                             style: PmText.labelMd.copyWith(color: c.onSurfaceVariant),
                           ),
                         ),
@@ -189,7 +190,7 @@ class _TemplatePreviewScreenState extends ConsumerState<TemplatePreviewScreen> {
                       Row(children: [
                         Expanded(
                           child: Text(
-                            t.collectionLabel.toUpperCase(),
+                            l.upper(l.templateCollection(templateWord(l, t.category))),
                             style: PmText.labelMd.copyWith(color: c.primary),
                           ),
                         ),
@@ -197,7 +198,7 @@ class _TemplatePreviewScreenState extends ConsumerState<TemplatePreviewScreen> {
                         _AccessBadge(premium: t.premium),
                       ]),
                       BalancedText(t.name, style: PmText.headlineLg.copyWith(color: c.onSurface)),
-                      Text(t.description, style: PmText.bodyMd.copyWith(color: c.onSurfaceVariant)),
+                      Text(templateDescription(l, t), style: PmText.bodyMd.copyWith(color: c.onSurfaceVariant)),
                     ]),
                   ),
                 ),
@@ -380,7 +381,7 @@ class _AccessBadge extends StatelessWidget {
           const SizedBox(width: 4),
         ],
         Text(
-          (premium ? l.premium : l.free).toUpperCase(),
+          l.upper(premium ? l.premium : l.free),
           style: PmText.labelSm.copyWith(color: premium ? c.onSurface : c.onSurfaceVariant),
         ),
       ]),
@@ -407,10 +408,10 @@ class _Specifications extends StatelessWidget {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(
-                  name.toUpperCase(),
+                  context.l10n.upper(name),
                   style: PmText.labelSm.copyWith(fontSize: 10, height: 1.5, letterSpacing: .5, color: c.onSurfaceVariant),
                 ),
-                Text(value, style: PmText.labelSm.copyWith(color: c.onSurface)),
+                Text(templateWord(l, value), style: PmText.labelSm.copyWith(color: c.onSurface)),
               ]),
             ),
           ]),
@@ -419,7 +420,7 @@ class _Specifications extends StatelessWidget {
         Row(crossAxisAlignment: CrossAxisAlignment.start, spacing: 16, children: [a, b]);
 
     return Column(crossAxisAlignment: CrossAxisAlignment.start, spacing: 12, children: [
-      Text(l.specifications.toUpperCase(), style: PmText.labelMd.copyWith(color: c.onSurfaceVariant)),
+      Text(l.upper(l.specifications), style: PmText.labelMd.copyWith(color: c.onSurfaceVariant)),
       pair(
         cell(Symbols.aspect_ratio, l.format, specs.format),
         cell(Symbols.stay_current_portrait, l.specOrientation, specs.orientation),
@@ -454,7 +455,7 @@ class _Feature extends StatelessWidget {
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         Icon(_featureIcon(name), size: 14, color: c.primary),
         const SizedBox(width: 6),
-        Flexible(child: Text(name, style: PmText.labelSm.copyWith(color: c.onSurface))),
+        Flexible(child: Text(templateWord(context.l10n, name), style: PmText.labelSm.copyWith(color: c.onSurface))),
       ]),
     );
   }
@@ -490,7 +491,7 @@ class _Suggestion extends StatelessWidget {
                 ],
                 Flexible(
                   child: Text(
-                    l.twoParts(t.category, t.premium ? l.premium : l.free),
+                    l.twoParts(templateWord(l, t.category), t.premium ? l.premium : l.free),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: PmText.labelSm.copyWith(color: c.onSurfaceVariant),

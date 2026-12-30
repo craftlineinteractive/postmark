@@ -19,7 +19,6 @@ import '../../data/storage_usage.dart';
 import '../../l10n/l10n.dart';
 
 /// Each language in its own words, so nobody has to read another to find it.
-/// Until Task 29 translates the app, every choice still shows English.
 const _languages = {
   'en': 'English',
   'fr': 'Français',
@@ -72,7 +71,12 @@ class SettingsScreen extends ConsumerWidget {
     );
     if (code == null) return;
     settings.localeCode = code;
-    if (context.mounted) showPmToast(context, l.languageSet(_languages[code]!));
+    // Said in the language just chosen: the screen itself changes with the next frame.
+    final spoken = switch (code.split('_')) {
+      [final language, final script] => Locale.fromSubtags(languageCode: language, scriptCode: script),
+      _ => Locale(code),
+    };
+    if (context.mounted) showPmToast(context, lookupAppLocalizations(spoken).languageSet(_languages[code]!));
   }
 
   @override

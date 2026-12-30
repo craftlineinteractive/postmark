@@ -1,9 +1,9 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
+import '../../core/format.dart';
 import '../../core/theme/pm_colors.dart';
 import '../../core/theme/pm_shadows.dart';
 import '../../core/widgets/pm_pressable.dart';
@@ -15,7 +15,7 @@ import '../collections/collection_tiles.dart';
 
 TileText stampText(BuildContext context, Stamp stamp, {bool small = false}) => TileText(
       title: stamp.name,
-      subtitle: DateFormat('dd MMM yyyy', Localizations.localeOf(context).toString()).format(stamp.date),
+      subtitle: formatShortDate(context.l10n, stamp.date),
       small: small,
     );
 
