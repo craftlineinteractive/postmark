@@ -1,0 +1,781 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>POSTMARK — Explore Templates</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C2503D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFF0EB',
+        'on-primary-container': '#282522',
+        'accent': '#E98270',
+        'accent-peach': '#F5C3A8',
+        'accent-sage': '#A8B99D',
+        'accent-butter': '#F0D995',
+        'accent-blush': '#FFF0EB',
+        'secondary': '#77736E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FCFBF8',
+        'on-secondary-container': '#282522',
+        'background': '#FFFFFF',
+        'on-background': '#282522',
+        'surface': '#FFFFFF',
+        'surface-bright': '#FFFFFF',
+        'surface-dim': '#F5F2EC',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FCFBF8',
+        'surface-container': '#F7F4EE',
+        'surface-container-high': '#EFECE5',
+        'surface-container-highest': '#E6E2D9',
+        'on-surface': '#282522',
+        'on-surface-variant': '#77736E',
+        'outline': '#77736E',
+        'outline-variant': '#ECE9E3',
+        'success': '#2E6F4E',
+        'warning': '#A3621B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '14px',
+        'lg': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['38px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '33px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '15px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'slide-enter': '900ms',
+        'pill-morph': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'slide-enter': '0ms',
+        'pill-morph': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'slide-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'pill-morph': 'cubic-bezier(0.4, 0, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .stamp-shadow-main {
+      filter: drop-shadow(0 12px 20px rgba(40, 37, 34, 0.10)) drop-shadow(0 2px 6px rgba(40, 37, 34, 0.05));
+    }
+    .stamp-shadow-sub {
+      filter: drop-shadow(0 6px 12px rgba(40, 37, 34, 0.07)) drop-shadow(0 2px 4px rgba(40, 37, 34, 0.04));
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-accent-blush selection:text-on-surface">
+  <div id="explore-screen" data-screen-id="explore_05" class="relative min-h-[884px] w-full max-w-[393px] mx-auto bg-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Compact Header (~48px) -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant/60 px-5 pt-4 pb-2.5 flex items-center justify-between">
+      <a href="../home/HomeScreen.html" class="flex items-center gap-gutter-sm text-left active:opacity-80 transition-opacity duration-state-change">
+        <!-- Minimal Postage Stamp Silhouette Logo -->
+        <svg class="w-5 h-6 text-accent shrink-0" viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M3 2 H6 A1 1 0 0 0 8 2 H11 A1 1 0 0 0 13 2 H16 A1 1 0 0 0 18 2 H21 V5 A1 1 0 0 0 21 7 V10 A1 1 0 0 0 21 12 V15 A1 1 0 0 0 21 17 V20 A1 1 0 0 0 21 22 V26 H18 A1 1 0 0 0 16 26 H13 A1 1 0 0 0 11 26 H8 A1 1 0 0 0 6 26 H3 V22 A1 1 0 0 0 3 20 V17 A1 1 0 0 0 3 15 V12 A1 1 0 0 0 3 10 V7 A1 1 0 0 0 3 5 Z" fill="currentColor"></path>
+          <rect x="6" y="5.5" width="12" height="17" rx="1" fill="#FFFFFF"></rect>
+          <path d="M7.5 19 C9.5 15.5, 13 14.5, 16.5 18 V21 H7.5 Z" fill="#E98270"></path>
+          <circle cx="14" cy="10.5" r="1.7" fill="#C2503D"></circle>
+        </svg>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface uppercase">POSTMARK</span>
+      </a>
+
+      <button type="button" data-dest="POSTMARK Premium" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-accent-blush border border-accent-peach/50 text-on-surface hover:bg-accent-peach/30 active:scale-95 transition-transform duration-state-change">
+        <span class="material-symbols-outlined text-[14px] text-primary" aria-hidden="true">auto_awesome</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Premium</span>
+      </button>
+    </header>
+
+    <!-- Scrollable Content -->
+    <main class="flex-1 flex flex-col gap-4 px-5 pt-3.5 pb-28">
+
+      <!-- Editorial Title Section -->
+      <section aria-label="Explore title" class="flex flex-col gap-0.5">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">THE STAMP LIBRARY</span>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Find your style.</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Beautiful designs for every little memory.
+        </p>
+      </section>
+
+      <!-- Search Bar (~48px) -->
+      <div class="relative flex items-center">
+        <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+        <input id="template-search" type="search" placeholder="Search stamp styles, themes..." aria-label="Search stamp styles, themes" class="w-full h-12 pl-10 pr-10 rounded-md bg-surface-container-low border border-outline-variant font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-0 transition-colors duration-state-change">
+        <button id="clear-search-btn" type="button" hidden aria-label="Clear search" class="absolute right-2.5 p-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Horizontal Swipeable Category Chips -->
+      <div aria-label="Template categories" class="-mx-5 px-5 flex overflow-x-auto gap-2 no-scrollbar">
+        <button type="button" data-cat="All" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-full bg-primary text-on-primary border border-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">All</span>
+        </button>
+        <button type="button" data-cat="Vintage" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface text-on-surface border border-outline-variant transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Vintage</span>
+        </button>
+        <button type="button" data-cat="Travel" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface text-on-surface border border-outline-variant transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Travel</span>
+        </button>
+        <button type="button" data-cat="Floral" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface text-on-surface border border-outline-variant transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Floral</span>
+        </button>
+        <button type="button" data-cat="Minimal" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface text-on-surface border border-outline-variant transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Minimal</span>
+        </button>
+        <button type="button" data-cat="Artistic" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface text-on-surface border border-outline-variant transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Artistic</span>
+        </button>
+        <button type="button" data-cat="Memories" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface text-on-surface border border-outline-variant transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Memories</span>
+        </button>
+        <button type="button" data-cat="Cute" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface text-on-surface border border-outline-variant transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Cute</span>
+        </button>
+        <button type="button" data-cat="Special Moments" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface text-on-surface border border-outline-variant transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Special Moments</span>
+        </button>
+        <button type="button" data-cat="Nature" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface text-on-surface border border-outline-variant transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Nature</span>
+        </button>
+      </div>
+
+      <!-- Segmented Access Filter + Filter Sheet Trigger -->
+      <div class="flex items-center justify-between gap-2">
+        <div role="group" aria-label="Filter by access" class="inline-flex p-0.5 rounded-md bg-surface-container-low border border-outline-variant">
+          <button type="button" data-access="All" class="access-seg px-3 py-1 rounded-sm bg-surface text-on-surface shadow-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">All</span>
+          </button>
+          <button type="button" data-access="Free" class="access-seg px-3 py-1 rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Free</span>
+          </button>
+          <button type="button" data-access="Premium" class="access-seg px-3 py-1 rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Premium</span>
+          </button>
+        </div>
+
+        <button id="open-filter-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-surface border border-outline-variant text-on-surface hover:bg-surface-container-low active:scale-95 transition-transform duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">tune</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Filter</span>
+        </button>
+      </div>
+
+      <!-- Compact Editorial Featured Design Section -->
+      <section aria-label="Editor&#39;s pick" class="p-3.5 rounded-lg bg-surface-container-low border border-outline-variant grid grid-cols-[1fr_124px] items-center gap-3 overflow-hidden">
+        <div class="flex flex-col items-start gap-1.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">EDITOR&#39;S PICK</span>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface text-balance">
+            A little piece of everywhere
+          </h2>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">
+            A beautiful travel-inspired collection.
+          </p>
+          <button type="button" data-dest="Travel Collection" class="mt-1 px-3 py-1.5 rounded-sm bg-surface border border-outline-variant text-on-surface hover:border-primary active:scale-95 transition-transform duration-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Explore collection</span>
+          </button>
+        </div>
+
+        <!-- Mini Editorial Travel Stamps Arrangement -->
+        <div class="relative h-32 flex items-center justify-center">
+          <svg aria-hidden="true" class="pointer-events-none absolute -top-2 -right-2 w-16 h-16 text-on-surface-variant opacity-20" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="24" stroke="currentColor" stroke-width="1" stroke-dasharray="3 2.5"></circle>
+            <circle cx="32" cy="32" r="16" stroke="currentColor" stroke-width="0.75"></circle>
+          </svg>
+
+          <!-- Back Stamp (Banff) -->
+          <button type="button" data-dest="Template Preview: Somewhere Beautiful" class="stamp-shadow-sub absolute left-0 top-2 -rotate-6 w-18 p-1.5 bg-surface border border-accent-sage">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="images/image_1.png" alt="Banff mountain lake travel stamp" class="w-full h-full object-cover">
+            </div>
+            <div class="pt-0.5 flex items-center justify-between">
+              <span class="font-label text-[7px] text-on-surface">BANFF</span>
+              <span class="w-1 h-1 rounded-full bg-accent-sage" aria-hidden="true"></span>
+            </div>
+          </button>
+
+          <!-- Front Stamp (Amalfi) -->
+          <button type="button" data-dest="Template Preview: Amalfi Coast" class="stamp-shadow-main relative z-10 translate-x-3 translate-y-2 rotate-3 w-20 p-1.5 bg-surface border border-accent-peach">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="images/image_2.png" alt="Amalfi coast sunlit steps travel stamp" class="w-full h-full object-cover">
+            </div>
+            <div class="pt-1 flex items-center justify-between">
+              <span class="font-label text-[7px] tracking-wider text-primary">AMALFI</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Main Template Gallery (2-Column Grid) -->
+      <section aria-label="Explore designs" class="flex flex-col gap-3">
+        <div class="flex items-baseline justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Explore designs</h2>
+          <span id="gallery-count" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">6 designs</span>
+        </div>
+
+        <div id="template-grid" class="grid grid-cols-2 gap-3 items-stretch">
+
+          <!-- TEMPLATE 01 — Sunday Memories (Free, Portrait, Vintage) -->
+          <button type="button" data-template data-name="Sunday Memories" data-category="Vintage" data-access="Free" data-format="Portrait" data-style="Vintage" data-tags="vintage street coffee classic postage" data-order="1" data-dest="Template Preview: Sunday Memories" class="template-card h-full text-left flex flex-col gap-1.5 active:scale-[0.98] transition-transform duration-state-change">
+            <div class="w-full aspect-[4/5] p-2.5 bg-surface-container-low border border-outline-variant stamp-shadow-sub flex flex-col justify-between">
+              <div class="flex-1 p-1 border border-accent-butter bg-surface overflow-hidden">
+                <img src="images/image_3.png" alt="Sunday Memories vintage street cafe stamp" class="w-full h-full object-cover">
+              </div>
+              <div class="pt-1.5 flex items-center justify-between">
+                <span class="font-display text-[13px] italic text-on-surface leading-none">Sunday</span>
+                <span class="font-label text-[9px] text-on-surface-variant">NO. 01</span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-0.5 px-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Sunday Memories</span>
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Vintage</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Free</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- TEMPLATE 02 — Somewhere Beautiful (Premium, Landscape, Travel) -->
+          <button type="button" data-template data-name="Somewhere Beautiful" data-category="Travel" data-access="Premium" data-format="Landscape" data-style="Decorative" data-tags="travel mountain lake nature postmark" data-order="2" data-dest="Template Preview: Somewhere Beautiful" class="template-card h-full text-left flex flex-col gap-1.5 active:scale-[0.98] transition-transform duration-state-change">
+            <div class="w-full aspect-[4/5] p-2.5 bg-surface border border-outline-variant stamp-shadow-sub flex flex-col justify-center gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-[9px] tracking-widest text-primary">POSTAGE</span>
+                <span class="font-label text-[9px] text-on-surface-variant">42¢</span>
+              </div>
+              <div class="aspect-[4/3] w-full overflow-hidden border border-accent-sage p-0.5 bg-surface-container-low">
+                <img src="images/image_1.png" alt="Somewhere Beautiful mountain lake travel stamp" class="w-full h-full object-cover">
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-label text-[9px] text-on-surface-variant">LAKE LOUISE</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-accent-sage" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-0.5 px-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Somewhere Beautiful</span>
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Travel</span>
+                <span class="inline-flex items-center gap-0.5 text-on-surface">
+                  <span class="material-symbols-outlined text-[13px] text-primary" aria-hidden="true">workspace_premium</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Premium</span>
+                </span>
+              </div>
+            </div>
+          </button>
+
+          <!-- TEMPLATE 03 — Little Blooms (Free, Portrait, Floral) -->
+          <button type="button" data-template data-name="Little Blooms" data-category="Floral" data-access="Free" data-format="Portrait" data-style="Decorative" data-tags="floral flowers botanical nature cute" data-order="3" data-dest="Template Preview: Little Blooms" class="template-card h-full text-left flex flex-col gap-1.5 active:scale-[0.98] transition-transform duration-state-change">
+            <div class="w-full aspect-[4/5] p-2.5 bg-surface-container-low border border-dashed border-accent-sage stamp-shadow-sub flex flex-col justify-between">
+              <div class="flex-1 overflow-hidden border border-accent-peach/70 p-1 bg-surface">
+                <img src="images/image_4.png" alt="Little Blooms botanical flower stamp" class="w-full h-full object-cover">
+              </div>
+              <div class="pt-1.5 flex items-center justify-between">
+                <span class="font-display text-[13px] text-on-surface leading-none">Botanical</span>
+                <span class="w-2 h-2 rounded-full bg-accent-sage" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-0.5 px-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Little Blooms</span>
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Floral</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Free</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- TEMPLATE 04 — Modern Moments (Free, Portrait, Minimal) -->
+          <button type="button" data-template data-name="Modern Moments" data-category="Minimal" data-access="Free" data-format="Portrait" data-style="Minimal" data-tags="minimal modern clean architecture" data-order="4" data-dest="Template Preview: Modern Moments" class="template-card h-full text-left flex flex-col gap-1.5 active:scale-[0.98] transition-transform duration-state-change">
+            <div class="w-full aspect-[4/5] p-3 bg-surface border border-outline-variant stamp-shadow-sub flex flex-col justify-between">
+              <div class="flex-1 overflow-hidden bg-surface-container">
+                <img src="images/image_5.png" alt="Modern Moments minimal architecture stamp" class="w-full h-full object-cover">
+              </div>
+              <div class="pt-2 flex items-center justify-between border-t border-outline-variant/60">
+                <span class="font-label text-[9px] tracking-wider text-on-surface">EDITION 04</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-on-surface" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-0.5 px-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Modern Moments</span>
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Minimal</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Free</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- TEMPLATE 05 — Dear Summer (Premium, Landscape, Memories) -->
+          <button type="button" data-template data-name="Dear Summer" data-category="Memories" data-access="Premium" data-format="Landscape" data-style="Modern" data-tags="memories summer friends special moments" data-order="5" data-dest="Template Preview: Dear Summer" class="template-card h-full text-left flex flex-col gap-1.5 active:scale-[0.98] transition-transform duration-state-change">
+            <div class="w-full aspect-[4/5] p-2.5 bg-accent-blush border border-accent-peach stamp-shadow-sub flex flex-col justify-center gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-display text-[13px] italic text-on-surface leading-none">Dear Summer</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+              </div>
+              <div class="aspect-[4/3] w-full overflow-hidden border-2 border-surface">
+                <img src="images/image_6.png" alt="Dear Summer friends on sunlit pier stamp" class="w-full h-full object-cover">
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-label text-[9px] text-on-surface">JULY 24</span>
+                <span class="font-label text-[9px] text-on-surface">MEMOIR</span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-0.5 px-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Dear Summer</span>
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Memories</span>
+                <span class="inline-flex items-center gap-0.5 text-on-surface">
+                  <span class="material-symbols-outlined text-[13px] text-primary" aria-hidden="true">workspace_premium</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Premium</span>
+                </span>
+              </div>
+            </div>
+          </button>
+
+          <!-- TEMPLATE 06 — Golden Hour (Premium, Portrait, Artistic) -->
+          <button type="button" data-template data-name="Golden Hour" data-category="Artistic" data-access="Premium" data-format="Portrait" data-style="Artistic" data-tags="artistic sunset travel coastal ornamental" data-order="6" data-dest="Template Preview: Golden Hour" class="template-card h-full text-left flex flex-col gap-1.5 active:scale-[0.98] transition-transform duration-state-change">
+            <div class="w-full aspect-[4/5] p-2.5 bg-surface border border-accent-peach stamp-shadow-sub flex flex-col justify-between relative">
+              <div class="relative flex-1 p-1 border border-primary/40 bg-surface-container-low overflow-hidden">
+                <img src="images/image_7.png" alt="Golden Hour coastal sunset stamp" class="w-full h-full object-cover">
+              </div>
+              <div class="pt-1.5 flex items-center justify-between">
+                <span class="font-label text-[9px] tracking-widest text-primary">ATELIER</span>
+                <span class="font-label text-[9px] text-on-surface-variant">NO. 06</span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-0.5 px-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Golden Hour</span>
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Artistic</span>
+                <span class="inline-flex items-center gap-0.5 text-on-surface">
+                  <span class="material-symbols-outlined text-[13px] text-primary" aria-hidden="true">workspace_premium</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Premium</span>
+                </span>
+              </div>
+            </div>
+          </button>
+
+        </div>
+
+        <!-- Empty Search / Filter State -->
+        <div id="empty-results" hidden class="py-8 px-4 rounded-md bg-surface-container-low border border-outline-variant text-center flex flex-col items-center gap-2">
+          <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">No stamps found.</p>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">
+            Try a different search or explore another style.
+          </p>
+          <button id="reset-filters-btn" type="button" class="mt-1 px-4 py-1.5 rounded-sm border border-primary text-primary bg-surface hover:bg-accent-blush">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Clear search</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Freshly Added Collection -->
+      <section aria-label="Freshly added templates" class="flex flex-col gap-2.5 pt-1">
+        <div class="flex flex-col gap-0.5">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Freshly added</h2>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">New designs for your next memory.</p>
+        </div>
+
+        <div class="-mx-5 px-5 flex overflow-x-auto gap-3 no-scrollbar pb-1">
+          <!-- Fresh 1: Pressed Linen -->
+          <button type="button" data-dest="Template Preview: Pressed Linen" class="shrink-0 w-[112px] flex flex-col gap-1.5 text-left active:scale-95 transition-transform duration-state-change">
+            <div class="w-[112px] aspect-[4/5] p-2 bg-surface-container-low border border-outline-variant stamp-shadow-sub flex flex-col justify-between">
+              <div class="flex-1 overflow-hidden border border-accent-sage/70">
+                <img src="images/image_8.png" alt="Pressed Linen botanical stamp" class="w-full h-full object-cover">
+              </div>
+              <div class="pt-1 flex items-center justify-between">
+                <span class="font-label text-[8px] text-primary">NEW</span>
+                <span class="font-label text-[8px] text-on-surface-variant">FREE</span>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Pressed Linen</span>
+          </button>
+
+          <!-- Fresh 2: Evening Toast -->
+          <button type="button" data-dest="Template Preview: Evening Toast" class="shrink-0 w-[112px] flex flex-col gap-1.5 text-left active:scale-95 transition-transform duration-state-change">
+            <div class="w-[112px] aspect-[4/5] p-2 bg-surface border border-outline-variant stamp-shadow-sub flex flex-col justify-between">
+              <div class="flex-1 overflow-hidden border border-accent-peach">
+                <img src="images/image_9.png" alt="Evening Toast celebration stamp" class="w-full h-full object-cover">
+              </div>
+              <div class="pt-1 flex items-center justify-between">
+                <span class="font-label text-[8px] text-primary">NEW</span>
+                <span class="material-symbols-outlined text-[11px] text-primary" aria-label="Premium">workspace_premium</span>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Evening Toast</span>
+          </button>
+
+          <!-- Fresh 3: Wildflower Post -->
+          <button type="button" data-dest="Template Preview: Wildflower Post" class="shrink-0 w-[112px] flex flex-col gap-1.5 text-left active:scale-95 transition-transform duration-state-change">
+            <div class="w-[112px] aspect-[4/5] p-2 bg-surface-container-low border border-outline-variant stamp-shadow-sub flex flex-col justify-between">
+              <div class="flex-1 overflow-hidden border border-accent-butter">
+                <img src="images/image_10.png" alt="Wildflower Post meadow stamp" class="w-full h-full object-cover">
+              </div>
+              <div class="pt-1 flex items-center justify-between">
+                <span class="font-label text-[8px] text-primary">NEW</span>
+                <span class="font-label text-[8px] text-on-surface-variant">FREE</span>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Wildflower Post</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Navigation Bar (Verbatim Shell, Explore Active) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] z-30 bg-surface border-t border-outline-variant px-gutter-md pt-2 pb-5">
+      <div class="grid grid-cols-5 items-end">
+        <!-- 1. Home -->
+        <a href="../home/HomeScreen.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-on-surface py-1 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+
+        <!-- 2. Explore (Active) -->
+        <button type="button" data-dest="Explore" aria-current="page" class="flex flex-col items-center gap-0.5 text-primary py-1">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">explore</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Explore</span>
+        </button>
+
+        <!-- 3. Create (Prominent Central Elevated Action) -->
+        <div class="flex flex-col items-center gap-0.5">
+          <button type="button" data-dest="Photo Selection" aria-label="Create new stamp" class="w-12 h-12 -mt-5 rounded-full bg-primary text-on-primary shadow-md flex items-center justify-center hover:opacity-95 active:scale-95 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add</span>
+          </button>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Create</span>
+        </div>
+
+        <!-- 4. Collection -->
+        <button type="button" data-dest="Collections" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-on-surface py-1 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">photo_library</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Collection</span>
+        </button>
+
+        <!-- 5. Settings -->
+        <button type="button" data-dest="Settings" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-on-surface py-1 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Settings</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Filter & Sort Bottom Sheet -->
+    <div id="filter-sheet-backdrop" hidden class="fixed inset-0 z-40 bg-on-surface/35 flex items-end justify-center">
+      <div role="dialog" aria-modal="true" aria-labelledby="filter-sheet-title" class="w-full max-w-[393px] bg-surface rounded-t-lg border-t border-outline-variant p-5 flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <h3 id="filter-sheet-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Filter &amp; Sort</h3>
+          <button id="close-filter-btn" type="button" aria-label="Close filter sheet" class="p-1 text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- FORMAT -->
+        <div class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">FORMAT</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-sheet-format="All" class="sheet-fmt px-3 py-1 rounded-full bg-primary text-on-primary border border-primary"><span data-design-text-token="label-sm" class="font-label text-label-sm">All</span></button>
+            <button type="button" data-sheet-format="Portrait" class="sheet-fmt px-3 py-1 rounded-full bg-surface text-on-surface border border-outline-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm">Portrait</span></button>
+            <button type="button" data-sheet-format="Landscape" class="sheet-fmt px-3 py-1 rounded-full bg-surface text-on-surface border border-outline-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm">Landscape</span></button>
+            <button type="button" data-sheet-format="Square" class="sheet-fmt px-3 py-1 rounded-full bg-surface text-on-surface border border-outline-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm">Square</span></button>
+            <button type="button" data-sheet-format="Circle" class="sheet-fmt px-3 py-1 rounded-full bg-surface text-on-surface border border-outline-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm">Circle</span></button>
+          </div>
+        </div>
+
+        <!-- STYLE -->
+        <div class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">STYLE</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-sheet-style="Vintage" class="sheet-sty px-3 py-1 rounded-full bg-surface text-on-surface border border-outline-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm">Vintage</span></button>
+            <button type="button" data-sheet-style="Modern" class="sheet-sty px-3 py-1 rounded-full bg-surface text-on-surface border border-outline-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm">Modern</span></button>
+            <button type="button" data-sheet-style="Artistic" class="sheet-sty px-3 py-1 rounded-full bg-surface text-on-surface border border-outline-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm">Artistic</span></button>
+            <button type="button" data-sheet-style="Minimal" class="sheet-sty px-3 py-1 rounded-full bg-surface text-on-surface border border-outline-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm">Minimal</span></button>
+            <button type="button" data-sheet-style="Decorative" class="sheet-sty px-3 py-1 rounded-full bg-surface text-on-surface border border-outline-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm">Decorative</span></button>
+          </div>
+        </div>
+
+        <!-- SORT BY -->
+        <div class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">SORT BY</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-sheet-sort="Popular" class="sheet-srt px-3 py-1 rounded-full bg-primary text-on-primary border border-primary"><span data-design-text-token="label-sm" class="font-label text-label-sm">Popular</span></button>
+            <button type="button" data-sheet-sort="Newest" class="sheet-srt px-3 py-1 rounded-full bg-surface text-on-surface border border-outline-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm">Newest</span></button>
+            <button type="button" data-sheet-sort="Recently Added" class="sheet-srt px-3 py-1 rounded-full bg-surface text-on-surface border border-outline-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm">Recently Added</span></button>
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center gap-3">
+          <button id="sheet-clear-btn" type="button" class="flex-1 h-12 rounded-md border border-outline-variant bg-surface text-on-surface">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg font-semibold">Clear All</span>
+          </button>
+          <button id="sheet-apply-btn" type="button" class="flex-1 h-12 rounded-md bg-primary text-on-primary">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg font-semibold">Apply</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Prototype Destination Placeholder Toast -->
+    <div id="destination-toast" role="status" aria-live="polite" hidden class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-md bg-on-surface text-surface shadow-lg flex items-center gap-2 whitespace-nowrap">
+      <span class="w-2 h-2 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+      <span id="destination-toast-text" data-design-text-token="label-sm" class="font-label text-label-sm">Opening screen...</span>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var searchInput = document.getElementById('template-search');
+      var clearBtn = document.getElementById('clear-search-btn');
+      var resetBtn = document.getElementById('reset-filters-btn');
+      var emptyState = document.getElementById('empty-results');
+      var countEl = document.getElementById('gallery-count');
+      var grid = document.getElementById('template-grid');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('[data-template]'));
+
+      var state = { cat: 'All', access: 'All', format: 'All', style: 'All', sort: 'Popular', query: '' };
+
+      function applyFilters() {
+        var q = state.query.trim().toLowerCase();
+        var visible = 0;
+
+        cards.forEach(function (card) {
+          var name = (card.getAttribute('data-name') || '').toLowerCase();
+          var cat = card.getAttribute('data-category') || '';
+          var acc = card.getAttribute('data-access') || '';
+          var fmt = card.getAttribute('data-format') || '';
+          var sty = card.getAttribute('data-style') || '';
+          var tags = (card.getAttribute('data-tags') || '').toLowerCase();
+
+          var matchCat = state.cat === 'All' || cat === state.cat;
+          var matchAcc = state.access === 'All' || acc === state.access;
+          var matchFmt = state.format === 'All' || fmt === state.format;
+          var matchSty = state.style === 'All' || sty === state.style;
+          var matchQuery = !q || name.indexOf(q) !== -1 || cat.toLowerCase().indexOf(q) !== -1 || tags.indexOf(q) !== -1;
+
+          var show = matchCat && matchAcc && matchFmt && matchSty && matchQuery;
+          card.hidden = !show;
+          if (show) visible++;
+        });
+
+        if (state.sort === 'Newest' || state.sort === 'Recently Added') {
+          cards.slice().reverse().forEach(function (c) { grid.appendChild(c); });
+        } else {
+          cards.slice().sort(function (a, b) {
+            return Number(a.getAttribute('data-order')) - Number(b.getAttribute('data-order'));
+          }).forEach(function (c) { grid.appendChild(c); });
+        }
+
+        if (countEl) countEl.textContent = visible + (visible === 1 ? ' design' : ' designs');
+        if (emptyState) emptyState.hidden = visible > 0;
+        if (clearBtn) clearBtn.hidden = !q;
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          state.query = searchInput.value;
+          applyFilters();
+        });
+      }
+      if (clearBtn) {
+        clearBtn.addEventListener('click', function () {
+          searchInput.value = '';
+          state.query = '';
+          applyFilters();
+        });
+      }
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          searchInput.value = '';
+          state.query = '';
+          state.cat = 'All';
+          state.access = 'All';
+          state.format = 'All';
+          state.style = 'All';
+          updateChipStyles();
+          applyFilters();
+        });
+      }
+
+      function updateChipStyles() {
+        document.querySelectorAll('.cat-chip').forEach(function (btn) {
+          var active = btn.getAttribute('data-cat') === state.cat;
+          btn.className = active
+            ? 'cat-chip shrink-0 px-3.5 py-1.5 rounded-full bg-primary text-on-primary border border-primary transition-colors duration-state-change'
+            : 'cat-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface text-on-surface border border-outline-variant transition-colors duration-state-change';
+        });
+        document.querySelectorAll('.access-seg').forEach(function (btn) {
+          var active = btn.getAttribute('data-access') === state.access;
+          btn.className = active
+            ? 'access-seg px-3 py-1 rounded-sm bg-surface text-on-surface shadow-sm transition-colors duration-state-change'
+            : 'access-seg px-3 py-1 rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change';
+        });
+      }
+
+      document.querySelectorAll('.cat-chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.cat = btn.getAttribute('data-cat');
+          updateChipStyles();
+          applyFilters();
+        });
+      });
+
+      document.querySelectorAll('.access-seg').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.access = btn.getAttribute('data-access');
+          updateChipStyles();
+          applyFilters();
+        });
+      });
+
+      // Bottom sheet controls
+      var backdrop = document.getElementById('filter-sheet-backdrop');
+      var openFilterBtn = document.getElementById('open-filter-btn');
+      var closeFilterBtn = document.getElementById('close-filter-btn');
+      var applyFilterBtn = document.getElementById('sheet-apply-btn');
+      var clearFilterBtn = document.getElementById('sheet-clear-btn');
+
+      if (openFilterBtn && backdrop) {
+        openFilterBtn.addEventListener('click', function () { backdrop.hidden = false; });
+      }
+      if (closeFilterBtn && backdrop) {
+        closeFilterBtn.addEventListener('click', function () { backdrop.hidden = true; });
+      }
+      if (backdrop) {
+        backdrop.addEventListener('click', function (e) {
+          if (e.target === backdrop) backdrop.hidden = true;
+        });
+      }
+
+      document.querySelectorAll('.sheet-fmt').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.format = btn.getAttribute('data-sheet-format');
+          document.querySelectorAll('.sheet-fmt').forEach(function (b) {
+            var act = b === btn;
+            b.className = act
+              ? 'sheet-fmt px-3 py-1 rounded-full bg-primary text-on-primary border border-primary'
+              : 'sheet-fmt px-3 py-1 rounded-full bg-surface text-on-surface border border-outline-variant';
+          });
+        });
+      });
+
+      document.querySelectorAll('.sheet-sty').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var val = btn.getAttribute('data-sheet-style');
+          state.style = state.style === val ? 'All' : val;
+          document.querySelectorAll('.sheet-sty').forEach(function (b) {
+            var act = b.getAttribute('data-sheet-style') === state.style;
+            b.className = act
+              ? 'sheet-sty px-3 py-1 rounded-full bg-primary text-on-primary border border-primary'
+              : 'sheet-sty px-3 py-1 rounded-full bg-surface text-on-surface border border-outline-variant';
+          });
+        });
+      });
+
+      document.querySelectorAll('.sheet-srt').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.sort = btn.getAttribute('data-sheet-sort');
+          document.querySelectorAll('.sheet-srt').forEach(function (b) {
+            var act = b === btn;
+            b.className = act
+              ? 'sheet-srt px-3 py-1 rounded-full bg-primary text-on-primary border border-primary'
+              : 'sheet-srt px-3 py-1 rounded-full bg-surface text-on-surface border border-outline-variant';
+          });
+        });
+      });
+
+      if (clearFilterBtn) {
+        clearFilterBtn.addEventListener('click', function () {
+          state.format = 'All';
+          state.style = 'All';
+          state.sort = 'Popular';
+          applyFilters();
+          if (backdrop) backdrop.hidden = true;
+        });
+      }
+      if (applyFilterBtn) {
+        applyFilterBtn.addEventListener('click', function () {
+          applyFilters();
+          if (backdrop) backdrop.hidden = true;
+        });
+      }
+
+      // Destination toast
+      var toast = document.getElementById('destination-toast');
+      var toastText = document.getElementById('destination-toast-text');
+      var hideTimer = null;
+      document.querySelectorAll('[data-dest]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          var dest = el.getAttribute('data-dest');
+          if (!toast || !toastText || !dest) return;
+          toastText.textContent = dest === 'Explore' ? 'You are on Explore' : 'Opening ' + dest;
+          toast.hidden = false;
+          if (hideTimer) clearTimeout(hideTimer);
+          hideTimer = setTimeout(function () { toast.hidden = true; }, 2000);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,719 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>POSTMARK — Collection Details</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C2503D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFF0EB',
+        'on-primary-container': '#282522',
+        'accent': '#E98270',
+        'accent-peach': '#F5C3A8',
+        'accent-sage': '#A8B99D',
+        'accent-butter': '#F0D995',
+        'accent-blush': '#FFF0EB',
+        'secondary': '#77736E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FCFBF8',
+        'on-secondary-container': '#282522',
+        'background': '#FFFFFF',
+        'on-background': '#282522',
+        'surface': '#FFFFFF',
+        'surface-bright': '#FFFFFF',
+        'surface-dim': '#F5F2EC',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FCFBF8',
+        'surface-container': '#F7F4EE',
+        'surface-container-high': '#EFECE5',
+        'surface-container-highest': '#E6E2D9',
+        'on-surface': '#282522',
+        'on-surface-variant': '#77736E',
+        'outline': '#77736E',
+        'outline-variant': '#ECE9E3',
+        'success': '#2E6F4E',
+        'warning': '#A3621B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '14px',
+        'lg': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['38px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '33px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '15px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'slide-enter': '900ms',
+        'pill-morph': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'slide-enter': '0ms',
+        'pill-morph': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'slide-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'pill-morph': 'cubic-bezier(0.4, 0, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .stamp-shadow {
+      box-shadow: 0 8px 18px -6px rgba(40, 37, 34, 0.14), 0 2px 5px -1px rgba(40, 37, 34, 0.06);
+    }
+
+    .stamp-perf {
+      background-color: #FFFFFF;
+      padding: 6px;
+      border: 1px solid #ECE9E3;
+      position: relative;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-accent-blush selection:text-on-surface">
+  <div id="collection-details-screen" data-screen-id="collection_details_12" class="relative min-h-[884px] w-full max-w-[393px] mx-auto bg-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Compact Top Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant/60 px-5 h-12 flex items-center justify-between">
+      <a href="../collections/MyCollections.html" aria-label="Back to My Collections" class="w-9 h-9 -ml-2 rounded-full inline-flex items-center justify-center text-on-surface hover:text-primary hover:bg-surface-container-low active:scale-95 transition-all duration-state-change">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <div class="relative">
+        <button id="header-more-btn" type="button" aria-label="Collection options" aria-expanded="false" class="w-9 h-9 -mr-2 rounded-full inline-flex items-center justify-center text-on-surface hover:text-primary hover:bg-surface-container-low active:scale-95 transition-all duration-state-change">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">more_vert</span>
+        </button>
+
+        <!-- Header More Options Menu -->
+        <div id="header-menu" hidden role="menu" class="absolute right-0 top-10 z-40 w-48 rounded-md bg-surface border border-outline-variant shadow-lg py-1">
+          <button type="button" data-col-action="edit" role="menuitem" class="w-full px-3.5 py-2 text-left font-body text-sm text-on-surface hover:bg-surface-container-low flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-base text-on-surface-variant" aria-hidden="true">tune</span>
+            <span>Edit collection</span>
+          </button>
+          <button type="button" data-col-action="cover" role="menuitem" class="w-full px-3.5 py-2 text-left font-body text-sm text-on-surface hover:bg-surface-container-low flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-base text-on-surface-variant" aria-hidden="true">photo_library</span>
+            <span>Change cover</span>
+          </button>
+          <button type="button" data-col-action="rename" role="menuitem" class="w-full px-3.5 py-2 text-left font-body text-sm text-on-surface hover:bg-surface-container-low flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-base text-on-surface-variant" aria-hidden="true">edit</span>
+            <span>Rename</span>
+          </button>
+          <div class="h-px bg-outline-variant my-1"></div>
+          <button type="button" data-col-action="delete" role="menuitem" class="w-full px-3.5 py-2 text-left font-body text-sm text-error hover:bg-accent-blush/40 flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-base text-error" aria-hidden="true">delete_outline</span>
+            <span>Delete collection</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Compact Collection Header -->
+    <section aria-label="Collection summary" class="px-5 py-3.5 bg-surface-container-low border-b border-outline-variant/60 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- Small Album Cover Preview -->
+        <div class="stamp-perf w-14 h-16 shrink-0 stamp-shadow -rotate-2">
+          <img id="collection-cover-img" src="images/image_1.png" alt="My Travels album cover" class="w-full h-full object-cover">
+        </div>
+
+        <div class="min-w-0 flex flex-col">
+          <div class="flex items-center gap-1.5">
+            <h1 id="collection-title" data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface truncate">
+              My Travels
+            </h1>
+            <button id="inline-rename-btn" type="button" aria-label="Rename collection" class="w-6 h-6 rounded-full inline-flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container">
+              <span class="material-symbols-outlined text-sm" aria-hidden="true">edit</span>
+            </button>
+          </div>
+          <span id="collection-count" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">
+            6 stamps
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 flex flex-col gap-3 px-5 pt-3.5 pb-36">
+
+      <!-- 3. Grid Controls Row -->
+      <section aria-label="Stamp grid controls" class="flex items-center justify-between gap-2">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Stamps</span>
+
+        <div class="flex items-center gap-2">
+          <!-- Sort Button & Popover -->
+          <div class="relative">
+            <button id="sort-btn" type="button" aria-label="Sort stamps" aria-expanded="false" class="h-8 px-2.5 rounded-md bg-surface-container-low border border-outline-variant text-on-surface flex items-center gap-1 hover:bg-surface-container active:scale-95 transition-all duration-state-change">
+              <span class="material-symbols-outlined text-base text-on-surface-variant" aria-hidden="true">sort</span>
+              <span id="sort-label" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Newest</span>
+            </button>
+
+            <div id="sort-menu" hidden role="menu" class="absolute right-0 top-9 z-30 w-36 rounded-md bg-surface border border-outline-variant shadow-lg py-1">
+              <button type="button" data-sort="newest" role="menuitem" class="sort-opt w-full px-3 py-1.5 text-left font-label text-label-sm text-primary bg-accent-blush/50 flex items-center justify-between">
+                <span>Newest</span>
+                <span class="material-symbols-outlined text-sm check-icon" aria-hidden="true">check</span>
+              </button>
+              <button type="button" data-sort="oldest" role="menuitem" class="sort-opt w-full px-3 py-1.5 text-left font-label text-label-sm text-on-surface hover:bg-surface-container-low flex items-center justify-between">
+                <span>Oldest</span>
+                <span class="material-symbols-outlined text-sm check-icon" hidden aria-hidden="true">check</span>
+              </button>
+              <button type="button" data-sort="name" role="menuitem" class="sort-opt w-full px-3 py-1.5 text-left font-label text-label-sm text-on-surface hover:bg-surface-container-low flex items-center justify-between">
+                <span>Name</span>
+                <span class="material-symbols-outlined text-sm check-icon" hidden aria-hidden="true">check</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Grid / List View Toggle -->
+          <div role="group" aria-label="Stamp view mode" class="h-8 p-0.5 rounded-md bg-surface-container-low border border-outline-variant flex items-center">
+            <button id="view-grid-btn" type="button" aria-label="Grid view" aria-pressed="true" class="w-7 h-full rounded-sm bg-surface text-on-surface shadow-sm flex items-center justify-center transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">grid_view</span>
+            </button>
+            <button id="view-list-btn" type="button" aria-label="List view" aria-pressed="false" class="w-7 h-full rounded-sm text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">view_list</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Stamp Collection Grid (2 Columns, 12px gap) -->
+      <section aria-label="Saved stamps">
+        <div id="stamps-grid" class="grid grid-cols-2 gap-3">
+          <!-- Rendered dynamically by JS -->
+        </div>
+
+        <!-- 5. Empty Collection State -->
+        <div id="empty-album-state" hidden class="py-10 px-5 rounded-md bg-surface-container-low border border-outline-variant text-center flex flex-col items-center gap-3.5">
+          <!-- Empty Perforated Stamp Spaces Illustration -->
+          <div class="relative w-32 h-24 flex items-center justify-center" aria-hidden="true">
+            <div class="w-16 h-20 border-2 border-dashed border-outline-variant bg-surface -rotate-6 -translate-x-4 flex items-center justify-center">
+              <span class="w-8 h-10 border border-outline-variant/60"></span>
+            </div>
+            <div class="w-16 h-20 border-2 border-dashed border-accent-peach bg-surface rotate-6 translate-x-4 flex items-center justify-center">
+              <span class="material-symbols-outlined text-xl text-accent">add</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <h2 data-design-text-token="headline-md" class="font-display text-headline-md text-on-surface">
+              Nothing collected yet.
+            </h2>
+          </div>
+
+          <a href="../photo-selection/PhotoSelection.html" class="px-5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-sm hover:opacity-95 active:scale-95 transition-all duration-state-change">
+            Create Stamp
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- 6. Floating Add Stamp Action -->
+    <a id="add-stamp-fab" href="../photo-selection/PhotoSelection.html" class="fixed bottom-24 right-5 z-30 h-11 px-4 rounded-full bg-primary text-on-primary shadow-lg flex items-center gap-1.5 hover:opacity-95 active:scale-95 transition-transform duration-state-change">
+      <span class="material-symbols-outlined text-lg" aria-hidden="true">add</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Add Stamp</span>
+    </a>
+
+    <!-- 7. Fixed 5-Item Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] z-30 bg-surface border-t border-outline-variant px-gutter-md pt-2 pb-5 grid grid-cols-5 items-end">
+      <a href="../home/HomeScreen.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-2xl" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+
+      <a href="../explore/ExploreTemplates.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-2xl" aria-hidden="true">explore</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Explore</span>
+      </a>
+
+      <a href="../photo-selection/PhotoSelection.html" aria-label="Create Stamp" class="flex flex-col items-center gap-0.5 group">
+        <span class="w-12 h-12 -mt-5 rounded-full bg-primary text-on-primary shadow-md flex items-center justify-center group-active:scale-95 transition-transform duration-state-change">
+          <span class="material-symbols-outlined text-2xl" aria-hidden="true">add</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant group-hover:text-on-surface">Create</span>
+      </a>
+
+      <a href="../collections/MyCollections.html" aria-current="page" class="flex flex-col items-center gap-0.5 text-primary">
+        <span class="material-symbols-outlined text-2xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">photo_library</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Collection</span>
+      </a>
+
+      <button type="button" id="nav-settings-btn" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-2xl" aria-hidden="true">settings</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Settings</span>
+      </button>
+    </nav>
+
+    <!-- Backdrop for Sheets -->
+    <div id="sheet-backdrop" hidden class="fixed inset-0 z-40 bg-on-surface/35"></div>
+
+    <!-- Stamp Contextual Menu Sheet -->
+    <div id="stamp-menu-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="stamp-menu-title" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] z-50 bg-surface rounded-t-xl border-t border-outline-variant px-5 pt-3 pb-7 shadow-xl">
+      <div class="w-10 h-1 rounded-full bg-outline-variant mx-auto mb-3"></div>
+      <div class="flex items-center justify-between mb-2">
+        <h2 id="stamp-menu-title" class="font-headline text-headline-md text-on-surface truncate">Stamp</h2>
+        <button type="button" id="close-stamp-menu" aria-label="Close menu" class="p-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <a href="../stamp-editor/StampEditor.html" class="w-full px-3 py-2.5 rounded-md hover:bg-surface-container-low flex items-center gap-3 font-body text-body-md text-on-surface">
+          <span class="material-symbols-outlined text-xl text-on-surface-variant" aria-hidden="true">edit</span>
+          <span>Edit</span>
+        </a>
+        <button type="button" id="stamp-act-move" class="w-full px-3 py-2.5 rounded-md hover:bg-surface-container-low flex items-center gap-3 text-left font-body text-body-md text-on-surface">
+          <span class="material-symbols-outlined text-xl text-on-surface-variant" aria-hidden="true">drive_file_move</span>
+          <span>Move to another collection</span>
+        </button>
+        <button type="button" id="stamp-act-duplicate" class="w-full px-3 py-2.5 rounded-md hover:bg-surface-container-low flex items-center gap-3 text-left font-body text-body-md text-on-surface">
+          <span class="material-symbols-outlined text-xl text-on-surface-variant" aria-hidden="true">content_copy</span>
+          <span>Duplicate</span>
+        </button>
+        <button type="button" id="stamp-act-remove" class="w-full px-3 py-2.5 rounded-md hover:bg-surface-container-low flex items-center gap-3 text-left font-body text-body-md text-on-surface">
+          <span class="material-symbols-outlined text-xl text-on-surface-variant" aria-hidden="true">folder_off</span>
+          <span>Remove from collection</span>
+        </button>
+        <div class="h-px bg-outline-variant my-1"></div>
+        <button type="button" id="stamp-act-delete" class="w-full px-3 py-2.5 rounded-md hover:bg-accent-blush/50 flex items-center gap-3 text-left font-body text-body-md text-error">
+          <span class="material-symbols-outlined text-xl text-error" aria-hidden="true">delete_outline</span>
+          <span>Delete stamp</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Delete Stamp Confirmation Dialog -->
+    <div id="confirm-delete-dialog" hidden role="alertdialog" aria-modal="true" aria-labelledby="confirm-delete-title" class="fixed inset-x-5 top-1/2 -translate-y-1/2 z-50 mx-auto max-w-[340px] rounded-xl bg-surface border border-outline-variant p-5 shadow-xl flex flex-col gap-3">
+      <h2 id="confirm-delete-title" class="font-headline text-headline-md text-on-surface">Delete stamp?</h2>
+      <p class="font-body text-body-md text-on-surface-variant">
+        This permanently deletes the stamp from your library.
+      </p>
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button type="button" id="cancel-delete-btn" class="h-10 rounded-full border border-outline-variant bg-surface font-label text-label-sm text-on-surface">
+          Cancel
+        </button>
+        <button type="button" id="confirm-delete-btn" class="h-10 rounded-full bg-error text-on-error font-label text-label-sm">
+          Delete
+        </button>
+      </div>
+    </div>
+
+    <!-- Rename Collection Dialog -->
+    <div id="rename-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="rename-dialog-title" class="fixed inset-x-5 top-1/2 -translate-y-1/2 z-50 mx-auto max-w-[340px] rounded-xl bg-surface border border-outline-variant p-5 shadow-xl flex flex-col gap-3">
+      <h2 id="rename-dialog-title" class="font-headline text-headline-md text-on-surface">Rename collection</h2>
+      <input id="rename-input" type="text" maxlength="32" class="w-full h-11 px-3 rounded-md border border-outline-variant bg-surface-container-low font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button type="button" id="cancel-rename-btn" class="h-10 rounded-full border border-outline-variant bg-surface font-label text-label-sm text-on-surface">
+          Cancel
+        </button>
+        <button type="button" id="save-rename-btn" class="h-10 rounded-full bg-primary text-on-primary font-label text-label-sm">
+          Save
+        </button>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" hidden role="status" aria-live="polite" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-on-surface text-surface font-label text-label-sm shadow-lg whitespace-nowrap"></div>
+
+  </div>
+
+  <script data-stitch-original-script="d98a05edff9db4c7===../../images/explore_amalfi_coast.jpg|||61e065d5589969d8===../../images/ob2_cafe_travel.jpg|||0ec904b2c5e424e4===../../images/ob2_mountain_lake.jpg|||5742d9cfc55d8dd8===../../images/stamp_main_scenic.jpg|||83a1cb5ff25b05fa===../../images/ob1_architecture.jpg|||25a72ea588e053cb===../../images/stamp_secondary_meadow.jpg">
+    (function () {
+      let stamps = [
+        {
+          id: 'st-1',
+          title: 'Amalfi Steps',
+          date: '14 Oct 2026',
+          timestamp: 6,
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrDeSpcSCAegPH5FK_z2IMpfVgK4GtRaPb2bgaEuzoDimDjyPC0gydjjEc9O0iFQmXt4ICiDiRG--zsu7gRDuMokwjOo20htQZDy5xhROuY_W5tVW4KzuffROZhiDypDDDLSq-VXBgz03jvPss7JjgXNIPd5UNjcleF211obHvcfqo3tjgJdRlty2DlK0shfePvlVZ4mWIF6KOYylcHrJ-kLS1-_M_4-J91uAkOpxRLpcwdFAVmZMUFkbAm7ggSI',
+          code: 'NO. 024',
+          caption: 'AMALFI COAST'
+        },
+        {
+          id: 'st-2',
+          title: 'Morning Espresso',
+          date: '11 Oct 2026',
+          timestamp: 5,
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrAh5C_VAysRWgAJSzC6ckPpxR8_hz5QLc6MYs3QwY0lQIc64Ugwkr-LuYomJsfaD7lTDTqQ9oWSjr5ebdbXk3TLYpYyaMZR9I0s1zMI1d0fjughVPtPEQkkkopHumfNg8RghirvapUA7XYspV33RPYsOOQBiwSdH7TELDM0GGdT4BGgPPtceguvuJE906K4mFqUn4ovzZHhw5ymL1mVlzdriq2Fu3-1XsbyVSrNeYZ9mROWXnLceK9_',
+          code: 'NO. 021',
+          caption: 'ROMA · CAFE'
+        },
+        {
+          id: 'st-3',
+          title: 'Alpine Mirror',
+          date: '04 Oct 2026',
+          timestamp: 4,
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrAxFGyaWhXzWUXFBSYA14USDQvlDRMtpNh6fT3NL0AtMFNoRxzJRDZpXXXrSdQY0OxRoKGafCQRQnwbzMakiZHMPLZSSTFf_iG21oHSgT6QfX8z7sRWA6uHCC-I9c7z5SK8Mr8NNdP-h-vrZNhSsWEm7GUNqgsp7ZV-y4Mewl8rGKV1kSFs9OURP2_kUW6QWp0gohFmzWdJuomdz0VCarq3Xjc47iEtnE6KdHarD3TbO95ZVolsAowLjDIV',
+          code: 'NO. 018',
+          caption: 'DOLOMITES'
+        },
+        {
+          id: 'st-4',
+          title: 'Terrace Sunset',
+          date: '28 Sep 2026',
+          timestamp: 3,
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrAKpLtKHuTQKIdfu1llU0LHWnHe5PJ8WMokUUKV4lPM_HtKmTPXJfTrCYWGzcZOkSd0_tY1HS84KNtYQhZRhSKXpYSpdNIV8q9JtYyZf01PXM-5akr4xVl432e-KCcKi9VaMXykV476n3KCPxMsK5u-VuOkY-6zbb-AxVagGZEM6dPgd8LtfSeA9i82Zkd477cFtuV-ZGjt2XDUZqB7lZWcbZLB7HAYym986OoGegAe5YxC4dfRdeI9c9k',
+          code: 'NO. 015',
+          caption: 'GOLDEN HOUR'
+        },
+        {
+          id: 'st-5',
+          title: 'Pastel Alley',
+          date: '19 Sep 2026',
+          timestamp: 2,
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrCwo7BrJIvHWjv7yD1hzi5RKS49usFLNcsBByzU7hCaG5ZescsOa8853D-rPyfpOfibHrFid7mmEBXuD5TOax0wTUKNfhM1Ymmm-NGlNNkIPCvHSp6vxnxwuHbUx8cbYF5PFeElrLcTx0_f7MqIheA1GcXPtNHzuc2Ox7SrpbQEV18wcrUBjErrYkaRhKzzlM8BYPDfa6EMmLGC4iDj7GafGhMy8WYB60ZfHaVW344D0Wued3Nveq_fjvA',
+          code: 'NO. 012',
+          caption: 'OLD TOWN'
+        },
+        {
+          id: 'st-6',
+          title: 'Meadow Walk',
+          date: '09 Sep 2026',
+          timestamp: 1,
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrCayfei5YB5w04P755lZdpHqZPo2VwpWxhW6vzlJyW-TjyKvp9lAPMbziziLZRixcGMawuXHGLUO1zyzg2VU4n-LHU17CNhbvlwrFj9NcAdmO6asPfZT102RObULZx0a0oci-Wq8CYNAwYrPLCUelrlYkI72KWgWjqaCT8md7AvaQijKZr4qtSsXgrFrIM2vbJYgK-j6gbfoOT7poSjn5Wf-YuZQKSoKSiE1OXBsZnnHBgb1CSWEYsLpsQc4tP1NOA',
+          code: 'NO. 009',
+          caption: 'WILDFLOWERS'
+        }
+      ];
+
+      let viewMode = 'grid';
+      let sortMode = 'newest';
+      let activeStampId = null;
+      let toastTimer = null;
+
+      const stampsGrid = document.getElementById('stamps-grid');
+      const emptyState = document.getElementById('empty-album-state');
+      const countEl = document.getElementById('collection-count');
+      const titleEl = document.getElementById('collection-title');
+      const coverImgEl = document.getElementById('collection-cover-img');
+
+      const headerMoreBtn = document.getElementById('header-more-btn');
+      const headerMenu = document.getElementById('header-menu');
+      const sortBtn = document.getElementById('sort-btn');
+      const sortMenu = document.getElementById('sort-menu');
+      const sortLabel = document.getElementById('sort-label');
+      const viewGridBtn = document.getElementById('view-grid-btn');
+      const viewListBtn = document.getElementById('view-list-btn');
+
+      const backdrop = document.getElementById('sheet-backdrop');
+      const stampMenuSheet = document.getElementById('stamp-menu-sheet');
+      const stampMenuTitle = document.getElementById('stamp-menu-title');
+      const confirmDeleteDialog = document.getElementById('confirm-delete-dialog');
+      const renameDialog = document.getElementById('rename-dialog');
+      const renameInput = document.getElementById('rename-input');
+      const toastEl = document.getElementById('toast');
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.hidden = true; }, 2400);
+      }
+
+      function closeAllDialogs() {
+        backdrop.hidden = true;
+        stampMenuSheet.hidden = true;
+        confirmDeleteDialog.hidden = true;
+        renameDialog.hidden = true;
+      }
+
+      function getSortedStamps() {
+        const copy = stamps.slice();
+        copy.sort(function (a, b) {
+          if (sortMode === 'name') return a.title.localeCompare(b.title);
+          if (sortMode === 'oldest') return a.timestamp - b.timestamp;
+          return b.timestamp - a.timestamp;
+        });
+        return copy;
+      }
+
+      function render() {
+        const list = getSortedStamps();
+        countEl.textContent = list.length + (list.length === 1 ? ' stamp' : ' stamps');
+
+        if (list.length === 0) {
+          stampsGrid.innerHTML = '';
+          emptyState.hidden = false;
+          return;
+        }
+
+        emptyState.hidden = true;
+
+        if (viewMode === 'grid') {
+          stampsGrid.className = 'grid grid-cols-2 gap-3';
+          stampsGrid.innerHTML = list.map(function (s) {
+            return (
+              '<article data-stamp-id="' + s.id + '" class="group flex flex-col gap-1.5">' +
+                '<div class="stamp-perf stamp-shadow relative cursor-pointer stamp-open-area">' +
+                  '<div class="border border-accent-peach/70 p-1.5 bg-surface flex flex-col gap-1">' +
+                    '<div class="flex items-center justify-between px-0.5">' +
+                      '<span class="font-label text-[6px] tracking-wider uppercase text-on-surface-variant">POSTAGE</span>' +
+                      '<span class="font-label text-[6px] tracking-wider uppercase text-on-surface tabular-nums">' + s.code + '</span>' +
+                    '</div>' +
+                    '<div class="relative aspect-[3/4] w-full overflow-hidden bg-surface-container">' +
+                      '<img src="' + s.img + '" alt="' + s.title + '" class="w-full h-full object-cover" />' +
+                    '</div>' +
+                    '<div class="flex items-center justify-between gap-1 px-0.5">' +
+                      '<span class="font-display text-[10px] leading-none text-on-surface truncate">' + s.caption + '</span>' +
+                      '<span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>' +
+                    '</div>' +
+                  '</div>' +
+                  '<button type="button" data-stamp-menu="' + s.id + '" aria-label="Options for ' + s.title + '" class="stamp-menu-trigger absolute top-2.5 right-2.5 w-6 h-6 rounded-full bg-surface/90 border border-outline-variant/80 text-on-surface flex items-center justify-center hover:bg-surface">' +
+                    '<span class="material-symbols-outlined text-sm" aria-hidden="true">more_vert</span>' +
+                  '</button>' +
+                '</div>' +
+                '<div class="px-0.5 flex flex-col">' +
+                  '<h2 class="font-title text-title-md text-on-surface font-semibold truncate">' + s.title + '</h2>' +
+                  '<span class="font-label text-label-sm text-on-surface-variant tabular-nums">' + s.date + '</span>' +
+                '</div>' +
+              '</article>'
+            );
+          }).join('');
+        } else {
+          stampsGrid.className = 'flex flex-col gap-2.5';
+          stampsGrid.innerHTML = list.map(function (s) {
+            return (
+              '<article data-stamp-id="' + s.id + '" class="rounded-md bg-surface-container-low border border-outline-variant p-2.5 flex items-center justify-between gap-3 cursor-pointer stamp-open-area">' +
+                '<div class="flex items-center gap-3 min-w-0">' +
+                  '<div class="stamp-perf w-12 h-14 shrink-0 stamp-shadow">' +
+                    '<img src="' + s.img + '" alt="' + s.title + '" class="w-full h-full object-cover" />' +
+                  '</div>' +
+                  '<div class="min-w-0 flex flex-col">' +
+                    '<h2 class="font-title text-title-md text-on-surface font-semibold truncate">' + s.title + '</h2>' +
+                    '<span class="font-label text-label-sm text-on-surface-variant tabular-nums">' + s.date + '</span>' +
+                  '</div>' +
+                '</div>' +
+                '<button type="button" data-stamp-menu="' + s.id + '" aria-label="Options for ' + s.title + '" class="stamp-menu-trigger w-8 h-8 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container flex items-center justify-center shrink-0">' +
+                  '<span class="material-symbols-outlined text-lg" aria-hidden="true">more_vert</span>' +
+                '</button>' +
+              '</article>'
+            );
+          }).join('');
+        }
+      }
+
+      stampsGrid.addEventListener('click', function (e) {
+        const menuTrigger = e.target.closest('.stamp-menu-trigger');
+        if (menuTrigger) {
+          e.stopPropagation();
+          activeStampId = menuTrigger.getAttribute('data-stamp-menu');
+          const s = stamps.find(function (item) { return item.id === activeStampId; });
+          if (s) {
+            stampMenuTitle.textContent = s.title;
+            backdrop.hidden = false;
+            stampMenuSheet.hidden = false;
+          }
+          return;
+        }
+        const openArea = e.target.closest('.stamp-open-area');
+        if (openArea) {
+          const art = openArea.closest('article');
+          const id = art ? art.getAttribute('data-stamp-id') : null;
+          const s = stamps.find(function (item) { return item.id === id; });
+          if (s) showToast('Opening Stamp Details for "' + s.title + '"');
+        }
+      });
+
+      headerMoreBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const isHidden = headerMenu.hidden;
+        headerMenu.hidden = !isHidden;
+        sortMenu.hidden = true;
+        headerMoreBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+
+      sortBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const isHidden = sortMenu.hidden;
+        sortMenu.hidden = !isHidden;
+        headerMenu.hidden = true;
+        sortBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+
+      document.addEventListener('click', function () {
+        headerMenu.hidden = true;
+        sortMenu.hidden = true;
+        headerMoreBtn.setAttribute('aria-expanded', 'false');
+        sortBtn.setAttribute('aria-expanded', 'false');
+      });
+
+      document.querySelectorAll('.sort-opt').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          sortMode = btn.getAttribute('data-sort');
+          sortLabel.textContent = sortMode === 'name' ? 'Name' : (sortMode === 'oldest' ? 'Oldest' : 'Newest');
+          document.querySelectorAll('.sort-opt').forEach(function (opt) {
+            const active = opt.getAttribute('data-sort') === sortMode;
+            opt.className = active
+              ? 'sort-opt w-full px-3 py-1.5 text-left font-label text-label-sm text-primary bg-accent-blush/50 flex items-center justify-between'
+              : 'sort-opt w-full px-3 py-1.5 text-left font-label text-label-sm text-on-surface hover:bg-surface-container-low flex items-center justify-between';
+            opt.querySelector('.check-icon').hidden = !active;
+          });
+          sortMenu.hidden = true;
+          render();
+        });
+      });
+
+      viewGridBtn.addEventListener('click', function () {
+        viewMode = 'grid';
+        viewGridBtn.className = 'w-7 h-full rounded-sm bg-surface text-on-surface shadow-sm flex items-center justify-center transition-colors duration-state-change';
+        viewListBtn.className = 'w-7 h-full rounded-sm text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors duration-state-change';
+        viewGridBtn.setAttribute('aria-pressed', 'true');
+        viewListBtn.setAttribute('aria-pressed', 'false');
+        render();
+      });
+
+      viewListBtn.addEventListener('click', function () {
+        viewMode = 'list';
+        viewListBtn.className = 'w-7 h-full rounded-sm bg-surface text-on-surface shadow-sm flex items-center justify-center transition-colors duration-state-change';
+        viewGridBtn.className = 'w-7 h-full rounded-sm text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors duration-state-change';
+        viewListBtn.setAttribute('aria-pressed', 'true');
+        viewGridBtn.setAttribute('aria-pressed', 'false');
+        render();
+      });
+
+      function openRename() {
+        renameInput.value = titleEl.textContent.trim();
+        backdrop.hidden = false;
+        renameDialog.hidden = false;
+        setTimeout(function () { renameInput.focus(); }, 60);
+      }
+
+      document.getElementById('inline-rename-btn').addEventListener('click', openRename);
+      document.querySelectorAll('[data-col-action]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const action = btn.getAttribute('data-col-action');
+          headerMenu.hidden = true;
+          if (action === 'rename' || action === 'edit') {
+            openRename();
+          } else if (action === 'cover') {
+            if (stamps.length > 0) {
+              const next = stamps[Math.floor(Math.random() * stamps.length)];
+              coverImgEl.src = next.img;
+              showToast('Collection cover updated');
+            }
+          } else if (action === 'delete') {
+            showToast('Album deleted · stamps kept in library');
+          }
+        });
+      });
+
+      document.getElementById('save-rename-btn').addEventListener('click', function () {
+        const val = renameInput.value.trim();
+        if (val) {
+          titleEl.textContent = val;
+          showToast('Renamed to "' + val + '"');
+        }
+        closeAllDialogs();
+      });
+      document.getElementById('cancel-rename-btn').addEventListener('click', closeAllDialogs);
+
+      document.getElementById('close-stamp-menu').addEventListener('click', closeAllDialogs);
+      backdrop.addEventListener('click', closeAllDialogs);
+
+      document.getElementById('stamp-act-move').addEventListener('click', function () {
+        closeAllDialogs();
+        showToast('Choose destination collection');
+      });
+
+      document.getElementById('stamp-act-duplicate').addEventListener('click', function () {
+        const s = stamps.find(function (item) { return item.id === activeStampId; });
+        if (s) {
+          stamps.unshift({
+            id: 'st-' + Date.now(),
+            title: s.title + ' (Copy)',
+            date: s.date,
+            timestamp: stamps.length + 10,
+            img: s.img,
+            code: s.code,
+            caption: s.caption
+          });
+          closeAllDialogs();
+          render();
+          showToast('Duplicated "' + s.title + '"');
+        }
+      });
+
+      document.getElementById('stamp-act-remove').addEventListener('click', function () {
+        const s = stamps.find(function (item) { return item.id === activeStampId; });
+        stamps = stamps.filter(function (item) { return item.id !== activeStampId; });
+        closeAllDialogs();
+        render();
+        if (s) showToast('Removed "' + s.title + '" from album · stamp kept');
+      });
+
+      document.getElementById('stamp-act-delete').addEventListener('click', function () {
+        stampMenuSheet.hidden = true;
+        confirmDeleteDialog.hidden = false;
+      });
+      document.getElementById('cancel-delete-btn').addEventListener('click', closeAllDialogs);
+      document.getElementById('confirm-delete-btn').addEventListener('click', function () {
+        const s = stamps.find(function (item) { return item.id === activeStampId; });
+        stamps = stamps.filter(function (item) { return item.id !== activeStampId; });
+        closeAllDialogs();
+        render();
+        if (s) showToast('Deleted "' + s.title + '"');
+      });
+
+      document.getElementById('nav-settings-btn').addEventListener('click', function () {
+        showToast('Settings opens in the next step');
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

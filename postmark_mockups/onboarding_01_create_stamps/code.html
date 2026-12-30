@@ -1,0 +1,373 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>POSTMARK — Create Beautiful Photo Stamps</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C2503D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFF0EB',
+        'on-primary-container': '#282522',
+        'accent': '#E98270',
+        'accent-peach': '#F5C3A8',
+        'accent-sage': '#A8B99D',
+        'accent-butter': '#F0D995',
+        'accent-blush': '#FFF0EB',
+        'secondary': '#77736E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FCFBF8',
+        'on-secondary-container': '#282522',
+        'background': '#FFFFFF',
+        'on-background': '#282522',
+        'surface': '#FFFFFF',
+        'surface-bright': '#FFFFFF',
+        'surface-dim': '#F5F2EC',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FCFBF8',
+        'surface-container': '#F7F4EE',
+        'surface-container-high': '#EFECE5',
+        'surface-container-highest': '#E6E2D9',
+        'on-surface': '#282522',
+        'on-surface-variant': '#77736E',
+        'outline': '#77736E',
+        'outline-variant': '#ECE9E3',
+        'success': '#2E6F4E',
+        'warning': '#A3621B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '14px',
+        'lg': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['38px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '33px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '15px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'slide-enter': '900ms',
+        'pill-morph': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'slide-enter': '0ms',
+        'pill-morph': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'slide-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'pill-morph': 'cubic-bezier(0.4, 0, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .stamp-shadow-main {
+      filter: drop-shadow(0 16px 28px rgba(40, 37, 34, 0.12)) drop-shadow(0 4px 10px rgba(40, 37, 34, 0.06));
+    }
+    .stamp-shadow-sub {
+      filter: drop-shadow(0 10px 20px rgba(40, 37, 34, 0.09)) drop-shadow(0 2px 6px rgba(40, 37, 34, 0.05));
+    }
+
+    @keyframes ob1-rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes ob1-wipe {
+      from { opacity: 0.2; clip-path: inset(0 100% 0 0); }
+      to { opacity: 1; clip-path: inset(0 0% 0 0); }
+    }
+    @keyframes ob1-stroke {
+      from { opacity: 0; stroke-dashoffset: 320; }
+      to { opacity: 1; stroke-dashoffset: 0; }
+    }
+    @keyframes ob1-fade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .is-playing .anim-main-stamp { animation: ob1-rise 500ms cubic-bezier(0.22, 1, 0.36, 1) 0ms both; }
+    .is-playing .anim-photo-wipe { animation: ob1-wipe 450ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both; }
+    .is-playing .anim-sec-stamp { animation: ob1-rise 450ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both; }
+    .is-playing .anim-third-stamp { animation: ob1-rise 450ms cubic-bezier(0.22, 1, 0.36, 1) 400ms both; }
+    .is-playing .anim-postmark { stroke-dasharray: 320; animation: ob1-stroke 500ms cubic-bezier(0.22, 1, 0.36, 1) 500ms both; }
+    .is-playing .anim-copy { animation: ob1-rise 400ms cubic-bezier(0.22, 1, 0.36, 1) 620ms both; }
+    .is-playing .anim-cta { animation: ob1-fade 350ms ease-out 760ms both; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .is-playing .anim-main-stamp,
+      .is-playing .anim-photo-wipe,
+      .is-playing .anim-sec-stamp,
+      .is-playing .anim-third-stamp,
+      .is-playing .anim-postmark,
+      .is-playing .anim-copy,
+      .is-playing .anim-cta {
+        animation: ob1-fade 350ms ease-out 0ms both;
+        clip-path: none !important;
+        stroke-dasharray: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-accent-blush selection:text-on-surface">
+  <main id="onboarding-screen" data-screen-id="onboarding_01" class="relative min-h-[884px] w-full max-w-[393px] mx-auto bg-surface overflow-hidden flex flex-col justify-between px-gutter-lg pt-10 pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Consistent Brand Header (Screen 1: No Back Button) -->
+    <header class="relative z-20 flex items-center justify-between h-11 shrink-0">
+      <div class="flex items-center gap-gutter-sm">
+        <!-- Minimal Postage Stamp Silhouette Logo -->
+        <svg class="w-6 h-7 text-accent shrink-0" viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M3 2 H6 A1 1 0 0 0 8 2 H11 A1 1 0 0 0 13 2 H16 A1 1 0 0 0 18 2 H21 V5 A1 1 0 0 0 21 7 V10 A1 1 0 0 0 21 12 V15 A1 1 0 0 0 21 17 V20 A1 1 0 0 0 21 22 V26 H18 A1 1 0 0 0 16 26 H13 A1 1 0 0 0 11 26 H8 A1 1 0 0 0 6 26 H3 V22 A1 1 0 0 0 3 20 V17 A1 1 0 0 0 3 15 V12 A1 1 0 0 0 3 10 V7 A1 1 0 0 0 3 5 Z" fill="currentColor"></path>
+          <rect x="6" y="5.5" width="12" height="17" rx="1" fill="#FFFFFF"></rect>
+          <path d="M7.5 19 C9.5 15.5, 13 14.5, 16.5 18 V21 H7.5 Z" fill="#E98270"></path>
+          <circle cx="14" cy="10.5" r="1.7" fill="#C2503D"></circle>
+        </svg>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface uppercase">POSTMARK</span>
+      </div>
+
+      <!-- COMPONENT: button-with-icon -->
+      <button id="skip-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="px-gutter-sm py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Skip</span>
+      </button>
+    </header>
+
+    <!-- Central Hero Visual (~44% height): 3 Layered Natural-Colour Photo Stamps -->
+    <section aria-label="Create personalised photo stamps" class="relative z-10 flex-1 flex items-center justify-center py-gutter-sm">
+      <div class="relative w-[330px] h-[350px] flex items-center justify-center">
+
+        <!-- Subtle Postal Cancellation Rings Behind Stamps -->
+        <svg aria-hidden="true" class="pointer-events-none absolute -top-2 -left-4 w-[210px] h-[210px] text-on-surface-variant opacity-25" viewBox="0 0 210 210" fill="none">
+          <circle cx="88" cy="88" r="54" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" class="anim-postmark"></circle>
+          <circle cx="88" cy="88" r="40" stroke="currentColor" stroke-width="0.8" class="anim-postmark"></circle>
+          <path d="M132 74 C156 64, 174 84, 198 74" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" class="anim-postmark"></path>
+          <path d="M132 86 C156 76, 174 96, 198 86" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" class="anim-postmark"></path>
+        </svg>
+
+        <!-- Decorative Editorial Stars & Paper Accents -->
+        <svg aria-hidden="true" class="absolute top-6 right-5 w-4 h-4 text-accent opacity-75" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2L13.8 9.2L21 11L13.8 12.8L12 20L10.2 12.8L3 11L10.2 9.2L12 2Z"></path>
+        </svg>
+        <svg aria-hidden="true" class="absolute bottom-8 left-3 w-3.5 h-3.5 text-accent-sage opacity-80" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2L13.8 9.2L21 11L13.8 12.8L12 20L10.2 12.8L3 11L10.2 9.2L12 2Z"></path>
+        </svg>
+
+        <!-- Secondary Stamp (Behind, upper-left, botanical + muted sage details) -->
+        <div class="anim-sec-stamp stamp-shadow-sub absolute left-1 top-5 -rotate-6 w-[144px] z-0">
+          <div class="relative p-2.5 pb-3">
+            <svg aria-hidden="true" class="absolute inset-0 w-full h-full text-surface-container-low" viewBox="0 0 144 196" preserveAspectRatio="none">
+              <defs>
+                <mask id="ob1-perf-sec">
+                  <rect width="144" height="196" fill="white"></rect>
+                  <g fill="black">
+                    <circle cx="12" cy="0" r="3.5"></circle><circle cx="24" cy="0" r="3.5"></circle><circle cx="36" cy="0" r="3.5"></circle><circle cx="48" cy="0" r="3.5"></circle><circle cx="60" cy="0" r="3.5"></circle><circle cx="72" cy="0" r="3.5"></circle><circle cx="84" cy="0" r="3.5"></circle><circle cx="96" cy="0" r="3.5"></circle><circle cx="108" cy="0" r="3.5"></circle><circle cx="120" cy="0" r="3.5"></circle><circle cx="132" cy="0" r="3.5"></circle>
+                    <circle cx="12" cy="196" r="3.5"></circle><circle cx="24" cy="196" r="3.5"></circle><circle cx="36" cy="196" r="3.5"></circle><circle cx="48" cy="196" r="3.5"></circle><circle cx="60" cy="196" r="3.5"></circle><circle cx="72" cy="196" r="3.5"></circle><circle cx="84" cy="196" r="3.5"></circle><circle cx="96" cy="196" r="3.5"></circle><circle cx="108" cy="196" r="3.5"></circle><circle cx="120" cy="196" r="3.5"></circle><circle cx="132" cy="196" r="3.5"></circle>
+                    <circle cx="0" cy="14" r="3.5"></circle><circle cx="0" cy="28" r="3.5"></circle><circle cx="0" cy="42" r="3.5"></circle><circle cx="0" cy="56" r="3.5"></circle><circle cx="0" cy="70" r="3.5"></circle><circle cx="0" cy="84" r="3.5"></circle><circle cx="0" cy="98" r="3.5"></circle><circle cx="0" cy="112" r="3.5"></circle><circle cx="0" cy="126" r="3.5"></circle><circle cx="0" cy="140" r="3.5"></circle><circle cx="0" cy="154" r="3.5"></circle><circle cx="0" cy="168" r="3.5"></circle><circle cx="0" cy="182" r="3.5"></circle>
+                    <circle cx="144" cy="14" r="3.5"></circle><circle cx="144" cy="28" r="3.5"></circle><circle cx="144" cy="42" r="3.5"></circle><circle cx="144" cy="56" r="3.5"></circle><circle cx="144" cy="70" r="3.5"></circle><circle cx="144" cy="84" r="3.5"></circle><circle cx="144" cy="98" r="3.5"></circle><circle cx="144" cy="112" r="3.5"></circle><circle cx="144" cy="126" r="3.5"></circle><circle cx="144" cy="140" r="3.5"></circle><circle cx="144" cy="154" r="3.5"></circle><circle cx="144" cy="168" r="3.5"></circle><circle cx="144" cy="182" r="3.5"></circle>
+                  </g>
+                </mask>
+              </defs>
+              <rect width="144" height="196" fill="currentColor" mask="url(#ob1-perf-sec)"></rect>
+              <rect x="0.5" y="0.5" width="143" height="195" fill="none" stroke="#ECE9E3" stroke-width="1" mask="url(#ob1-perf-sec)"></rect>
+            </svg>
+            <div class="relative z-10 border border-accent-sage p-1 bg-surface">
+              <div class="overflow-hidden aspect-[3/4] bg-surface-container">
+                <img src="images/image_1.png" alt="Fresh sage eucalyptus and chamomile stems on linen" class="w-full h-full object-cover">
+              </div>
+            </div>
+            <div class="relative z-10 mt-1.5 flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">BOTANICAL</span>
+              <span class="w-2 h-2 rounded-full bg-accent-sage" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Hero Stamp (Foreground, portrait-oriented, coastal sunset + warm coral accents) -->
+        <div class="anim-main-stamp stamp-shadow-main relative z-10 translate-x-1 -translate-y-2 w-[204px]">
+          <div class="relative p-3.5 pb-4">
+            <svg aria-hidden="true" class="absolute inset-0 w-full h-full text-surface" viewBox="0 0 204 284" preserveAspectRatio="none">
+              <defs>
+                <mask id="ob1-perf-main">
+                  <rect width="204" height="284" fill="white"></rect>
+                  <g fill="black">
+                    <circle cx="12" cy="0" r="4"></circle><circle cx="25" cy="0" r="4"></circle><circle cx="38" cy="0" r="4"></circle><circle cx="51" cy="0" r="4"></circle><circle cx="64" cy="0" r="4"></circle><circle cx="77" cy="0" r="4"></circle><circle cx="90" cy="0" r="4"></circle><circle cx="103" cy="0" r="4"></circle><circle cx="116" cy="0" r="4"></circle><circle cx="129" cy="0" r="4"></circle><circle cx="142" cy="0" r="4"></circle><circle cx="155" cy="0" r="4"></circle><circle cx="168" cy="0" r="4"></circle><circle cx="181" cy="0" r="4"></circle><circle cx="193" cy="0" r="4"></circle>
+                    <circle cx="12" cy="284" r="4"></circle><circle cx="25" cy="284" r="4"></circle><circle cx="38" cy="284" r="4"></circle><circle cx="51" cy="284" r="4"></circle><circle cx="64" cy="284" r="4"></circle><circle cx="77" cy="284" r="4"></circle><circle cx="90" cy="284" r="4"></circle><circle cx="103" cy="284" r="4"></circle><circle cx="116" cy="284" r="4"></circle><circle cx="129" cy="284" r="4"></circle><circle cx="142" cy="284" r="4"></circle><circle cx="155" cy="284" r="4"></circle><circle cx="168" cy="284" r="4"></circle><circle cx="181" cy="284" r="4"></circle><circle cx="193" cy="284" r="4"></circle>
+                    <circle cx="0" cy="13" r="4"></circle><circle cx="0" cy="26" r="4"></circle><circle cx="0" cy="39" r="4"></circle><circle cx="0" cy="52" r="4"></circle><circle cx="0" cy="65" r="4"></circle><circle cx="0" cy="78" r="4"></circle><circle cx="0" cy="91" r="4"></circle><circle cx="0" cy="104" r="4"></circle><circle cx="0" cy="117" r="4"></circle><circle cx="0" cy="130" r="4"></circle><circle cx="0" cy="143" r="4"></circle><circle cx="0" cy="156" r="4"></circle><circle cx="0" cy="169" r="4"></circle><circle cx="0" cy="182" r="4"></circle><circle cx="0" cy="195" r="4"></circle><circle cx="0" cy="208" r="4"></circle><circle cx="0" cy="221" r="4"></circle><circle cx="0" cy="234" r="4"></circle><circle cx="0" cy="247" r="4"></circle><circle cx="0" cy="260" r="4"></circle><circle cx="0" cy="273" r="4"></circle>
+                    <circle cx="204" cy="13" r="4"></circle><circle cx="204" cy="26" r="4"></circle><circle cx="204" cy="39" r="4"></circle><circle cx="204" cy="52" r="4"></circle><circle cx="204" cy="65" r="4"></circle><circle cx="204" cy="78" r="4"></circle><circle cx="204" cy="91" r="4"></circle><circle cx="204" cy="104" r="4"></circle><circle cx="204" cy="117" r="4"></circle><circle cx="204" cy="130" r="4"></circle><circle cx="204" cy="143" r="4"></circle><circle cx="204" cy="156" r="4"></circle><circle cx="204" cy="169" r="4"></circle><circle cx="204" cy="182" r="4"></circle><circle cx="204" cy="195" r="4"></circle><circle cx="204" cy="208" r="4"></circle><circle cx="204" cy="221" r="4"></circle><circle cx="204" cy="234" r="4"></circle><circle cx="204" cy="247" r="4"></circle><circle cx="204" cy="260" r="4"></circle><circle cx="204" cy="273" r="4"></circle>
+                  </g>
+                </mask>
+              </defs>
+              <rect width="204" height="284" fill="currentColor" mask="url(#ob1-perf-main)"></rect>
+              <rect x="0.5" y="0.5" width="203" height="283" fill="none" stroke="#ECE9E3" stroke-width="1" mask="url(#ob1-perf-main)"></rect>
+            </svg>
+
+            <div class="relative z-10 border border-accent-peach p-1.5 bg-surface-container-low">
+              <span aria-hidden="true" class="absolute -top-0.5 -left-0.5 w-1.5 h-1.5 border-t border-l border-primary"></span>
+              <span aria-hidden="true" class="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 border-t border-r border-primary"></span>
+              <span aria-hidden="true" class="absolute -bottom-0.5 -left-0.5 w-1.5 h-1.5 border-b border-l border-primary"></span>
+              <span aria-hidden="true" class="absolute -bottom-0.5 -right-0.5 w-1.5 h-1.5 border-b border-r border-primary"></span>
+
+              <div class="anim-photo-wipe overflow-hidden aspect-[3/4] bg-surface-container">
+                <img src="images/image_2.png" alt="Sunlit coastal stone terrace overlooking terracotta rooftops" class="w-full h-full object-cover">
+              </div>
+            </div>
+
+            <div class="relative z-10 mt-2 flex items-center justify-between px-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">AUG 19</span>
+              <div class="flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">NO. 042</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Third Stamp (Landscape-oriented, lower-right, architecture + butter/peach details) -->
+        <div class="anim-third-stamp stamp-shadow-sub absolute right-0 bottom-4 rotate-3 w-[152px] z-20">
+          <div class="relative p-2.5 pb-3">
+            <svg aria-hidden="true" class="absolute inset-0 w-full h-full text-surface-container-low" viewBox="0 0 152 128" preserveAspectRatio="none">
+              <defs>
+                <mask id="ob1-perf-third">
+                  <rect width="152" height="128" fill="white"></rect>
+                  <g fill="black">
+                    <circle cx="10" cy="0" r="3"></circle><circle cx="22" cy="0" r="3"></circle><circle cx="34" cy="0" r="3"></circle><circle cx="46" cy="0" r="3"></circle><circle cx="58" cy="0" r="3"></circle><circle cx="70" cy="0" r="3"></circle><circle cx="82" cy="0" r="3"></circle><circle cx="94" cy="0" r="3"></circle><circle cx="106" cy="0" r="3"></circle><circle cx="118" cy="0" r="3"></circle><circle cx="130" cy="0" r="3"></circle><circle cx="142" cy="0" r="3"></circle>
+                    <circle cx="10" cy="128" r="3"></circle><circle cx="22" cy="128" r="3"></circle><circle cx="34" cy="128" r="3"></circle><circle cx="46" cy="128" r="3"></circle><circle cx="58" cy="128" r="3"></circle><circle cx="70" cy="128" r="3"></circle><circle cx="82" cy="128" r="3"></circle><circle cx="94" cy="128" r="3"></circle><circle cx="106" cy="128" r="3"></circle><circle cx="118" cy="128" r="3"></circle><circle cx="130" cy="128" r="3"></circle><circle cx="142" cy="128" r="3"></circle>
+                    <circle cx="0" cy="12" r="3"></circle><circle cx="0" cy="24" r="3"></circle><circle cx="0" cy="36" r="3"></circle><circle cx="0" cy="48" r="3"></circle><circle cx="0" cy="60" r="3"></circle><circle cx="0" cy="72" r="3"></circle><circle cx="0" cy="84" r="3"></circle><circle cx="0" cy="96" r="3"></circle><circle cx="0" cy="108" r="3"></circle><circle cx="0" cy="118" r="3"></circle>
+                    <circle cx="152" cy="12" r="3"></circle><circle cx="152" cy="24" r="3"></circle><circle cx="152" cy="36" r="3"></circle><circle cx="152" cy="48" r="3"></circle><circle cx="152" cy="60" r="3"></circle><circle cx="152" cy="72" r="3"></circle><circle cx="152" cy="84" r="3"></circle><circle cx="152" cy="96" r="3"></circle><circle cx="152" cy="108" r="3"></circle><circle cx="152" cy="118" r="3"></circle>
+                  </g>
+                </mask>
+              </defs>
+              <rect width="152" height="128" fill="currentColor" mask="url(#ob1-perf-third)"></rect>
+              <rect x="0.5" y="0.5" width="151" height="127" fill="none" stroke="#ECE9E3" stroke-width="1" mask="url(#ob1-perf-third)"></rect>
+            </svg>
+            <div class="relative z-10 border border-accent-butter p-1 bg-surface">
+              <div class="overflow-hidden aspect-[4/3] bg-surface-container">
+                <img src="images/image_3.png" alt="Pastel European street in warm afternoon sunlight" class="w-full h-full object-cover">
+              </div>
+            </div>
+            <div class="relative z-10 mt-1.5 flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant py-0.5">ANNECY</span>
+              <span class="px-1.5 py-0.5 rounded-xs bg-accent-butter text-on-surface font-label text-label-sm">07</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Editorial Headline & Description -->
+    <section aria-label="Introduction copy" class="anim-copy relative z-10 flex flex-col gap-gutter-sm pb-gutter-lg">
+      <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface text-balance">
+        Your photos,<br>reimagined as stamps.
+      </h1>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+        Turn your favourite moments into beautiful little keepsakes. Create personalised stamps with styles that feel uniquely yours.
+      </p>
+    </section>
+
+    <!-- Bottom Area: Pagination Indicators & Primary CTA -->
+    <footer class="anim-cta relative z-20 flex flex-col gap-gutter-md">
+      <!-- 3 Onboarding Pagination Indicators (1st active) -->
+      <nav aria-label="Onboarding progress" class="flex items-center justify-center gap-gutter-sm">
+        <a href="Onboarding01.html" aria-current="step" aria-label="Slide 1 of 3" class="w-6 h-1.5 rounded-full bg-accent transition-all duration-pill-morph"></a>
+        <a href="../onboarding-02/Onboarding02.html" aria-label="Slide 2 of 3" class="w-1.5 h-1.5 rounded-full bg-surface-container-highest hover:bg-outline transition-all duration-pill-morph"></a>
+        <a href="../onboarding-03/Onboarding03.html" aria-label="Slide 3 of 3" class="w-1.5 h-1.5 rounded-full bg-surface-container-highest hover:bg-outline transition-all duration-pill-morph"></a>
+      </nav>
+
+      <!-- COMPONENT: button-primary -->
+      <a href="../onboarding-02/Onboarding02.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full h-14 px-gutter-lg rounded-md bg-primary text-on-primary flex items-center justify-center gap-gutter-sm shadow-sm transition-transform duration-state-change active:scale-[0.98]">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary">Continue</span>
+        <span aria-hidden="true" class="material-symbols-outlined text-[18px]">arrow_forward</span>
+      </a>
+    </footer>
+
+    <!-- Home Screen Destination Placeholder Banner (Shown on Skip) -->
+    <div id="home-toast" hidden role="status" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-on-surface text-surface px-gutter-md py-gutter-sm rounded-md shadow-lg flex items-center gap-gutter-sm">
+      <span class="material-symbols-outlined text-[18px] text-accent">home</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Entering POSTMARK Home Screen</span>
+    </div>
+
+  </main>
+
+  <script>
+    (function () {
+      var screen = document.getElementById('onboarding-screen');
+      var skipBtn = document.getElementById('skip-btn');
+      var toast = document.getElementById('home-toast');
+      if (skipBtn && toast) {
+        skipBtn.addEventListener('click', function () {
+          toast.hidden = false;
+          setTimeout(function () { toast.hidden = true; }, 2200);
+        });
+      }
+      // Horizontal swipe support (swipe left -> Screen 2)
+      var startX = 0;
+      if (screen) {
+        screen.addEventListener('touchstart', function (e) {
+          startX = e.changedTouches[0].clientX;
+        }, { passive: true });
+        screen.addEventListener('touchend', function (e) {
+          var dx = e.changedTouches[0].clientX - startX;
+          if (dx < -48) {
+            var nextLink = document.querySelector('a[href*="Onboarding02.html"]');
+            if (nextLink) nextLink.click();
+          }
+        }, { passive: true });
+      }
+    })();
+  </script>
+
+
+</body></html>

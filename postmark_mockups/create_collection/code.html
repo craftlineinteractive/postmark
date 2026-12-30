@@ -1,0 +1,461 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>POSTMARK — Create Collection</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C2503D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFF0EB',
+        'on-primary-container': '#282522',
+        'accent': '#E98270',
+        'accent-peach': '#F5C3A8',
+        'accent-sage': '#A8B99D',
+        'accent-butter': '#F0D995',
+        'accent-blush': '#FFF0EB',
+        'secondary': '#77736E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FCFBF8',
+        'on-secondary-container': '#282522',
+        'background': '#FFFFFF',
+        'on-background': '#282522',
+        'surface': '#FFFFFF',
+        'surface-bright': '#FFFFFF',
+        'surface-dim': '#F5F2EC',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FCFBF8',
+        'surface-container': '#F7F4EE',
+        'surface-container-high': '#EFECE5',
+        'surface-container-highest': '#E6E2D9',
+        'on-surface': '#282522',
+        'on-surface-variant': '#77736E',
+        'outline': '#77736E',
+        'outline-variant': '#ECE9E3',
+        'success': '#2E6F4E',
+        'warning': '#A3621B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '14px',
+        'lg': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['38px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '33px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '15px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'slide-enter': '900ms',
+        'pill-morph': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'slide-enter': '0ms',
+        'pill-morph': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'slide-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'pill-morph': 'cubic-bezier(0.4, 0, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .album-shadow {
+      box-shadow: 0 18px 34px -10px rgba(40, 37, 34, 0.16), 0 4px 12px -2px rgba(40, 37, 34, 0.07);
+    }
+
+    .mini-stamp-frame {
+      background: #FFFFFF;
+      padding: 4px;
+      border: 1px solid #ECE9E3;
+      box-shadow: 0 6px 14px rgba(40, 37, 34, 0.10), 0 2px 4px rgba(40, 37, 34, 0.05);
+    }
+
+    .paper-grain {
+      background-image: radial-gradient(rgba(40, 37, 34, 0.05) 1px, transparent 1px);
+      background-size: 12px 12px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-accent-blush selection:text-on-surface">
+  <div id="create-collection-screen" data-screen-id="create_collection_14" class="relative min-h-[884px] w-full max-w-[393px] mx-auto bg-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Compact Top Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant/60 px-5 h-12 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <a href="../collections/MyCollections.html" aria-label="Back" class="w-9 h-9 -ml-2 rounded-full inline-flex items-center justify-center text-on-surface hover:text-primary hover:bg-surface-container-low active:scale-95 transition-all duration-state-change">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 data-design-text-token="headline-md" class="font-display text-headline-md text-on-surface">New Collection</h1>
+      </div>
+
+      <a href="../collections/MyCollections.html" aria-label="Close" class="w-9 h-9 -mr-2 rounded-full inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low active:scale-95 transition-all duration-state-change">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">close</span>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-3.5 px-5 pt-3.5 pb-24">
+
+      <!-- 2. Album Cover Preview (~232px high) -->
+      <section aria-label="Album cover preview" class="flex flex-col items-center gap-2.5">
+        <div id="album-cover-card" class="relative w-44 h-56 rounded-r-lg rounded-l-sm bg-accent-blush/50 border border-outline-variant paper-grain album-shadow p-3 flex flex-col justify-between overflow-hidden transition-colors duration-state-change">
+          <!-- Subtle album spine -->
+          <span aria-hidden="true" class="absolute inset-y-0 left-0 w-2 bg-on-surface/5 border-r border-outline-variant/60"></span>
+
+          <!-- Top postal mark -->
+          <div class="relative z-10 flex items-center justify-between pl-1.5">
+            <span id="cover-style-tag" class="font-label text-[8px] tracking-wider uppercase text-on-surface">CLASSIC</span>
+            <svg aria-hidden="true" class="w-6 h-6 text-on-surface-variant/60" viewBox="0 0 40 40" fill="none">
+              <circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2"></circle>
+              <path d="M8 20 H32" stroke="currentColor" stroke-width="0.9"></path>
+            </svg>
+          </div>
+
+          <!-- Overlapping Scrapbook Photo Stamps -->
+          <div class="relative flex-1 flex items-center justify-center pl-1">
+            <div class="mini-stamp-frame w-20 h-24 absolute -translate-x-5 translate-y-1.5 -rotate-6">
+              <img id="cover-img-back" src="images/image_1.png" alt class="w-full h-full object-cover">
+            </div>
+            <div class="mini-stamp-frame w-20 h-24 relative translate-x-3 -translate-y-1 rotate-3">
+              <img id="cover-img-front" src="images/image_2.png" alt="Album cover preview" class="w-full h-full object-cover">
+            </div>
+          </div>
+
+          <!-- Cover Title -->
+          <div class="relative z-10 pl-1.5 flex items-center justify-between gap-1">
+            <span id="cover-preview-title" class="font-display text-sm text-on-surface truncate">Untitled Album</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <button id="change-cover-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface hover:border-primary/60 active:scale-95 transition-all duration-state-change">
+          <span class="material-symbols-outlined text-base text-primary" aria-hidden="true">photo_library</span>
+          <span>Change Cover</span>
+        </button>
+      </section>
+
+      <!-- 3. Collection Name Field (Mandatory) -->
+      <section aria-label="Collection name" class="flex flex-col gap-1.5">
+        <label for="collection-name-input" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">
+          Collection name
+        </label>
+        <input id="collection-name-input" type="text" maxlength="32" placeholder="Give your album a name" class="w-full h-11 px-3.5 rounded-md bg-surface border border-outline-variant font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-0 transition-colors duration-state-change">
+      </section>
+
+      <!-- 4. Cover Style Selector (Horizontal Visual Previews) -->
+      <section aria-label="Cover style" class="flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Cover style</span>
+          <button id="use-own-photo-btn" type="button" class="inline-flex items-center gap-1 font-label text-label-sm text-on-surface hover:text-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-base text-primary" aria-hidden="true">add_photo_alternate</span>
+            <span>Use your own photo</span>
+          </button>
+        </div>
+
+        <div id="style-carousel" class="-mx-5 px-5 flex items-stretch gap-2.5 overflow-x-auto no-scrollbar py-0.5">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- 5. Optional Expandable Description (Collapsed by default) -->
+      <section aria-label="Optional description" class="pt-0.5">
+        <button id="toggle-desc-btn" type="button" aria-expanded="false" class="inline-flex items-center gap-1 font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">notes</span>
+          <span>Add description (optional)</span>
+        </button>
+        <div id="desc-panel" hidden class="mt-2">
+          <textarea id="collection-desc-input" rows="2" maxlength="120" placeholder="Optional note about this album" class="w-full px-3 py-2 rounded-md bg-surface border border-outline-variant font-body text-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-0 resize-none"></textarea>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 6. Fixed Bottom Action Area -->
+    <footer class="fixed bottom-0 inset-x-0 z-30 mx-auto w-full max-w-[393px] bg-surface border-t border-outline-variant px-5 pt-3 pb-4">
+      <button id="create-collection-btn" type="button" disabled data-component-id="btn-primary-cta" data-component-type="button" data-component-variant="primary" class="w-full h-14 rounded-xl bg-primary text-on-primary font-label font-semibold text-label-lg flex items-center justify-center gap-2 opacity-50 cursor-not-allowed transition-all duration-state-change">
+        <span>Create Collection</span>
+      </button>
+    </footer>
+
+    <!-- Hidden native photo picker -->
+    <input id="native-photo-input" type="file" accept="image/*" hidden>
+
+    <!-- Backdrop & Change Cover Options Sheet -->
+    <div id="sheet-backdrop" hidden class="fixed inset-0 z-40 bg-on-surface/35"></div>
+    <div id="cover-options-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="cover-sheet-title" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] z-50 bg-surface rounded-t-xl border-t border-outline-variant px-5 pt-3 pb-7 shadow-xl">
+      <div class="w-10 h-1 rounded-full bg-outline-variant mx-auto mb-3"></div>
+      <div class="flex items-center justify-between mb-2">
+        <h2 id="cover-sheet-title" class="font-headline text-headline-md text-on-surface">Change Cover</h2>
+        <button type="button" id="close-cover-sheet" aria-label="Close" class="p-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-1">
+        <button type="button" id="opt-gallery-photo" class="w-full px-3 py-2.5 rounded-md hover:bg-surface-container-low flex items-center gap-3 text-left font-body text-body-md text-on-surface">
+          <span class="material-symbols-outlined text-xl text-primary" aria-hidden="true">photo_library</span>
+          <span>Choose a photograph from Gallery</span>
+        </button>
+        <button type="button" id="opt-builtin-cover" class="w-full px-3 py-2.5 rounded-md hover:bg-surface-container-low flex items-center gap-3 text-left font-body text-body-md text-on-surface">
+          <span class="material-symbols-outlined text-xl text-on-surface-variant" aria-hidden="true">auto_awesome</span>
+          <span>Cycle built-in album cover design</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" hidden role="status" aria-live="polite" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-on-surface text-surface font-label text-label-sm shadow-lg whitespace-nowrap"></div>
+
+  </div>
+
+  <script data-stitch-original-script="d98a05edff9db4c7===../../images/explore_amalfi_coast.jpg|||61e065d5589969d8===../../images/ob2_cafe_travel.jpg|||0ec904b2c5e424e4===../../images/ob2_mountain_lake.jpg|||5742d9cfc55d8dd8===../../images/stamp_main_scenic.jpg|||83a1cb5ff25b05fa===../../images/ob1_architecture.jpg|||61e065d5589969d8===../../images/ob2_cafe_travel.jpg|||1f55708e465233af===../../images/home_floral_blooms.jpg|||5f50c51aa5681e4f===../../images/ob1_botanical.jpg|||25a72ea588e053cb===../../images/stamp_secondary_meadow.jpg|||d397f0169b10864b===../../images/home_special_celebration.jpg|||8ee0f6377f8e3b73===../../images/ob2_friends_memory.jpg|||5742d9cfc55d8dd8===../../images/stamp_main_scenic.jpg">
+    (function () {
+      const styles = [
+        {
+          id: 'classic',
+          name: 'Classic',
+          bg: 'bg-accent-blush/50',
+          front: 'https://lh3.googleusercontent.com/aida/ALJJyrDeSpcSCAegPH5FK_z2IMpfVgK4GtRaPb2bgaEuzoDimDjyPC0gydjjEc9O0iFQmXt4ICiDiRG--zsu7gRDuMokwjOo20htQZDy5xhROuY_W5tVW4KzuffROZhiDypDDDLSq-VXBgz03jvPss7JjgXNIPd5UNjcleF211obHvcfqo3tjgJdRlty2DlK0shfePvlVZ4mWIF6KOYylcHrJ-kLS1-_M_4-J91uAkOpxRLpcwdFAVmZMUFkbAm7ggSI',
+          back: 'https://lh3.googleusercontent.com/aida/ALJJyrAh5C_VAysRWgAJSzC6ckPpxR8_hz5QLc6MYs3QwY0lQIc64Ugwkr-LuYomJsfaD7lTDTqQ9oWSjr5ebdbXk3TLYpYyaMZR9I0s1zMI1d0fjughVPtPEQkkkopHumfNg8RghirvapUA7XYspV33RPYsOOQBiwSdH7TELDM0GGdT4BGgPPtceguvuJE906K4mFqUn4ovzZHhw5ymL1mVlzdriq2Fu3-1XsbyVSrNeYZ9mROWXnLceK9_'
+        },
+        {
+          id: 'travel',
+          name: 'Travel',
+          bg: 'bg-accent-peach/30',
+          front: 'https://lh3.googleusercontent.com/aida/ALJJyrAxFGyaWhXzWUXFBSYA14USDQvlDRMtpNh6fT3NL0AtMFNoRxzJRDZpXXXrSdQY0OxRoKGafCQRQnwbzMakiZHMPLZSSTFf_iG21oHSgT6QfX8z7sRWA6uHCC-I9c7z5SK8Mr8NNdP-h-vrZNhSsWEm7GUNqgsp7ZV-y4Mewl8rGKV1kSFs9OURP2_kUW6QWp0gohFmzWdJuomdz0VCarq3Xjc47iEtnE6KdHarD3TbO95ZVolsAowLjDIV',
+          back: 'https://lh3.googleusercontent.com/aida/ALJJyrAKpLtKHuTQKIdfu1llU0LHWnHe5PJ8WMokUUKV4lPM_HtKmTPXJfTrCYWGzcZOkSd0_tY1HS84KNtYQhZRhSKXpYSpdNIV8q9JtYyZf01PXM-5akr4xVl432e-KCcKi9VaMXykV476n3KCPxMsK5u-VuOkY-6zbb-AxVagGZEM6dPgd8LtfSeA9i82Zkd477cFtuV-ZGjt2XDUZqB7lZWcbZLB7HAYym986OoGegAe5YxC4dfRdeI9c9k'
+        },
+        {
+          id: 'minimal',
+          name: 'Minimal',
+          bg: 'bg-surface-container',
+          front: 'https://lh3.googleusercontent.com/aida/ALJJyrCwo7BrJIvHWjv7yD1hzi5RKS49usFLNcsBByzU7hCaG5ZescsOa8853D-rPyfpOfibHrFid7mmEBXuD5TOax0wTUKNfhM1Ymmm-NGlNNkIPCvHSp6vxnxwuHbUx8cbYF5PFeElrLcTx0_f7MqIheA1GcXPtNHzuc2Ox7SrpbQEV18wcrUBjErrYkaRhKzzlM8BYPDfa6EMmLGC4iDj7GafGhMy8WYB60ZfHaVW344D0Wued3Nveq_fjvA',
+          back: 'https://lh3.googleusercontent.com/aida/ALJJyrAh5C_VAysRWgAJSzC6ckPpxR8_hz5QLc6MYs3QwY0lQIc64Ugwkr-LuYomJsfaD7lTDTqQ9oWSjr5ebdbXk3TLYpYyaMZR9I0s1zMI1d0fjughVPtPEQkkkopHumfNg8RghirvapUA7XYspV33RPYsOOQBiwSdH7TELDM0GGdT4BGgPPtceguvuJE906K4mFqUn4ovzZHhw5ymL1mVlzdriq2Fu3-1XsbyVSrNeYZ9mROWXnLceK9_'
+        },
+        {
+          id: 'floral',
+          name: 'Floral',
+          bg: 'bg-accent-sage/20',
+          front: 'https://lh3.googleusercontent.com/aida/ALJJyrB6a1gtEP0IY5eQmaqL_9b-jSdKx7oDXtxzvmL-9EStuZOjL6kA6wRxkU8MS9uM7Jn_D4zQsJbM1L-jwbtIkaXAz3N8OPkPvcC16MrZP6t5b0Ks20UMyZRXCFI50TNQjOGYT5UBcScdbrsdl9ZkflAwXypsHwucXn0_58Oqkmj23Ce_arOpObY7dI_OiOuKrxPmL7T3SvVI_RbZGDGeqmMzEzeqRDub9yewl6NXjfzIEbA2bR11r6Q6Modt',
+          back: 'https://lh3.googleusercontent.com/aida/ALJJyrDFFvxRxv6Sdz8_WeLMRywIKe16ZRzuwevjeG6VI2avxx8f9KszUE2V73qrbOQ3C3MaSBM8mJ7qqwErf9K3OhCHSlK-JFjoaRmTR4c-Gj4_2oxCnki1DBrGYroXYOdCqGsOBdhXycmfWYGS_m7o0JDa_12CQOqd0KFBcFcWUbKCXYl-qlapTxqJd-aiw5eOJe9SBK91_a1kysDxm2liHk9cnwKcSMSNDTqiZVHinI3jGBYuYEP0'
+        },
+        {
+          id: 'artistic',
+          name: 'Artistic',
+          bg: 'bg-accent-butter/25',
+          front: 'https://lh3.googleusercontent.com/aida/ALJJyrCayfei5YB5w04P755lZdpHqZPo2VwpWxhW6vzlJyW-TjyKvp9lAPMbziziLZRixcGMawuXHGLUO1zyzg2VU4n-LHU17CNhbvlwrFj9NcAdmO6asPfZT102RObULZx0a0oci-Wq8CYNAwYrPLCUelrlYkI72KWgWjqaCT8md7AvaQijKZr4qtSsXgrFrIM2vbJYgK-j6gbfoOT7poSjn5Wf-YuZQKSoKSiE1OXBsZnnHBgb1CSWEYsLpsQc4tP1NOA',
+          back: 'https://lh3.googleusercontent.com/aida/ALJJyrAsmZ1qG6vOczCtk_-7pGdazHmXWc5_4slc3W7DVcVOkJvWtFnz_Om08vv5pY-sPB4qlpy2rJTKxKXyd2i3cIuucoYw4P9DfF2iIKV40NdMKTl5o6NW9dJ3mz_Qt9ldF_C8xpFHY5nTHo77GwVf1mFMP27Ezz8rlfwlYWblKtKXABdYq4nE97lXpT4lmNc_iGqvKfZ94RY9zsM237KpRwA2evie-FFE0yu4Ox2ztFJfmLo5N-21LOVVrkiuI9qk1AWM_A'
+        },
+        {
+          id: 'vintage',
+          name: 'Vintage',
+          bg: 'bg-surface-container-high',
+          front: 'https://lh3.googleusercontent.com/aida/ALJJyrAcHwFucCntXM4Q9pTFrrgZ3OdLl5uz-t_vwOTcnx0egdZEC273353MXxbWBIxJB1_LnkF7Lda4R4G3JPbqiJq06hQ-fx4MCZTFjLUjfQOGR2UJmZT7GjOjAcjuzbXbrBkx6GbqkTyY3p9YWVBgOKTnPmFVc-RSFlRAwy4rNKirwSMfKvb6k8V5jRa2QeXgM7BDH1a7iqJnVYR-C4JJOWhvK-irYHzxHgLzAfc6PYarKWg7CqUbH0Jcl0wrOg',
+          back: 'https://lh3.googleusercontent.com/aida/ALJJyrAKpLtKHuTQKIdfu1llU0LHWnHe5PJ8WMokUUKV4lPM_HtKmTPXJfTrCYWGzcZOkSd0_tY1HS84KNtYQhZRhSKXpYSpdNIV8q9JtYyZf01PXM-5akr4xVl432e-KCcKi9VaMXykV476n3KCPxMsK5u-VuOkY-6zbb-AxVagGZEM6dPgd8LtfSeA9i82Zkd477cFtuV-ZGjt2XDUZqB7lZWcbZLB7HAYym986OoGegAe5YxC4dfRdeI9c9k'
+        }
+      ];
+
+      let selectedStyleId = 'classic';
+      let customPhotoUrl = null;
+      let toastTimer = null;
+
+      const coverCard = document.getElementById('album-cover-card');
+      const coverStyleTag = document.getElementById('cover-style-tag');
+      const coverImgFront = document.getElementById('cover-img-front');
+      const coverImgBack = document.getElementById('cover-img-back');
+      const coverTitleEl = document.getElementById('cover-preview-title');
+
+      const nameInput = document.getElementById('collection-name-input');
+      const styleCarousel = document.getElementById('style-carousel');
+      const createBtn = document.getElementById('create-collection-btn');
+      const nativePhotoInput = document.getElementById('native-photo-input');
+
+      const backdrop = document.getElementById('sheet-backdrop');
+      const coverSheet = document.getElementById('cover-options-sheet');
+      const toggleDescBtn = document.getElementById('toggle-desc-btn');
+      const descPanel = document.getElementById('desc-panel');
+      const toastEl = document.getElementById('toast');
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.hidden = true; }, 2400);
+      }
+
+      function updateCoverPreview() {
+        const st = styles.find(function (s) { return s.id === selectedStyleId; }) || styles[0];
+        coverCard.className = 'relative w-44 h-56 rounded-r-lg rounded-l-sm ' + st.bg + ' border border-outline-variant paper-grain album-shadow p-3 flex flex-col justify-between overflow-hidden transition-colors duration-state-change';
+        coverStyleTag.textContent = st.name.toUpperCase();
+        coverImgFront.src = customPhotoUrl || st.front;
+        coverImgBack.src = st.back;
+      }
+
+      function renderStyles() {
+        styleCarousel.innerHTML = styles.map(function (st) {
+          const active = st.id === selectedStyleId;
+          return (
+            '<button type="button" data-style-id="' + st.id + '" aria-pressed="' + String(active) + '" ' +
+            'class="style-item shrink-0 w-20 p-1.5 rounded-md border text-center flex flex-col items-center gap-1 transition-colors duration-state-change ' +
+            (active ? 'border-2 border-primary bg-accent-blush/40' : 'border-outline-variant bg-surface hover:border-primary/50') + '">' +
+              '<div class="w-full h-14 rounded-sm ' + st.bg + ' border border-outline-variant/60 relative flex items-center justify-center overflow-hidden">' +
+                '<div class="w-7 h-9 bg-surface p-0.5 border border-outline-variant -rotate-6 -translate-x-1 shadow-sm">' +
+                  '<img src="' + st.back + '" alt="" class="w-full h-full object-cover" />' +
+                '</div>' +
+                '<div class="w-7 h-9 bg-surface p-0.5 border border-outline-variant rotate-3 translate-x-1 shadow-sm">' +
+                  '<img src="' + st.front + '" alt="" class="w-full h-full object-cover" />' +
+                '</div>' +
+              '</div>' +
+              '<span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface truncate w-full">' + st.name + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        styleCarousel.querySelectorAll('.style-item').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            selectedStyleId = btn.getAttribute('data-style-id');
+            updateCoverPreview();
+            renderStyles();
+          });
+        });
+      }
+
+      nameInput.addEventListener('input', function () {
+        const val = nameInput.value.trim();
+        coverTitleEl.textContent = val || 'Untitled Album';
+        const valid = val.length > 0;
+        createBtn.disabled = !valid;
+        createBtn.className = valid
+          ? 'w-full h-14 rounded-xl bg-primary text-on-primary font-label font-semibold text-label-lg flex items-center justify-center gap-2 hover:opacity-95 active:scale-[0.98] transition-all duration-state-change'
+          : 'w-full h-14 rounded-xl bg-primary text-on-primary font-label font-semibold text-label-lg flex items-center justify-center gap-2 opacity-50 cursor-not-allowed transition-all duration-state-change';
+      });
+
+      function closeSheet() {
+        backdrop.hidden = true;
+        coverSheet.hidden = true;
+      }
+
+      document.getElementById('change-cover-btn').addEventListener('click', function () {
+        backdrop.hidden = false;
+        coverSheet.hidden = false;
+      });
+      backdrop.addEventListener('click', closeSheet);
+      document.getElementById('close-cover-sheet').addEventListener('click', closeSheet);
+
+      document.getElementById('use-own-photo-btn').addEventListener('click', function () {
+        nativePhotoInput.click();
+      });
+      document.getElementById('opt-gallery-photo').addEventListener('click', function () {
+        closeSheet();
+        nativePhotoInput.click();
+      });
+
+      nativePhotoInput.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          customPhotoUrl = ev.target.result;
+          updateCoverPreview();
+          showToast('Cover photo updated');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('opt-builtin-cover').addEventListener('click', function () {
+        const idx = styles.findIndex(function (s) { return s.id === selectedStyleId; });
+        const next = styles[(idx + 1) % styles.length];
+        selectedStyleId = next.id;
+        customPhotoUrl = null;
+        updateCoverPreview();
+        renderStyles();
+        closeSheet();
+      });
+
+      toggleDescBtn.addEventListener('click', function () {
+        const expanded = toggleDescBtn.getAttribute('aria-expanded') === 'true';
+        toggleDescBtn.setAttribute('aria-expanded', String(!expanded));
+        descPanel.hidden = expanded;
+      });
+
+      createBtn.addEventListener('click', function () {
+        const name = nameInput.value.trim();
+        if (!name) return;
+        try {
+          const newCol = {
+            id: 'col-' + Date.now(),
+            name: name,
+            style: selectedStyleId,
+            description: document.getElementById('collection-desc-input').value.trim(),
+            createdAt: new Date().toISOString()
+          };
+          localStorage.setItem('postmark_created_collection', JSON.stringify(newCol));
+        } catch (e) {}
+        showToast('Created "' + name + '"');
+      });
+
+      updateCoverPreview();
+      renderStyles();
+    })();
+  </script>
+
+
+</body></html>

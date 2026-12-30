@@ -1,0 +1,460 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>POSTMARK — Home</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C2503D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFF0EB',
+        'on-primary-container': '#282522',
+        'accent': '#E98270',
+        'accent-peach': '#F5C3A8',
+        'accent-sage': '#A8B99D',
+        'accent-butter': '#F0D995',
+        'accent-blush': '#FFF0EB',
+        'secondary': '#77736E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FCFBF8',
+        'on-secondary-container': '#282522',
+        'background': '#FFFFFF',
+        'on-background': '#282522',
+        'surface': '#FFFFFF',
+        'surface-bright': '#FFFFFF',
+        'surface-dim': '#F5F2EC',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FCFBF8',
+        'surface-container': '#F7F4EE',
+        'surface-container-high': '#EFECE5',
+        'surface-container-highest': '#E6E2D9',
+        'on-surface': '#282522',
+        'on-surface-variant': '#77736E',
+        'outline': '#77736E',
+        'outline-variant': '#ECE9E3',
+        'success': '#2E6F4E',
+        'warning': '#A3621B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '14px',
+        'lg': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['38px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '33px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '15px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'slide-enter': '900ms',
+        'pill-morph': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'slide-enter': '0ms',
+        'pill-morph': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'slide-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'pill-morph': 'cubic-bezier(0.4, 0, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .stamp-shadow-main {
+      filter: drop-shadow(0 14px 24px rgba(40, 37, 34, 0.11)) drop-shadow(0 3px 8px rgba(40, 37, 34, 0.06));
+    }
+    .stamp-shadow-sub {
+      filter: drop-shadow(0 8px 16px rgba(40, 37, 34, 0.08)) drop-shadow(0 2px 5px rgba(40, 37, 34, 0.04));
+    }
+
+    @keyframes home-rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes home-stroke {
+      from { opacity: 0; stroke-dashoffset: 280; }
+      to { opacity: 1; stroke-dashoffset: 0; }
+    }
+    @keyframes home-fade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .is-playing .anim-header { animation: home-fade 320ms ease-out 0ms both; }
+    .is-playing .anim-greeting { animation: home-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both; }
+    .is-playing .anim-hero-main { animation: home-rise 480ms cubic-bezier(0.22, 1, 0.36, 1) 160ms both; }
+    .is-playing .anim-hero-sub { animation: home-rise 440ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both; }
+    .is-playing .anim-postmark { stroke-dasharray: 280; animation: home-stroke 520ms cubic-bezier(0.22, 1, 0.36, 1) 340ms both; }
+    .is-playing .anim-templates { animation: home-fade 400ms ease-out 420ms both; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .is-playing .anim-header,
+      .is-playing .anim-greeting,
+      .is-playing .anim-hero-main,
+      .is-playing .anim-hero-sub,
+      .is-playing .anim-postmark,
+      .is-playing .anim-templates {
+        animation: home-fade 300ms ease-out 0ms both;
+        stroke-dasharray: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-accent-blush selection:text-on-surface">
+  <div id="home-screen" data-screen-id="home_04" class="relative min-h-[884px] w-full max-w-[393px] mx-auto bg-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Compact Header (~48px) -->
+    <header class="anim-header sticky top-0 z-30 bg-surface border-b border-outline-variant/60 px-5 pt-4 pb-2.5 flex items-center justify-between">
+      <button type="button" data-dest="Home" class="flex items-center gap-gutter-sm text-left active:opacity-80 transition-opacity duration-state-change">
+        <!-- Minimal Postage Stamp Silhouette Logo -->
+        <svg class="w-5 h-6 text-accent shrink-0" viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M3 2 H6 A1 1 0 0 0 8 2 H11 A1 1 0 0 0 13 2 H16 A1 1 0 0 0 18 2 H21 V5 A1 1 0 0 0 21 7 V10 A1 1 0 0 0 21 12 V15 A1 1 0 0 0 21 17 V20 A1 1 0 0 0 21 22 V26 H18 A1 1 0 0 0 16 26 H13 A1 1 0 0 0 11 26 H8 A1 1 0 0 0 6 26 H3 V22 A1 1 0 0 0 3 20 V17 A1 1 0 0 0 3 15 V12 A1 1 0 0 0 3 10 V7 A1 1 0 0 0 3 5 Z" fill="currentColor"></path>
+          <rect x="6" y="5.5" width="12" height="17" rx="1" fill="#FFFFFF"></rect>
+          <path d="M7.5 19 C9.5 15.5, 13 14.5, 16.5 18 V21 H7.5 Z" fill="#E98270"></path>
+          <circle cx="14" cy="10.5" r="1.7" fill="#C2503D"></circle>
+        </svg>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface uppercase">POSTMARK</span>
+      </button>
+
+      <button type="button" data-dest="POSTMARK Premium" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-accent-blush border border-accent-peach/50 text-on-surface hover:bg-accent-peach/30 active:scale-95 transition-transform duration-state-change">
+        <span class="material-symbols-outlined text-[14px] text-primary" aria-hidden="true">auto_awesome</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Premium</span>
+      </button>
+    </header>
+
+    <!-- Main Content (Compact Spacing) -->
+    <main class="flex-1 flex flex-col gap-5 px-5 pt-3.5 pb-24">
+
+      <!-- Compact Editorial Greeting -->
+      <section aria-label="Editorial greeting" class="anim-greeting flex flex-col gap-1">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">YOUR MEMORY STUDIO</span>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">
+          Make something memorable.
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+          Turn favourite photos into collectible stamps.
+        </p>
+      </section>
+
+      <!-- Compact Create Stamp Hero -->
+      <section aria-label="Create your first stamp" class="p-3 rounded-lg bg-surface-container-low border border-outline-variant grid grid-cols-[136px_1fr] items-center gap-3.5 overflow-hidden">
+        <!-- Compact Layered Stamp Artwork -->
+        <div class="relative h-[164px] flex items-center justify-center">
+          <!-- Subtle Postmark Ring -->
+          <svg aria-hidden="true" class="pointer-events-none absolute -top-2 -left-2 w-[96px] h-[96px] text-on-surface-variant opacity-20" viewBox="0 0 96 96" fill="none">
+            <circle cx="42" cy="42" r="30" stroke="currentColor" stroke-width="1" stroke-dasharray="3 2.5" class="anim-postmark"></circle>
+            <circle cx="42" cy="42" r="21" stroke="currentColor" stroke-width="0.75" class="anim-postmark"></circle>
+          </svg>
+
+          <!-- Primary Photo Stamp (Portrait) -->
+          <div class="anim-hero-main stamp-shadow-main relative z-10 -translate-x-2 -rotate-2 w-[104px]">
+            <div class="relative p-2 pb-2.5">
+              <svg aria-hidden="true" class="absolute inset-0 w-full h-full text-surface" viewBox="0 0 104 144" preserveAspectRatio="none">
+                <defs>
+                  <mask id="home-perf-compact-main">
+                    <rect width="104" height="144" fill="white"></rect>
+                    <g fill="black">
+                      <circle cx="9" cy="0" r="2.6"></circle><circle cx="19" cy="0" r="2.6"></circle><circle cx="29" cy="0" r="2.6"></circle><circle cx="39" cy="0" r="2.6"></circle><circle cx="49" cy="0" r="2.6"></circle><circle cx="59" cy="0" r="2.6"></circle><circle cx="69" cy="0" r="2.6"></circle><circle cx="79" cy="0" r="2.6"></circle><circle cx="89" cy="0" r="2.6"></circle><circle cx="97" cy="0" r="2.6"></circle>
+                      <circle cx="9" cy="144" r="2.6"></circle><circle cx="19" cy="144" r="2.6"></circle><circle cx="29" cy="144" r="2.6"></circle><circle cx="39" cy="144" r="2.6"></circle><circle cx="49" cy="144" r="2.6"></circle><circle cx="59" cy="144" r="2.6"></circle><circle cx="69" cy="144" r="2.6"></circle><circle cx="79" cy="144" r="2.6"></circle><circle cx="89" cy="144" r="2.6"></circle><circle cx="97" cy="144" r="2.6"></circle>
+                      <circle cx="0" cy="10" r="2.6"></circle><circle cx="0" cy="20" r="2.6"></circle><circle cx="0" cy="30" r="2.6"></circle><circle cx="0" cy="40" r="2.6"></circle><circle cx="0" cy="50" r="2.6"></circle><circle cx="0" cy="60" r="2.6"></circle><circle cx="0" cy="70" r="2.6"></circle><circle cx="0" cy="80" r="2.6"></circle><circle cx="0" cy="90" r="2.6"></circle><circle cx="0" cy="100" r="2.6"></circle><circle cx="0" cy="110" r="2.6"></circle><circle cx="0" cy="120" r="2.6"></circle><circle cx="0" cy="130" r="2.6"></circle>
+                      <circle cx="104" cy="10" r="2.6"></circle><circle cx="104" cy="20" r="2.6"></circle><circle cx="104" cy="30" r="2.6"></circle><circle cx="104" cy="40" r="2.6"></circle><circle cx="104" cy="50" r="2.6"></circle><circle cx="104" cy="60" r="2.6"></circle><circle cx="104" cy="70" r="2.6"></circle><circle cx="104" cy="80" r="2.6"></circle><circle cx="104" cy="90" r="2.6"></circle><circle cx="104" cy="100" r="2.6"></circle><circle cx="104" cy="110" r="2.6"></circle><circle cx="104" cy="120" r="2.6"></circle><circle cx="104" cy="130" r="2.6"></circle>
+                    </g>
+                  </mask>
+                </defs>
+                <rect width="104" height="144" fill="currentColor" mask="url(#home-perf-compact-main)"></rect>
+                <rect x="0.5" y="0.5" width="103" height="143" fill="none" stroke="#ECE9E3" stroke-width="1" mask="url(#home-perf-compact-main)"></rect>
+              </svg>
+              <div class="relative z-10 border border-accent-peach p-1 bg-surface-container-low">
+                <div class="overflow-hidden aspect-[3/4] bg-surface-container">
+                  <img src="images/image_1.png" alt="Sunlit coastal stone terrace overlooking terracotta rooftops" class="w-full h-full object-cover">
+                </div>
+              </div>
+              <div class="relative z-10 mt-1 flex items-center justify-between">
+                <span class="font-label text-[8px] tracking-wider text-on-surface-variant">AUG 19</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Overlapping Secondary Stamp (Landscape) -->
+          <div class="anim-hero-sub stamp-shadow-sub absolute right-0 bottom-2 rotate-6 w-[76px] z-20">
+            <div class="relative p-1.5 pb-2">
+              <svg aria-hidden="true" class="absolute inset-0 w-full h-full text-surface" viewBox="0 0 76 64" preserveAspectRatio="none">
+                <defs>
+                  <mask id="home-perf-compact-sub">
+                    <rect width="76" height="64" fill="white"></rect>
+                    <g fill="black">
+                      <circle cx="8" cy="0" r="2.2"></circle><circle cx="18" cy="0" r="2.2"></circle><circle cx="28" cy="0" r="2.2"></circle><circle cx="38" cy="0" r="2.2"></circle><circle cx="48" cy="0" r="2.2"></circle><circle cx="58" cy="0" r="2.2"></circle><circle cx="68" cy="0" r="2.2"></circle>
+                      <circle cx="8" cy="64" r="2.2"></circle><circle cx="18" cy="64" r="2.2"></circle><circle cx="28" cy="64" r="2.2"></circle><circle cx="38" cy="64" r="2.2"></circle><circle cx="48" cy="64" r="2.2"></circle><circle cx="58" cy="64" r="2.2"></circle><circle cx="68" cy="64" r="2.2"></circle>
+                      <circle cx="0" cy="8" r="2.2"></circle><circle cx="0" cy="18" r="2.2"></circle><circle cx="0" cy="28" r="2.2"></circle><circle cx="0" cy="38" r="2.2"></circle><circle cx="0" cy="48" r="2.2"></circle><circle cx="0" cy="56" r="2.2"></circle>
+                      <circle cx="76" cy="8" r="2.2"></circle><circle cx="76" cy="18" r="2.2"></circle><circle cx="76" cy="28" r="2.2"></circle><circle cx="76" cy="38" r="2.2"></circle><circle cx="76" cy="48" r="2.2"></circle><circle cx="76" cy="56" r="2.2"></circle>
+                    </g>
+                  </mask>
+                </defs>
+                <rect width="76" height="64" fill="currentColor" mask="url(#home-perf-compact-sub)"></rect>
+                <rect x="0.5" y="0.5" width="75" height="63" fill="none" stroke="#ECE9E3" stroke-width="1" mask="url(#home-perf-compact-sub)"></rect>
+              </svg>
+              <div class="relative z-10 border border-accent-butter p-0.5 bg-surface-container-low">
+                <div class="overflow-hidden aspect-[4/3] bg-surface-container">
+                  <img src="images/image_2.png" alt="Pastel European street in warm afternoon sunlight" class="w-full h-full object-cover">
+                </div>
+              </div>
+              <div class="relative z-10 mt-0.5 flex items-center justify-between">
+                <span class="font-label text-[7px] tracking-wider text-on-surface-variant">07</span>
+                <span class="w-1 h-1 rounded-full bg-accent-butter" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Heading & Primary Action -->
+        <div class="flex flex-col gap-3">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface text-balance">
+            Your next memory awaits.
+          </h2>
+          <div class="flex flex-col items-start gap-2">
+            <button type="button" data-dest="Photo Selection" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full h-12 px-4 rounded-md bg-primary text-on-primary shadow-sm flex items-center justify-center gap-1.5 hover:opacity-95 active:scale-[0.98] transition-transform duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg font-semibold">Create Stamp</span>
+            </button>
+            <button type="button" data-dest="Explore Templates" class="text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm underline underline-offset-4 decoration-outline-variant">Explore templates</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Combined Template Discovery: Find Your Style -->
+      <section aria-label="Find your style" class="anim-templates flex flex-col gap-2.5">
+        <div class="flex items-baseline justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Find your style</h2>
+          <button type="button" data-dest="Explore Templates" class="text-primary hover:opacity-80 transition-opacity duration-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">See all</span>
+          </button>
+        </div>
+
+        <!-- 4 Compact Visual Template Previews -->
+        <div class="-mx-5 px-5 flex overflow-x-auto gap-3 no-scrollbar pb-1">
+          <!-- 1. Vintage -->
+          <button type="button" data-dest="Explore: Vintage" class="shrink-0 w-[92px] flex flex-col items-start gap-1.5 text-left active:scale-95 transition-transform duration-state-change">
+            <div class="w-[92px] aspect-[4/5] p-1.5 bg-surface-container-low border border-outline-variant stamp-shadow-sub flex flex-col justify-between">
+              <div class="border border-accent-butter p-0.5 bg-surface flex-1 overflow-hidden">
+                <img src="images/image_3.png" alt="Vintage cafe table stamp preview" class="w-full h-full object-cover">
+              </div>
+              <div class="pt-1 flex items-center justify-between">
+                <span class="font-label text-[8px] tracking-wider text-on-surface-variant">1924</span>
+                <span class="w-1 h-1 rounded-full bg-accent-butter" aria-hidden="true"></span>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Vintage</span>
+          </button>
+
+          <!-- 2. Travel -->
+          <button type="button" data-dest="Explore: Travel" class="shrink-0 w-[92px] flex flex-col items-start gap-1.5 text-left active:scale-95 transition-transform duration-state-change">
+            <div class="w-[92px] aspect-[4/5] p-1.5 bg-surface border border-outline-variant stamp-shadow-sub flex flex-col justify-between">
+              <div class="flex items-center justify-between pb-0.5">
+                <span class="font-label text-[8px] tracking-widest text-primary">POST</span>
+                <span class="w-2.5 h-0.5 bg-accent-peach rounded-full" aria-hidden="true"></span>
+              </div>
+              <div class="overflow-hidden flex-1 border border-outline-variant">
+                <img src="images/image_4.png" alt="Travel mountain lake stamp preview" class="w-full h-full object-cover">
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Travel</span>
+          </button>
+
+          <!-- 3. Floral (Premium) -->
+          <button type="button" data-dest="Premium Template: Floral" class="shrink-0 w-[92px] flex flex-col items-start gap-1.5 text-left active:scale-95 transition-transform duration-state-change">
+            <div class="w-[92px] aspect-[4/5] p-1.5 bg-surface-container-low border border-dashed border-accent-sage stamp-shadow-sub flex flex-col justify-between">
+              <div class="overflow-hidden flex-1">
+                <img src="images/image_5.png" alt="Floral wildflower bouquet stamp preview" class="w-full h-full object-cover">
+              </div>
+              <div class="pt-1 flex items-center justify-between">
+                <span class="font-label text-[8px] tracking-wider text-on-surface-variant">FLORA</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-accent-sage" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="w-full flex items-center justify-between gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Floral</span>
+              <span class="material-symbols-outlined text-[13px] text-primary shrink-0" aria-label="Premium">workspace_premium</span>
+            </div>
+          </button>
+
+          <!-- 4. Minimal -->
+          <button type="button" data-dest="Explore: Minimal" class="shrink-0 w-[92px] flex flex-col items-start gap-1.5 text-left active:scale-95 transition-transform duration-state-change">
+            <div class="w-[92px] aspect-[4/5] p-2 bg-surface border border-outline-variant stamp-shadow-sub flex flex-col justify-between">
+              <div class="overflow-hidden flex-1 bg-surface-container">
+                <img src="images/image_2.png" alt="Minimal architectural street stamp preview" class="w-full h-full object-cover">
+              </div>
+              <div class="pt-1 border-t border-outline-variant/60 flex items-center justify-between">
+                <span class="font-label text-[8px] text-on-surface">NO. 04</span>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Minimal</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Compact Personal Collection Preview (First-Time User State) -->
+      <section aria-label="Your collection" class="flex flex-col gap-2.5">
+        <div class="flex items-baseline justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Your collection</h2>
+          <button type="button" data-dest="Collections" class="text-primary hover:opacity-80 transition-opacity duration-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">View all</span>
+          </button>
+        </div>
+
+        <div class="p-3 rounded-md bg-surface-container-low border border-outline-variant flex items-center gap-3">
+          <!-- Small Tasteful Empty Album Illustration -->
+          <div class="relative shrink-0 w-20 h-14 bg-surface border border-outline-variant rounded-xs grid grid-cols-2 overflow-hidden">
+            <span aria-hidden="true" class="absolute inset-y-0 left-1/2 w-px bg-outline-variant"></span>
+            <div class="p-1.5 flex items-center justify-center">
+              <span class="w-full h-full border border-dashed border-outline-variant rounded-xs"></span>
+            </div>
+            <div class="p-1.5 flex flex-col justify-between">
+              <div class="aspect-[4/3] overflow-hidden border border-accent-peach/70">
+                <img src="images/image_6.png" alt="Sample stamp inside album" class="w-full h-full object-cover">
+              </div>
+              <span class="h-0.5 w-6 bg-outline-variant rounded-full" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-start gap-1">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+              Your memories will live here.
+            </p>
+            <button type="button" data-dest="Create Collection" class="text-primary hover:opacity-80 transition-opacity duration-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Create collection</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Navigation Bar (5 Destinations with Elevated Central Create) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] z-30 bg-surface border-t border-outline-variant px-gutter-md pt-2 pb-5">
+      <div class="grid grid-cols-5 items-end">
+        <!-- 1. Home (Active) -->
+        <button type="button" data-dest="Home" aria-current="page" class="flex flex-col items-center gap-0.5 text-primary py-1">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </button>
+
+        <!-- 2. Explore -->
+        <button type="button" data-dest="Explore" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-on-surface py-1 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">explore</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Explore</span>
+        </button>
+
+        <!-- 3. Create (Prominent Central Elevated Action) -->
+        <div class="flex flex-col items-center gap-0.5">
+          <button type="button" data-dest="Photo Selection" aria-label="Create new stamp" class="w-12 h-12 -mt-5 rounded-full bg-primary text-on-primary shadow-md flex items-center justify-center hover:opacity-95 active:scale-95 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add</span>
+          </button>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Create</span>
+        </div>
+
+        <!-- 4. Collection -->
+        <button type="button" data-dest="Collections" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-on-surface py-1 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">photo_library</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Collection</span>
+        </button>
+
+        <!-- 5. Settings -->
+        <button type="button" data-dest="Settings" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-on-surface py-1 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Settings</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Prototype Destination Placeholder Toast -->
+    <div id="destination-toast" role="status" aria-live="polite" hidden class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-md bg-on-surface text-surface shadow-lg flex items-center gap-2 whitespace-nowrap">
+      <span class="w-2 h-2 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+      <span id="destination-toast-text" data-design-text-token="label-sm" class="font-label text-label-sm">Opening screen...</span>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var toast = document.getElementById('destination-toast');
+      var toastText = document.getElementById('destination-toast-text');
+      var hideTimer = null;
+
+      document.querySelectorAll('[data-dest]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          var dest = el.getAttribute('data-dest');
+          if (!toast || !toastText || !dest) return;
+          toastText.textContent = dest === 'Home' ? 'You are on Home' : 'Opening ' + dest;
+          toast.hidden = false;
+          if (hideTimer) clearTimeout(hideTimer);
+          hideTimer = setTimeout(function () {
+            toast.hidden = true;
+          }, 2000);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

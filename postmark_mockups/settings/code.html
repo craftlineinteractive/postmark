@@ -1,0 +1,720 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>POSTMARK — Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C2503D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFF0EB',
+        'on-primary-container': '#282522',
+        'accent': '#E98270',
+        'accent-peach': '#F5C3A8',
+        'accent-sage': '#A8B99D',
+        'accent-butter': '#F0D995',
+        'accent-blush': '#FFF0EB',
+        'secondary': '#77736E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FCFBF8',
+        'on-secondary-container': '#282522',
+        'background': '#FFFFFF',
+        'on-background': '#282522',
+        'surface': '#FFFFFF',
+        'surface-bright': '#FFFFFF',
+        'surface-dim': '#F5F2EC',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FCFBF8',
+        'surface-container': '#F7F4EE',
+        'surface-container-high': '#EFECE5',
+        'surface-container-highest': '#E6E2D9',
+        'on-surface': '#282522',
+        'on-surface-variant': '#77736E',
+        'outline': '#77736E',
+        'outline-variant': '#ECE9E3',
+        'success': '#2E6F4E',
+        'warning': '#A3621B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '14px',
+        'lg': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['38px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '33px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '15px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'slide-enter': '900ms',
+        'pill-morph': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'slide-enter': '0ms',
+        'pill-morph': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'slide-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'pill-morph': 'cubic-bezier(0.4, 0, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    :root {
+      --pm-accent: #E98270;
+      --pm-primary: #C2503D;
+      --pm-blush: #FFF0EB;
+    }
+
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .pm-text-primary { color: var(--pm-primary); }
+    .pm-text-accent { color: var(--pm-accent); }
+    .pm-bg-primary { background-color: var(--pm-primary); }
+    .pm-bg-blush { background-color: var(--pm-blush); }
+
+    .pm-switch {
+      background-color: #E6E2D9;
+      transition: background-color 180ms ease;
+    }
+    .pm-switch[aria-checked="true"] {
+      background-color: var(--pm-primary);
+    }
+    .pm-switch-thumb {
+      transition: transform 180ms ease;
+    }
+    .pm-switch[aria-checked="true"] .pm-switch-thumb {
+      transform: translateX(18px);
+    }
+
+    .pm-seg-btn[aria-pressed="true"] {
+      background-color: #FFFFFF;
+      color: #282522;
+      box-shadow: 0 1px 2px rgba(40, 37, 34, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-accent-blush selection:text-on-surface">
+  <div id="settings-screen" data-screen-id="settings_16" class="relative min-h-[884px] w-full max-w-[393px] mx-auto bg-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Compact Top Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant/60 px-5 pt-4 pb-2.5 flex items-center justify-between">
+      <a href="../home/HomeScreen.html" class="flex items-center gap-gutter-sm text-left active:opacity-80 transition-opacity duration-state-change">
+        <!-- Minimal Postage Stamp Silhouette Logo -->
+        <svg class="w-5 h-6 pm-text-accent shrink-0" viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M3 2 H6 A1 1 0 0 0 8 2 H11 A1 1 0 0 0 13 2 H16 A1 1 0 0 0 18 2 H21 V5 A1 1 0 0 0 21 7 V10 A1 1 0 0 0 21 12 V15 A1 1 0 0 0 21 17 V20 A1 1 0 0 0 21 22 V26 H18 A1 1 0 0 0 16 26 H13 A1 1 0 0 0 11 26 H8 A1 1 0 0 0 6 26 H3 V22 A1 1 0 0 0 3 20 V17 A1 1 0 0 0 3 15 V12 A1 1 0 0 0 3 10 V7 A1 1 0 0 0 3 5 Z" fill="currentColor"></path>
+          <rect x="6" y="5.5" width="12" height="17" rx="1" fill="#FFFFFF"></rect>
+          <path id="logo-hill" d="M7.5 19 C9.5 15.5, 13 14.5, 16.5 18 V21 H7.5 Z" fill="#E98270"></path>
+          <circle id="logo-sun" cx="14" cy="10.5" r="1.7" fill="#C2503D"></circle>
+        </svg>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface uppercase">POSTMARK</span>
+      </a>
+
+      <a href="../premium/PremiumScreen.html" aria-label="POSTMARK Premium" class="w-9 h-9 rounded-full pm-bg-blush border border-outline-variant pm-text-primary flex items-center justify-center hover:opacity-90 active:scale-95 transition-all duration-state-change">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">workspace_premium</span>
+      </a>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 flex flex-col gap-5 px-5 pt-4 pb-28">
+
+      <!-- Page Heading -->
+      <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface">
+        Settings
+      </h1>
+
+      <!-- 1. APPEARANCE -->
+      <section aria-labelledby="section-appearance" class="flex flex-col gap-2">
+        <h2 id="section-appearance" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase px-1">
+          Appearance
+        </h2>
+
+        <div class="bg-surface-container-low border border-outline-variant rounded-lg p-3.5 flex flex-col gap-3.5">
+          <!-- Accent Colour Themes -->
+          <div class="flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Accent Colour</span>
+              <span id="active-theme-name" data-design-text-token="label-sm" class="font-label text-label-sm pm-text-primary">Warm Coral</span>
+            </div>
+
+            <div id="accent-swatches" role="radiogroup" aria-label="Accent colour themes" class="grid grid-cols-6 gap-2.5 pt-0.5">
+              <button type="button" role="radio" aria-checked="true" aria-label="Warm Coral" data-theme-id="coral" data-theme-name="Warm Coral" data-accent="#E98270" data-primary="#C2503D" data-blush="#FFF0EB" class="swatch-btn w-9 h-9 mx-auto rounded-full flex items-center justify-center ring-2 ring-offset-2 ring-on-surface transition-transform active:scale-95" style="background-color: #E98270;">
+                <span class="swatch-check material-symbols-outlined text-base text-white" aria-hidden="true">check</span>
+              </button>
+
+              <button type="button" role="radio" aria-checked="false" aria-label="Lavender" data-theme-id="lavender" data-theme-name="Lavender" data-accent="#A995D4" data-primary="#6D56A3" data-blush="#F4F0FA" class="swatch-btn w-9 h-9 mx-auto rounded-full flex items-center justify-center border border-outline-variant/80 transition-transform active:scale-95" style="background-color: #A995D4;">
+                <span class="swatch-check material-symbols-outlined text-base text-white hidden" aria-hidden="true">check</span>
+              </button>
+
+              <button type="button" role="radio" aria-checked="false" aria-label="Sage" data-theme-id="sage" data-theme-name="Sage" data-accent="#91A98A" data-primary="#4B6943" data-blush="#F0F5EE" class="swatch-btn w-9 h-9 mx-auto rounded-full flex items-center justify-center border border-outline-variant/80 transition-transform active:scale-95" style="background-color: #91A98A;">
+                <span class="swatch-check material-symbols-outlined text-base text-white hidden" aria-hidden="true">check</span>
+              </button>
+
+              <button type="button" role="radio" aria-checked="false" aria-label="Butter" data-theme-id="butter" data-theme-name="Butter" data-accent="#E7C56D" data-primary="#8C6A16" data-blush="#FBF6E6" class="swatch-btn w-9 h-9 mx-auto rounded-full flex items-center justify-center border border-outline-variant/80 transition-transform active:scale-95" style="background-color: #E7C56D;">
+                <span class="swatch-check material-symbols-outlined text-base text-on-surface hidden" aria-hidden="true">check</span>
+              </button>
+
+              <button type="button" role="radio" aria-checked="false" aria-label="Rose" data-theme-id="rose" data-theme-name="Rose" data-accent="#D98DA0" data-primary="#A34860" data-blush="#FBF0F3" class="swatch-btn w-9 h-9 mx-auto rounded-full flex items-center justify-center border border-outline-variant/80 transition-transform active:scale-95" style="background-color: #D98DA0;">
+                <span class="swatch-check material-symbols-outlined text-base text-white hidden" aria-hidden="true">check</span>
+              </button>
+
+              <button type="button" role="radio" aria-checked="false" aria-label="Teal" data-theme-id="teal" data-theme-name="Teal" data-accent="#66AFA6" data-primary="#2D736A" data-blush="#EDF6F5" class="swatch-btn w-9 h-9 mx-auto rounded-full flex items-center justify-center border border-outline-variant/80 transition-transform active:scale-95" style="background-color: #66AFA6;">
+                <span class="swatch-check material-symbols-outlined text-base text-white hidden" aria-hidden="true">check</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="h-px bg-outline-variant"></div>
+
+          <!-- Editor Appearance (Stamp Editor Only) -->
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex flex-col">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Editor Appearance</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Applies to Stamp Editor only</span>
+            </div>
+
+            <div role="group" aria-label="Editor appearance" class="inline-flex items-center p-0.5 rounded-full bg-surface-container border border-outline-variant shrink-0">
+              <button type="button" data-editor-mode="light" aria-pressed="false" class="pm-seg-btn editor-mode-btn px-2.5 py-1 rounded-full flex items-center gap-1 font-label text-label-sm text-on-surface transition-all">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">light_mode</span>
+                <span>Light</span>
+              </button>
+              <button type="button" data-editor-mode="dark" aria-pressed="true" class="pm-seg-btn editor-mode-btn px-2.5 py-1 rounded-full flex items-center gap-1 font-label text-label-sm text-on-surface transition-all">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">dark_mode</span>
+                <span>Dark</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. STORAGE AND BACKUP -->
+      <section aria-labelledby="section-storage" class="flex flex-col gap-2">
+        <h2 id="section-storage" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase px-1">
+          Storage &amp; Backup
+        </h2>
+
+        <div class="bg-surface border border-outline-variant rounded-lg divide-y divide-outline-variant overflow-hidden">
+          <a href="../backup-restore/BackupRestore.html" id="btn-backup" class="w-full px-3.5 py-3 flex items-center justify-between gap-3 text-left hover:bg-surface-container-low active:bg-surface-container transition-colors">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="material-symbols-outlined text-xl text-on-surface-variant shrink-0" aria-hidden="true">cloud_upload</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Backup &amp; Restore</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span id="backup-status-label" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Google Drive</span>
+              <span class="material-symbols-outlined text-lg text-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </div>
+          </a>
+
+          <button type="button" id="btn-local-storage" class="w-full px-3.5 py-3 flex items-center justify-between gap-3 text-left hover:bg-surface-container-low active:bg-surface-container transition-colors">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="material-symbols-outlined text-xl text-on-surface-variant shrink-0" aria-hidden="true">smartphone</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Local Storage</span>
+            </div>
+            <span id="local-storage-value" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant shrink-0">Calculating...</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. PREFERENCES -->
+      <section aria-labelledby="section-preferences" class="flex flex-col gap-2">
+        <h2 id="section-preferences" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase px-1">
+          Preferences
+        </h2>
+
+        <div class="bg-surface border border-outline-variant rounded-lg divide-y divide-outline-variant overflow-hidden">
+          <!-- Haptic Feedback -->
+          <div class="px-3.5 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="material-symbols-outlined text-xl text-on-surface-variant shrink-0" aria-hidden="true">vibration</span>
+              <span id="label-haptic" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Haptic Feedback</span>
+            </div>
+            <button type="button" id="switch-haptic" role="switch" aria-checked="true" aria-labelledby="label-haptic" class="pm-switch relative w-11 h-6 rounded-full p-0.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-on-surface">
+              <span class="pm-switch-thumb block w-5 h-5 rounded-full bg-surface shadow-sm"></span>
+            </button>
+          </div>
+
+          <!-- Default Export Format -->
+          <div class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="material-symbols-outlined text-xl text-on-surface-variant shrink-0" aria-hidden="true">image</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Default Export Format</span>
+            </div>
+            <div role="group" aria-label="Default export format" class="inline-flex items-center p-0.5 rounded-full bg-surface-container border border-outline-variant shrink-0">
+              <button type="button" data-export-format="PNG" aria-pressed="true" class="pm-seg-btn export-format-btn px-2.5 py-1 rounded-full font-label text-label-sm text-on-surface transition-all">
+                PNG
+              </button>
+              <button type="button" data-export-format="JPEG" aria-pressed="false" class="pm-seg-btn export-format-btn px-2.5 py-1 rounded-full font-label text-label-sm text-on-surface transition-all">
+                JPEG
+              </button>
+            </div>
+          </div>
+
+          <!-- Auto-Save Drafts -->
+          <div class="px-3.5 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="material-symbols-outlined text-xl text-on-surface-variant shrink-0" aria-hidden="true">save</span>
+              <span id="label-autosave" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Auto-Save Drafts</span>
+            </div>
+            <button type="button" id="switch-autosave" role="switch" aria-checked="true" aria-labelledby="label-autosave" class="pm-switch relative w-11 h-6 rounded-full p-0.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-on-surface">
+              <span class="pm-switch-thumb block w-5 h-5 rounded-full bg-surface shadow-sm"></span>
+            </button>
+          </div>
+
+          <!-- App Language -->
+          <button type="button" id="btn-language" class="w-full px-3.5 py-3 flex items-center justify-between gap-3 text-left hover:bg-surface-container-low active:bg-surface-container transition-colors">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="material-symbols-outlined text-xl text-on-surface-variant shrink-0" aria-hidden="true">language</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">App Language</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <span id="current-language-label" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">English</span>
+              <span class="material-symbols-outlined text-lg text-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. PREMIUM -->
+      <section aria-labelledby="section-premium" class="flex flex-col gap-2">
+        <h2 id="section-premium" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase px-1">
+          Premium
+        </h2>
+
+        <a href="../premium/PremiumScreen.html" class="bg-surface-container-low border border-outline-variant rounded-lg px-3.5 py-3 flex items-center justify-between gap-3 hover:bg-surface-container active:scale-[0.99] transition-all">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-8 h-8 rounded-full pm-bg-blush pm-text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">workspace_premium</span>
+            </span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface whitespace-nowrap">POSTMARK Premium</span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Manage Premium</span>
+            <span class="material-symbols-outlined text-lg text-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </div>
+        </a>
+      </section>
+
+      <!-- 5. ABOUT AND SUPPORT -->
+      <section aria-labelledby="section-about" class="flex flex-col gap-2">
+        <h2 id="section-about" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase px-1">
+          About &amp; Support
+        </h2>
+
+        <div class="bg-surface border border-outline-variant rounded-lg divide-y divide-outline-variant overflow-hidden">
+          <button type="button" data-about-item="Privacy Policy" class="about-row-btn w-full px-3.5 py-3 flex items-center justify-between gap-3 text-left hover:bg-surface-container-low active:bg-surface-container transition-colors">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-xl text-on-surface-variant shrink-0" aria-hidden="true">policy</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Privacy Policy</span>
+            </div>
+            <span class="material-symbols-outlined text-lg text-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <button type="button" data-about-item="Terms of Service" class="about-row-btn w-full px-3.5 py-3 flex items-center justify-between gap-3 text-left hover:bg-surface-container-low active:bg-surface-container transition-colors">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-xl text-on-surface-variant shrink-0" aria-hidden="true">description</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Terms of Service</span>
+            </div>
+            <span class="material-symbols-outlined text-lg text-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <button type="button" data-about-item="Contact Support" class="about-row-btn w-full px-3.5 py-3 flex items-center justify-between gap-3 text-left hover:bg-surface-container-low active:bg-surface-container transition-colors">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-xl text-on-surface-variant shrink-0" aria-hidden="true">mail</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Contact Support</span>
+            </div>
+            <span class="material-symbols-outlined text-lg text-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <button type="button" data-about-item="Rate POSTMARK" class="about-row-btn w-full px-3.5 py-3 flex items-center justify-between gap-3 text-left hover:bg-surface-container-low active:bg-surface-container transition-colors">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-xl text-on-surface-variant shrink-0" aria-hidden="true">star</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Rate POSTMARK</span>
+            </div>
+            <span class="material-symbols-outlined text-lg text-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <div class="px-3.5 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-xl text-on-surface-variant shrink-0" aria-hidden="true">info</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">App Version</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">v1.4.2</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Fixed 5-Item Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] z-30 bg-surface border-t border-outline-variant px-gutter-md pt-2 pb-5 grid grid-cols-5 items-end">
+      <a href="../home/HomeScreen.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-2xl" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+
+      <a href="../explore/ExploreTemplates.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-2xl" aria-hidden="true">explore</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Explore</span>
+      </a>
+
+      <a href="../photo-selection/PhotoSelection.html" aria-label="Create Stamp" class="flex flex-col items-center gap-0.5 group">
+        <span class="w-12 h-12 -mt-5 rounded-full pm-bg-primary text-on-primary shadow-md flex items-center justify-center group-active:scale-95 transition-transform duration-state-change">
+          <span class="material-symbols-outlined text-2xl" aria-hidden="true">add</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant group-hover:text-on-surface">Create</span>
+      </a>
+
+      <a href="../collections/MyCollections.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-2xl" aria-hidden="true">photo_library</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Collection</span>
+      </a>
+
+      <a href="./SettingsScreen.html" aria-current="page" class="flex flex-col items-center gap-0.5 pm-text-primary">
+        <span class="material-symbols-outlined text-2xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Settings</span>
+      </a>
+    </nav>
+
+    <!-- Backdrop for Bottom Sheets -->
+    <div id="sheet-backdrop" hidden class="fixed inset-0 z-40 bg-on-surface/35 backdrop-blur-[1px]"></div>
+
+    <!-- Backup & Restore Sheet -->
+    <div id="backup-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="backup-sheet-title" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] z-50 bg-surface rounded-t-xl border-t border-outline-variant px-5 pt-3 pb-7 shadow-xl">
+      <div class="w-10 h-1 rounded-full bg-outline-variant mx-auto mb-3"></div>
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="backup-sheet-title" class="font-headline text-headline-md text-on-surface">Backup &amp; Restore</h3>
+        <button type="button" id="close-backup-btn" aria-label="Close" class="p-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p class="font-body text-body-md text-on-surface-variant mb-4">
+        Keep your personal stamp albums and custom templates backed up to your Google Drive account.
+      </p>
+      <div class="flex flex-col gap-2.5">
+        <button type="button" id="run-backup-btn" class="w-full h-11 rounded-full pm-bg-primary text-on-primary font-label text-label-lg hover:opacity-95 active:scale-[0.99] transition-all">
+          Back Up to Google Drive
+        </button>
+        <button type="button" id="run-restore-btn" class="w-full h-11 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container active:scale-[0.99] transition-all">
+          Restore from Backup
+        </button>
+      </div>
+    </div>
+
+    <!-- Language Picker Sheet -->
+    <div id="language-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="language-sheet-title" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] z-50 bg-surface rounded-t-xl border-t border-outline-variant px-5 pt-3 pb-7 shadow-xl">
+      <div class="w-10 h-1 rounded-full bg-outline-variant mx-auto mb-3"></div>
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="language-sheet-title" class="font-headline text-headline-md text-on-surface">App Language</h3>
+        <button type="button" id="close-language-btn" aria-label="Close" class="p-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="language-options" class="flex flex-col gap-1">
+        <button type="button" data-lang="English" class="lang-option w-full px-3 py-2.5 rounded-md flex items-center justify-between text-left font-body text-body-md text-on-surface hover:bg-surface-container-low">
+          <span>English</span>
+          <span class="lang-check material-symbols-outlined text-lg pm-text-primary" aria-hidden="true">check</span>
+        </button>
+        <button type="button" data-lang="Français" class="lang-option w-full px-3 py-2.5 rounded-md flex items-center justify-between text-left font-body text-body-md text-on-surface hover:bg-surface-container-low">
+          <span>Français</span>
+          <span class="lang-check material-symbols-outlined text-lg pm-text-primary hidden" aria-hidden="true">check</span>
+        </button>
+        <button type="button" data-lang="Español" class="lang-option w-full px-3 py-2.5 rounded-md flex items-center justify-between text-left font-body text-body-md text-on-surface hover:bg-surface-container-low">
+          <span>Español</span>
+          <span class="lang-check material-symbols-outlined text-lg pm-text-primary hidden" aria-hidden="true">check</span>
+        </button>
+        <button type="button" data-lang="Deutsch" class="lang-option w-full px-3 py-2.5 rounded-md flex items-center justify-between text-left font-body text-body-md text-on-surface hover:bg-surface-container-low">
+          <span>Deutsch</span>
+          <span class="lang-check material-symbols-outlined text-lg pm-text-primary hidden" aria-hidden="true">check</span>
+        </button>
+        <button type="button" data-lang="Italiano" class="lang-option w-full px-3 py-2.5 rounded-md flex items-center justify-between text-left font-body text-body-md text-on-surface hover:bg-surface-container-low">
+          <span>Italiano</span>
+          <span class="lang-check material-symbols-outlined text-lg pm-text-primary hidden" aria-hidden="true">check</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Lightweight Toast -->
+    <div id="toast" hidden role="status" aria-live="polite" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-on-surface text-surface font-label text-label-sm shadow-lg whitespace-nowrap"></div>
+
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const swatchBtns = document.querySelectorAll('.swatch-btn');
+      const activeThemeName = document.getElementById('active-theme-name');
+      const logoHill = document.getElementById('logo-hill');
+      const logoSun = document.getElementById('logo-sun');
+
+      const editorModeBtns = document.querySelectorAll('.editor-mode-btn');
+      const exportFormatBtns = document.querySelectorAll('.export-format-btn');
+
+      const switchHaptic = document.getElementById('switch-haptic');
+      const switchAutosave = document.getElementById('switch-autosave');
+
+      const localStorageValue = document.getElementById('local-storage-value');
+      const btnLocalStorage = document.getElementById('btn-local-storage');
+
+      const backdrop = document.getElementById('sheet-backdrop');
+      const backupSheet = document.getElementById('backup-sheet');
+      const languageSheet = document.getElementById('language-sheet');
+      const backupStatusLabel = document.getElementById('backup-status-label');
+      const currentLanguageLabel = document.getElementById('current-language-label');
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.hidden = true;
+        }, 2200);
+      }
+
+      function applyAccentTheme(themeId, persist = true) {
+        const target = Array.from(swatchBtns).find((b) => b.dataset.themeId === themeId) || swatchBtns[0];
+        if (!target) return;
+
+        const { themeName, accent, primary, blush } = target.dataset;
+        root.style.setProperty('--pm-accent', accent);
+        root.style.setProperty('--pm-primary', primary);
+        root.style.setProperty('--pm-blush', blush);
+
+        if (logoHill) logoHill.setAttribute('fill', accent);
+        if (logoSun) logoSun.setAttribute('fill', primary);
+        activeThemeName.textContent = themeName;
+
+        swatchBtns.forEach((btn) => {
+          const isSelected = btn === target;
+          btn.setAttribute('aria-checked', String(isSelected));
+          btn.classList.toggle('ring-2', isSelected);
+          btn.classList.toggle('ring-offset-2', isSelected);
+          btn.classList.toggle('ring-on-surface', isSelected);
+          btn.classList.toggle('border', !isSelected);
+          btn.classList.toggle('border-outline-variant/80', !isSelected);
+          const check = btn.querySelector('.swatch-check');
+          if (check) check.classList.toggle('hidden', !isSelected);
+        });
+
+        if (persist) {
+          localStorage.setItem('postmark_accent_theme', target.dataset.themeId);
+        }
+      }
+
+      swatchBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyAccentTheme(btn.dataset.themeId, true);
+          showToast(btn.dataset.themeName + ' theme applied');
+        });
+      });
+
+      function applyEditorMode(mode, persist = true) {
+        editorModeBtns.forEach((btn) => {
+          const active = btn.dataset.editorMode === mode;
+          btn.setAttribute('aria-pressed', String(active));
+        });
+        if (persist) {
+          localStorage.setItem('postmark_editor_theme', mode);
+        }
+      }
+
+      editorModeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyEditorMode(btn.dataset.editorMode, true);
+          showToast('Editor set to ' + btn.dataset.editorMode + ' mode');
+        });
+      });
+
+      function applyExportFormat(format, persist = true) {
+        exportFormatBtns.forEach((btn) => {
+          const active = btn.dataset.exportFormat === format;
+          btn.setAttribute('aria-pressed', String(active));
+        });
+        if (persist) {
+          localStorage.setItem('postmark_export_format', format);
+        }
+      }
+
+      exportFormatBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyExportFormat(btn.dataset.exportFormat, true);
+          showToast('Default export: ' + btn.dataset.exportFormat);
+        });
+      });
+
+      function bindSwitch(el, key, label) {
+        el.addEventListener('click', () => {
+          const next = el.getAttribute('aria-checked') !== 'true';
+          el.setAttribute('aria-checked', String(next));
+          localStorage.setItem(key, String(next));
+          showToast(label + (next ? ' enabled' : ' disabled'));
+        });
+      }
+
+      bindSwitch(switchHaptic, 'postmark_haptic', 'Haptic feedback');
+      bindSwitch(switchAutosave, 'postmark_autosave', 'Auto-save drafts');
+
+      function computeLocalStorageUsage() {
+        let totalBytes = 0;
+        try {
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            const v = localStorage.getItem(k) || '';
+            totalBytes += (k.length + v.length) * 2;
+          }
+        } catch (e) {
+          totalBytes = 0;
+        }
+        if (totalBytes < 1024) {
+          localStorageValue.textContent = totalBytes + ' B used';
+        } else if (totalBytes < 1024 * 1024) {
+          localStorageValue.textContent = (totalBytes / 1024).toFixed(1) + ' KB used';
+        } else {
+          localStorageValue.textContent = (totalBytes / (1024 * 1024)).toFixed(1) + ' MB used';
+        }
+      }
+
+      btnLocalStorage.addEventListener('click', () => {
+        computeLocalStorageUsage();
+        showToast('Local storage usage refreshed');
+      });
+
+      function openSheet(sheet) {
+        backdrop.hidden = false;
+        sheet.hidden = false;
+      }
+
+      function closeSheets() {
+        backdrop.hidden = true;
+        backupSheet.hidden = true;
+        languageSheet.hidden = true;
+      }
+
+      backdrop.addEventListener('click', closeSheets);
+
+      document.getElementById('btn-backup').addEventListener('click', () => openSheet(backupSheet));
+      document.getElementById('close-backup-btn').addEventListener('click', closeSheets);
+
+      document.getElementById('run-backup-btn').addEventListener('click', () => {
+        backupStatusLabel.textContent = 'Backed up just now';
+        localStorage.setItem('postmark_last_backup', 'Backed up just now');
+        closeSheets();
+        showToast('Stamps backed up to Google Drive');
+      });
+
+      document.getElementById('run-restore-btn').addEventListener('click', () => {
+        closeSheets();
+        showToast('Checked Google Drive for backups');
+      });
+
+      document.getElementById('btn-language').addEventListener('click', () => openSheet(languageSheet));
+      document.getElementById('close-language-btn').addEventListener('click', closeSheets);
+
+      document.querySelectorAll('.lang-option').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const lang = btn.dataset.lang;
+          currentLanguageLabel.textContent = lang;
+          localStorage.setItem('postmark_language', lang);
+          document.querySelectorAll('.lang-option').forEach((opt) => {
+            const check = opt.querySelector('.lang-check');
+            if (check) check.classList.toggle('hidden', opt !== btn);
+          });
+          closeSheets();
+          showToast('Language: ' + lang);
+        });
+      });
+
+      document.querySelectorAll('.about-row-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          showToast(btn.dataset.aboutItem);
+        });
+      });
+
+      // Restore saved preferences
+      const savedTheme = localStorage.getItem('postmark_accent_theme') || 'coral';
+      applyAccentTheme(savedTheme, false);
+
+      const savedEditorMode = localStorage.getItem('postmark_editor_theme') || 'dark';
+      applyEditorMode(savedEditorMode, false);
+
+      const savedFormat = localStorage.getItem('postmark_export_format') || 'PNG';
+      applyExportFormat(savedFormat, false);
+
+      const savedHaptic = localStorage.getItem('postmark_haptic');
+      if (savedHaptic !== null) switchHaptic.setAttribute('aria-checked', savedHaptic);
+
+      const savedAutosave = localStorage.getItem('postmark_autosave');
+      if (savedAutosave !== null) switchAutosave.setAttribute('aria-checked', savedAutosave);
+
+      const savedLang = localStorage.getItem('postmark_language');
+      if (savedLang) {
+        currentLanguageLabel.textContent = savedLang;
+        document.querySelectorAll('.lang-option').forEach((opt) => {
+          const check = opt.querySelector('.lang-check');
+          if (check) check.classList.toggle('hidden', opt.dataset.lang !== savedLang);
+        });
+      }
+
+      const savedBackup = localStorage.getItem('postmark_last_backup');
+      if (savedBackup) backupStatusLabel.textContent = savedBackup;
+
+      setTimeout(computeLocalStorageUsage, 180);
+    })();
+  </script>
+
+
+</body></html>

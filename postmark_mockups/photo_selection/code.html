@@ -1,0 +1,576 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>POSTMARK — Photo Selection</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C2503D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFF0EB',
+        'on-primary-container': '#282522',
+        'accent': '#E98270',
+        'accent-peach': '#F5C3A8',
+        'accent-sage': '#A8B99D',
+        'accent-butter': '#F0D995',
+        'accent-blush': '#FFF0EB',
+        'secondary': '#77736E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FCFBF8',
+        'on-secondary-container': '#282522',
+        'background': '#FFFFFF',
+        'on-background': '#282522',
+        'surface': '#FFFFFF',
+        'surface-bright': '#FFFFFF',
+        'surface-dim': '#F5F2EC',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FCFBF8',
+        'surface-container': '#F7F4EE',
+        'surface-container-high': '#EFECE5',
+        'surface-container-highest': '#E6E2D9',
+        'on-surface': '#282522',
+        'on-surface-variant': '#77736E',
+        'outline': '#77736E',
+        'outline-variant': '#ECE9E3',
+        'success': '#2E6F4E',
+        'warning': '#A3621B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '14px',
+        'lg': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['38px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '33px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '15px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'slide-enter': '900ms',
+        'pill-morph': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'slide-enter': '0ms',
+        'pill-morph': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'slide-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'pill-morph': 'cubic-bezier(0.4, 0, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .stamp-shadow-sub {
+      box-shadow: 0 6px 16px -6px rgba(40, 37, 34, 0.12), 0 2px 6px -1px rgba(40, 37, 34, 0.05);
+    }
+
+    @keyframes fadeUpIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .anim-fade-in {
+      animation: fadeUpIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .anim-template-row {
+      animation: fadeUpIn 380ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-fade-in, .anim-template-row {
+        animation: none !important;
+      }
+      * {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-accent-blush selection:text-on-background">
+  <div class="relative mx-auto w-full max-w-[393px] min-h-[884px] bg-background flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Compact Top Navigation Bar (~48px) -->
+    <header class="sticky top-0 z-30 bg-background border-b border-outline-variant/60 px-5 h-12 flex items-center justify-between">
+      <a href="../template-preview/TemplatePreview.html" aria-label="Back to Template Preview" class="inline-flex items-center gap-1.5 py-1.5 pr-2 text-on-surface hover:text-primary active:scale-95 transition-transform duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">New Stamp</span>
+      </a>
+
+      <a href="../explore/ExploreTemplates.html" aria-label="Cancel photo selection" data-design-text-token="label-sm" class="py-1.5 pl-2 font-label text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+        Cancel
+      </a>
+    </header>
+
+    <!-- Scrollable Content Area -->
+    <main id="mainContent" class="flex-1 px-5 pt-3 pb-36 flex flex-col gap-3.5">
+
+      <!-- Compact Editorial Heading -->
+      <section aria-label="Page heading" class="anim-fade-in flex flex-col gap-0.5">
+        <h1 data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface text-balance">
+          Choose your photo.
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+          Pick a moment you&#39;d love to turn into a stamp.
+        </p>
+      </section>
+
+      <!-- Selected Template Indicator (~64-72px) -->
+      <section aria-label="Selected template" class="min-h-16 px-3 py-2 rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <!-- Miniature Portrait Stamp Thumbnail -->
+          <div class="shrink-0 w-10 p-1 bg-surface border border-accent-peach/80 stamp-shadow-sub">
+            <div class="aspect-[3/4] w-full overflow-hidden bg-surface-container">
+              <img id="selectedTplImg" src="images/image_1.png" alt="Somewhere Beautiful miniature stamp preview" class="w-full h-full object-cover">
+            </div>
+          </div>
+
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-[10px] tracking-wider uppercase text-on-surface-variant">YOUR SELECTED TEMPLATE</span>
+            <span id="selectedTplName" data-design-text-token="title-md" class="font-title font-semibold text-title-md text-on-surface leading-snug">Somewhere Beautiful</span>
+            <span id="selectedTplCategory" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Travel</span>
+          </div>
+        </div>
+
+        <a href="../explore/ExploreTemplates.html" data-design-text-token="label-sm" class="shrink-0 font-label text-label-sm text-primary hover:underline py-1 pl-2">
+          Change
+        </a>
+      </section>
+
+      <!-- Photo Source Actions (Gallery + Camera) -->
+      <section aria-label="Photo sources" class="grid grid-cols-2 gap-2.5">
+        <button type="button" id="galleryPickerBtn" class="min-h-18 p-3 rounded-md bg-surface border border-outline-variant hover:border-primary/60 text-left flex items-start gap-2.5 active:scale-[0.98] transition-transform duration-state-change">
+          <span class="w-8 h-8 rounded-full bg-accent-blush text-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_library</span>
+          </span>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Choose from Gallery</span>
+            <span class="font-body text-[11px] leading-tight text-on-surface-variant">Select from your photos</span>
+          </div>
+        </button>
+
+        <button type="button" id="cameraBtn" class="min-h-18 p-3 rounded-md bg-surface border border-outline-variant hover:border-primary/60 text-left flex items-start gap-2.5 active:scale-[0.98] transition-transform duration-state-change">
+          <span class="w-8 h-8 rounded-full bg-surface-container text-on-surface inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_camera</span>
+          </span>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Take a Photo</span>
+            <span class="font-body text-[11px] leading-tight text-on-surface-variant">Capture a new moment</span>
+          </div>
+        </button>
+      </section>
+
+      <!-- Photo Gallery Section -->
+      <section aria-label="Device photo gallery" class="flex flex-col gap-2.5 pt-0.5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="galleryHeading" data-design-text-token="headline-md" class="font-display text-headline-md text-on-surface">
+            Recent photos
+          </h2>
+
+          <button type="button" id="albumsBtn" aria-haspopup="dialog" aria-expanded="false" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-surface-container border border-outline-variant text-on-surface hover:border-primary/60 active:scale-95 transition-transform duration-state-change">
+            <span id="albumsBtnLabel" data-design-text-token="label-sm" class="font-label text-label-sm">Albums</span>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+
+        <!-- Subtle Filter Chips -->
+        <div role="tablist" aria-label="Photo type filter" class="flex items-center gap-1.5">
+          <button type="button" role="tab" aria-selected="true" data-filter="all" class="filter-chip px-3 py-1 rounded-full font-label text-label-sm bg-on-surface text-surface transition-colors duration-state-change">All</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="photos" class="filter-chip px-3 py-1 rounded-full font-label text-label-sm bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">Photos</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="screenshots" class="filter-chip px-3 py-1 rounded-full font-label text-label-sm bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">Screenshots</button>
+        </div>
+
+        <!-- 3-Column Photo Thumbnail Grid -->
+        <div id="photoGrid" class="grid grid-cols-3 gap-2">
+          <!-- Rendered dynamically by JS -->
+        </div>
+
+        <!-- Empty State (shown when an album/filter has 0 photos) -->
+        <div id="emptyState" hidden class="py-10 px-4 rounded-md bg-surface-container-low border border-outline-variant flex flex-col items-center text-center gap-3">
+          <span class="w-12 h-12 rounded-full bg-surface border border-outline-variant inline-flex items-center justify-center text-on-surface-variant">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">photo_library</span>
+          </span>
+          <div class="flex flex-col gap-1">
+            <h3 data-design-text-token="headline-md" class="font-display text-headline-md text-on-surface">No photos yet.</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-xs">
+              Choose a photo from your device or capture a new moment.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 pt-1">
+            <button type="button" id="emptyGalleryBtn" class="px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm">
+              Choose from Gallery
+            </button>
+            <button type="button" id="emptyCameraBtn" class="px-4 py-2 rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-sm">
+              Take a Photo
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Fixed Bottom Action Area -->
+    <footer class="fixed bottom-0 inset-x-0 z-30 mx-auto w-full max-w-[393px] bg-surface border-t border-outline-variant px-5 pt-3 pb-4 flex flex-col gap-2.5">
+      <!-- Compact Selected Photo Preview (visible when a photo is selected) -->
+      <div id="selectedPreviewBar" hidden class="p-2 rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img id="selectedThumb" src="images/image_2.png" alt="Selected photo preview" class="w-10 h-10 rounded-sm object-cover shrink-0 border border-outline-variant">
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Selected photo</span>
+            <span id="selectedMeta" class="font-body text-[11px] leading-tight text-on-surface-variant tabular-nums truncate">3024 × 4032 · JPG</span>
+          </div>
+        </div>
+        <button type="button" id="clearSelectionBtn" aria-label="Remove selected photo" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Primary Continue CTA -->
+      <button type="button" id="continueBtn" disabled data-component-id="btn-primary-cta" data-component-type="button" data-component-variant="primary" class="w-full h-14 rounded-full bg-surface-container-high text-on-surface-variant cursor-not-allowed flex items-center justify-center gap-2 transition-colors duration-state-change">
+        <span data-design-text-token="label-lg" class="font-label font-semibold text-label-lg">Continue</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </button>
+
+      <!-- Subtle Privacy Note -->
+      <div class="flex items-center justify-center gap-1.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[13px]" aria-hidden="true">shield</span>
+        <span class="font-label text-[11px] leading-none">Your photo stays on your device.</span>
+      </div>
+    </footer>
+
+    <!-- Album Selection Bottom Sheet -->
+    <div id="albumSheet" hidden class="fixed inset-0 z-50 mx-auto w-full max-w-[393px] flex items-end justify-center bg-on-background/40">
+      <div role="dialog" aria-modal="true" aria-labelledby="albumSheetTitle" class="w-full bg-surface rounded-t-lg border-t border-outline-variant p-5 pb-6 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 id="albumSheetTitle" data-design-text-token="headline-md" class="font-display text-headline-md text-on-surface">Photo albums</h2>
+          <button type="button" id="closeAlbumSheet" aria-label="Close albums" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-on-surface-variant hover:bg-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div id="albumList" class="flex flex-col divide-y divide-outline-variant/60">
+          <!-- Populated dynamically from device albums -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle Status Toast -->
+    <div id="statusToast" hidden role="status" aria-live="polite" class="fixed bottom-28 left-1/2 -translate-x-1/2 z-40 px-4 py-2 rounded-full bg-on-surface text-surface font-label text-label-sm stamp-shadow-sub whitespace-nowrap">
+      Photo selected
+    </div>
+  </div>
+
+  <script data-stitch-original-script="d98a05edff9db4c7===../../images/explore_amalfi_coast.jpg|||61e065d5589969d8===../../images/ob2_cafe_travel.jpg|||5742d9cfc55d8dd8===../../images/stamp_main_scenic.jpg|||0ec904b2c5e424e4===../../images/ob2_mountain_lake.jpg|||0ec904b2c5e424e4===../../images/ob2_mountain_lake.jpg|||1f55708e465233af===../../images/home_floral_blooms.jpg|||83a1cb5ff25b05fa===../../images/ob1_architecture.jpg|||8ee0f6377f8e3b73===../../images/ob2_friends_memory.jpg|||61e065d5589969d8===../../images/ob2_cafe_travel.jpg|||5742d9cfc55d8dd8===../../images/stamp_main_scenic.jpg|||d397f0169b10864b===../../images/home_special_celebration.jpg|||5f50c51aa5681e4f===../../images/ob1_botanical.jpg|||25a72ea588e053cb===../../images/stamp_secondary_meadow.jpg">
+    (function () {
+      const TEMPLATE_CATALOG = {
+        'somewhere-beautiful': { name: 'Somewhere Beautiful', category: 'Travel', image: 'https://lh3.googleusercontent.com/aida/ALJJyrDeSpcSCAegPH5FK_z2IMpfVgK4GtRaPb2bgaEuzoDimDjyPC0gydjjEc9O0iFQmXt4ICiDiRG--zsu7gRDuMokwjOo20htQZDy5xhROuY_W5tVW4KzuffROZhiDypDDDLSq-VXBgz03jvPss7JjgXNIPd5UNjcleF211obHvcfqo3tjgJdRlty2DlK0shfePvlVZ4mWIF6KOYylcHrJ-kLS1-_M_4-J91uAkOpxRLpcwdFAVmZMUFkbAm7ggSI' },
+        'sunday-memories': { name: 'Sunday Memories', category: 'Vintage', image: 'https://lh3.googleusercontent.com/aida/ALJJyrAh5C_VAysRWgAJSzC6ckPpxR8_hz5QLc6MYs3QwY0lQIc64Ugwkr-LuYomJsfaD7lTDTqQ9oWSjr5ebdbXk3TLYpYyaMZR9I0s1zMI1d0fjughVPtPEQkkkopHumfNg8RghirvapUA7XYspV33RPYsOOQBiwSdH7TELDM0GGdT4BGgPPtceguvuJE906K4mFqUn4ovzZHhw5ymL1mVlzdriq2Fu3-1XsbyVSrNeYZ9mROWXnLceK9_' },
+        'golden-hour': { name: 'Golden Hour', category: 'Artistic', image: 'https://lh3.googleusercontent.com/aida/ALJJyrAKpLtKHuTQKIdfu1llU0LHWnHe5PJ8WMokUUKV4lPM_HtKmTPXJfTrCYWGzcZOkSd0_tY1HS84KNtYQhZRhSKXpYSpdNIV8q9JtYyZf01PXM-5akr4xVl432e-KCcKi9VaMXykV476n3KCPxMsK5u-VuOkY-6zbb-AxVagGZEM6dPgd8LtfSeA9i82Zkd477cFtuV-ZGjt2XDUZqB7lZWcbZLB7HAYym986OoGegAe5YxC4dfRdeI9c9k' },
+        'somewhere-new': { name: 'Somewhere New', category: 'Travel', image: 'https://lh3.googleusercontent.com/aida/ALJJyrAxFGyaWhXzWUXFBSYA14USDQvlDRMtpNh6fT3NL0AtMFNoRxzJRDZpXXXrSdQY0OxRoKGafCQRQnwbzMakiZHMPLZSSTFf_iG21oHSgT6QfX8z7sRWA6uHCC-I9c7z5SK8Mr8NNdP-h-vrZNhSsWEm7GUNqgsp7ZV-y4Mewl8rGKV1kSFs9OURP2_kUW6QWp0gohFmzWdJuomdz0VCarq3Xjc47iEtnE6KdHarD3TbO95ZVolsAowLjDIV' }
+      };
+
+      const PHOTOS = [
+        { id: 'p1', src: 'https://lh3.googleusercontent.com/aida/ALJJyrAxFGyaWhXzWUXFBSYA14USDQvlDRMtpNh6fT3NL0AtMFNoRxzJRDZpXXXrSdQY0OxRoKGafCQRQnwbzMakiZHMPLZSSTFf_iG21oHSgT6QfX8z7sRWA6uHCC-I9c7z5SK8Mr8NNdP-h-vrZNhSsWEm7GUNqgsp7ZV-y4Mewl8rGKV1kSFs9OURP2_kUW6QWp0gohFmzWdJuomdz0VCarq3Xjc47iEtnE6KdHarD3TbO95ZVolsAowLjDIV', alt: 'Mountain landscape and alpine lake', dims: '4032 × 3024 · JPG', album: 'Recent', type: 'photos', fav: true, camera: true },
+        { id: 'p2', src: 'https://lh3.googleusercontent.com/aida/ALJJyrB6a1gtEP0IY5eQmaqL_9b-jSdKx7oDXtxzvmL-9EStuZOjL6kA6wRxkU8MS9uM7Jn_D4zQsJbM1L-jwbtIkaXAz3N8OPkPvcC16MrZP6t5b0Ks20UMyZRXCFI50TNQjOGYT5UBcScdbrsdl9ZkflAwXypsHwucXn0_58Oqkmj23Ce_arOpObY7dI_OiOuKrxPmL7T3SvVI_RbZGDGeqmMzEzeqRDub9yewl6NXjfzIEbA2bR11r6Q6Modt', alt: 'Wildflower bouquet close-up', dims: '3024 × 4032 · JPG', album: 'Recent', type: 'photos', fav: true, camera: false },
+        { id: 'p3', src: 'https://lh3.googleusercontent.com/aida/ALJJyrCwo7BrJIvHWjv7yD1hzi5RKS49usFLNcsBByzU7hCaG5ZescsOa8853D-rPyfpOfibHrFid7mmEBXuD5TOax0wTUKNfhM1Ymmm-NGlNNkIPCvHSp6vxnxwuHbUx8cbYF5PFeElrLcTx0_f7MqIheA1GcXPtNHzuc2Ox7SrpbQEV18wcrUBjErrYkaRhKzzlM8BYPDfa6EMmLGC4iDj7GafGhMy8WYB60ZfHaVW344D0Wued3Nveq_fjvA', alt: 'Pastel European city architecture', dims: '3024 × 4032 · JPG', album: 'Recent', type: 'photos', fav: false, camera: true },
+        { id: 'p4', src: 'https://lh3.googleusercontent.com/aida/ALJJyrAcHwFucCntXM4Q9pTFrrgZ3OdLl5uz-t_vwOTcnx0egdZEC273353MXxbWBIxJB1_LnkF7Lda4R4G3JPbqiJq06hQ-fx4MCZTFjLUjfQOGR2UJmZT7GjOjAcjuzbXbrBkx6GbqkTyY3p9YWVBgOKTnPmFVc-RSFlRAwy4rNKirwSMfKvb6k8V5jRa2QeXgM7BDH1a7iqJnVYR-C4JJOWhvK-irYHzxHgLzAfc6PYarKWg7CqUbH0Jcl0wrOg', alt: 'Friends walking on sunlit pier', dims: '4032 × 3024 · JPG', album: 'Recent', type: 'photos', fav: true, camera: true },
+        { id: 'p5', src: 'https://lh3.googleusercontent.com/aida/ALJJyrAh5C_VAysRWgAJSzC6ckPpxR8_hz5QLc6MYs3QwY0lQIc64Ugwkr-LuYomJsfaD7lTDTqQ9oWSjr5ebdbXk3TLYpYyaMZR9I0s1zMI1d0fjughVPtPEQkkkopHumfNg8RghirvapUA7XYspV33RPYsOOQBiwSdH7TELDM0GGdT4BGgPPtceguvuJE906K4mFqUn4ovzZHhw5ymL1mVlzdriq2Fu3-1XsbyVSrNeYZ9mROWXnLceK9_', alt: 'Sunlit coffee shop table', dims: '3024 × 4032 · JPG', album: 'Recent', type: 'photos', fav: false, camera: false },
+        { id: 'p6', src: 'https://lh3.googleusercontent.com/aida/ALJJyrAKpLtKHuTQKIdfu1llU0LHWnHe5PJ8WMokUUKV4lPM_HtKmTPXJfTrCYWGzcZOkSd0_tY1HS84KNtYQhZRhSKXpYSpdNIV8q9JtYyZf01PXM-5akr4xVl432e-KCcKi9VaMXykV476n3KCPxMsK5u-VuOkY-6zbb-AxVagGZEM6dPgd8LtfSeA9i82Zkd477cFtuV-ZGjt2XDUZqB7lZWcbZLB7HAYym986OoGegAe5YxC4dfRdeI9c9k', alt: 'Coastal terrace at sunset', dims: '3024 × 4032 · JPG', album: 'Recent', type: 'photos', fav: true, camera: true },
+        { id: 'p7', src: 'https://lh3.googleusercontent.com/aida/ALJJyrAsmZ1qG6vOczCtk_-7pGdazHmXWc5_4slc3W7DVcVOkJvWtFnz_Om08vv5pY-sPB4qlpy2rJTKxKXyd2i3cIuucoYw4P9DfF2iIKV40NdMKTl5o6NW9dJ3mz_Qt9ldF_C8xpFHY5nTHo77GwVf1mFMP27Ezz8rlfwlYWblKtKXABdYq4nE97lXpT4lmNc_iGqvKfZ94RY9zsM237KpRwA2evie-FFE0yu4Ox2ztFJfmLo5N-21LOVVrkiuI9qk1AWM_A', alt: 'Garden dinner celebration', dims: '4032 × 3024 · JPG', album: 'Recent', type: 'photos', fav: false, camera: false },
+        { id: 'p8', src: 'https://lh3.googleusercontent.com/aida/ALJJyrDFFvxRxv6Sdz8_WeLMRywIKe16ZRzuwevjeG6VI2avxx8f9KszUE2V73qrbOQ3C3MaSBM8mJ7qqwErf9K3OhCHSlK-JFjoaRmTR4c-Gj4_2oxCnki1DBrGYroXYOdCqGsOBdhXycmfWYGS_m7o0JDa_12CQOqd0KFBcFcWUbKCXYl-qlapTxqJd-aiw5eOJe9SBK91_a1kysDxm2liHk9cnwKcSMSNDTqiZVHinI3jGBYuYEP0', alt: 'Eucalyptus botanical study', dims: '3024 × 4032 · JPG', album: 'Recent', type: 'photos', fav: false, camera: false },
+        { id: 'p9', src: 'https://lh3.googleusercontent.com/aida/ALJJyrCayfei5YB5w04P755lZdpHqZPo2VwpWxhW6vzlJyW-TjyKvp9lAPMbziziLZRixcGMawuXHGLUO1zyzg2VU4n-LHU17CNhbvlwrFj9NcAdmO6asPfZT102RObULZx0a0oci-Wq8CYNAwYrPLCUelrlYkI72KWgWjqaCT8md7AvaQijKZr4qtSsXgrFrIM2vbJYgK-j6gbfoOT7poSjn5Wf-YuZQKSoKSiE1OXBsZnnHBgb1CSWEYsLpsQc4tP1NOA', alt: 'Wildflower meadow trail', dims: '4032 × 3024 · JPG', album: 'Recent', type: 'photos', fav: false, camera: true }
+      ];
+
+      let selectedPhotoId = null;
+      let currentAlbum = 'Recent';
+      let currentFilter = 'all';
+
+      // Restore selected template from previous screen
+      try {
+        const savedTplId = localStorage.getItem('postmark_selected_template');
+        if (savedTplId && TEMPLATE_CATALOG[savedTplId]) {
+          const tpl = TEMPLATE_CATALOG[savedTplId];
+          document.getElementById('selectedTplName').textContent = tpl.name;
+          document.getElementById('selectedTplCategory').textContent = tpl.category;
+          document.getElementById('selectedTplImg').src = tpl.image;
+        }
+      } catch (e) {}
+
+      const photoGrid = document.getElementById('photoGrid');
+      const emptyState = document.getElementById('emptyState');
+      const mainContent = document.getElementById('mainContent');
+      const galleryHeading = document.getElementById('galleryHeading');
+      const albumsBtn = document.getElementById('albumsBtn');
+      const albumsBtnLabel = document.getElementById('albumsBtnLabel');
+      const albumSheet = document.getElementById('albumSheet');
+      const albumList = document.getElementById('albumList');
+      const closeAlbumSheet = document.getElementById('closeAlbumSheet');
+
+      const selectedPreviewBar = document.getElementById('selectedPreviewBar');
+      const selectedThumb = document.getElementById('selectedThumb');
+      const selectedMeta = document.getElementById('selectedMeta');
+      const clearSelectionBtn = document.getElementById('clearSelectionBtn');
+      const continueBtn = document.getElementById('continueBtn');
+
+      const galleryPickerBtn = document.getElementById('galleryPickerBtn');
+      const cameraBtn = document.getElementById('cameraBtn');
+      const emptyGalleryBtn = document.getElementById('emptyGalleryBtn');
+      const emptyCameraBtn = document.getElementById('emptyCameraBtn');
+      const statusToast = document.getElementById('statusToast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        statusToast.textContent = msg;
+        statusToast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          statusToast.hidden = true;
+        }, 2200);
+      }
+
+      function getFilteredPhotos() {
+        return PHOTOS.filter((p) => {
+          if (currentAlbum === 'Camera' && !p.camera) return false;
+          if (currentAlbum === 'Favourites' && !p.fav) return false;
+          if (currentAlbum === 'Downloads' || currentAlbum === 'Screenshots') return false;
+          if (currentFilter === 'screenshots' && p.type !== 'screenshots') return false;
+          return true;
+        });
+      }
+
+      function renderGrid() {
+        const items = getFilteredPhotos();
+        if (items.length === 0) {
+          photoGrid.hidden = true;
+          emptyState.hidden = false;
+          return;
+        }
+        photoGrid.hidden = false;
+        emptyState.hidden = true;
+
+        photoGrid.innerHTML = items.map((p) => {
+          const isSelected = p.id === selectedPhotoId;
+          return (
+            '<button type="button" data-photo-id="' + p.id + '" aria-pressed="' + (isSelected ? 'true' : 'false') + '" aria-label="Select ' + p.alt + '" ' +
+            'class="photo-tile relative aspect-square overflow-hidden rounded-sm bg-surface-container focus:outline-none ' +
+            (isSelected ? 'ring-2 ring-primary ring-offset-1' : 'hover:opacity-95') + '">' +
+            '<img src="' + p.src + '" alt="' + p.alt + '" class="w-full h-full object-cover" />' +
+            (isSelected
+              ? '<span class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-primary text-on-primary inline-flex items-center justify-center stamp-shadow-sub">' +
+                '<span class="material-symbols-outlined text-[13px]" aria-hidden="true">check</span>' +
+                '</span>'
+              : '') +
+            '</button>'
+          );
+        }).join('');
+
+        photoGrid.querySelectorAll('.photo-tile').forEach((tile) => {
+          tile.addEventListener('click', () => {
+            const id = tile.getAttribute('data-photo-id');
+            selectedPhotoId = selectedPhotoId === id ? null : id;
+            updateSelectionUI();
+            renderGrid();
+          });
+        });
+      }
+
+      function updateSelectionUI() {
+        const photo = PHOTOS.find((p) => p.id === selectedPhotoId);
+        if (photo) {
+          selectedThumb.src = photo.src;
+          selectedThumb.alt = photo.alt;
+          selectedMeta.textContent = photo.dims;
+          selectedPreviewBar.hidden = false;
+          mainContent.classList.remove('pb-36');
+          mainContent.classList.add('pb-48');
+
+          continueBtn.disabled = false;
+          continueBtn.className = 'w-full h-14 rounded-full bg-primary text-on-primary flex items-center justify-center gap-2 hover:opacity-95 active:scale-[0.98] transition-colors duration-state-change';
+        } else {
+          selectedPreviewBar.hidden = true;
+          mainContent.classList.remove('pb-48');
+          mainContent.classList.add('pb-36');
+
+          continueBtn.disabled = true;
+          continueBtn.className = 'w-full h-14 rounded-full bg-surface-container-high text-on-surface-variant cursor-not-allowed flex items-center justify-center gap-2 transition-colors duration-state-change';
+        }
+      }
+
+      function renderAlbums() {
+        const albums = [
+          { name: 'Recent', thumb: PHOTOS[0].src, count: PHOTOS.length },
+          { name: 'Camera', thumb: PHOTOS[2].src, count: PHOTOS.filter((p) => p.camera).length },
+          { name: 'Favourites', thumb: PHOTOS[1].src, count: PHOTOS.filter((p) => p.fav).length },
+          { name: 'Downloads', thumb: null, count: 0 },
+          { name: 'Screenshots', thumb: null, count: 0 }
+        ];
+
+        albumList.innerHTML = albums.map((a) => {
+          const isCurrent = a.name === currentAlbum;
+          return (
+            '<button type="button" data-album="' + a.name + '" class="album-row py-2.5 flex items-center justify-between gap-3 text-left hover:bg-surface-container-low px-1 rounded-sm">' +
+            '<div class="flex items-center gap-3">' +
+            (a.thumb
+              ? '<img src="' + a.thumb + '" alt="' + a.name + ' album thumbnail" class="w-10 h-10 rounded-sm object-cover border border-outline-variant" />'
+              : '<span class="w-10 h-10 rounded-sm bg-surface-container border border-outline-variant inline-flex items-center justify-center text-on-surface-variant"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder</span></span>') +
+            '<div class="flex flex-col">' +
+            '<span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">' + a.name + '</span>' +
+            '<span class="font-body text-[11px] text-on-surface-variant tabular-nums">' + a.count + ' photos</span>' +
+            '</div>' +
+            '</div>' +
+            (isCurrent ? '<span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">check</span>' : '') +
+            '</button>'
+          );
+        }).join('');
+
+        albumList.querySelectorAll('.album-row').forEach((row) => {
+          row.addEventListener('click', () => {
+            currentAlbum = row.getAttribute('data-album');
+            galleryHeading.textContent = currentAlbum === 'Recent' ? 'Recent photos' : currentAlbum;
+            albumsBtnLabel.textContent = currentAlbum === 'Recent' ? 'Albums' : currentAlbum;
+            albumSheet.hidden = true;
+            albumsBtn.setAttribute('aria-expanded', 'false');
+            renderGrid();
+          });
+        });
+      }
+
+      albumsBtn.addEventListener('click', () => {
+        renderAlbums();
+        albumSheet.hidden = false;
+        albumsBtn.setAttribute('aria-expanded', 'true');
+      });
+
+      closeAlbumSheet.addEventListener('click', () => {
+        albumSheet.hidden = true;
+        albumsBtn.setAttribute('aria-expanded', 'false');
+      });
+
+      albumSheet.addEventListener('click', (e) => {
+        if (e.target === albumSheet) {
+          albumSheet.hidden = true;
+          albumsBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      document.querySelectorAll('.filter-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          currentFilter = chip.getAttribute('data-filter');
+          document.querySelectorAll('.filter-chip').forEach((c) => {
+            const active = c === chip;
+            c.setAttribute('aria-selected', active ? 'true' : 'false');
+            c.className = 'filter-chip px-3 py-1 rounded-full font-label text-label-sm transition-colors duration-state-change ' +
+              (active ? 'bg-on-surface text-surface' : 'bg-surface-container text-on-surface hover:bg-surface-container-high');
+          });
+          renderGrid();
+        });
+      });
+
+      clearSelectionBtn.addEventListener('click', () => {
+        selectedPhotoId = null;
+        updateSelectionUI();
+        renderGrid();
+      });
+
+      function triggerGalleryPicker() {
+        currentAlbum = 'Recent';
+        currentFilter = 'all';
+        galleryHeading.textContent = 'Recent photos';
+        albumsBtnLabel.textContent = 'Albums';
+        renderGrid();
+        showToast('System photo picker ready');
+      }
+
+      function triggerCameraCapture() {
+        // Simulate returning a captured photo from device camera
+        currentAlbum = 'Recent';
+        currentFilter = 'all';
+        selectedPhotoId = 'p3';
+        updateSelectionUI();
+        renderGrid();
+        showToast('Captured photo selected');
+      }
+
+      galleryPickerBtn.addEventListener('click', triggerGalleryPicker);
+      emptyGalleryBtn.addEventListener('click', triggerGalleryPicker);
+      cameraBtn.addEventListener('click', triggerCameraCapture);
+      emptyCameraBtn.addEventListener('click', triggerCameraCapture);
+
+      continueBtn.addEventListener('click', () => {
+        if (!selectedPhotoId) return;
+        const photo = PHOTOS.find((p) => p.id === selectedPhotoId);
+        try {
+          localStorage.setItem('postmark_selected_photo', JSON.stringify(photo));
+        } catch (e) {}
+        showToast('Opening Stamp Editor…');
+      });
+
+      renderGrid();
+      updateSelectionUI();
+    })();
+  </script>
+
+
+</body></html>

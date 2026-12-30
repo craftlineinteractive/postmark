@@ -1,0 +1,548 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>POSTMARK — Stamp Details</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C2503D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFF0EB',
+        'on-primary-container': '#282522',
+        'accent': '#E98270',
+        'accent-peach': '#F5C3A8',
+        'accent-sage': '#A8B99D',
+        'accent-butter': '#F0D995',
+        'accent-blush': '#FFF0EB',
+        'secondary': '#77736E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FCFBF8',
+        'on-secondary-container': '#282522',
+        'background': '#FFFFFF',
+        'on-background': '#282522',
+        'surface': '#FFFFFF',
+        'surface-bright': '#FFFFFF',
+        'surface-dim': '#F5F2EC',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FCFBF8',
+        'surface-container': '#F7F4EE',
+        'surface-container-high': '#EFECE5',
+        'surface-container-highest': '#E6E2D9',
+        'on-surface': '#282522',
+        'on-surface-variant': '#77736E',
+        'outline': '#77736E',
+        'outline-variant': '#ECE9E3',
+        'success': '#2E6F4E',
+        'warning': '#A3621B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '14px',
+        'lg': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['38px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '33px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '15px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'slide-enter': '900ms',
+        'pill-morph': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'slide-enter': '0ms',
+        'pill-morph': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'slide-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'pill-morph': 'cubic-bezier(0.4, 0, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .stamp-shadow-hero {
+      box-shadow: 0 18px 34px -10px rgba(40, 37, 34, 0.16), 0 4px 12px -2px rgba(40, 37, 34, 0.08);
+    }
+
+    .paper-stage {
+      background-image: radial-gradient(rgba(40, 37, 34, 0.05) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-accent-blush selection:text-on-surface">
+  <div id="stamp-details-screen" data-screen-id="stamp_details_13" class="relative min-h-[884px] w-full max-w-[393px] mx-auto bg-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Compact Top Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant/60 px-5 h-12 flex items-center justify-between">
+      <a href="../collection-details/CollectionDetails.html" aria-label="Back to Collection Details" class="w-9 h-9 -ml-2 rounded-full inline-flex items-center justify-center text-on-surface hover:text-primary hover:bg-surface-container-low active:scale-95 transition-all duration-state-change">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <div class="flex items-center gap-1 -mr-2 relative">
+        <button id="fav-btn" type="button" aria-label="Toggle favourite" aria-pressed="false" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-on-surface hover:text-primary hover:bg-surface-container-low active:scale-95 transition-all duration-state-change">
+          <span id="fav-icon" class="material-symbols-outlined text-xl" aria-hidden="true">favorite_border</span>
+        </button>
+
+        <button id="more-btn" type="button" aria-label="More options" aria-expanded="false" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-on-surface hover:text-primary hover:bg-surface-container-low active:scale-95 transition-all duration-state-change">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">more_vert</span>
+        </button>
+
+        <!-- More Options Menu -->
+        <div id="more-menu" hidden role="menu" class="absolute right-0 top-10 z-40 w-48 rounded-md bg-surface border border-outline-variant shadow-lg py-1">
+          <button type="button" data-action="rename" role="menuitem" class="w-full px-3.5 py-2 text-left font-body text-sm text-on-surface hover:bg-surface-container-low flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-base text-on-surface-variant" aria-hidden="true">edit</span>
+            <span>Rename</span>
+          </button>
+          <button type="button" data-action="move" role="menuitem" class="w-full px-3.5 py-2 text-left font-body text-sm text-on-surface hover:bg-surface-container-low flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-base text-on-surface-variant" aria-hidden="true">drive_file_move</span>
+            <span>Move to Collection</span>
+          </button>
+          <button type="button" data-action="duplicate" role="menuitem" class="w-full px-3.5 py-2 text-left font-body text-sm text-on-surface hover:bg-surface-container-low flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-base text-on-surface-variant" aria-hidden="true">content_copy</span>
+            <span>Duplicate</span>
+          </button>
+          <div class="h-px bg-outline-variant my-1"></div>
+          <button type="button" data-action="delete" role="menuitem" class="w-full px-3.5 py-2 text-left font-body text-sm text-error hover:bg-accent-blush/40 flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-base text-error" aria-hidden="true">delete_outline</span>
+            <span>Delete</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col justify-between gap-4 px-5 pt-4 pb-24">
+
+      <!-- 2. Stamp Artwork — Main Focus -->
+      <section aria-label="Saved stamp artwork" class="paper-stage rounded-lg py-5 px-4 flex items-center justify-center">
+        <button id="open-fullscreen-btn" type="button" aria-label="Open full-screen stamp preview" class="relative w-56 p-2.5 bg-surface border border-outline-variant stamp-shadow-hero text-left hover:scale-[1.01] active:scale-[0.99] transition-transform duration-state-change">
+          <div class="border border-accent-peach/80 p-2 bg-surface flex flex-col gap-1.5">
+            <div class="flex items-center justify-between px-0.5">
+              <span class="font-label text-[8px] tracking-wider uppercase text-on-surface-variant">POSTAGE</span>
+              <span class="font-label text-[8px] tracking-wider uppercase text-on-surface tabular-nums">NO. 024</span>
+            </div>
+
+            <div class="relative aspect-[3/4] w-full overflow-hidden bg-surface-container flex items-center justify-center">
+              <img id="stamp-artwork-img" src="images/image_1.png" alt="Somewhere Beautiful saved stamp" class="w-full h-full object-cover">
+              <!-- Missing image recovery fallback -->
+              <div id="missing-img-fallback" hidden class="p-4 text-center flex flex-col items-center gap-1.5">
+                <span class="material-symbols-outlined text-2xl text-on-surface-variant" aria-hidden="true">broken_image</span>
+                <span class="font-label text-label-sm text-on-surface-variant">Image file unavailable</span>
+              </div>
+
+              <svg aria-hidden="true" class="pointer-events-none absolute -bottom-2 -right-2 w-14 h-14 text-surface opacity-85" viewBox="0 0 80 80" fill="none">
+                <circle cx="44" cy="44" r="24" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2"></circle>
+                <path d="M4 40 C 14 36, 22 44, 32 40" stroke="currentColor" stroke-width="1"></path>
+              </svg>
+            </div>
+
+            <div class="flex items-center justify-between gap-1 px-0.5">
+              <span class="font-display text-xs leading-none text-on-surface">COASTAL MEMORIES</span>
+              <span class="w-2 h-2 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <!-- Perforation notches -->
+          <span aria-hidden="true" class="pointer-events-none absolute -top-1 left-4 w-2.5 h-1 rounded-b-full bg-surface border-b border-x border-outline-variant/70"></span>
+          <span aria-hidden="true" class="pointer-events-none absolute -top-1 right-4 w-2.5 h-1 rounded-b-full bg-surface border-b border-x border-outline-variant/70"></span>
+          <span aria-hidden="true" class="pointer-events-none absolute -bottom-1 left-4 w-2.5 h-1 rounded-t-full bg-surface border-t border-x border-outline-variant/70"></span>
+          <span aria-hidden="true" class="pointer-events-none absolute -bottom-1 right-4 w-2.5 h-1 rounded-t-full bg-surface border-t border-x border-outline-variant/70"></span>
+        </button>
+      </section>
+
+      <!-- 3. Stamp Information & Collection Reference -->
+      <section aria-label="Stamp details" class="flex flex-col items-center text-center gap-2">
+        <div class="flex flex-col gap-0.5">
+          <h1 id="stamp-title" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface">
+            Somewhere Beautiful
+          </h1>
+          <p id="stamp-meta" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">
+            19 December 2026 · Goa, India
+          </p>
+        </div>
+
+        <!-- Collection Pill -->
+        <a id="collection-link" href="../collection-details/CollectionDetails.html" class="inline-flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant hover:border-primary/50 active:scale-95 transition-all duration-state-change">
+          <img id="collection-thumb" src="images/image_2.png" alt class="w-6 h-6 rounded-full object-cover">
+          <span id="collection-name" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">My Travels</span>
+          <span class="material-symbols-outlined text-base text-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </a>
+      </section>
+
+      <!-- 4. Primary Actions (Edit, Share, Save to Gallery) -->
+      <section aria-label="Stamp actions" class="grid grid-cols-3 gap-2">
+        <a href="../stamp-editor/StampEditor.html" class="h-11 rounded-xl bg-primary text-on-primary flex items-center justify-center gap-1.5 hover:opacity-95 active:scale-95 transition-transform duration-state-change">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">edit</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Edit</span>
+        </a>
+
+        <button id="share-btn" type="button" class="h-11 rounded-xl bg-surface-container-low border border-outline-variant text-on-surface flex items-center justify-center gap-1.5 hover:bg-surface-container active:scale-95 transition-all duration-state-change">
+          <span class="material-symbols-outlined text-lg text-on-surface-variant" aria-hidden="true">share</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Share</span>
+        </button>
+
+        <button id="gallery-btn" type="button" class="h-11 rounded-xl bg-surface-container-low border border-outline-variant text-on-surface flex items-center justify-center gap-1 px-2 hover:bg-surface-container active:scale-95 transition-all duration-state-change">
+          <span class="material-symbols-outlined text-lg text-on-surface-variant shrink-0" aria-hidden="true">download</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm truncate">Save</span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- 5. Fixed 5-Item Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] z-30 bg-surface border-t border-outline-variant px-gutter-md pt-2 pb-5 grid grid-cols-5 items-end">
+      <a href="../home/HomeScreen.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-2xl" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+
+      <a href="../explore/ExploreTemplates.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-2xl" aria-hidden="true">explore</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Explore</span>
+      </a>
+
+      <a href="../photo-selection/PhotoSelection.html" aria-label="Create Stamp" class="flex flex-col items-center gap-0.5 group">
+        <span class="w-12 h-12 -mt-5 rounded-full bg-primary text-on-primary shadow-md flex items-center justify-center group-active:scale-95 transition-transform duration-state-change">
+          <span class="material-symbols-outlined text-2xl" aria-hidden="true">add</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant group-hover:text-on-surface">Create</span>
+      </a>
+
+      <a href="../collections/MyCollections.html" aria-current="page" class="flex flex-col items-center gap-0.5 text-primary">
+        <span class="material-symbols-outlined text-2xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">photo_library</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Collection</span>
+      </a>
+
+      <button type="button" id="nav-settings-btn" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-2xl" aria-hidden="true">settings</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Settings</span>
+      </button>
+    </nav>
+
+    <!-- 6. Immersive Full-Screen Preview Overlay -->
+    <div id="fullscreen-preview" hidden role="dialog" aria-modal="true" aria-label="Full-screen stamp preview" class="fixed inset-0 z-50 mx-auto w-full max-w-[393px] bg-surface flex flex-col items-center justify-center p-6">
+      <button id="close-fullscreen-btn" type="button" aria-label="Close full-screen preview" class="absolute top-4 right-5 w-10 h-10 rounded-full bg-surface-container-low border border-outline-variant text-on-surface flex items-center justify-center hover:bg-surface-container">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">close</span>
+      </button>
+
+      <div id="zoom-stage" class="w-72 p-3 bg-surface border border-outline-variant stamp-shadow-hero transition-transform duration-200 cursor-zoom-in">
+        <div class="border border-accent-peach/80 p-2 bg-surface flex flex-col gap-1.5">
+          <div class="flex items-center justify-between px-0.5">
+            <span class="font-label text-[9px] tracking-wider uppercase text-on-surface-variant">POSTAGE</span>
+            <span class="font-label text-[9px] tracking-wider uppercase text-on-surface tabular-nums">NO. 024</span>
+          </div>
+          <div class="aspect-[3/4] w-full overflow-hidden bg-surface-container">
+            <img id="fullscreen-img" src="images/image_1.png" alt="Full-screen stamp artwork" class="w-full h-full object-cover">
+          </div>
+          <div class="flex items-center justify-between gap-1 px-0.5">
+            <span class="font-display text-sm leading-none text-on-surface">COASTAL MEMORIES</span>
+            <span class="w-2 h-2 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Backdrop for Modals -->
+    <div id="sheet-backdrop" hidden class="fixed inset-0 z-40 bg-on-surface/35"></div>
+
+    <!-- Move to Collection Bottom Sheet -->
+    <div id="move-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="move-sheet-title" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] z-50 bg-surface rounded-t-xl border-t border-outline-variant px-5 pt-3 pb-7 shadow-xl">
+      <div class="w-10 h-1 rounded-full bg-outline-variant mx-auto mb-3"></div>
+      <div class="flex items-center justify-between mb-3">
+        <h2 id="move-sheet-title" class="font-headline text-headline-md text-on-surface">Move to collection</h2>
+        <button type="button" id="close-move-btn" aria-label="Close" class="p-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <button type="button" data-move-col="My Travels" data-move-thumb="../../images/ob2_mountain_lake.jpg" class="move-opt w-full p-2.5 rounded-md border border-outline-variant bg-surface-container-low hover:border-primary flex items-center gap-3 text-left">
+          <img src="images/image_2.png" alt class="w-9 h-9 rounded-sm object-cover">
+          <span class="font-body text-body-md text-on-surface">My Travels</span>
+        </button>
+        <button type="button" data-move-col="Family Moments" data-move-thumb="../../images/ob2_friends_memory.jpg" class="move-opt w-full p-2.5 rounded-md border border-outline-variant bg-surface-container-low hover:border-primary flex items-center gap-3 text-left">
+          <img src="images/image_3.png" alt class="w-9 h-9 rounded-sm object-cover">
+          <span class="font-body text-body-md text-on-surface">Family Moments</span>
+        </button>
+        <button type="button" data-move-col="Nature Journal" data-move-thumb="../../images/home_floral_blooms.jpg" class="move-opt w-full p-2.5 rounded-md border border-outline-variant bg-surface-container-low hover:border-primary flex items-center gap-3 text-left">
+          <img src="images/image_4.png" alt class="w-9 h-9 rounded-sm object-cover">
+          <span class="font-body text-body-md text-on-surface">Nature Journal</span>
+        </button>
+        <button type="button" data-move-col="Unsorted" data-move-thumb class="move-opt w-full p-2.5 rounded-md border border-outline-variant bg-surface-container-low hover:border-primary flex items-center gap-3 text-left">
+          <span class="w-9 h-9 rounded-sm bg-surface-container flex items-center justify-center text-on-surface-variant">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">folder_open</span>
+          </span>
+          <span class="font-body text-body-md text-on-surface">Unsorted</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Rename Dialog -->
+    <div id="rename-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="rename-title" class="fixed inset-x-5 top-1/2 -translate-y-1/2 z-50 mx-auto max-w-[340px] rounded-xl bg-surface border border-outline-variant p-5 shadow-xl flex flex-col gap-3">
+      <h2 id="rename-title" class="font-headline text-headline-md text-on-surface">Rename stamp</h2>
+      <input id="rename-input" type="text" maxlength="60" class="w-full h-11 px-3 rounded-md border border-outline-variant bg-surface-container-low font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button type="button" id="cancel-rename-btn" class="h-10 rounded-full border border-outline-variant bg-surface font-label text-label-sm text-on-surface">
+          Cancel
+        </button>
+        <button type="button" id="save-rename-btn" class="h-10 rounded-full bg-primary text-on-primary font-label text-label-sm">
+          Save
+        </button>
+      </div>
+    </div>
+
+    <!-- Delete Confirmation Dialog -->
+    <div id="delete-dialog" hidden role="alertdialog" aria-modal="true" aria-labelledby="delete-title" class="fixed inset-x-5 top-1/2 -translate-y-1/2 z-50 mx-auto max-w-[340px] rounded-xl bg-surface border border-outline-variant p-5 shadow-xl flex flex-col gap-3">
+      <h2 id="delete-title" class="font-headline text-headline-md text-on-surface">Delete stamp?</h2>
+      <p class="font-body text-body-md text-on-surface-variant">
+        This permanently removes the stamp from your library.
+      </p>
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button type="button" id="cancel-delete-btn" class="h-10 rounded-full border border-outline-variant bg-surface font-label text-label-sm text-on-surface">
+          Cancel
+        </button>
+        <button type="button" id="confirm-delete-btn" class="h-10 rounded-full bg-error text-on-error font-label text-label-sm">
+          Delete
+        </button>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" hidden role="status" aria-live="polite" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-on-surface text-surface font-label text-label-sm shadow-lg whitespace-nowrap"></div>
+
+  </div>
+
+  <script>
+    (function () {
+      let isFavourite = false;
+      let isZoomed = false;
+      let toastTimer = null;
+
+      const favBtn = document.getElementById('fav-btn');
+      const favIcon = document.getElementById('fav-icon');
+      const moreBtn = document.getElementById('more-btn');
+      const moreMenu = document.getElementById('more-menu');
+      const artworkImg = document.getElementById('stamp-artwork-img');
+      const missingFallback = document.getElementById('missing-img-fallback');
+      const fullscreenPreview = document.getElementById('fullscreen-preview');
+      const fullscreenImg = document.getElementById('fullscreen-img');
+      const zoomStage = document.getElementById('zoom-stage');
+      const stampTitleEl = document.getElementById('stamp-title');
+      const stampMetaEl = document.getElementById('stamp-meta');
+      const collectionNameEl = document.getElementById('collection-name');
+      const collectionThumbEl = document.getElementById('collection-thumb');
+
+      const backdrop = document.getElementById('sheet-backdrop');
+      const moveSheet = document.getElementById('move-sheet');
+      const renameDialog = document.getElementById('rename-dialog');
+      const renameInput = document.getElementById('rename-input');
+      const deleteDialog = document.getElementById('delete-dialog');
+      const toastEl = document.getElementById('toast');
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.hidden = true; }, 2400);
+      }
+
+      function closeModals() {
+        backdrop.hidden = true;
+        moveSheet.hidden = true;
+        renameDialog.hidden = true;
+        deleteDialog.hidden = true;
+      }
+
+      // Load saved stamp state if available
+      try {
+        const saved = localStorage.getItem('postmark_saved_stamp');
+        if (saved) {
+          const data = JSON.parse(saved);
+          if (data && data.title) stampTitleEl.textContent = data.title;
+          const parts = [];
+          if (data && data.date) parts.push(data.date);
+          if (data && data.location) parts.push(data.location);
+          if (parts.length > 0) {
+            stampMetaEl.textContent = parts.join(' · ');
+          } else if (data) {
+            stampMetaEl.hidden = true;
+          }
+        }
+      } catch (e) {}
+
+      artworkImg.addEventListener('error', function () {
+        artworkImg.hidden = true;
+        missingFallback.hidden = false;
+      });
+
+      favBtn.addEventListener('click', function () {
+        isFavourite = !isFavourite;
+        favBtn.setAttribute('aria-pressed', String(isFavourite));
+        favIcon.textContent = isFavourite ? 'favorite' : 'favorite_border';
+        favIcon.style.fontVariationSettings = isFavourite ? "'FILL' 1" : "'FILL' 0";
+        favIcon.className = 'material-symbols-outlined text-xl ' + (isFavourite ? 'text-primary' : 'text-on-surface');
+        showToast(isFavourite ? 'Added to favourites' : 'Removed from favourites');
+      });
+
+      moreBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const isHidden = moreMenu.hidden;
+        moreMenu.hidden = !isHidden;
+        moreBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+
+      document.addEventListener('click', function () {
+        if (!moreMenu.hidden) {
+          moreMenu.hidden = true;
+          moreBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      document.getElementById('open-fullscreen-btn').addEventListener('click', function () {
+        fullscreenImg.src = artworkImg.src;
+        isZoomed = false;
+        zoomStage.style.transform = 'scale(1)';
+        fullscreenPreview.hidden = false;
+      });
+
+      document.getElementById('close-fullscreen-btn').addEventListener('click', function () {
+        fullscreenPreview.hidden = true;
+      });
+
+      zoomStage.addEventListener('click', function () {
+        isZoomed = !isZoomed;
+        zoomStage.style.transform = isZoomed ? 'scale(1.35)' : 'scale(1)';
+        zoomStage.style.cursor = isZoomed ? 'zoom-out' : 'zoom-in';
+      });
+
+      document.getElementById('share-btn').addEventListener('click', function () {
+        if (navigator.share) {
+          navigator.share({ title: stampTitleEl.textContent, text: 'POSTMARK Stamp' }).catch(function () {});
+        } else {
+          showToast('Ready to share "' + stampTitleEl.textContent + '"');
+        }
+      });
+
+      document.getElementById('gallery-btn').addEventListener('click', function () {
+        showToast('Saved to device gallery');
+      });
+
+      document.querySelectorAll('[data-action]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const act = btn.getAttribute('data-action');
+          moreMenu.hidden = true;
+          if (act === 'rename') {
+            renameInput.value = stampTitleEl.textContent.trim();
+            backdrop.hidden = false;
+            renameDialog.hidden = false;
+            setTimeout(function () { renameInput.focus(); }, 60);
+          } else if (act === 'move') {
+            backdrop.hidden = false;
+            moveSheet.hidden = false;
+          } else if (act === 'duplicate') {
+            showToast('Duplicated "' + stampTitleEl.textContent + '"');
+          } else if (act === 'delete') {
+            backdrop.hidden = false;
+            deleteDialog.hidden = false;
+          }
+        });
+      });
+
+      document.querySelectorAll('.move-opt').forEach(function (opt) {
+        opt.addEventListener('click', function () {
+          const colName = opt.getAttribute('data-move-col');
+          const thumb = opt.getAttribute('data-move-thumb');
+          collectionNameEl.textContent = colName;
+          if (thumb) {
+            collectionThumbEl.src = thumb;
+            collectionThumbEl.hidden = false;
+          } else {
+            collectionThumbEl.hidden = true;
+          }
+          closeModals();
+          showToast('Moved to ' + colName);
+        });
+      });
+
+      document.getElementById('save-rename-btn').addEventListener('click', function () {
+        const val = renameInput.value.trim();
+        if (val) {
+          stampTitleEl.textContent = val;
+          showToast('Renamed to "' + val + '"');
+        }
+        closeModals();
+      });
+
+      document.getElementById('confirm-delete-btn').addEventListener('click', function () {
+        closeModals();
+        showToast('Stamp deleted');
+      });
+
+      backdrop.addEventListener('click', closeModals);
+      document.getElementById('close-move-btn').addEventListener('click', closeModals);
+      document.getElementById('cancel-rename-btn').addEventListener('click', closeModals);
+      document.getElementById('cancel-delete-btn').addEventListener('click', closeModals);
+
+      document.getElementById('nav-settings-btn').addEventListener('click', function () {
+        showToast('Settings opens in the next step');
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,885 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>POSTMARK — Template Preview</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C2503D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFF0EB',
+        'on-primary-container': '#282522',
+        'accent': '#E98270',
+        'accent-peach': '#F5C3A8',
+        'accent-sage': '#A8B99D',
+        'accent-butter': '#F0D995',
+        'accent-blush': '#FFF0EB',
+        'secondary': '#77736E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FCFBF8',
+        'on-secondary-container': '#282522',
+        'background': '#FFFFFF',
+        'on-background': '#282522',
+        'surface': '#FFFFFF',
+        'surface-bright': '#FFFFFF',
+        'surface-dim': '#F5F2EC',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FCFBF8',
+        'surface-container': '#F7F4EE',
+        'surface-container-high': '#EFECE5',
+        'surface-container-highest': '#E6E2D9',
+        'on-surface': '#282522',
+        'on-surface-variant': '#77736E',
+        'outline': '#77736E',
+        'outline-variant': '#ECE9E3',
+        'success': '#2E6F4E',
+        'warning': '#A3621B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '14px',
+        'lg': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['38px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '33px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '15px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'slide-enter': '900ms',
+        'pill-morph': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'slide-enter': '0ms',
+        'pill-morph': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'slide-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'pill-morph': 'cubic-bezier(0.4, 0, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .stamp-shadow-main {
+      box-shadow: 0 18px 36px -12px rgba(40, 37, 34, 0.14), 0 4px 12px -2px rgba(40, 37, 34, 0.06);
+    }
+    .stamp-shadow-sub {
+      box-shadow: 0 8px 20px -6px rgba(40, 37, 34, 0.10), 0 2px 6px -1px rgba(40, 37, 34, 0.04);
+    }
+
+    /* Subtle perforated stamp edge */
+    .stamp-perforated {
+      --tooth: 6px;
+      background-image:
+        radial-gradient(circle at 6px 0, transparent 3.5px, #FFFFFF 4px),
+        radial-gradient(circle at 6px 100%, transparent 3.5px, #FFFFFF 4px),
+        radial-gradient(circle at 0 6px, transparent 3.5px, #FFFFFF 4px),
+        radial-gradient(circle at 100% 6px, transparent 3.5px, #FFFFFF 4px);
+      background-color: #FFFFFF;
+      background-size: 12px 100%, 12px 100%, 100% 12px, 100% 12px;
+      background-position: top left, bottom left, top left, top right;
+      background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+    }
+
+    /* Entrance & crossfade motion */
+    @keyframes fadeUpIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .anim-hero {
+      animation: fadeUpIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .anim-title {
+      animation: fadeUpIn 420ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+    }
+    .anim-details {
+      animation: fadeUpIn 420ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
+    }
+    .crossfade-ready {
+      transition: opacity 220ms ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-hero, .anim-title, .anim-details {
+        animation: none !important;
+      }
+      .crossfade-ready, * {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-accent-blush selection:text-on-background">
+  <div class="relative mx-auto w-full max-w-[393px] min-h-[884px] bg-background flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Compact Top Navigation Bar (~48px) -->
+    <header class="sticky top-0 z-30 bg-background border-b border-outline-variant/60 px-4 h-12 flex items-center justify-between">
+      <a href="../explore/ExploreTemplates.html" id="backBtn" aria-label="Back to Explore Templates" class="inline-flex items-center gap-1.5 py-1.5 pr-2 text-on-surface hover:text-primary active:scale-95 transition-transform duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Template</span>
+      </a>
+
+      <div class="flex items-center gap-1">
+        <button type="button" id="favBtn" aria-label="Add to favourites" aria-pressed="false" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-on-surface hover:bg-surface-container active:scale-95 transition-transform duration-state-change">
+          <span id="favIcon" class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark_border</span>
+        </button>
+        <button type="button" id="shareBtn" aria-label="Share template preview" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-on-surface hover:bg-surface-container active:scale-95 transition-transform duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">share</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Scrollable Content Area -->
+    <main class="flex-1 flex flex-col gap-5 pb-36">
+
+      <!-- 1. Main Template Artwork — Visual Hero (40–45% viewport) -->
+      <section aria-label="Template artwork preview" class="relative bg-surface-container-low border-b border-outline-variant/70 px-6 pt-5 pb-6 flex flex-col items-center justify-center overflow-hidden">
+        <!-- Subtle studio postmark watermark -->
+        <svg aria-hidden="true" class="pointer-events-none absolute -top-6 -right-6 w-32 h-32 text-on-surface-variant opacity-10" viewBox="0 0 120 120" fill="none">
+          <circle cx="60" cy="60" r="46" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3"></circle>
+          <circle cx="60" cy="60" r="32" stroke="currentColor" stroke-width="0.75"></circle>
+          <path d="M10 54 C 24 48, 36 60, 50 54" stroke="currentColor" stroke-width="0.75"></path>
+          <path d="M10 62 C 24 56, 36 68, 50 62" stroke="currentColor" stroke-width="0.75"></path>
+        </svg>
+
+        <!-- Collectible Stamp Artwork -->
+        <div id="heroStampCard" class="anim-hero crossfade-ready relative w-60 p-3 bg-surface border border-outline-variant stamp-shadow-main">
+          <!-- Delicate outer inner-frame rule -->
+          <div id="heroOuterRule" class="border border-accent-peach/80 p-2 bg-surface flex flex-col gap-2">
+            <!-- Top stamp metadata row -->
+            <div class="flex items-center justify-between px-0.5">
+              <span id="stampTopLeft" class="font-label text-[9px] tracking-wider uppercase text-on-surface-variant">POSTAGE</span>
+              <span id="stampTopRight" class="font-label text-[9px] tracking-wider uppercase text-on-surface tabular-nums">ISSUE NO. 024</span>
+            </div>
+
+            <!-- Main Photograph -->
+            <div id="stampPhotoFrame" class="relative aspect-[3/4] w-full overflow-hidden bg-surface-container">
+              <img id="heroImage" src="images/image_1.png" alt="Somewhere Beautiful coastal destination stamp photograph" class="w-full h-full object-cover">
+              <!-- Subtle postage cancellation mark overlapping corner -->
+              <svg aria-hidden="true" class="pointer-events-none absolute -bottom-3 -right-3 w-20 h-20 text-surface opacity-75" viewBox="0 0 80 80" fill="none">
+                <circle cx="44" cy="44" r="24" stroke="currentColor" stroke-width="1" stroke-dasharray="2.5 2"></circle>
+                <circle cx="44" cy="44" r="16" stroke="currentColor" stroke-width="0.75"></circle>
+                <path d="M4 38 C 14 34, 22 42, 32 38" stroke="currentColor" stroke-width="0.9"></path>
+                <path d="M4 44 C 14 40, 22 48, 32 44" stroke="currentColor" stroke-width="0.9"></path>
+              </svg>
+            </div>
+
+            <!-- Bottom stamp editorial title & issue marking -->
+            <div class="pt-0.5 px-0.5 flex items-center justify-between gap-2">
+              <div class="flex flex-col">
+                <span id="stampCaption" class="font-display text-[17px] leading-tight text-on-surface tracking-tight">COASTAL MEMORIES</span>
+                <span id="stampDateMark" class="font-label text-[8px] tracking-wider uppercase text-on-surface-variant tabular-nums">AUG 2026 • POSTMARK</span>
+              </div>
+              <span id="stampAccentDot" class="w-2 h-2 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <!-- Corner perforation notches (subtle philately detail) -->
+          <span aria-hidden="true" class="pointer-events-none absolute -top-1.5 left-4 w-3 h-1.5 rounded-b-full bg-surface-container-low border-b border-x border-outline-variant/60"></span>
+          <span aria-hidden="true" class="pointer-events-none absolute -top-1.5 left-12 w-3 h-1.5 rounded-b-full bg-surface-container-low border-b border-x border-outline-variant/60"></span>
+          <span aria-hidden="true" class="pointer-events-none absolute -top-1.5 right-12 w-3 h-1.5 rounded-b-full bg-surface-container-low border-b border-x border-outline-variant/60"></span>
+          <span aria-hidden="true" class="pointer-events-none absolute -top-1.5 right-4 w-3 h-1.5 rounded-b-full bg-surface-container-low border-b border-x border-outline-variant/60"></span>
+          <span aria-hidden="true" class="pointer-events-none absolute -bottom-1.5 left-4 w-3 h-1.5 rounded-t-full bg-surface-container-low border-t border-x border-outline-variant/60"></span>
+          <span aria-hidden="true" class="pointer-events-none absolute -bottom-1.5 left-12 w-3 h-1.5 rounded-t-full bg-surface-container-low border-t border-x border-outline-variant/60"></span>
+          <span aria-hidden="true" class="pointer-events-none absolute -bottom-1.5 right-12 w-3 h-1.5 rounded-t-full bg-surface-container-low border-t border-x border-outline-variant/60"></span>
+          <span aria-hidden="true" class="pointer-events-none absolute -bottom-1.5 right-4 w-3 h-1.5 rounded-t-full bg-surface-container-low border-t border-x border-outline-variant/60"></span>
+        </div>
+      </section>
+
+      <!-- 2. Artwork Preview Controls -->
+      <section aria-label="Design preview controls" class="px-5 flex flex-col gap-1.5">
+        <div class="flex items-center justify-between gap-3">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">DESIGN PREVIEW</span>
+
+          <!-- Subtle layout toggle (only visible when template has alternate preview) -->
+          <div id="previewToggleGroup" role="group" aria-label="Preview layout switcher" class="inline-flex items-center p-0.5 rounded-full bg-surface-container border border-outline-variant">
+            <button type="button" id="previewOriginalBtn" data-preview="original" class="px-2.5 py-1 rounded-full font-label text-label-sm bg-surface text-on-surface shadow-sm transition-colors duration-state-change">
+              Original
+            </button>
+            <button type="button" id="previewAltBtn" data-preview="alternate" class="px-2.5 py-1 rounded-full font-label text-label-sm text-on-surface hover:text-primary transition-colors duration-state-change">
+              Alternate
+            </button>
+          </div>
+        </div>
+        <p class="font-body text-[12px] leading-4 text-on-surface-variant">
+          Your photo will replace the sample image.
+        </p>
+      </section>
+
+      <!-- 3. Template Information Section -->
+      <section aria-label="Template details" class="anim-title px-5 flex flex-col gap-2">
+        <div class="flex items-center justify-between gap-2">
+          <span id="tplCategory" data-design-text-token="label-md" class="font-label text-label-md uppercase text-primary">TRAVEL COLLECTION</span>
+          <span id="tplAccessBadge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-accent-blush border border-accent-peach/70 text-on-surface">
+            <span id="tplAccessIcon" class="material-symbols-outlined text-[13px] text-primary" aria-hidden="true">workspace_premium</span>
+            <span id="tplAccessLabel" data-design-text-token="label-sm" class="font-label text-label-sm uppercase">PREMIUM</span>
+          </span>
+        </div>
+
+        <h1 id="tplName" data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface text-balance">
+          Somewhere Beautiful
+        </h1>
+
+        <p id="tplDescription" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+          Made for the places, journeys and moments you never want to forget.
+        </p>
+      </section>
+
+      <!-- Hairline divider -->
+      <div class="px-5"><div class="h-px bg-outline-variant"></div></div>
+
+      <!-- 4. Template Specifications (Compact 2-column grid) -->
+      <section aria-label="Template specifications" class="anim-details px-5 flex flex-col gap-3">
+        <h2 data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">SPECIFICATIONS</h2>
+
+        <dl class="grid grid-cols-2 gap-x-4 gap-y-3">
+          <div class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[17px] text-on-surface-variant mt-0.5" aria-hidden="true">aspect_ratio</span>
+            <div class="flex flex-col">
+              <dt class="font-label text-[10px] tracking-wider uppercase text-on-surface-variant">FORMAT</dt>
+              <dd id="specFormat" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Portrait</dd>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[17px] text-on-surface-variant mt-0.5" aria-hidden="true">stay_current_portrait</span>
+            <div class="flex flex-col">
+              <dt class="font-label text-[10px] tracking-wider uppercase text-on-surface-variant">ORIENTATION</dt>
+              <dd id="specOrientation" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Vertical</dd>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[17px] text-on-surface-variant mt-0.5" aria-hidden="true">crop_portrait</span>
+            <div class="flex flex-col">
+              <dt class="font-label text-[10px] tracking-wider uppercase text-on-surface-variant">SHAPE</dt>
+              <dd id="specShape" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Rectangular</dd>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[17px] text-on-surface-variant mt-0.5" aria-hidden="true">photo_size_select_actual</span>
+            <div class="flex flex-col">
+              <dt class="font-label text-[10px] tracking-wider uppercase text-on-surface-variant">PHOTO LAYOUT</dt>
+              <dd id="specLayout" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Full-frame</dd>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[17px] text-on-surface-variant mt-0.5" aria-hidden="true">palette</span>
+            <div class="flex flex-col">
+              <dt class="font-label text-[10px] tracking-wider uppercase text-on-surface-variant">DESIGN STYLE</dt>
+              <dd id="specStyle" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Travel / Editorial</dd>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[17px] text-on-surface-variant mt-0.5" aria-hidden="true">border_outer</span>
+            <div class="flex flex-col">
+              <dt class="font-label text-[10px] tracking-wider uppercase text-on-surface-variant">BORDER</dt>
+              <dd id="specBorder" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Perforated</dd>
+            </div>
+          </div>
+        </dl>
+      </section>
+
+      <!-- 5. Design Features ("What's included") -->
+      <section aria-label="What is included" class="anim-details px-5 flex flex-col gap-2.5">
+        <h2 data-design-text-token="headline-md" class="font-display text-headline-md text-on-surface">What&#39;s included</h2>
+
+        <ul id="featuresList" class="flex flex-wrap gap-2">
+          <li class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface">
+            <span class="material-symbols-outlined text-[14px] text-primary" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Perforated border</span>
+          </li>
+          <li class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface">
+            <span class="material-symbols-outlined text-[14px] text-primary" aria-hidden="true">title</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Travel typography</span>
+          </li>
+          <li class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface">
+            <span class="material-symbols-outlined text-[14px] text-primary" aria-hidden="true">verified</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Postmark decoration</span>
+          </li>
+          <li class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface">
+            <span class="material-symbols-outlined text-[14px] text-primary" aria-hidden="true">calendar_today</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Custom date</span>
+          </li>
+          <li class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface">
+            <span class="material-symbols-outlined text-[14px] text-primary" aria-hidden="true">edit</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Editable text</span>
+          </li>
+          <li class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface">
+            <span class="material-symbols-outlined text-[14px] text-primary" aria-hidden="true">add_photo_alternate</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Photo replacement</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Hairline divider -->
+      <div class="px-5"><div class="h-px bg-outline-variant"></div></div>
+
+      <!-- 6. More Designs Section ("You might also like") -->
+      <section aria-label="Recommended templates" class="flex flex-col gap-3">
+        <div class="px-5 flex items-baseline justify-between">
+          <h2 data-design-text-token="headline-md" class="font-display text-headline-md text-on-surface">You might also like</h2>
+          <a href="../explore/ExploreTemplates.html" data-design-text-token="label-sm" class="font-label text-label-sm text-primary hover:underline">See all</a>
+        </div>
+
+        <div id="recommendationsCarousel" class="flex gap-3 overflow-x-auto no-scrollbar px-5 pb-1">
+          <!-- Rec 1: Sunday Memories (Free, Vintage) -->
+          <button type="button" data-template-id="sunday-memories" class="rec-card shrink-0 w-36 text-left flex flex-col gap-1.5 active:scale-95 transition-transform duration-state-change">
+            <div class="w-full aspect-[4/5] p-2 bg-surface border border-outline-variant stamp-shadow-sub flex flex-col gap-1.5">
+              <div class="flex-1 overflow-hidden border border-accent-butter/70">
+                <img src="images/image_2.png" alt="Sunday Memories sunlit cafe stamp" class="w-full h-full object-cover">
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-display text-[11px] italic text-on-surface leading-none">Sunday</span>
+                <span class="font-label text-[8px] text-on-surface-variant">NO. 01</span>
+              </div>
+            </div>
+            <div class="flex flex-col px-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Sunday Memories</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Vintage · Free</span>
+            </div>
+          </button>
+
+          <!-- Rec 2: Golden Hour (Premium, Artistic) -->
+          <button type="button" data-template-id="golden-hour" class="rec-card shrink-0 w-36 text-left flex flex-col gap-1.5 active:scale-95 transition-transform duration-state-change">
+            <div class="w-full aspect-[4/5] p-2 bg-surface border border-accent-peach stamp-shadow-sub flex flex-col gap-1.5">
+              <div class="flex-1 overflow-hidden border border-outline-variant">
+                <img src="images/image_3.png" alt="Golden Hour coastal terrace stamp" class="w-full h-full object-cover">
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-label text-[8px] tracking-wider uppercase text-primary">ATELIER</span>
+                <span class="font-label text-[8px] text-on-surface-variant">NO. 06</span>
+              </div>
+            </div>
+            <div class="flex flex-col px-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Golden Hour</span>
+              <span class="inline-flex items-center gap-0.5 text-on-surface-variant">
+                <span class="material-symbols-outlined text-[12px] text-primary" aria-hidden="true">workspace_premium</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Artistic · Premium</span>
+              </span>
+            </div>
+          </button>
+
+          <!-- Rec 3: Somewhere New (Free, Travel) -->
+          <button type="button" data-template-id="somewhere-new" class="rec-card shrink-0 w-36 text-left flex flex-col gap-1.5 active:scale-95 transition-transform duration-state-change">
+            <div class="w-full aspect-[4/5] p-2 bg-surface border border-accent-sage/70 stamp-shadow-sub flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-[8px] tracking-wider uppercase text-on-surface-variant">TRAVEL</span>
+                <span class="font-label text-[8px] text-on-surface-variant">42¢</span>
+              </div>
+              <div class="flex-1 overflow-hidden">
+                <img src="images/image_4.png" alt="Somewhere New alpine lake stamp" class="w-full h-full object-cover">
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-label text-[8px] text-on-surface">LAKE LOUISE</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-accent-sage" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="flex flex-col px-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Somewhere New</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Travel · Free</span>
+            </div>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Fixed Bottom Action Area (above Android gesture nav) -->
+    <footer class="fixed bottom-0 inset-x-0 z-30 mx-auto w-full max-w-[393px] bg-surface border-t border-outline-variant px-5 pt-3 pb-5 flex flex-col items-center gap-2">
+      <button type="button" id="primaryActionBtn" data-component-id="btn-primary-cta" data-component-type="button" data-component-variant="primary" class="w-full h-14 rounded-full bg-primary text-on-primary flex items-center justify-center gap-2 hover:opacity-95 active:scale-[0.98] transition-transform duration-state-change">
+        <span id="primaryActionText" data-design-text-token="label-lg" class="font-label font-semibold text-label-lg">Unlock Premium</span>
+        <span id="primaryActionIcon" class="material-symbols-outlined text-[18px]" aria-hidden="true">workspace_premium</span>
+      </button>
+
+      <a href="../explore/ExploreTemplates.html?filter=Free" id="secondaryActionBtn" class="py-0.5 font-label text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+        Explore Free Templates
+      </a>
+    </footer>
+
+    <!-- Premium Unlock Modal Sheet (triggered by Unlock Premium) -->
+    <div id="premiumModal" hidden class="fixed inset-0 z-50 mx-auto w-full max-w-[393px] flex items-end justify-center bg-on-background/40">
+      <div role="dialog" aria-modal="true" aria-labelledby="premiumModalTitle" class="w-full bg-surface rounded-t-lg border-t border-outline-variant p-5 pb-7 flex flex-col gap-4">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-primary">POSTMARK STUDIO</span>
+            <h2 id="premiumModalTitle" data-design-text-token="headline-md" class="font-display text-headline-md text-on-surface">Unlock all stamp designs</h2>
+          </div>
+          <button type="button" id="closePremiumModal" aria-label="Close Premium dialog" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-on-surface-variant hover:bg-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+          Get unlimited access to every collectible template, signature border, and curated travel edition.
+        </p>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-3 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Annual Pass</span>
+            <span data-design-text-token="title-md" class="font-title font-semibold text-title-md text-on-surface tabular-nums">$19.99 / yr</span>
+          </div>
+          <div class="p-3 rounded-md bg-accent-blush border border-accent-peach flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Lifetime</span>
+            <span data-design-text-token="title-md" class="font-title font-semibold text-title-md text-on-surface tabular-nums">$39.99 once</span>
+          </div>
+        </div>
+
+        <button type="button" id="confirmUnlockBtn" class="w-full h-12 rounded-full bg-primary text-on-primary font-label font-semibold text-label-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-transform duration-state-change">
+          <span>Unlock &amp; Use This Template</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Subtle Status Toast -->
+    <div id="statusToast" hidden role="status" aria-live="polite" class="fixed bottom-28 left-1/2 -translate-x-1/2 z-40 px-4 py-2 rounded-full bg-on-surface text-surface font-label text-label-sm stamp-shadow-sub whitespace-nowrap">
+      Saved to favourites
+    </div>
+  </div>
+
+  <script data-stitch-original-script="d98a05edff9db4c7===../../images/explore_amalfi_coast.jpg|||83a1cb5ff25b05fa===../../images/ob1_architecture.jpg|||61e065d5589969d8===../../images/ob2_cafe_travel.jpg|||5742d9cfc55d8dd8===../../images/stamp_main_scenic.jpg|||d397f0169b10864b===../../images/home_special_celebration.jpg|||0ec904b2c5e424e4===../../images/ob2_mountain_lake.jpg">
+    (function () {
+      const TEMPLATES = {
+        'somewhere-beautiful': {
+          id: 'somewhere-beautiful',
+          name: 'Somewhere Beautiful',
+          category: 'TRAVEL COLLECTION',
+          access: 'Premium',
+          description: 'Made for the places, journeys and moments you never want to forget.',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrDeSpcSCAegPH5FK_z2IMpfVgK4GtRaPb2bgaEuzoDimDjyPC0gydjjEc9O0iFQmXt4ICiDiRG--zsu7gRDuMokwjOo20htQZDy5xhROuY_W5tVW4KzuffROZhiDypDDDLSq-VXBgz03jvPss7JjgXNIPd5UNjcleF211obHvcfqo3tjgJdRlty2DlK0shfePvlVZ4mWIF6KOYylcHrJ-kLS1-_M_4-J91uAkOpxRLpcwdFAVmZMUFkbAm7ggSI',
+          alt: 'Somewhere Beautiful coastal destination stamp photograph',
+          topLeft: 'POSTAGE',
+          topRight: 'ISSUE NO. 024',
+          caption: 'COASTAL MEMORIES',
+          dateMark: 'AUG 2026 • POSTMARK',
+          dotClass: 'bg-accent',
+          ruleClass: 'border-accent-peach/80',
+          hasAlternate: true,
+          altImage: 'https://lh3.googleusercontent.com/aida/ALJJyrCwo7BrJIvHWjv7yD1hzi5RKS49usFLNcsBByzU7hCaG5ZescsOa8853D-rPyfpOfibHrFid7mmEBXuD5TOax0wTUKNfhM1Ymmm-NGlNNkIPCvHSp6vxnxwuHbUx8cbYF5PFeElrLcTx0_f7MqIheA1GcXPtNHzuc2Ox7SrpbQEV18wcrUBjErrYkaRhKzzlM8BYPDfa6EMmLGC4iDj7GafGhMy8WYB60ZfHaVW344D0Wued3Nveq_fjvA',
+          altTopRight: 'EDITION II',
+          altCaption: 'SUNLIT STREETS',
+          specs: {
+            format: 'Portrait',
+            orientation: 'Vertical',
+            shape: 'Rectangular',
+            layout: 'Full-frame',
+            style: 'Travel / Editorial',
+            border: 'Perforated'
+          },
+          features: [
+            { icon: 'check_circle', label: 'Perforated border' },
+            { icon: 'title', label: 'Travel typography' },
+            { icon: 'verified', label: 'Postmark decoration' },
+            { icon: 'calendar_today', label: 'Custom date' },
+            { icon: 'edit', label: 'Editable text' },
+            { icon: 'add_photo_alternate', label: 'Photo replacement' }
+          ]
+        },
+        'sunday-memories': {
+          id: 'sunday-memories',
+          name: 'Sunday Memories',
+          category: 'VINTAGE COLLECTION',
+          access: 'Free',
+          description: 'Warm weekend mornings, sunlit café tables, and quiet timeless framing.',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrAh5C_VAysRWgAJSzC6ckPpxR8_hz5QLc6MYs3QwY0lQIc64Ugwkr-LuYomJsfaD7lTDTqQ9oWSjr5ebdbXk3TLYpYyaMZR9I0s1zMI1d0fjughVPtPEQkkkopHumfNg8RghirvapUA7XYspV33RPYsOOQBiwSdH7TELDM0GGdT4BGgPPtceguvuJE906K4mFqUn4ovzZHhw5ymL1mVlzdriq2Fu3-1XsbyVSrNeYZ9mROWXnLceK9_',
+          alt: 'Sunday Memories sunlit cafe stamp photograph',
+          topLeft: 'VINTAGE',
+          topRight: 'NO. 01',
+          caption: 'SUNDAY MORNINGS',
+          dateMark: 'SEPT 2026 • ARCHIVE',
+          dotClass: 'bg-accent-butter',
+          ruleClass: 'border-accent-butter/80',
+          hasAlternate: false,
+          specs: {
+            format: 'Portrait',
+            orientation: 'Vertical',
+            shape: 'Rectangular',
+            layout: 'Framed',
+            style: 'Vintage / Warm',
+            border: 'Perforated'
+          },
+          features: [
+            { icon: 'check_circle', label: 'Perforated border' },
+            { icon: 'title', label: 'Serif caption' },
+            { icon: 'calendar_today', label: 'Custom date' },
+            { icon: 'add_photo_alternate', label: 'Photo replacement' }
+          ]
+        },
+        'golden-hour': {
+          id: 'golden-hour',
+          name: 'Golden Hour',
+          category: 'ARTISTIC COLLECTION',
+          access: 'Premium',
+          description: 'Soft evening light framed by fine editorial rules and gallery proportions.',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrAKpLtKHuTQKIdfu1llU0LHWnHe5PJ8WMokUUKV4lPM_HtKmTPXJfTrCYWGzcZOkSd0_tY1HS84KNtYQhZRhSKXpYSpdNIV8q9JtYyZf01PXM-5akr4xVl432e-KCcKi9VaMXykV476n3KCPxMsK5u-VuOkY-6zbb-AxVagGZEM6dPgd8LtfSeA9i82Zkd477cFtuV-ZGjt2XDUZqB7lZWcbZLB7HAYym986OoGegAe5YxC4dfRdeI9c9k',
+          alt: 'Golden Hour coastal terrace stamp photograph',
+          topLeft: 'ATELIER',
+          topRight: 'NO. 06',
+          caption: 'GOLDEN HOUR',
+          dateMark: 'JULY 2026 • STUDIO',
+          dotClass: 'bg-primary',
+          ruleClass: 'border-accent-peach/80',
+          hasAlternate: true,
+          altImage: 'https://lh3.googleusercontent.com/aida/ALJJyrAsmZ1qG6vOczCtk_-7pGdazHmXWc5_4slc3W7DVcVOkJvWtFnz_Om08vv5pY-sPB4qlpy2rJTKxKXyd2i3cIuucoYw4P9DfF2iIKV40NdMKTl5o6NW9dJ3mz_Qt9ldF_C8xpFHY5nTHo77GwVf1mFMP27Ezz8rlfwlYWblKtKXABdYq4nE97lXpT4lmNc_iGqvKfZ94RY9zsM237KpRwA2evie-FFE0yu4Ox2ztFJfmLo5N-21LOVVrkiuI9qk1AWM_A',
+          altTopRight: 'NO. 06B',
+          altCaption: 'EVENING LIGHT',
+          specs: {
+            format: 'Portrait',
+            orientation: 'Vertical',
+            shape: 'Rectangular',
+            layout: 'Double-frame',
+            style: 'Artistic / Editorial',
+            border: 'Perforated'
+          },
+          features: [
+            { icon: 'check_circle', label: 'Perforated border' },
+            { icon: 'title', label: 'Atelier typography' },
+            { icon: 'verified', label: 'Postmark decoration' },
+            { icon: 'edit', label: 'Editable text' },
+            { icon: 'add_photo_alternate', label: 'Photo replacement' }
+          ]
+        },
+        'somewhere-new': {
+          id: 'somewhere-new',
+          name: 'Somewhere New',
+          category: 'TRAVEL COLLECTION',
+          access: 'Free',
+          description: 'Clean alpine air, open roads, and crisp postage markings for your next trip.',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrAxFGyaWhXzWUXFBSYA14USDQvlDRMtpNh6fT3NL0AtMFNoRxzJRDZpXXXrSdQY0OxRoKGafCQRQnwbzMakiZHMPLZSSTFf_iG21oHSgT6QfX8z7sRWA6uHCC-I9c7z5SK8Mr8NNdP-h-vrZNhSsWEm7GUNqgsp7ZV-y4Mewl8rGKV1kSFs9OURP2_kUW6QWp0gohFmzWdJuomdz0VCarq3Xjc47iEtnE6KdHarD3TbO95ZVolsAowLjDIV',
+          alt: 'Somewhere New alpine lake stamp photograph',
+          topLeft: 'POSTAGE',
+          topRight: '42¢',
+          caption: 'LAKE LOUISE',
+          dateMark: 'OCT 2026 • DISPATCH',
+          dotClass: 'bg-accent-sage',
+          ruleClass: 'border-accent-sage/80',
+          hasAlternate: false,
+          specs: {
+            format: 'Portrait',
+            orientation: 'Vertical',
+            shape: 'Rectangular',
+            layout: 'Full-frame',
+            style: 'Travel / Clean',
+            border: 'Perforated'
+          },
+          features: [
+            { icon: 'check_circle', label: 'Perforated border' },
+            { icon: 'title', label: 'Travel typography' },
+            { icon: 'calendar_today', label: 'Custom date' },
+            { icon: 'add_photo_alternate', label: 'Photo replacement' }
+          ]
+        }
+      };
+
+      let currentId = 'somewhere-beautiful';
+      let currentPreviewMode = 'original';
+      let isPremiumUnlocked = false;
+      let favourites = [];
+
+      try {
+        const storedFavs = localStorage.getItem('postmark_favourites');
+        if (storedFavs) favourites = JSON.parse(storedFavs);
+        const unlocked = localStorage.getItem('postmark_premium_unlocked');
+        if (unlocked === 'true') isPremiumUnlocked = true;
+        const params = new URLSearchParams(window.location.search);
+        const reqId = params.get('template');
+        if (reqId && TEMPLATES[reqId]) currentId = reqId;
+      } catch (e) {}
+
+      const heroStampCard = document.getElementById('heroStampCard');
+      const heroOuterRule = document.getElementById('heroOuterRule');
+      const heroImage = document.getElementById('heroImage');
+      const stampTopLeft = document.getElementById('stampTopLeft');
+      const stampTopRight = document.getElementById('stampTopRight');
+      const stampCaption = document.getElementById('stampCaption');
+      const stampDateMark = document.getElementById('stampDateMark');
+      const stampAccentDot = document.getElementById('stampAccentDot');
+
+      const previewToggleGroup = document.getElementById('previewToggleGroup');
+      const previewOriginalBtn = document.getElementById('previewOriginalBtn');
+      const previewAltBtn = document.getElementById('previewAltBtn');
+
+      const tplCategory = document.getElementById('tplCategory');
+      const tplAccessBadge = document.getElementById('tplAccessBadge');
+      const tplAccessIcon = document.getElementById('tplAccessIcon');
+      const tplAccessLabel = document.getElementById('tplAccessLabel');
+      const tplName = document.getElementById('tplName');
+      const tplDescription = document.getElementById('tplDescription');
+
+      const specFormat = document.getElementById('specFormat');
+      const specOrientation = document.getElementById('specOrientation');
+      const specShape = document.getElementById('specShape');
+      const specLayout = document.getElementById('specLayout');
+      const specStyle = document.getElementById('specStyle');
+      const specBorder = document.getElementById('specBorder');
+      const featuresList = document.getElementById('featuresList');
+
+      const favBtn = document.getElementById('favBtn');
+      const favIcon = document.getElementById('favIcon');
+      const shareBtn = document.getElementById('shareBtn');
+      const backBtn = document.getElementById('backBtn');
+
+      const primaryActionBtn = document.getElementById('primaryActionBtn');
+      const primaryActionText = document.getElementById('primaryActionText');
+      const primaryActionIcon = document.getElementById('primaryActionIcon');
+      const secondaryActionBtn = document.getElementById('secondaryActionBtn');
+
+      const premiumModal = document.getElementById('premiumModal');
+      const closePremiumModal = document.getElementById('closePremiumModal');
+      const confirmUnlockBtn = document.getElementById('confirmUnlockBtn');
+      const statusToast = document.getElementById('statusToast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        statusToast.textContent = msg;
+        statusToast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          statusToast.hidden = true;
+        }, 2200);
+      }
+
+      function updateFavUI() {
+        const isFav = favourites.includes(currentId);
+        favBtn.setAttribute('aria-pressed', isFav ? 'true' : 'false');
+        favBtn.setAttribute('aria-label', isFav ? 'Remove from favourites' : 'Add to favourites');
+        favIcon.textContent = isFav ? 'bookmark' : 'bookmark_border';
+        favIcon.style.fontVariationSettings = isFav ? "'FILL' 1" : "'FILL' 0";
+        favIcon.className = 'material-symbols-outlined text-[20px] ' + (isFav ? 'text-primary' : 'text-on-surface');
+      }
+
+      function updatePreviewToggleUI(tpl) {
+        if (!tpl.hasAlternate) {
+          previewToggleGroup.hidden = true;
+          return;
+        }
+        previewToggleGroup.hidden = false;
+        const isOrig = currentPreviewMode === 'original';
+        previewOriginalBtn.className = 'px-2.5 py-1 rounded-full font-label text-label-sm transition-colors duration-state-change ' +
+          (isOrig ? 'bg-surface text-on-surface shadow-sm' : 'text-on-surface hover:text-primary');
+        previewAltBtn.className = 'px-2.5 py-1 rounded-full font-label text-label-sm transition-colors duration-state-change ' +
+          (!isOrig ? 'bg-surface text-on-surface shadow-sm' : 'text-on-surface hover:text-primary');
+      }
+
+      function renderTemplate(id) {
+        const tpl = TEMPLATES[id] || TEMPLATES['somewhere-beautiful'];
+        currentId = tpl.id;
+        currentPreviewMode = 'original';
+
+        heroStampCard.style.opacity = '0.35';
+        setTimeout(() => {
+          heroImage.src = tpl.image;
+          heroImage.alt = tpl.alt;
+          stampTopLeft.textContent = tpl.topLeft;
+          stampTopRight.textContent = tpl.topRight;
+          stampCaption.textContent = tpl.caption;
+          stampDateMark.textContent = tpl.dateMark;
+          stampAccentDot.className = 'w-2 h-2 rounded-full shrink-0 mb-1 ' + tpl.dotClass;
+          heroOuterRule.className = 'border p-2 bg-surface flex flex-col gap-2 ' + tpl.ruleClass;
+          heroStampCard.style.opacity = '1';
+        }, 120);
+
+        tplCategory.textContent = tpl.category;
+        tplName.textContent = tpl.name;
+        tplDescription.textContent = tpl.description;
+
+        if (tpl.access === 'Premium') {
+          tplAccessBadge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-accent-blush border border-accent-peach/70 text-on-surface';
+          tplAccessIcon.hidden = false;
+          tplAccessLabel.textContent = 'PREMIUM';
+        } else {
+          tplAccessBadge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant';
+          tplAccessIcon.hidden = true;
+          tplAccessLabel.textContent = 'FREE';
+        }
+
+        specFormat.textContent = tpl.specs.format;
+        specOrientation.textContent = tpl.specs.orientation;
+        specShape.textContent = tpl.specs.shape;
+        specLayout.textContent = tpl.specs.layout;
+        specStyle.textContent = tpl.specs.style;
+        specBorder.textContent = tpl.specs.border;
+
+        featuresList.innerHTML = tpl.features.map(f => (
+          '<li class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface">' +
+          '<span class="material-symbols-outlined text-[14px] text-primary" aria-hidden="true">' + f.icon + '</span>' +
+          '<span data-design-text-token="label-sm" class="font-label text-label-sm">' + f.label + '</span>' +
+          '</li>'
+        )).join('');
+
+        const needsPurchase = tpl.access === 'Premium' && !isPremiumUnlocked;
+        if (needsPurchase) {
+          primaryActionText.textContent = 'Unlock Premium';
+          primaryActionIcon.textContent = 'workspace_premium';
+          secondaryActionBtn.hidden = false;
+        } else {
+          primaryActionText.textContent = 'Use This Template';
+          primaryActionIcon.textContent = 'arrow_forward';
+          secondaryActionBtn.hidden = true;
+        }
+
+        updatePreviewToggleUI(tpl);
+        updateFavUI();
+      }
+
+      previewOriginalBtn.addEventListener('click', () => {
+        const tpl = TEMPLATES[currentId];
+        if (!tpl || currentPreviewMode === 'original') return;
+        currentPreviewMode = 'original';
+        heroStampCard.style.opacity = '0.35';
+        setTimeout(() => {
+          heroImage.src = tpl.image;
+          stampTopRight.textContent = tpl.topRight;
+          stampCaption.textContent = tpl.caption;
+          heroStampCard.style.opacity = '1';
+        }, 120);
+        updatePreviewToggleUI(tpl);
+      });
+
+      previewAltBtn.addEventListener('click', () => {
+        const tpl = TEMPLATES[currentId];
+        if (!tpl || !tpl.hasAlternate || currentPreviewMode === 'alternate') return;
+        currentPreviewMode = 'alternate';
+        heroStampCard.style.opacity = '0.35';
+        setTimeout(() => {
+          heroImage.src = tpl.altImage;
+          stampTopRight.textContent = tpl.altTopRight;
+          stampCaption.textContent = tpl.altCaption;
+          heroStampCard.style.opacity = '1';
+        }, 120);
+        updatePreviewToggleUI(tpl);
+      });
+
+      favBtn.addEventListener('click', () => {
+        const idx = favourites.indexOf(currentId);
+        if (idx === -1) {
+          favourites.push(currentId);
+          showToast('Saved to favourites');
+        } else {
+          favourites.splice(idx, 1);
+          showToast('Removed from favourites');
+        }
+        try {
+          localStorage.setItem('postmark_favourites', JSON.stringify(favourites));
+        } catch (e) {}
+        updateFavUI();
+      });
+
+      shareBtn.addEventListener('click', () => {
+        const tpl = TEMPLATES[currentId];
+        showToast('Sharing ' + tpl.name + ' preview');
+      });
+
+      primaryActionBtn.addEventListener('click', () => {
+        const tpl = TEMPLATES[currentId];
+        if (tpl.access === 'Premium' && !isPremiumUnlocked) {
+          premiumModal.hidden = false;
+        } else {
+          try {
+            localStorage.setItem('postmark_selected_template', tpl.id);
+          } catch (e) {}
+          showToast('Selected ' + tpl.name + ' for your stamp');
+        }
+      });
+
+      closePremiumModal.addEventListener('click', () => {
+        premiumModal.hidden = true;
+      });
+
+      premiumModal.addEventListener('click', (e) => {
+        if (e.target === premiumModal) premiumModal.hidden = true;
+      });
+
+      confirmUnlockBtn.addEventListener('click', () => {
+        isPremiumUnlocked = true;
+        try {
+          localStorage.setItem('postmark_premium_unlocked', 'true');
+          localStorage.setItem('postmark_selected_template', currentId);
+        } catch (e) {}
+        premiumModal.hidden = true;
+        renderTemplate(currentId);
+        showToast('Premium unlocked • Ready to create');
+      });
+
+      document.querySelectorAll('.rec-card').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-template-id');
+          renderTemplate(targetId);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      renderTemplate(currentId);
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,420 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>POSTMARK — Save Stamp</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C2503D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFF0EB',
+        'on-primary-container': '#282522',
+        'accent': '#E98270',
+        'accent-peach': '#F5C3A8',
+        'accent-sage': '#A8B99D',
+        'accent-butter': '#F0D995',
+        'accent-blush': '#FFF0EB',
+        'secondary': '#77736E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FCFBF8',
+        'on-secondary-container': '#282522',
+        'background': '#FFFFFF',
+        'on-background': '#282522',
+        'surface': '#FFFFFF',
+        'surface-bright': '#FFFFFF',
+        'surface-dim': '#F5F2EC',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FCFBF8',
+        'surface-container': '#F7F4EE',
+        'surface-container-high': '#EFECE5',
+        'surface-container-highest': '#E6E2D9',
+        'on-surface': '#282522',
+        'on-surface-variant': '#77736E',
+        'outline': '#77736E',
+        'outline-variant': '#ECE9E3',
+        'success': '#2E6F4E',
+        'warning': '#A3621B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '14px',
+        'lg': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['38px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '33px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '15px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'slide-enter': '900ms',
+        'pill-morph': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'slide-enter': '0ms',
+        'pill-morph': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'slide-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'pill-morph': 'cubic-bezier(0.4, 0, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .stamp-shadow-main {
+      box-shadow: 0 14px 28px -10px rgba(40, 37, 34, 0.14), 0 4px 10px -2px rgba(40, 37, 34, 0.06);
+    }
+
+    @keyframes fadeUpIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .anim-fade-up {
+      animation: fadeUpIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-fade-up, * {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-accent-blush selection:text-on-background">
+  <div class="relative mx-auto w-full max-w-[393px] min-h-[884px] bg-background flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Navigation (~48px) -->
+    <header class="sticky top-0 z-30 bg-background border-b border-outline-variant/60 px-5 h-12 flex items-center gap-2">
+      <a href="../stamp-editor/StampEditor.html" aria-label="Back to Stamp Editor" class="w-9 h-9 -ml-2 rounded-full inline-flex items-center justify-center text-on-surface hover:text-primary hover:bg-surface-container-low active:scale-95 transition-all duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 data-design-text-token="headline-md" class="font-display text-headline-md text-on-surface">Save Stamp</h1>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-4 px-5 pt-4 pb-24">
+
+      <!-- Finished Stamp Preview — Compact Centred Artwork -->
+      <section aria-label="Finished stamp preview" class="py-2 flex items-center justify-center">
+        <div class="anim-fade-up relative w-36 p-2 bg-surface border border-outline-variant stamp-shadow-main">
+          <div class="border border-accent-peach/80 p-1.5 bg-surface flex flex-col gap-1">
+            <div class="flex items-center justify-between px-0.5">
+              <span class="font-label text-[6px] tracking-wider uppercase text-on-surface-variant">POSTAGE</span>
+              <span class="font-label text-[6px] tracking-wider uppercase text-on-surface tabular-nums">NO. 024</span>
+            </div>
+            <div class="relative aspect-[3/4] w-full overflow-hidden bg-surface-container">
+              <img id="finishedStampImg" src="images/image_1.png" alt="Your finished coastal travel stamp" class="w-full h-full object-cover">
+              <svg aria-hidden="true" class="pointer-events-none absolute -bottom-2 -right-2 w-10 h-10 text-surface opacity-80" viewBox="0 0 80 80" fill="none">
+                <circle cx="44" cy="44" r="24" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2"></circle>
+                <path d="M4 40 C 14 36, 22 44, 32 40" stroke="currentColor" stroke-width="1"></path>
+              </svg>
+            </div>
+            <div class="flex items-center justify-between gap-1 px-0.5">
+              <span class="font-display text-[10px] leading-none text-on-surface">COASTAL MEMORIES</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+            </div>
+          </div>
+          <!-- Perforation notches -->
+          <span aria-hidden="true" class="pointer-events-none absolute -top-1 left-3 w-2 h-1 rounded-b-full bg-background border-b border-x border-outline-variant/60"></span>
+          <span aria-hidden="true" class="pointer-events-none absolute -top-1 right-3 w-2 h-1 rounded-b-full bg-background border-b border-x border-outline-variant/60"></span>
+          <span aria-hidden="true" class="pointer-events-none absolute -bottom-1 left-3 w-2 h-1 rounded-t-full bg-background border-t border-x border-outline-variant/60"></span>
+          <span aria-hidden="true" class="pointer-events-none absolute -bottom-1 right-3 w-2 h-1 rounded-t-full bg-background border-t border-x border-outline-variant/60"></span>
+        </div>
+      </section>
+
+      <!-- 1. Stamp Name Field -->
+      <section aria-label="Stamp name" class="flex flex-col gap-1.5">
+        <label for="stampTitleInput" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">
+          Stamp name
+        </label>
+        <div class="relative flex items-center">
+          <input id="stampTitleInput" type="text" maxlength="60" value="Somewhere Beautiful" placeholder="Give your stamp a name" class="w-full h-11 rounded-md bg-surface border border-outline-variant pl-3.5 pr-10 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0">
+          <button type="button" id="clearTitleBtn" aria-label="Clear stamp name" class="absolute right-2 w-7 h-7 rounded-full inline-flex items-center justify-center text-on-surface-variant hover:bg-surface-container">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. Date & Location Side by Side -->
+      <section aria-label="Date and location" class="grid grid-cols-2 gap-3">
+        <!-- Date -->
+        <div class="flex flex-col gap-1.5 min-w-0">
+          <label for="memoryDateInput" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">
+            Date
+          </label>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-[16px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">calendar_today</span>
+            <input id="memoryDateInput" type="date" value="2026-12-19" class="w-full h-11 rounded-md bg-surface border border-outline-variant pl-9 pr-2 font-body text-sm text-on-surface tabular-nums focus:border-primary focus:ring-0">
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div class="flex flex-col gap-1.5 min-w-0">
+          <label for="locationInput" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">
+            Location
+          </label>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-[16px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">location_on</span>
+            <input id="locationInput" type="text" placeholder="Add location" class="w-full h-11 rounded-md bg-surface border border-outline-variant pl-9 pr-3 font-body text-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0">
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Save to Collection -->
+      <section aria-label="Save to collection" class="flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-display text-headline-md text-on-surface">Save to collection</h2>
+          <button type="button" id="openNewColBtn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-accent-blush border border-accent-peach/60 font-label text-label-sm text-on-surface hover:bg-accent-peach/30 active:scale-95 transition-all duration-state-change">
+            <span class="material-symbols-outlined text-[14px] text-primary" aria-hidden="true">add</span>
+            <span>New</span>
+          </button>
+        </div>
+
+        <div id="collectionCarousel" class="-mx-5 px-5 flex items-stretch gap-2.5 overflow-x-auto no-scrollbar py-0.5">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Fixed Bottom Save Action Area -->
+    <footer class="fixed bottom-0 inset-x-0 z-30 mx-auto w-full max-w-[393px] bg-surface border-t border-outline-variant px-5 pt-3 pb-4">
+      <button type="button" id="saveStampBtn" data-component-id="btn-primary-cta" data-component-type="button" data-component-variant="primary" class="w-full h-14 rounded-xl bg-primary text-on-primary flex items-center justify-center gap-2 hover:opacity-95 active:scale-[0.98] transition-transform duration-state-change">
+        <span id="saveBtnIcon" class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+        <span id="saveBtnText" data-design-text-token="label-lg" class="font-label font-semibold text-label-lg">Save Stamp</span>
+      </button>
+    </footer>
+
+    <!-- New Collection Bottom Sheet -->
+    <div id="newCollectionSheet" hidden class="fixed inset-0 z-50 mx-auto w-full max-w-[393px] flex items-end justify-center bg-on-background/40">
+      <div role="dialog" aria-modal="true" aria-labelledby="newColTitle" class="w-full bg-surface rounded-t-lg border-t border-outline-variant p-5 pb-6 flex flex-col gap-3.5">
+        <div class="flex items-center justify-between">
+          <h2 id="newColTitle" data-design-text-token="headline-md" class="font-display text-headline-md text-on-surface">New collection</h2>
+          <button type="button" id="closeNewColSheet" aria-label="Close new collection dialog" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-on-surface-variant hover:bg-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <label class="flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Collection name</span>
+          <input id="newColNameInput" type="text" placeholder="e.g., Summer 2026" class="h-11 rounded-md border border-outline-variant bg-surface px-3 font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+        </label>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button type="button" id="cancelNewColBtn" class="h-12 rounded-full border border-outline-variant bg-surface text-on-surface font-label font-semibold text-label-sm">
+            Cancel
+          </button>
+          <button type="button" id="createNewColBtn" class="h-12 rounded-full bg-primary text-on-primary font-label font-semibold text-label-sm">
+            Create Collection
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle Status / Saved Confirmation Toast -->
+    <div id="statusToast" hidden role="status" aria-live="polite" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-40 px-4 py-2.5 rounded-full bg-on-surface text-surface font-label text-label-sm stamp-shadow-main whitespace-nowrap">
+      Stamp saved.
+    </div>
+  </div>
+
+  <script data-stitch-original-script="0ec904b2c5e424e4===../../images/ob2_mountain_lake.jpg|||61e065d5589969d8===../../images/ob2_cafe_travel.jpg|||8ee0f6377f8e3b73===../../images/ob2_friends_memory.jpg|||1f55708e465233af===../../images/home_floral_blooms.jpg">
+    (function () {
+      let collections = [
+        { id: 'travels', name: 'My Travels', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrAxFGyaWhXzWUXFBSYA14USDQvlDRMtpNh6fT3NL0AtMFNoRxzJRDZpXXXrSdQY0OxRoKGafCQRQnwbzMakiZHMPLZSSTFf_iG21oHSgT6QfX8z7sRWA6uHCC-I9c7z5SK8Mr8NNdP-h-vrZNhSsWEm7GUNqgsp7ZV-y4Mewl8rGKV1kSFs9OURP2_kUW6QWp0gohFmzWdJuomdz0VCarq3Xjc47iEtnE6KdHarD3TbO95ZVolsAowLjDIV' },
+        { id: 'moments', name: 'Little Moments', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrAh5C_VAysRWgAJSzC6ckPpxR8_hz5QLc6MYs3QwY0lQIc64Ugwkr-LuYomJsfaD7lTDTqQ9oWSjr5ebdbXk3TLYpYyaMZR9I0s1zMI1d0fjughVPtPEQkkkopHumfNg8RghirvapUA7XYspV33RPYsOOQBiwSdH7TELDM0GGdT4BGgPPtceguvuJE906K4mFqUn4ovzZHhw5ymL1mVlzdriq2Fu3-1XsbyVSrNeYZ9mROWXnLceK9_' },
+        { id: 'family', name: 'Family', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrAcHwFucCntXM4Q9pTFrrgZ3OdLl5uz-t_vwOTcnx0egdZEC273353MXxbWBIxJB1_LnkF7Lda4R4G3JPbqiJq06hQ-fx4MCZTFjLUjfQOGR2UJmZT7GjOjAcjuzbXbrBkx6GbqkTyY3p9YWVBgOKTnPmFVc-RSFlRAwy4rNKirwSMfKvb6k8V5jRa2QeXgM7BDH1a7iqJnVYR-C4JJOWhvK-irYHzxHgLzAfc6PYarKWg7CqUbH0Jcl0wrOg' },
+        { id: 'nature', name: 'Nature', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrB6a1gtEP0IY5eQmaqL_9b-jSdKx7oDXtxzvmL-9EStuZOjL6kA6wRxkU8MS9uM7Jn_D4zQsJbM1L-jwbtIkaXAz3N8OPkPvcC16MrZP6t5b0Ks20UMyZRXCFI50TNQjOGYT5UBcScdbrsdl9ZkflAwXypsHwucXn0_58Oqkmj23Ce_arOpObY7dI_OiOuKrxPmL7T3SvVI_RbZGDGeqmMzEzeqRDub9yewl6NXjfzIEbA2bR11r6Q6Modt' }
+      ];
+      let selectedCollectionId = 'travels';
+
+      // Preserve finished photo from previous steps
+      try {
+        const savedPhoto = localStorage.getItem('postmark_selected_photo');
+        if (savedPhoto) {
+          const parsed = JSON.parse(savedPhoto);
+          if (parsed && parsed.src) document.getElementById('finishedStampImg').src = parsed.src;
+        }
+      } catch (e) {}
+
+      const stampTitleInput = document.getElementById('stampTitleInput');
+      const clearTitleBtn = document.getElementById('clearTitleBtn');
+      const memoryDateInput = document.getElementById('memoryDateInput');
+      const locationInput = document.getElementById('locationInput');
+
+      const collectionCarousel = document.getElementById('collectionCarousel');
+      const newCollectionSheet = document.getElementById('newCollectionSheet');
+      const newColNameInput = document.getElementById('newColNameInput');
+      const openNewColBtn = document.getElementById('openNewColBtn');
+
+      const saveStampBtn = document.getElementById('saveStampBtn');
+      const saveBtnText = document.getElementById('saveBtnText');
+      const statusToast = document.getElementById('statusToast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        statusToast.textContent = msg;
+        statusToast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { statusToast.hidden = true; }, 2400);
+      }
+
+      stampTitleInput.addEventListener('input', () => {
+        clearTitleBtn.hidden = stampTitleInput.value.length === 0;
+      });
+      clearTitleBtn.addEventListener('click', () => {
+        stampTitleInput.value = '';
+        clearTitleBtn.hidden = true;
+        stampTitleInput.focus();
+      });
+
+      function renderCollections() {
+        const cardsHtml = collections.map((col) => {
+          const active = col.id === selectedCollectionId;
+          return (
+            '<button type="button" data-col-id="' + col.id + '" aria-pressed="' + (active ? 'true' : 'false') + '" ' +
+            'class="col-card shrink-0 w-24 p-1.5 rounded-md border text-left flex flex-col gap-1.5 transition-colors duration-state-change ' +
+            (active ? 'border-primary bg-accent-blush' : 'border-outline-variant bg-surface hover:border-primary/50') + '">' +
+            '<div class="relative w-full aspect-[4/3] rounded-sm overflow-hidden bg-surface-container">' +
+            '<img src="' + col.cover + '" alt="' + col.name + ' cover" class="w-full h-full object-cover" />' +
+            (active
+              ? '<span class="absolute top-1 right-1 w-4 h-4 rounded-full bg-primary text-on-primary inline-flex items-center justify-center"><span class="material-symbols-outlined text-[11px]" aria-hidden="true">check</span></span>'
+              : '') +
+            '</div>' +
+            '<span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface truncate px-0.5">' + col.name + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        collectionCarousel.innerHTML = cardsHtml;
+
+        collectionCarousel.querySelectorAll('.col-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            const clickedId = card.getAttribute('data-col-id');
+            selectedCollectionId = selectedCollectionId === clickedId ? null : clickedId;
+            renderCollections();
+          });
+        });
+      }
+
+      openNewColBtn.addEventListener('click', () => {
+        newColNameInput.value = '';
+        newCollectionSheet.hidden = false;
+        setTimeout(() => { newColNameInput.focus(); }, 60);
+      });
+
+      document.getElementById('closeNewColSheet').addEventListener('click', () => { newCollectionSheet.hidden = true; });
+      document.getElementById('cancelNewColBtn').addEventListener('click', () => { newCollectionSheet.hidden = true; });
+      newCollectionSheet.addEventListener('click', (e) => {
+        if (e.target === newCollectionSheet) newCollectionSheet.hidden = true;
+      });
+      document.getElementById('createNewColBtn').addEventListener('click', () => {
+        const name = newColNameInput.value.trim();
+        if (!name) {
+          newColNameInput.focus();
+          return;
+        }
+        const newId = 'col-' + Date.now();
+        collections.unshift({
+          id: newId,
+          name: name,
+          cover: document.getElementById('finishedStampImg').src
+        });
+        selectedCollectionId = newId;
+        newCollectionSheet.hidden = true;
+        renderCollections();
+        showToast('Created "' + name + '"');
+      });
+
+      saveStampBtn.addEventListener('click', () => {
+        const title = stampTitleInput.value.trim() || 'Untitled Stamp';
+        saveBtnText.textContent = 'Saving...';
+        saveStampBtn.disabled = true;
+
+        try {
+          localStorage.setItem('postmark_saved_stamp', JSON.stringify({
+            title: title,
+            date: memoryDateInput.value,
+            location: locationInput.value.trim(),
+            collectionId: selectedCollectionId,
+            savedAt: new Date().toISOString()
+          }));
+        } catch (e) {}
+
+        setTimeout(() => {
+          saveBtnText.textContent = 'Save Stamp';
+          saveStampBtn.disabled = false;
+          const col = collections.find((c) => c.id === selectedCollectionId);
+          showToast(col ? 'Saved to ' + col.name : 'Stamp saved locally');
+        }, 350);
+      });
+
+      renderCollections();
+    })();
+  </script>
+
+
+</body></html>

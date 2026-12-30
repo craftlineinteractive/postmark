@@ -1,0 +1,613 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>POSTMARK — Photo Review &amp; Stamp Setup</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C2503D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFF0EB',
+        'on-primary-container': '#282522',
+        'accent': '#E98270',
+        'accent-peach': '#F5C3A8',
+        'accent-sage': '#A8B99D',
+        'accent-butter': '#F0D995',
+        'accent-blush': '#FFF0EB',
+        'secondary': '#77736E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FCFBF8',
+        'on-secondary-container': '#282522',
+        'background': '#FFFFFF',
+        'on-background': '#282522',
+        'surface': '#FFFFFF',
+        'surface-bright': '#FFFFFF',
+        'surface-dim': '#F5F2EC',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FCFBF8',
+        'surface-container': '#F7F4EE',
+        'surface-container-high': '#EFECE5',
+        'surface-container-highest': '#E6E2D9',
+        'on-surface': '#282522',
+        'on-surface-variant': '#77736E',
+        'outline': '#77736E',
+        'outline-variant': '#ECE9E3',
+        'success': '#2E6F4E',
+        'warning': '#A3621B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '14px',
+        'lg': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['38px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '33px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '15px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'slide-enter': '900ms',
+        'pill-morph': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'slide-enter': '0ms',
+        'pill-morph': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'slide-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'pill-morph': 'cubic-bezier(0.4, 0, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .stamp-shadow {
+      box-shadow: 0 12px 26px -10px rgba(40, 37, 34, 0.18), 0 3px 8px -2px rgba(40, 37, 34, 0.08);
+    }
+
+    .stamp-perforated-rect {
+      background-image:
+        radial-gradient(circle at 6px 0, transparent 3px, #FFFFFF 3.2px),
+        radial-gradient(circle at 6px 100%, transparent 3px, #FFFFFF 3.2px),
+        radial-gradient(circle at 0 6px, transparent 3px, #FFFFFF 3.2px),
+        radial-gradient(circle at 100% 6px, transparent 3px, #FFFFFF 3.2px);
+      background-size: 12px 100%, 12px 100%, 100% 12px, 100% 12px;
+      background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+    }
+
+    input[type="range"] {
+      accent-color: #C2503D;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-accent-blush selection:text-on-surface">
+  <div id="photo-review-screen" data-screen-id="photo_review_setup" class="relative mx-auto w-full max-w-[393px] min-h-[884px] bg-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Compact Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant/60 px-5 h-12 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <a href="../photo-selection/PhotoSelection.html" aria-label="Back to Photo Selection" class="w-9 h-9 -ml-2 rounded-full inline-flex items-center justify-center text-on-surface hover:text-primary hover:bg-surface-container-low active:scale-95 transition-all">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 data-design-text-token="headline-md" class="font-display text-headline-md text-on-surface">New Stamp</h1>
+      </div>
+
+      <a id="retake-link" href="../camera/CameraScreen.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface hover:bg-surface-container active:scale-95 transition-all">
+        <span class="material-symbols-outlined text-base text-primary" aria-hidden="true">photo_camera</span>
+        <span>Retake</span>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-3.5 px-5 pt-3.5 pb-28">
+
+      <!-- 2. Main Photo & Live Stamp Preview (Single Unified Hero) -->
+      <section aria-label="Stamp preview" class="flex flex-col items-center gap-2.5">
+        <div class="w-full rounded-lg bg-surface-container-low border border-outline-variant p-4 flex items-center justify-center min-h-[248px]">
+          <div id="stamp-preview-frame" class="stamp-shadow bg-surface p-2.5 border border-outline-variant transition-all duration-200 flex items-center justify-center">
+            <div id="stamp-photo-window" class="relative w-36 h-48 overflow-hidden bg-surface-container transition-all duration-200">
+              <img id="preview-photo-img" src="images/image_1.png" alt="Selected stamp photograph" class="w-full h-full object-cover transition-transform duration-200">
+              <span id="preview-postmark-tag" class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-surface/90 text-on-surface font-label text-label-sm border border-outline-variant/80">
+                Vintage Air
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact Photo Actions -->
+        <div class="w-full grid grid-cols-2 gap-2.5">
+          <button type="button" id="btn-edit-photo" class="h-10 rounded-full bg-surface border border-outline-variant flex items-center justify-center gap-1.5 font-label text-label-sm text-on-surface hover:bg-surface-container-low active:scale-95 transition-all">
+            <span class="material-symbols-outlined text-lg text-primary" aria-hidden="true">tune</span>
+            <span>Edit Photo</span>
+          </button>
+
+          <button type="button" id="btn-replace-photo" class="h-10 rounded-full bg-surface border border-outline-variant flex items-center justify-center gap-1.5 font-label text-label-sm text-on-surface hover:bg-surface-container-low active:scale-95 transition-all">
+            <span class="material-symbols-outlined text-lg text-on-surface-variant" aria-hidden="true">swap_horiz</span>
+            <span>Replace</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. Stamp Shape -->
+      <section aria-labelledby="heading-shape" class="flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <h2 id="heading-shape" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Stamp Shape</h2>
+          <span id="shape-selected-label" data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Portrait</span>
+        </div>
+
+        <div role="radiogroup" aria-label="Stamp shape" class="grid grid-cols-4 gap-2">
+          <button type="button" role="radio" aria-checked="true" data-shape="Portrait" class="shape-btn py-2.5 px-1 rounded-lg bg-accent-blush border border-primary flex flex-col items-center gap-1.5 transition-all active:scale-95">
+            <svg class="w-6 h-7 text-primary" viewBox="0 0 24 28" fill="none" aria-hidden="true">
+              <rect x="3" y="2" width="18" height="24" rx="1.5" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2" fill="#FFFFFF"></rect>
+              <rect x="6" y="5" width="12" height="18" rx="0.5" fill="currentColor" opacity="0.22"></rect>
+            </svg>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Portrait</span>
+          </button>
+
+          <button type="button" role="radio" aria-checked="false" data-shape="Landscape" class="shape-btn py-2.5 px-1 rounded-lg bg-surface border border-outline-variant flex flex-col items-center gap-1.5 hover:bg-surface-container-low transition-all active:scale-95">
+            <svg class="w-7 h-7 text-on-surface-variant" viewBox="0 0 28 24" fill="none" aria-hidden="true">
+              <rect x="2" y="4" width="24" height="16" rx="1.5" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2" fill="#FFFFFF"></rect>
+              <rect x="5" y="7" width="18" height="10" rx="0.5" fill="currentColor" opacity="0.18"></rect>
+            </svg>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Landscape</span>
+          </button>
+
+          <button type="button" role="radio" aria-checked="false" data-shape="Square" class="shape-btn py-2.5 px-1 rounded-lg bg-surface border border-outline-variant flex flex-col items-center gap-1.5 hover:bg-surface-container-low transition-all active:scale-95">
+            <svg class="w-6 h-7 text-on-surface-variant" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="1.5" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2" fill="#FFFFFF"></rect>
+              <rect x="6" y="6" width="12" height="12" rx="0.5" fill="currentColor" opacity="0.18"></rect>
+            </svg>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Square</span>
+          </button>
+
+          <button type="button" role="radio" aria-checked="false" data-shape="Circle" class="shape-btn py-2.5 px-1 rounded-lg bg-surface border border-outline-variant flex flex-col items-center gap-1.5 hover:bg-surface-container-low transition-all active:scale-95">
+            <svg class="w-6 h-7 text-on-surface-variant" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2" fill="#FFFFFF"></circle>
+              <circle cx="12" cy="12" r="6" fill="currentColor" opacity="0.18"></circle>
+            </svg>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Circle</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. Stamp Size -->
+      <section aria-labelledby="heading-size" class="flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <h2 id="heading-size" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Stamp Size</h2>
+          <span id="size-selected-label" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Medium · 36×48 mm</span>
+        </div>
+
+        <div role="group" aria-label="Stamp size" class="grid grid-cols-3 p-1 rounded-full bg-surface-container border border-outline-variant">
+          <button type="button" data-size="Small" aria-pressed="false" class="size-btn py-1.5 rounded-full font-label text-label-sm text-on-surface transition-all">Small</button>
+          <button type="button" data-size="Medium" aria-pressed="true" class="size-btn py-1.5 rounded-full bg-surface shadow-sm font-label text-label-sm text-on-surface transition-all">Medium</button>
+          <button type="button" data-size="Large" aria-pressed="false" class="size-btn py-1.5 rounded-full font-label text-label-sm text-on-surface transition-all">Large</button>
+        </div>
+      </section>
+
+      <!-- 5. Template Selection Carousel -->
+      <section aria-labelledby="heading-style" class="flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <h2 id="heading-style" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Choose a Style</h2>
+          <a href="../explore/ExploreTemplates.html" class="font-label text-label-sm text-primary hover:underline">See All</a>
+        </div>
+
+        <div id="template-carousel" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1">
+          <!-- Vintage -->
+          <button type="button" data-template-id="vintage-air" data-template-name="Vintage Air" data-border-color="#ECE9E3" data-bg-color="#FCFBF8" class="tpl-card shrink-0 w-24 p-2 rounded-lg bg-surface border-2 border-primary shadow-sm flex flex-col items-center gap-1.5 text-left transition-all">
+            <div class="w-16 h-20 bg-surface p-1 border border-outline-variant shadow-sm">
+              <img src="images/image_2.png" alt="Vintage Air template" class="w-full h-full object-cover">
+            </div>
+            <div class="w-full flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface truncate">Vintage Air</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Free</span>
+            </div>
+          </button>
+
+          <!-- Travel -->
+          <button type="button" data-template-id="coastal-post" data-template-name="Coastal Post" data-border-color="#F5C3A8" data-bg-color="#FFF0EB" class="tpl-card shrink-0 w-24 p-2 rounded-lg bg-surface border border-outline-variant flex flex-col items-center gap-1.5 text-left hover:bg-surface-container-low transition-all">
+            <div class="w-16 h-20 bg-surface p-1 border border-accent-peach shadow-sm">
+              <img src="images/image_1.png" alt="Coastal Post template" class="w-full h-full object-cover">
+            </div>
+            <div class="w-full flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface truncate">Coastal Post</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Free</span>
+            </div>
+          </button>
+
+          <!-- Floral -->
+          <button type="button" data-template-id="botanical" data-template-name="Botanical" data-border-color="#A8B99D" data-bg-color="#F0F5EE" class="tpl-card shrink-0 w-24 p-2 rounded-lg bg-surface border border-outline-variant flex flex-col items-center gap-1.5 text-left hover:bg-surface-container-low transition-all">
+            <div class="w-16 h-20 bg-surface p-1 border border-accent-sage shadow-sm">
+              <img src="images/image_3.png" alt="Botanical template" class="w-full h-full object-cover">
+            </div>
+            <div class="w-full flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface truncate">Botanical</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Free</span>
+            </div>
+          </button>
+
+          <!-- Minimal -->
+          <button type="button" data-template-id="clean-frame" data-template-name="Clean Frame" data-border-color="#ECE9E3" data-bg-color="#FFFFFF" class="tpl-card shrink-0 w-24 p-2 rounded-lg bg-surface border border-outline-variant flex flex-col items-center gap-1.5 text-left hover:bg-surface-container-low transition-all">
+            <div class="w-16 h-20 bg-surface p-1 border border-outline-variant shadow-sm">
+              <img src="images/image_4.png" alt="Clean Frame template" class="w-full h-full object-cover">
+            </div>
+            <div class="w-full flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface truncate">Clean Frame</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Free</span>
+            </div>
+          </button>
+
+          <!-- Artistic -->
+          <button type="button" data-template-id="atelier" data-template-name="Atelier" data-border-color="#F0D995" data-bg-color="#FBF6E6" class="tpl-card shrink-0 w-24 p-2 rounded-lg bg-surface border border-outline-variant flex flex-col items-center gap-1.5 text-left hover:bg-surface-container-low transition-all">
+            <div class="w-16 h-20 bg-surface p-1 border border-accent-butter shadow-sm">
+              <img src="images/image_5.png" alt="Atelier template" class="w-full h-full object-cover">
+            </div>
+            <div class="w-full flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface truncate">Atelier</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Premium</span>
+            </div>
+          </button>
+
+          <!-- Special Moments -->
+          <button type="button" data-template-id="keepsake" data-template-name="Keepsake" data-border-color="#E98270" data-bg-color="#FFF0EB" class="tpl-card shrink-0 w-24 p-2 rounded-lg bg-surface border border-outline-variant flex flex-col items-center gap-1.5 text-left hover:bg-surface-container-low transition-all">
+            <div class="w-16 h-20 bg-surface p-1 border border-accent shadow-sm">
+              <img src="images/image_6.png" alt="Keepsake template" class="w-full h-full object-cover">
+            </div>
+            <div class="w-full flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface truncate">Keepsake</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Premium</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 6. Fixed Bottom Button -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] z-30 bg-surface/95 backdrop-blur-sm border-t border-outline-variant/60 px-5 pt-3 pb-5">
+      <a id="continue-editor-btn" href="../stamp-editor/StampEditor.html" class="w-full h-14 rounded-full bg-primary text-on-primary font-label text-label-lg font-semibold flex items-center justify-center gap-2 shadow-md hover:opacity-95 active:scale-[0.99] transition-all">
+        <span>Continue to Editor</span>
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">arrow_forward</span>
+      </a>
+    </div>
+
+    <!-- Backdrop for Sheets -->
+    <div id="sheet-backdrop" hidden class="fixed inset-0 z-40 bg-on-surface/35 backdrop-blur-[1px]"></div>
+
+    <!-- Edit Photo Bottom Sheet -->
+    <div id="edit-photo-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="edit-sheet-title" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] z-50 bg-surface rounded-t-xl border-t border-outline-variant px-5 pt-3 pb-7 shadow-xl">
+      <div class="w-10 h-1 rounded-full bg-outline-variant mx-auto mb-3"></div>
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="edit-sheet-title" class="font-headline text-headline-md text-on-surface">Edit Photo</h3>
+        <div class="flex items-center gap-2">
+          <button type="button" id="reset-photo-edits" class="px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface hover:bg-surface-container">
+            Reset
+          </button>
+          <button type="button" id="close-edit-sheet" aria-label="Close" class="p-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Transform Actions (Crop, Rotate, Flip) -->
+      <div class="grid grid-cols-3 gap-2 mb-4">
+        <button type="button" id="act-crop" class="py-2 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center gap-1.5 font-label text-label-sm text-on-surface hover:bg-surface-container">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">crop</span>
+          <span>Crop</span>
+        </button>
+        <button type="button" id="act-rotate" class="py-2 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center gap-1.5 font-label text-label-sm text-on-surface hover:bg-surface-container">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">rotate_right</span>
+          <span>Rotate</span>
+        </button>
+        <button type="button" id="act-flip" class="py-2 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center gap-1.5 font-label text-label-sm text-on-surface hover:bg-surface-container">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">flip</span>
+          <span>Flip</span>
+        </button>
+      </div>
+
+      <!-- Sliders (Brightness, Contrast, Saturation) -->
+      <div class="flex flex-col gap-3">
+        <label class="flex flex-col gap-1">
+          <div class="flex justify-between font-label text-label-sm text-on-surface">
+            <span>Brightness</span>
+            <span id="val-brightness" class="text-on-surface-variant">100%</span>
+          </div>
+          <input id="range-brightness" type="range" min="60" max="140" value="100" class="w-full">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <div class="flex justify-between font-label text-label-sm text-on-surface">
+            <span>Contrast</span>
+            <span id="val-contrast" class="text-on-surface-variant">100%</span>
+          </div>
+          <input id="range-contrast" type="range" min="60" max="140" value="100" class="w-full">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <div class="flex justify-between font-label text-label-sm text-on-surface">
+            <span>Saturation</span>
+            <span id="val-saturation" class="text-on-surface-variant">100%</span>
+          </div>
+          <input id="range-saturation" type="range" min="40" max="160" value="100" class="w-full">
+        </label>
+      </div>
+    </div>
+
+    <!-- Replace Photo Bottom Sheet -->
+    <div id="replace-photo-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="replace-sheet-title" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] z-50 bg-surface rounded-t-xl border-t border-outline-variant px-5 pt-3 pb-7 shadow-xl">
+      <div class="w-10 h-1 rounded-full bg-outline-variant mx-auto mb-3"></div>
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="replace-sheet-title" class="font-headline text-headline-md text-on-surface">Replace Photo</h3>
+        <button type="button" id="close-replace-sheet" aria-label="Close" class="p-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-2">
+        <a href="../photo-selection/PhotoSelection.html" class="w-full px-3.5 py-3 rounded-lg bg-surface-container-low border border-outline-variant flex items-center gap-3 font-body text-body-md text-on-surface hover:bg-surface-container">
+          <span class="material-symbols-outlined text-xl text-primary" aria-hidden="true">photo_library</span>
+          <span>Choose from Gallery</span>
+        </a>
+        <a href="../camera/CameraScreen.html" class="w-full px-3.5 py-3 rounded-lg bg-surface-container-low border border-outline-variant flex items-center gap-3 font-body text-body-md text-on-surface hover:bg-surface-container">
+          <span class="material-symbols-outlined text-xl text-primary" aria-hidden="true">photo_camera</span>
+          <span>Take a New Photo</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <script data-stitch-original-script="d98a05edff9db4c7===../../images/explore_amalfi_coast.jpg">
+    (function () {
+      const stampPreviewFrame = document.getElementById('stamp-preview-frame');
+      const stampPhotoWindow = document.getElementById('stamp-photo-window');
+      const previewPhotoImg = document.getElementById('preview-photo-img');
+      const previewPostmarkTag = document.getElementById('preview-postmark-tag');
+
+      const shapeSelectedLabel = document.getElementById('shape-selected-label');
+      const sizeSelectedLabel = document.getElementById('size-selected-label');
+
+      const sheetBackdrop = document.getElementById('sheet-backdrop');
+      const editPhotoSheet = document.getElementById('edit-photo-sheet');
+      const replacePhotoSheet = document.getElementById('replace-photo-sheet');
+
+      const rangeBrightness = document.getElementById('range-brightness');
+      const rangeContrast = document.getElementById('range-contrast');
+      const rangeSaturation = document.getElementById('range-saturation');
+      const valBrightness = document.getElementById('val-brightness');
+      const valContrast = document.getElementById('val-contrast');
+      const valSaturation = document.getElementById('val-saturation');
+
+      const sizeLabels = {
+        Small: 'Small · 28×36 mm',
+        Medium: 'Medium · 36×48 mm',
+        Large: 'Large · 46×60 mm'
+      };
+
+      const state = {
+        photo: sessionStorage.getItem('postmark_captured_photo') || 'https://lh3.googleusercontent.com/aida/ALJJyrDeSpcSCAegPH5FK_z2IMpfVgK4GtRaPb2bgaEuzoDimDjyPC0gydjjEc9O0iFQmXt4ICiDiRG--zsu7gRDuMokwjOo20htQZDy5xhROuY_W5tVW4KzuffROZhiDypDDDLSq-VXBgz03jvPss7JjgXNIPd5UNjcleF211obHvcfqo3tjgJdRlty2DlK0shfePvlVZ4mWIF6KOYylcHrJ-kLS1-_M_4-J91uAkOpxRLpcwdFAVmZMUFkbAm7ggSI',
+        shape: 'Portrait',
+        size: 'Medium',
+        templateId: 'vintage-air',
+        templateName: 'Vintage Air',
+        borderColor: '#ECE9E3',
+        bgColor: '#FCFBF8',
+        rotate: 0,
+        flipX: false,
+        cropZoom: 1,
+        brightness: 100,
+        contrast: 100,
+        saturation: 100
+      };
+
+      previewPhotoImg.src = state.photo;
+
+      function updateStampPreview() {
+        const scaleMap = { Small: 0.86, Medium: 1, Large: 1.1 };
+        const s = scaleMap[state.size] || 1;
+
+        stampPreviewFrame.style.backgroundColor = state.bgColor;
+        stampPreviewFrame.style.borderColor = state.borderColor;
+        stampPreviewFrame.style.transform = `scale(${s})`;
+        previewPostmarkTag.textContent = state.templateName;
+
+        stampPreviewFrame.classList.toggle('rounded-full', state.shape === 'Circle');
+        stampPhotoWindow.classList.toggle('rounded-full', state.shape === 'Circle');
+
+        if (state.shape === 'Portrait') {
+          stampPhotoWindow.className = 'relative w-36 h-48 overflow-hidden bg-surface-container transition-all duration-200';
+        } else if (state.shape === 'Landscape') {
+          stampPhotoWindow.className = 'relative w-52 h-36 overflow-hidden bg-surface-container transition-all duration-200';
+        } else if (state.shape === 'Square') {
+          stampPhotoWindow.className = 'relative w-44 h-44 overflow-hidden bg-surface-container transition-all duration-200';
+        } else if (state.shape === 'Circle') {
+          stampPhotoWindow.className = 'relative w-44 h-44 rounded-full overflow-hidden bg-surface-container transition-all duration-200';
+        }
+
+        previewPhotoImg.style.transform = `rotate(${state.rotate}deg) scaleX(${state.flipX ? -state.cropZoom : state.cropZoom}) scaleY(${state.cropZoom})`;
+        previewPhotoImg.style.filter = `brightness(${state.brightness}%) contrast(${state.contrast}%) saturate(${state.saturation}%)`;
+
+        localStorage.setItem('postmark_setup_state', JSON.stringify(state));
+      }
+
+      // Shape selection
+      document.querySelectorAll('.shape-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.shape = btn.dataset.shape;
+          shapeSelectedLabel.textContent = state.shape;
+          document.querySelectorAll('.shape-btn').forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-checked', String(active));
+            b.classList.toggle('bg-accent-blush', active);
+            b.classList.toggle('border-primary', active);
+            b.classList.toggle('bg-surface', !active);
+            b.classList.toggle('border-outline-variant', !active);
+            const svg = b.querySelector('svg');
+            if (svg) {
+              svg.classList.toggle('text-primary', active);
+              svg.classList.toggle('text-on-surface-variant', !active);
+            }
+          });
+          updateStampPreview();
+        });
+      });
+
+      // Size selection
+      document.querySelectorAll('.size-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.size = btn.dataset.size;
+          sizeSelectedLabel.textContent = sizeLabels[state.size];
+          document.querySelectorAll('.size-btn').forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.classList.toggle('bg-surface', active);
+            b.classList.toggle('shadow-sm', active);
+          });
+          updateStampPreview();
+        });
+      });
+
+      // Template selection
+      document.querySelectorAll('.tpl-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          state.templateId = card.dataset.templateId;
+          state.templateName = card.dataset.templateName;
+          state.borderColor = card.dataset.borderColor;
+          state.bgColor = card.dataset.bgColor;
+
+          document.querySelectorAll('.tpl-card').forEach((c) => {
+            const active = c === card;
+            c.classList.toggle('shadow-sm', active);
+            c.classList.toggle('border-2', active);
+            c.classList.toggle('border-primary', active);
+            c.classList.toggle('border', !active);
+            c.classList.toggle('border-outline-variant', !active);
+          });
+          updateStampPreview();
+        });
+      });
+
+      // Sheets
+      function closeSheets() {
+        sheetBackdrop.hidden = true;
+        editPhotoSheet.hidden = true;
+        replacePhotoSheet.hidden = true;
+      }
+
+      document.getElementById('btn-edit-photo').addEventListener('click', () => {
+        sheetBackdrop.hidden = false;
+        editPhotoSheet.hidden = false;
+      });
+      document.getElementById('btn-replace-photo').addEventListener('click', () => {
+        sheetBackdrop.hidden = false;
+        replacePhotoSheet.hidden = false;
+      });
+      sheetBackdrop.addEventListener('click', closeSheets);
+      document.getElementById('close-edit-sheet').addEventListener('click', closeSheets);
+      document.getElementById('close-replace-sheet').addEventListener('click', closeSheets);
+
+      // Edit Photo controls
+      document.getElementById('act-crop').addEventListener('click', () => {
+        state.cropZoom = state.cropZoom === 1 ? 1.18 : 1;
+        updateStampPreview();
+      });
+      document.getElementById('act-rotate').addEventListener('click', () => {
+        state.rotate = (state.rotate + 90) % 360;
+        updateStampPreview();
+      });
+      document.getElementById('act-flip').addEventListener('click', () => {
+        state.flipX = !state.flipX;
+        updateStampPreview();
+      });
+
+      rangeBrightness.addEventListener('input', () => {
+        state.brightness = Number(rangeBrightness.value);
+        valBrightness.textContent = state.brightness + '%';
+        updateStampPreview();
+      });
+      rangeContrast.addEventListener('input', () => {
+        state.contrast = Number(rangeContrast.value);
+        valContrast.textContent = state.contrast + '%';
+        updateStampPreview();
+      });
+      rangeSaturation.addEventListener('input', () => {
+        state.saturation = Number(rangeSaturation.value);
+        valSaturation.textContent = state.saturation + '%';
+        updateStampPreview();
+      });
+
+      document.getElementById('reset-photo-edits').addEventListener('click', () => {
+        state.rotate = 0;
+        state.flipX = false;
+        state.cropZoom = 1;
+        state.brightness = 100;
+        state.contrast = 100;
+        state.saturation = 100;
+        rangeBrightness.value = 100;
+        rangeContrast.value = 100;
+        rangeSaturation.value = 100;
+        valBrightness.textContent = '100%';
+        valContrast.textContent = '100%';
+        valSaturation.textContent = '100%';
+        updateStampPreview();
+      });
+
+      updateStampPreview();
+    })();
+  </script>
+
+
+</body></html>

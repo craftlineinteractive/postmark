@@ -1,0 +1,318 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>POSTMARK — Your Memories, Always Yours</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C2503D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFF0EB',
+        'on-primary-container': '#282522',
+        'accent': '#E98270',
+        'accent-peach': '#F5C3A8',
+        'accent-sage': '#A8B99D',
+        'accent-butter': '#F0D995',
+        'accent-blush': '#FFF0EB',
+        'secondary': '#77736E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FCFBF8',
+        'on-secondary-container': '#282522',
+        'background': '#FFFFFF',
+        'on-background': '#282522',
+        'surface': '#FFFFFF',
+        'surface-bright': '#FFFFFF',
+        'surface-dim': '#F5F2EC',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FCFBF8',
+        'surface-container': '#F7F4EE',
+        'surface-container-high': '#EFECE5',
+        'surface-container-highest': '#E6E2D9',
+        'on-surface': '#282522',
+        'on-surface-variant': '#77736E',
+        'outline': '#77736E',
+        'outline-variant': '#ECE9E3',
+        'success': '#2E6F4E',
+        'warning': '#A3621B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '14px',
+        'lg': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['38px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '33px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '15px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'slide-enter': '900ms',
+        'pill-morph': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'slide-enter': '0ms',
+        'pill-morph': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'slide-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'pill-morph': 'cubic-bezier(0.4, 0, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .collection-shadow {
+      box-shadow: 0 18px 34px rgba(40, 37, 34, 0.09), 0 4px 10px rgba(40, 37, 34, 0.05);
+    }
+
+    @keyframes ob3-fade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes ob3-line {
+      from { opacity: 0; stroke-dashoffset: 180; }
+      to { opacity: 1; stroke-dashoffset: 0; }
+    }
+    .is-playing .anim-collection { animation: ob3-fade 500ms cubic-bezier(0.22, 1, 0.36, 1) 0ms both; }
+    .is-playing .anim-cloud { animation: ob3-fade 450ms cubic-bezier(0.22, 1, 0.36, 1) 250ms both; }
+    .is-playing .anim-connect { stroke-dasharray: 180; animation: ob3-line 500ms cubic-bezier(0.22, 1, 0.36, 1) 400ms both; }
+    .is-playing .anim-copy { animation: ob3-fade 400ms cubic-bezier(0.22, 1, 0.36, 1) 550ms both; }
+    .is-playing .anim-cta { animation: ob3-fade 350ms ease-out 720ms both; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .is-playing .anim-collection,
+      .is-playing .anim-cloud,
+      .is-playing .anim-connect,
+      .is-playing .anim-copy,
+      .is-playing .anim-cta {
+        animation: ob3-fade 350ms ease-out 0ms both;
+        stroke-dasharray: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-accent-blush selection:text-on-surface">
+  <main id="onboarding-screen" data-screen-id="onboarding_03" class="relative min-h-[884px] w-full max-w-[393px] mx-auto bg-surface overflow-hidden flex flex-col justify-between px-gutter-lg pt-10 pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Consistent Brand Header (Screen 3: Subtle Back Arrow + Logo + Skip) -->
+    <header class="relative z-20 flex items-center justify-between h-11 shrink-0">
+      <div class="flex items-center gap-gutter-sm">
+        <!-- COMPONENT: button-icon -->
+        <a href="../onboarding-02/Onboarding02.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to previous slide" class="w-8 h-8 -ml-1.5 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors duration-state-change">
+          <span aria-hidden="true" class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </a>
+
+        <svg class="w-6 h-7 text-accent shrink-0" viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M3 2 H6 A1 1 0 0 0 8 2 H11 A1 1 0 0 0 13 2 H16 A1 1 0 0 0 18 2 H21 V5 A1 1 0 0 0 21 7 V10 A1 1 0 0 0 21 12 V15 A1 1 0 0 0 21 17 V20 A1 1 0 0 0 21 22 V26 H18 A1 1 0 0 0 16 26 H13 A1 1 0 0 0 11 26 H8 A1 1 0 0 0 6 26 H3 V22 A1 1 0 0 0 3 20 V17 A1 1 0 0 0 3 15 V12 A1 1 0 0 0 3 10 V7 A1 1 0 0 0 3 5 Z" fill="currentColor"></path>
+          <rect x="6" y="5.5" width="12" height="17" rx="1" fill="#FFFFFF"></rect>
+          <path d="M7.5 19 C9.5 15.5, 13 14.5, 16.5 18 V21 H7.5 Z" fill="#E98270"></path>
+          <circle cx="14" cy="10.5" r="1.7" fill="#C2503D"></circle>
+        </svg>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface uppercase">POSTMARK</span>
+      </div>
+
+      <!-- COMPONENT: button-with-icon -->
+      <button id="skip-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="px-gutter-sm py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Skip</span>
+      </button>
+    </header>
+
+    <!-- Central Hero Visual (~44% height): Local Collection -> Optional Backup -> Restore Storytelling -->
+    <section aria-label="Local preservation and optional Google Drive backup" class="relative z-10 flex-1 flex flex-col items-center justify-center py-gutter-sm gap-gutter-md">
+      <div class="relative w-[328px] h-[310px] flex items-center justify-center">
+
+        <!-- Subtle Connecting Curve: Local Collection -> Backup Cloud -> Restore -->
+        <svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full text-on-surface-variant opacity-45" viewBox="0 0 328 310" fill="none">
+          <path d="M185 110 C220 75, 250 75, 268 92" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4" stroke-linecap="round" class="anim-connect"></path>
+          <path d="M276 150 C276 188, 252 212, 224 222" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4" stroke-linecap="round" class="anim-connect"></path>
+        </svg>
+
+        <!-- Main Private Local Stamp Collection Album -->
+        <div class="anim-collection absolute left-0 top-6 w-[214px] bg-surface-container-low border border-outline-variant rounded-DEFAULT p-3.5 collection-shadow z-10">
+          <div class="flex items-center justify-between mb-2.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase">Private Album</span>
+            <span class="material-symbols-outlined text-[16px] text-accent" aria-hidden="true">folder_special</span>
+          </div>
+
+          <!-- 3 Organised Colourful Stamps Inside Collection -->
+          <div class="grid grid-cols-2 gap-2">
+            <div class="bg-surface border border-accent-peach p-1 rounded-xs shadow-sm">
+              <div class="aspect-[3/4] overflow-hidden bg-surface-container">
+                <img src="images/image_1.png" alt="Coastal sunset stamp" class="w-full h-full object-cover">
+              </div>
+            </div>
+            <div class="flex flex-col gap-2">
+              <div class="bg-surface border border-accent-sage p-1 rounded-xs shadow-sm">
+                <div class="aspect-[4/3] overflow-hidden bg-surface-container">
+                  <img src="images/image_2.png" alt="Friends memory stamp" class="w-full h-full object-cover">
+                </div>
+              </div>
+              <div class="bg-surface border border-accent-butter p-1 rounded-xs shadow-sm">
+                <div class="aspect-[4/3] overflow-hidden bg-surface-container">
+                  <img src="images/image_3.png" alt="Alpine lake stamp" class="w-full h-full object-cover">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-2.5 pt-2 border-t border-outline-variant flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">On Device</span>
+            <span class="w-2 h-2 rounded-full bg-accent-sage" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <!-- Subtle Cloud Backup Element with Small Drive-Inspired Mark -->
+        <div class="anim-cloud absolute right-1 top-12 w-[112px] bg-surface border border-outline-variant rounded-md p-3 shadow-sm flex flex-col items-center gap-1.5 z-20">
+          <div class="w-10 h-10 rounded-full bg-accent-blush flex items-center justify-center relative">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">cloud_upload</span>
+          </div>
+          <!-- Small Drive-inspired triangle mark as supporting badge -->
+          <div class="flex items-center gap-1">
+            <svg aria-hidden="true" class="w-3.5 h-3.5 text-on-surface-variant" viewBox="0 0 24 24" fill="none">
+              <path d="M8.5 4H15.5L21 13.5L17.5 19.5H6.5L3 13.5L8.5 4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
+              <path d="M8.5 4L14 13.5M15.5 4L10 13.5M3 13.5H21" stroke="currentColor" stroke-width="1.3"></path>
+            </svg>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Backup</span>
+          </div>
+        </div>
+
+        <!-- Subtle Secondary Restore Indication (Lower-Right) -->
+        <div class="anim-cloud absolute right-3 bottom-4 w-[118px] bg-surface-container-low border border-outline-variant rounded-DEFAULT p-2.5 shadow-sm flex items-center gap-2 z-20">
+          <div class="w-7 h-7 rounded-sm bg-surface border border-outline-variant flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">history</span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Restore</span>
+        </div>
+
+      </div>
+
+      <!-- Privacy Note Beneath Illustration -->
+      <div class="anim-cloud flex items-center justify-center gap-1.5 px-gutter-md py-1.5 rounded-full bg-surface-container-low border border-outline-variant">
+        <span class="material-symbols-outlined text-[15px] text-on-surface-variant" aria-hidden="true">lock</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">
+          Stored on your device. Backed up when you choose.
+        </span>
+      </div>
+    </section>
+
+    <!-- Editorial Headline & Description -->
+    <section aria-label="Ownership and privacy copy" class="anim-copy relative z-10 flex flex-col gap-gutter-sm pb-gutter-lg">
+      <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface text-balance">
+        Your memories,<br>always yours.
+      </h1>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+        Your stamps stay on your device. Back up your collection to Google Drive and restore it whenever you need.
+      </p>
+    </section>
+
+    <!-- Bottom Area: Pagination Indicators & Final Get Started CTA -->
+    <footer class="anim-cta relative z-20 flex flex-col gap-gutter-md">
+      <!-- 3 Onboarding Pagination Indicators (3rd active) -->
+      <nav aria-label="Onboarding progress" class="flex items-center justify-center gap-gutter-sm">
+        <a href="../onboarding-01/Onboarding01.html" aria-label="Slide 1 of 3" class="w-1.5 h-1.5 rounded-full bg-surface-container-highest hover:bg-outline transition-all duration-pill-morph"></a>
+        <a href="../onboarding-02/Onboarding02.html" aria-label="Slide 2 of 3" class="w-1.5 h-1.5 rounded-full bg-surface-container-highest hover:bg-outline transition-all duration-pill-morph"></a>
+        <a href="Onboarding03.html" aria-current="step" aria-label="Slide 3 of 3" class="w-6 h-1.5 rounded-full bg-accent transition-all duration-pill-morph"></a>
+      </nav>
+
+      <!-- COMPONENT: button-primary -->
+      <button id="get-started-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full h-14 px-gutter-lg rounded-md bg-primary text-on-primary flex items-center justify-center gap-gutter-sm shadow-md transition-transform duration-state-change active:scale-[0.98]">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary">Get Started</span>
+        <span aria-hidden="true" class="material-symbols-outlined text-[18px]">arrow_forward</span>
+      </button>
+    </footer>
+
+    <!-- Home Screen Destination Placeholder Banner (Shown on Get Started or Skip) -->
+    <div id="home-toast" hidden role="status" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-on-surface text-surface px-gutter-md py-gutter-sm rounded-md shadow-lg flex items-center gap-gutter-sm">
+      <span class="material-symbols-outlined text-[18px] text-accent">home</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Entering POSTMARK Home Screen</span>
+    </div>
+
+  </main>
+
+  <script>
+    (function () {
+      var screen = document.getElementById('onboarding-screen');
+      var skipBtn = document.getElementById('skip-btn');
+      var startBtn = document.getElementById('get-started-btn');
+      var toast = document.getElementById('home-toast');
+      function enterHome() {
+        if (!toast) return;
+        toast.hidden = false;
+        setTimeout(function () { toast.hidden = true; }, 2200);
+      }
+      if (skipBtn) skipBtn.addEventListener('click', enterHome);
+      if (startBtn) startBtn.addEventListener('click', enterHome);
+
+      // Horizontal swipe support (swipe right -> Screen 2)
+      var startX = 0;
+      if (screen) {
+        screen.addEventListener('touchstart', function (e) {
+          startX = e.changedTouches[0].clientX;
+        }, { passive: true });
+        screen.addEventListener('touchend', function (e) {
+          var dx = e.changedTouches[0].clientX - startX;
+          if (dx > 48) {
+            var prevLink = document.querySelector('a[href*="Onboarding02.html"]');
+            if (prevLink) prevLink.click();
+          }
+        }, { passive: true });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,398 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>POSTMARK — Splash Screen</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C2503D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFF0EB',
+        'on-primary-container': '#282522',
+        'accent': '#E98270',
+        'accent-peach': '#F5C3A8',
+        'accent-sage': '#A8B99D',
+        'accent-butter': '#F0D995',
+        'accent-blush': '#FFF0EB',
+        'secondary': '#77736E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FCFBF8',
+        'on-secondary-container': '#282522',
+        'background': '#FFFFFF',
+        'on-background': '#282522',
+        'surface': '#FFFFFF',
+        'surface-bright': '#FFFFFF',
+        'surface-dim': '#F5F2EC',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FCFBF8',
+        'surface-container': '#F7F4EE',
+        'surface-container-high': '#EFECE5',
+        'surface-container-highest': '#E6E2D9',
+        'on-surface': '#282522',
+        'on-surface-variant': '#77736E',
+        'outline': '#77736E',
+        'outline-variant': '#ECE9E3',
+        'success': '#2E6F4E',
+        'warning': '#A3621B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '14px',
+        'lg': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['38px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '33px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '15px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'slide-enter': '900ms',
+        'pill-morph': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'slide-enter': '0ms',
+        'pill-morph': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'slide-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'pill-morph': 'cubic-bezier(0.4, 0, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Soft monochromatic paper shadows */
+    .stamp-shadow-main {
+      filter: drop-shadow(0 16px 28px rgba(23, 23, 23, 0.11)) drop-shadow(0 3px 8px rgba(23, 23, 23, 0.06));
+    }
+    .stamp-shadow-secondary {
+      filter: drop-shadow(0 10px 20px rgba(23, 23, 23, 0.08)) drop-shadow(0 2px 6px rgba(23, 23, 23, 0.04));
+    }
+
+    /* ========================================================================
+       POSTMARK 7-STAGE SPLASH CHOREOGRAPHY (0–2800ms)
+       01: White Canvas Appearance (0–300ms)
+       02: Stamp Border Drawing (300–850ms)
+       03: Photograph Reveal (650–1200ms)
+       04: Secondary Stamp Movement (900–1450ms)
+       05: Postmark Cancellation Effect (1200–1750ms)
+       06: Brand Wordmark & Tagline Reveal (1550–2150ms)
+       07: Final Loading State (2150–2800ms)
+       ======================================================================== */
+
+    @keyframes pm-canvas-fade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes pm-border-draw {
+      from {
+        opacity: 0;
+        clip-path: inset(0 0 100% 0);
+      }
+      to {
+        opacity: 1;
+        clip-path: inset(0 0 0% 0);
+      }
+    }
+    @keyframes pm-photo-wipe {
+      from {
+        opacity: 0.2;
+        clip-path: inset(0 100% 0 0);
+      }
+      to {
+        opacity: 1;
+        clip-path: inset(0 0% 0 0);
+      }
+    }
+    @keyframes pm-secondary-settle {
+      from {
+        opacity: 0;
+        transform: translateY(14px) rotate(-0.5deg);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) rotate(-3deg);
+      }
+    }
+    @keyframes pm-stroke-draw {
+      from {
+        opacity: 0;
+        stroke-dashoffset: 360;
+      }
+      to {
+        opacity: 1;
+        stroke-dashoffset: 0;
+      }
+    }
+    @keyframes pm-wordmark-reveal {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes pm-fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes pm-loading-fill {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(0%); }
+    }
+
+    .is-playing .anim-canvas {
+      animation: pm-canvas-fade 300ms cubic-bezier(0.22, 1, 0.36, 1) 0ms both;
+    }
+    .is-playing .anim-stamp-border {
+      animation: pm-border-draw 550ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both;
+    }
+    .is-playing .anim-photo-wipe {
+      animation: pm-photo-wipe 550ms cubic-bezier(0.22, 1, 0.36, 1) 650ms both;
+    }
+    .is-playing .anim-secondary-stamp {
+      animation: pm-secondary-settle 550ms cubic-bezier(0.22, 1, 0.36, 1) 900ms both;
+    }
+    .is-playing .anim-postmark-stroke {
+      stroke-dasharray: 360;
+      animation: pm-stroke-draw 550ms cubic-bezier(0.22, 1, 0.36, 1) 1200ms both;
+    }
+    .is-playing .anim-wordmark {
+      animation: pm-wordmark-reveal 450ms cubic-bezier(0.22, 1, 0.36, 1) 1550ms both;
+    }
+    .is-playing .anim-tagline {
+      animation: pm-fade-in 400ms cubic-bezier(0.22, 1, 0.36, 1) 1750ms both;
+    }
+    .is-playing .anim-loading-wrap {
+      animation: pm-fade-in 300ms ease-out 2150ms both;
+    }
+    .is-playing .anim-loading-bar {
+      animation: pm-loading-fill 650ms cubic-bezier(0.4, 0, 0.2, 1) 2150ms both;
+    }
+
+    /* Resting settled rotation for secondary stamp */
+    .anim-secondary-stamp {
+      transform: rotate(-3deg);
+    }
+
+    /* Reduced-Motion Alternative: Simple gentle fades without movement */
+    @media (prefers-reduced-motion: reduce) {
+      .is-playing .anim-canvas,
+      .is-playing .anim-stamp-border,
+      .is-playing .anim-photo-wipe,
+      .is-playing .anim-secondary-stamp,
+      .is-playing .anim-postmark-stroke,
+      .is-playing .anim-wordmark,
+      .is-playing .anim-tagline,
+      .is-playing .anim-loading-wrap {
+        animation: pm-fade-in 400ms ease-out 0ms both;
+        clip-path: none !important;
+        stroke-dasharray: none !important;
+      }
+      .is-playing .anim-secondary-stamp {
+        transform: rotate(-3deg);
+      }
+      .is-playing .anim-loading-bar {
+        animation: none;
+        transform: translateX(0%);
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-surface-container-high selection:text-on-surface">
+  <main class="relative min-h-[884px] w-full max-w-[393px] mx-auto bg-surface overflow-hidden flex flex-col justify-between px-gutter-lg pt-14 pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Area: Generous, Calm White Space -->
+    <header class="h-8 shrink-0" aria-hidden="true"></header>
+
+    <!-- Central Area: Layered Monochrome Postage Stamp Artwork (~40-45% height) -->
+    <section aria-label="POSTMARK hero stamp composition" class="anim-canvas relative z-10 flex-1 flex items-center justify-center">
+      <div class="relative w-[320px] h-[380px] flex items-center justify-center">
+
+        <!-- Secondary Overlapping Stamp (Behind, subtle offset & -3deg rotation) -->
+        <div class="anim-secondary-stamp stamp-shadow-secondary absolute left-3 top-6 w-[176px]">
+          <div class="relative p-3.5 pb-4">
+            <svg aria-hidden="true" class="absolute inset-0 w-full h-full text-surface-container-low" viewBox="0 0 176 244" preserveAspectRatio="none">
+              <defs>
+                <mask id="pm-perf-secondary">
+                  <rect width="176" height="244" fill="white"></rect>
+                  <g fill="black">
+                    <circle cx="12" cy="0" r="4"></circle><circle cx="26" cy="0" r="4"></circle><circle cx="40" cy="0" r="4"></circle><circle cx="54" cy="0" r="4"></circle><circle cx="68" cy="0" r="4"></circle><circle cx="82" cy="0" r="4"></circle><circle cx="96" cy="0" r="4"></circle><circle cx="110" cy="0" r="4"></circle><circle cx="124" cy="0" r="4"></circle><circle cx="138" cy="0" r="4"></circle><circle cx="152" cy="0" r="4"></circle><circle cx="164" cy="0" r="4"></circle>
+                    <circle cx="12" cy="244" r="4"></circle><circle cx="26" cy="244" r="4"></circle><circle cx="40" cy="244" r="4"></circle><circle cx="54" cy="244" r="4"></circle><circle cx="68" cy="244" r="4"></circle><circle cx="82" cy="244" r="4"></circle><circle cx="96" cy="244" r="4"></circle><circle cx="110" cy="244" r="4"></circle><circle cx="124" cy="244" r="4"></circle><circle cx="138" cy="244" r="4"></circle><circle cx="152" cy="244" r="4"></circle><circle cx="164" cy="244" r="4"></circle>
+                    <circle cx="0" cy="14" r="4"></circle><circle cx="0" cy="28" r="4"></circle><circle cx="0" cy="42" r="4"></circle><circle cx="0" cy="56" r="4"></circle><circle cx="0" cy="70" r="4"></circle><circle cx="0" cy="84" r="4"></circle><circle cx="0" cy="98" r="4"></circle><circle cx="0" cy="112" r="4"></circle><circle cx="0" cy="126" r="4"></circle><circle cx="0" cy="140" r="4"></circle><circle cx="0" cy="154" r="4"></circle><circle cx="0" cy="168" r="4"></circle><circle cx="0" cy="182" r="4"></circle><circle cx="0" cy="196" r="4"></circle><circle cx="0" cy="210" r="4"></circle><circle cx="0" cy="224" r="4"></circle><circle cx="0" cy="234" r="4"></circle>
+                    <circle cx="176" cy="14" r="4"></circle><circle cx="176" cy="28" r="4"></circle><circle cx="176" cy="42" r="4"></circle><circle cx="176" cy="56" r="4"></circle><circle cx="176" cy="70" r="4"></circle><circle cx="176" cy="84" r="4"></circle><circle cx="176" cy="98" r="4"></circle><circle cx="176" cy="112" r="4"></circle><circle cx="176" cy="126" r="4"></circle><circle cx="176" cy="140" r="4"></circle><circle cx="176" cy="154" r="4"></circle><circle cx="176" cy="168" r="4"></circle><circle cx="176" cy="182" r="4"></circle><circle cx="176" cy="196" r="4"></circle><circle cx="176" cy="210" r="4"></circle><circle cx="176" cy="224" r="4"></circle><circle cx="176" cy="234" r="4"></circle>
+                  </g>
+                </mask>
+              </defs>
+              <rect width="176" height="244" fill="currentColor" mask="url(#pm-perf-secondary)"></rect>
+              <rect x="0.5" y="0.5" width="175" height="243" fill="none" stroke="#E8E8E8" stroke-width="1" mask="url(#pm-perf-secondary)"></rect>
+            </svg>
+
+            <div class="relative z-10 border border-outline-variant p-1 bg-surface">
+              <div class="relative overflow-hidden aspect-[3/4] bg-decorative">
+                <img src="images/image_1.png" alt="Black and white photograph of misty alpine ridges reflected in a calm lake" class="w-full h-full object-cover grayscale contrast-110">
+              </div>
+            </div>
+            <div class="relative z-10 mt-2 flex items-center justify-between px-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">No. 011</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">2026</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Oversized Hero Stamp (Foreground, portrait-oriented) -->
+        <div class="stamp-shadow-main relative z-10 translate-x-5 translate-y-3 w-[238px]">
+          <div class="anim-stamp-border relative p-4 pb-5">
+            <!-- Perforated Stamp Paper SVG Silhouette -->
+            <svg aria-hidden="true" class="absolute inset-0 w-full h-full text-surface" viewBox="0 0 238 336" preserveAspectRatio="none">
+              <defs>
+                <mask id="pm-perf-main">
+                  <rect width="238" height="336" fill="white"></rect>
+                  <g fill="black">
+                    <!-- Top & Bottom perforations -->
+                    <circle cx="14" cy="0" r="4.5"></circle><circle cx="28" cy="0" r="4.5"></circle><circle cx="42" cy="0" r="4.5"></circle><circle cx="56" cy="0" r="4.5"></circle><circle cx="70" cy="0" r="4.5"></circle><circle cx="84" cy="0" r="4.5"></circle><circle cx="98" cy="0" r="4.5"></circle><circle cx="112" cy="0" r="4.5"></circle><circle cx="126" cy="0" r="4.5"></circle><circle cx="140" cy="0" r="4.5"></circle><circle cx="154" cy="0" r="4.5"></circle><circle cx="168" cy="0" r="4.5"></circle><circle cx="182" cy="0" r="4.5"></circle><circle cx="196" cy="0" r="4.5"></circle><circle cx="210" cy="0" r="4.5"></circle><circle cx="224" cy="0" r="4.5"></circle>
+                    <circle cx="14" cy="336" r="4.5"></circle><circle cx="28" cy="336" r="4.5"></circle><circle cx="42" cy="336" r="4.5"></circle><circle cx="56" cy="336" r="4.5"></circle><circle cx="70" cy="336" r="4.5"></circle><circle cx="84" cy="336" r="4.5"></circle><circle cx="98" cy="336" r="4.5"></circle><circle cx="112" cy="336" r="4.5"></circle><circle cx="126" cy="336" r="4.5"></circle><circle cx="140" cy="336" r="4.5"></circle><circle cx="154" cy="336" r="4.5"></circle><circle cx="168" cy="336" r="4.5"></circle><circle cx="182" cy="336" r="4.5"></circle><circle cx="196" cy="336" r="4.5"></circle><circle cx="210" cy="336" r="4.5"></circle><circle cx="224" cy="336" r="4.5"></circle>
+                    <!-- Left & Right perforations -->
+                    <circle cx="0" cy="14" r="4.5"></circle><circle cx="0" cy="28" r="4.5"></circle><circle cx="0" cy="42" r="4.5"></circle><circle cx="0" cy="56" r="4.5"></circle><circle cx="0" cy="70" r="4.5"></circle><circle cx="0" cy="84" r="4.5"></circle><circle cx="0" cy="98" r="4.5"></circle><circle cx="0" cy="112" r="4.5"></circle><circle cx="0" cy="126" r="4.5"></circle><circle cx="0" cy="140" r="4.5"></circle><circle cx="0" cy="154" r="4.5"></circle><circle cx="0" cy="168" r="4.5"></circle><circle cx="0" cy="182" r="4.5"></circle><circle cx="0" cy="196" r="4.5"></circle><circle cx="0" cy="210" r="4.5"></circle><circle cx="0" cy="224" r="4.5"></circle><circle cx="0" cy="238" r="4.5"></circle><circle cx="0" cy="252" r="4.5"></circle><circle cx="0" cy="266" r="4.5"></circle><circle cx="0" cy="280" r="4.5"></circle><circle cx="0" cy="294" r="4.5"></circle><circle cx="0" cy="308" r="4.5"></circle><circle cx="0" cy="322" r="4.5"></circle>
+                    <circle cx="238" cy="14" r="4.5"></circle><circle cx="238" cy="28" r="4.5"></circle><circle cx="238" cy="42" r="4.5"></circle><circle cx="238" cy="56" r="4.5"></circle><circle cx="238" cy="70" r="4.5"></circle><circle cx="238" cy="84" r="4.5"></circle><circle cx="238" cy="98" r="4.5"></circle><circle cx="238" cy="112" r="4.5"></circle><circle cx="238" cy="126" r="4.5"></circle><circle cx="238" cy="140" r="4.5"></circle><circle cx="238" cy="154" r="4.5"></circle><circle cx="238" cy="168" r="4.5"></circle><circle cx="238" cy="182" r="4.5"></circle><circle cx="238" cy="196" r="4.5"></circle><circle cx="238" cy="210" r="4.5"></circle><circle cx="238" cy="224" r="4.5"></circle><circle cx="238" cy="238" r="4.5"></circle><circle cx="238" cy="252" r="4.5"></circle><circle cx="238" cy="266" r="4.5"></circle><circle cx="238" cy="280" r="4.5"></circle><circle cx="238" cy="294" r="4.5"></circle><circle cx="238" cy="308" r="4.5"></circle><circle cx="238" cy="322" r="4.5"></circle>
+                  </g>
+                </mask>
+              </defs>
+              <rect width="238" height="336" fill="currentColor" mask="url(#pm-perf-main)"></rect>
+              <rect x="0.5" y="0.5" width="237" height="335" fill="none" stroke="#E8E8E8" stroke-width="1" mask="url(#pm-perf-main)"></rect>
+            </svg>
+
+            <!-- Delicate Inner Archival Frame -->
+            <div class="relative z-10 border border-outline-variant p-1.5 bg-surface">
+              <!-- Fine corner registration ticks -->
+              <span aria-hidden="true" class="absolute -top-0.5 -left-0.5 w-1.5 h-1.5 border-t border-l border-primary"></span>
+              <span aria-hidden="true" class="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 border-t border-r border-primary"></span>
+              <span aria-hidden="true" class="absolute -bottom-0.5 -left-0.5 w-1.5 h-1.5 border-b border-l border-primary"></span>
+              <span aria-hidden="true" class="absolute -bottom-0.5 -right-0.5 w-1.5 h-1.5 border-b border-r border-primary"></span>
+
+              <!-- Left-to-Right Grayscale Photograph Reveal -->
+              <div class="anim-photo-wipe relative overflow-hidden aspect-[3/4] bg-decorative">
+                <img src="images/image_2.png" alt="Black and white photograph of a quiet European stone colonnade street" class="w-full h-full object-cover grayscale contrast-115">
+              </div>
+            </div>
+
+            <!-- Stamp Archival Metadata Footer -->
+            <div class="relative z-10 mt-2.5 flex items-center justify-between px-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">OCT 14 • 2026</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase">NO. 018</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Signature Postmark Cancellation Graphic (extends around & partially across main stamp) -->
+        <svg aria-hidden="true" class="pointer-events-none absolute -right-4 top-10 w-[180px] h-[180px] z-20" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Outer fine circular cancellation ring -->
+          <circle cx="104" cy="76" r="52" stroke="#171717" stroke-width="1" stroke-opacity="0.72" class="anim-postmark-stroke"></circle>
+          <!-- Inner fine circular ring -->
+          <circle cx="104" cy="76" r="38" stroke="#666666" stroke-width="0.75" stroke-dasharray="3 3" stroke-opacity="0.7" class="anim-postmark-stroke"></circle>
+          <!-- Horizontal postal bar across ring -->
+          <path d="M68 76 H140" stroke="#171717" stroke-width="0.85" stroke-opacity="0.65" class="anim-postmark-stroke"></path>
+          <!-- Fine wavy cancellation lines extending across upper-right stamp edge -->
+          <path d="M4 58 C28 48, 48 68, 72 58" stroke="#171717" stroke-width="0.9" stroke-opacity="0.55" stroke-linecap="round" class="anim-postmark-stroke"></path>
+          <path d="M0 68 C24 58, 44 78, 68 68" stroke="#666666" stroke-width="0.8" stroke-opacity="0.5" stroke-linecap="round" class="anim-postmark-stroke"></path>
+          <path d="M4 78 C28 68, 48 88, 72 78" stroke="#171717" stroke-width="0.9" stroke-opacity="0.55" stroke-linecap="round" class="anim-postmark-stroke"></path>
+          <!-- Small understated postal-style micro text inside ring -->
+          <text x="104" y="66" text-anchor="middle" fill="#171717" fill-opacity="0.75" font-family="Manrope, sans-serif" font-size="7.5" font-weight="600" letter-spacing="1.6">POSTMARK</text>
+          <text x="104" y="90" text-anchor="middle" fill="#666666" fill-opacity="0.8" font-family="Manrope, sans-serif" font-size="6.5" font-weight="500" letter-spacing="1.2">ARCHIVE</text>
+        </svg>
+
+      </div>
+    </section>
+
+    <!-- Brand Area: POSTMARK Wordmark & Instrument Serif Tagline -->
+    <section aria-label="POSTMARK brand identity" class="relative z-10 flex flex-col items-center text-center gap-gutter-xs pb-gutter-xl">
+      <!-- COMPONENT: typography-display -->
+      <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="anim-wordmark font-display text-display-lg-mobile text-on-surface uppercase">POSTMARK</h1>
+
+      <!-- COMPONENT: typography-body -->
+      <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="headline-md" class="anim-tagline font-headline text-headline-md text-on-surface-variant">Make moments memorable.</p>
+    </section>
+
+    <!-- Bottom Area: Minimal Monochromatic Loading Indicator & Safe-Area Spacing -->
+    <footer class="anim-loading-wrap relative z-10 flex flex-col items-center justify-center gap-gutter-sm pb-gutter-xs">
+      <!-- COMPONENT: loading-linear-2 -->
+      <div role="progressbar" data-component-id="loading-linear-2" data-component-type="loading" data-component-variant="linear" aria-label="Preparing your memories" class="w-24 h-0.5 rounded-full bg-surface-container-high overflow-hidden relative">
+        <span class="anim-loading-bar block w-full h-full rounded-full bg-primary"></span>
+      </div>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">
+        Preparing your memories
+      </span>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      var root = document.querySelector('main');
+      if (!root) return;
+      root.addEventListener('click', function () {
+        root.classList.remove('is-playing');
+        void root.offsetWidth;
+        root.classList.add('is-playing');
+      });
+    })();
+  </script>
+
+
+</body></html>

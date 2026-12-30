@@ -1,0 +1,531 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>POSTMARK — Camera</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C2503D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFF0EB',
+        'on-primary-container': '#282522',
+        'accent': '#E98270',
+        'accent-peach': '#F5C3A8',
+        'accent-sage': '#A8B99D',
+        'accent-butter': '#F0D995',
+        'accent-blush': '#FFF0EB',
+        'secondary': '#77736E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FCFBF8',
+        'on-secondary-container': '#282522',
+        'background': '#FFFFFF',
+        'on-background': '#282522',
+        'surface': '#FFFFFF',
+        'surface-bright': '#FFFFFF',
+        'surface-dim': '#F5F2EC',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FCFBF8',
+        'surface-container': '#F7F4EE',
+        'surface-container-high': '#EFECE5',
+        'surface-container-highest': '#E6E2D9',
+        'on-surface': '#282522',
+        'on-surface-variant': '#77736E',
+        'outline': '#77736E',
+        'outline-variant': '#ECE9E3',
+        'success': '#2E6F4E',
+        'warning': '#A3621B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '14px',
+        'lg': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['38px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '33px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '15px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'slide-enter': '900ms',
+        'pill-morph': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'slide-enter': '0ms',
+        'pill-morph': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'slide-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'pill-morph': 'cubic-bezier(0.4, 0, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    @keyframes focusPulse {
+      0% { transform: translate(-50%, -50%) scale(1.25); opacity: 0.4; }
+      40% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+    }
+    .focus-ring-anim {
+      animation: focusPulse 1100ms ease-out forwards;
+    }
+
+    @keyframes shutterFlash {
+      0% { opacity: 0.85; }
+      100% { opacity: 0; }
+    }
+    .shutter-flash-anim {
+      animation: shutterFlash 260ms ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-neutral-950 text-white antialiased">
+  <div id="camera-screen" data-screen-id="camera_screen" class="relative min-h-[884px] w-full max-w-[393px] mx-auto bg-neutral-950 flex flex-col overflow-hidden select-none" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Live Camera Viewfinder -->
+    <div id="viewfinder-stage" class="relative flex-1 w-full flex items-center justify-center bg-neutral-950 overflow-hidden">
+
+      <!-- Aspect-Ratio Frame -->
+      <div id="viewfinder-frame" class="absolute inset-0 overflow-hidden transition-all duration-200">
+        <img id="camera-feed-img" src="images/image_1.png" alt="Live camera viewfinder" class="absolute inset-0 w-full h-full object-cover transition-transform duration-200">
+
+        <!-- Optional Composition Grid (3x3 Rule of Thirds) -->
+        <div id="camera-grid" hidden aria-hidden="true" class="pointer-events-none absolute inset-0 grid grid-cols-3 grid-rows-3">
+          <div class="border-r border-b border-white/30"></div>
+          <div class="border-r border-b border-white/30"></div>
+          <div class="border-b border-white/30"></div>
+          <div class="border-r border-b border-white/30"></div>
+          <div class="border-r border-b border-white/30"></div>
+          <div class="border-b border-white/30"></div>
+          <div class="border-r border-white/30"></div>
+          <div class="border-r border-white/30"></div>
+          <div></div>
+        </div>
+
+        <!-- Tap-to-Focus Indicator -->
+        <div id="focus-indicator" hidden aria-hidden="true" class="pointer-events-none absolute w-16 h-16 rounded-full border-2 border-accent shadow-md" style="left: 50%; top: 46%;">
+          <span class="absolute inset-3 rounded-full border border-white/70"></span>
+        </div>
+
+        <!-- Timer Countdown Overlay -->
+        <div id="timer-countdown" hidden aria-live="assertive" class="pointer-events-none absolute inset-0 flex items-center justify-center bg-neutral-950/25">
+          <span id="timer-countdown-value" class="font-display text-display-lg text-white drop-shadow-lg">3</span>
+        </div>
+
+        <!-- Capture Flash Overlay -->
+        <div id="capture-flash" hidden aria-hidden="true" class="pointer-events-none absolute inset-0 bg-white"></div>
+      </div>
+
+      <!-- Top Camera Controls Overlay -->
+      <header class="absolute top-0 inset-x-0 z-20 px-4 pt-4 pb-2 flex items-center justify-between gap-2 bg-gradient-to-b from-neutral-950/60 to-transparent">
+        <a href="../photo-selection/PhotoSelection.html" aria-label="Close camera" class="w-10 h-10 rounded-full bg-on-surface/70 backdrop-blur-sm text-white flex items-center justify-center hover:bg-on-surface/90 active:scale-95 transition-all">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">close</span>
+        </a>
+
+        <button type="button" id="btn-flash" aria-label="Flash: Auto" class="w-10 h-10 rounded-full bg-on-surface/70 backdrop-blur-sm text-white flex items-center justify-center hover:bg-on-surface/90 active:scale-95 transition-all">
+          <span id="icon-flash" class="material-symbols-outlined text-xl" aria-hidden="true">flash_auto</span>
+        </button>
+
+        <button type="button" id="btn-grid" aria-label="Toggle composition grid" aria-pressed="false" class="w-10 h-10 rounded-full bg-on-surface/70 backdrop-blur-sm text-white flex items-center justify-center hover:bg-on-surface/90 active:scale-95 transition-all">
+          <span id="icon-grid" class="material-symbols-outlined text-xl" aria-hidden="true">grid_off</span>
+        </button>
+
+        <button type="button" id="btn-timer" aria-label="Timer: Off" class="w-10 h-10 rounded-full bg-on-surface/70 backdrop-blur-sm text-white flex items-center justify-center hover:bg-on-surface/90 active:scale-95 transition-all">
+          <span id="icon-timer" class="material-symbols-outlined text-xl" aria-hidden="true">timer_off</span>
+        </button>
+
+        <button type="button" id="btn-more-settings" aria-label="More camera options" class="w-10 h-10 rounded-full bg-on-surface/70 backdrop-blur-sm text-white flex items-center justify-center hover:bg-on-surface/90 active:scale-95 transition-all">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">tune</span>
+        </button>
+      </header>
+
+      <!-- Subtle Zoom Pill -->
+      <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1 p-1 rounded-full bg-on-surface/70 backdrop-blur-sm">
+        <button type="button" data-zoom="1" aria-pressed="true" class="zoom-btn px-2.5 py-0.5 rounded-full bg-white text-on-surface font-label text-label-sm transition-all">1×</button>
+        <button type="button" data-zoom="1.4" aria-pressed="false" class="zoom-btn px-2.5 py-0.5 rounded-full text-white font-label text-label-sm transition-all">1.4×</button>
+        <button type="button" data-zoom="2" aria-pressed="false" class="zoom-btn px-2.5 py-0.5 rounded-full text-white font-label text-label-sm transition-all">2×</button>
+      </div>
+
+      <!-- Camera State Fallback Overlay (Permission Denied / Unavailable / Initializing) -->
+      <div id="camera-state-overlay" hidden class="absolute inset-0 z-30 bg-neutral-950/95 px-6 flex flex-col items-center justify-center text-center gap-3">
+        <span id="state-icon" class="material-symbols-outlined text-3xl text-accent" aria-hidden="true">no_photography</span>
+        <h2 id="state-title" class="font-headline text-headline-md text-white">Camera access needed</h2>
+        <p id="state-desc" class="font-body text-body-md text-white/80 max-w-xs">
+          Allow camera permission to capture a photograph for your stamp.
+        </p>
+        <div class="flex items-center gap-2.5 mt-2">
+          <button type="button" id="state-retry-btn" class="px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md">
+            Try Again
+          </button>
+          <a href="../photo-selection/PhotoSelection.html" class="px-4 py-2 rounded-full bg-on-surface text-white font-label text-label-md">
+            Use Gallery
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Camera Control Panel -->
+    <footer class="relative z-20 bg-neutral-950 px-6 pt-4 pb-6 flex flex-col items-center gap-4">
+      <div class="w-full grid grid-cols-3 items-center">
+        <!-- Left: Recent Photo Gallery Thumbnail -->
+        <div class="flex justify-start">
+          <a href="../photo-selection/PhotoSelection.html" aria-label="Open Photo Selection" class="w-12 h-12 rounded-md overflow-hidden border-2 border-white/85 bg-on-surface active:scale-95 transition-transform">
+            <img src="images/image_2.png" alt="Recent gallery photo" class="w-full h-full object-cover">
+          </a>
+        </div>
+
+        <!-- Centre: Large Circular Shutter Button -->
+        <div class="flex justify-center">
+          <button type="button" id="btn-shutter" aria-label="Capture photo" class="p-1 rounded-full border-4 border-white active:scale-95 transition-transform">
+            <span class="block w-14 h-14 rounded-full bg-white hover:bg-surface-container-low transition-colors"></span>
+          </button>
+        </div>
+
+        <!-- Right: Switch Camera -->
+        <div class="flex justify-end">
+          <button type="button" id="btn-switch-camera" aria-label="Switch front or rear camera" class="w-12 h-12 rounded-full bg-on-surface text-white flex items-center justify-center hover:bg-neutral-800 active:scale-95 transition-all">
+            <span class="material-symbols-outlined text-2xl" aria-hidden="true">flip_camera_ios</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mode Selector -->
+      <div role="tablist" aria-label="Camera mode" class="flex items-center justify-center gap-6">
+        <button type="button" role="tab" aria-selected="true" data-mode="PHOTO" class="mode-tab font-label text-label-sm text-accent uppercase transition-colors">
+          PHOTO
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-mode="PORTRAIT" class="mode-tab font-label text-label-sm text-white/75 hover:text-white uppercase transition-colors">
+          PORTRAIT
+        </button>
+      </div>
+    </footer>
+
+    <!-- Hidden Declarative Link for Next Screen -->
+    <a id="next-screen-link" href="../photo-review/PhotoReviewSetup.html" hidden aria-hidden="true"></a>
+
+    <!-- Backdrop for Camera Settings Sheet -->
+    <div id="settings-backdrop" hidden class="fixed inset-0 z-40 bg-neutral-950/55 backdrop-blur-[1px]"></div>
+
+    <!-- Compact Camera Settings Bottom Sheet -->
+    <div id="camera-settings-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="camera-settings-title" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] z-50 bg-surface text-on-surface rounded-t-xl border-t border-outline-variant px-5 pt-3 pb-7 shadow-xl">
+      <div class="w-10 h-1 rounded-full bg-outline-variant mx-auto mb-3"></div>
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="camera-settings-title" class="font-headline text-headline-md text-on-surface">Camera Settings</h2>
+        <button type="button" id="close-settings-btn" aria-label="Close camera settings" class="p-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-4">
+        <!-- Flash -->
+        <div class="flex items-center justify-between gap-3">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Flash</span>
+          <div role="group" aria-label="Flash mode" class="inline-flex p-0.5 rounded-full bg-surface-container border border-outline-variant">
+            <button type="button" data-flash="Auto" aria-pressed="true" class="sheet-flash-btn px-3 py-1 rounded-full bg-surface text-on-surface shadow-sm font-label text-label-sm">Auto</button>
+            <button type="button" data-flash="On" aria-pressed="false" class="sheet-flash-btn px-3 py-1 rounded-full text-on-surface font-label text-label-sm">On</button>
+            <button type="button" data-flash="Off" aria-pressed="false" class="sheet-flash-btn px-3 py-1 rounded-full text-on-surface font-label text-label-sm">Off</button>
+          </div>
+        </div>
+
+        <!-- Aspect Ratio -->
+        <div class="flex items-center justify-between gap-3">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Aspect ratio</span>
+          <div role="group" aria-label="Aspect ratio" class="inline-flex p-0.5 rounded-full bg-surface-container border border-outline-variant">
+            <button type="button" data-ratio="Original" aria-pressed="true" class="sheet-ratio-btn px-2.5 py-1 rounded-full bg-surface text-on-surface shadow-sm font-label text-label-sm">Original</button>
+            <button type="button" data-ratio="1:1" aria-pressed="false" class="sheet-ratio-btn px-2.5 py-1 rounded-full text-on-surface font-label text-label-sm">1:1</button>
+            <button type="button" data-ratio="4:3" aria-pressed="false" class="sheet-ratio-btn px-2.5 py-1 rounded-full text-on-surface font-label text-label-sm">4:3</button>
+            <button type="button" data-ratio="16:9" aria-pressed="false" class="sheet-ratio-btn px-2.5 py-1 rounded-full text-on-surface font-label text-label-sm">16:9</button>
+          </div>
+        </div>
+
+        <!-- Grid -->
+        <div class="flex items-center justify-between gap-3">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Grid</span>
+          <div role="group" aria-label="Grid overlay" class="inline-flex p-0.5 rounded-full bg-surface-container border border-outline-variant">
+            <button type="button" data-grid="Off" aria-pressed="true" class="sheet-grid-btn px-3 py-1 rounded-full bg-surface text-on-surface shadow-sm font-label text-label-sm">Off</button>
+            <button type="button" data-grid="On" aria-pressed="false" class="sheet-grid-btn px-3 py-1 rounded-full text-on-surface font-label text-label-sm">On</button>
+          </div>
+        </div>
+
+        <!-- Timer -->
+        <div class="flex items-center justify-between gap-3">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Timer</span>
+          <div role="group" aria-label="Shutter timer" class="inline-flex p-0.5 rounded-full bg-surface-container border border-outline-variant">
+            <button type="button" data-timer="0" aria-pressed="true" class="sheet-timer-btn px-3 py-1 rounded-full bg-surface text-on-surface shadow-sm font-label text-label-sm">Off</button>
+            <button type="button" data-timer="3" aria-pressed="false" class="sheet-timer-btn px-3 py-1 rounded-full text-on-surface font-label text-label-sm">3s</button>
+            <button type="button" data-timer="10" aria-pressed="false" class="sheet-timer-btn px-3 py-1 rounded-full text-on-surface font-label text-label-sm">10s</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script data-stitch-original-script="8ee0f6377f8e3b73===../../images/ob2_friends_memory.jpg|||d98a05edff9db4c7===../../images/explore_amalfi_coast.jpg">
+    (function () {
+      const viewfinderFrame = document.getElementById('viewfinder-frame');
+      const cameraFeedImg = document.getElementById('camera-feed-img');
+      const cameraGrid = document.getElementById('camera-grid');
+      const focusIndicator = document.getElementById('focus-indicator');
+      const captureFlash = document.getElementById('capture-flash');
+      const timerCountdown = document.getElementById('timer-countdown');
+      const timerCountdownValue = document.getElementById('timer-countdown-value');
+
+      const btnFlash = document.getElementById('btn-flash');
+      const iconFlash = document.getElementById('icon-flash');
+      const btnGrid = document.getElementById('btn-grid');
+      const iconGrid = document.getElementById('icon-grid');
+      const btnTimer = document.getElementById('btn-timer');
+      const iconTimer = document.getElementById('icon-timer');
+      const btnMoreSettings = document.getElementById('btn-more-settings');
+      const btnShutter = document.getElementById('btn-shutter');
+      const btnSwitchCamera = document.getElementById('btn-switch-camera');
+
+      const settingsBackdrop = document.getElementById('settings-backdrop');
+      const settingsSheet = document.getElementById('camera-settings-sheet');
+      const closeSettingsBtn = document.getElementById('close-settings-btn');
+      const nextScreenLink = document.getElementById('next-screen-link');
+
+      const flashModes = ['Auto', 'On', 'Off'];
+      const flashIcons = { Auto: 'flash_auto', On: 'flash_on', Off: 'flash_off' };
+      const timerModes = [0, 3, 10];
+      const timerIcons = { 0: 'timer_off', 3: 'timer_3', 10: 'timer_10' };
+
+      let currentFlash = 'Auto';
+      let gridEnabled = false;
+      let currentTimer = 0;
+      let currentRatio = 'Original';
+      let currentZoom = 1;
+      let isFrontCamera = false;
+      let isCapturing = false;
+
+      function syncSegButtons(selector, activeVal, attr) {
+        document.querySelectorAll(selector).forEach((btn) => {
+          const isActive = btn.getAttribute(attr) === String(activeVal);
+          btn.setAttribute('aria-pressed', String(isActive));
+          btn.classList.toggle('bg-surface', isActive);
+          btn.classList.toggle('shadow-sm', isActive);
+        });
+      }
+
+      function setFlash(mode) {
+        currentFlash = mode;
+        iconFlash.textContent = flashIcons[mode];
+        btnFlash.setAttribute('aria-label', 'Flash: ' + mode);
+        syncSegButtons('.sheet-flash-btn', mode, 'data-flash');
+      }
+
+      function setGrid(enabled) {
+        gridEnabled = enabled;
+        cameraGrid.hidden = !enabled;
+        iconGrid.textContent = enabled ? 'grid_on' : 'grid_off';
+        btnGrid.setAttribute('aria-pressed', String(enabled));
+        syncSegButtons('.sheet-grid-btn', enabled ? 'On' : 'Off', 'data-grid');
+      }
+
+      function setTimer(seconds) {
+        currentTimer = Number(seconds);
+        iconTimer.textContent = timerIcons[currentTimer];
+        btnTimer.setAttribute('aria-label', 'Timer: ' + (currentTimer ? currentTimer + 's' : 'Off'));
+        syncSegButtons('.sheet-timer-btn', currentTimer, 'data-timer');
+      }
+
+      function setAspectRatio(ratio) {
+        currentRatio = ratio;
+        if (ratio === 'Original') {
+          viewfinderFrame.className = 'absolute inset-0 overflow-hidden transition-all duration-200';
+        } else if (ratio === '1:1') {
+          viewfinderFrame.className = 'relative w-full aspect-square overflow-hidden transition-all duration-200';
+        } else if (ratio === '4:3') {
+          viewfinderFrame.className = 'relative w-full aspect-[3/4] overflow-hidden transition-all duration-200';
+        } else if (ratio === '16:9') {
+          viewfinderFrame.className = 'relative w-full aspect-[9/16] max-h-full overflow-hidden transition-all duration-200';
+        }
+        syncSegButtons('.sheet-ratio-btn', ratio, 'data-ratio');
+      }
+
+      btnFlash.addEventListener('click', () => {
+        const nextIdx = (flashModes.indexOf(currentFlash) + 1) % flashModes.length;
+        setFlash(flashModes[nextIdx]);
+      });
+
+      btnGrid.addEventListener('click', () => setGrid(!gridEnabled));
+
+      btnTimer.addEventListener('click', () => {
+        const nextIdx = (timerModes.indexOf(currentTimer) + 1) % timerModes.length;
+        setTimer(timerModes[nextIdx]);
+      });
+
+      function openSettingsSheet() {
+        settingsBackdrop.hidden = false;
+        settingsSheet.hidden = false;
+      }
+
+      function closeSettingsSheet() {
+        settingsBackdrop.hidden = true;
+        settingsSheet.hidden = true;
+      }
+
+      btnMoreSettings.addEventListener('click', openSettingsSheet);
+      settingsBackdrop.addEventListener('click', closeSettingsSheet);
+      closeSettingsBtn.addEventListener('click', closeSettingsSheet);
+
+      document.querySelectorAll('.sheet-flash-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setFlash(btn.dataset.flash));
+      });
+      document.querySelectorAll('.sheet-ratio-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setAspectRatio(btn.dataset.ratio));
+      });
+      document.querySelectorAll('.sheet-grid-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setGrid(btn.dataset.grid === 'On'));
+      });
+      document.querySelectorAll('.sheet-timer-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setTimer(btn.dataset.timer));
+      });
+
+      // Tap to focus
+      viewfinderFrame.addEventListener('click', (e) => {
+        const rect = viewfinderFrame.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        focusIndicator.style.left = x + '%';
+        focusIndicator.style.top = y + '%';
+        focusIndicator.hidden = false;
+        focusIndicator.classList.remove('focus-ring-anim');
+        void focusIndicator.offsetWidth;
+        focusIndicator.classList.add('focus-ring-anim');
+      });
+
+      // Zoom controls
+      document.querySelectorAll('.zoom-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentZoom = Number(btn.dataset.zoom);
+          cameraFeedImg.style.transform = `scale(${currentZoom})${isFrontCamera ? ' scaleX(-1)' : ''}`;
+          document.querySelectorAll('.zoom-btn').forEach((z) => {
+            const active = z === btn;
+            z.setAttribute('aria-pressed', String(active));
+            z.classList.toggle('bg-white', active);
+            z.classList.toggle('text-on-surface', active);
+            z.classList.toggle('text-white', !active);
+          });
+        });
+      });
+
+      // Switch front / rear camera
+      btnSwitchCamera.addEventListener('click', () => {
+        isFrontCamera = !isFrontCamera;
+        cameraFeedImg.src = isFrontCamera
+          ? 'https://lh3.googleusercontent.com/aida/ALJJyrAcHwFucCntXM4Q9pTFrrgZ3OdLl5uz-t_vwOTcnx0egdZEC273353MXxbWBIxJB1_LnkF7Lda4R4G3JPbqiJq06hQ-fx4MCZTFjLUjfQOGR2UJmZT7GjOjAcjuzbXbrBkx6GbqkTyY3p9YWVBgOKTnPmFVc-RSFlRAwy4rNKirwSMfKvb6k8V5jRa2QeXgM7BDH1a7iqJnVYR-C4JJOWhvK-irYHzxHgLzAfc6PYarKWg7CqUbH0Jcl0wrOg'
+          : 'https://lh3.googleusercontent.com/aida/ALJJyrDeSpcSCAegPH5FK_z2IMpfVgK4GtRaPb2bgaEuzoDimDjyPC0gydjjEc9O0iFQmXt4ICiDiRG--zsu7gRDuMokwjOo20htQZDy5xhROuY_W5tVW4KzuffROZhiDypDDDLSq-VXBgz03jvPss7JjgXNIPd5UNjcleF211obHvcfqo3tjgJdRlty2DlK0shfePvlVZ4mWIF6KOYylcHrJ-kLS1-_M_4-J91uAkOpxRLpcwdFAVmZMUFkbAm7ggSI';
+        cameraFeedImg.style.transform = `scale(${currentZoom})${isFrontCamera ? ' scaleX(-1)' : ''}`;
+      });
+
+      // Mode tabs (PHOTO / PORTRAIT)
+      document.querySelectorAll('.mode-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.mode-tab').forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.classList.toggle('text-accent', active);
+            t.classList.toggle('text-white/75', !active);
+          });
+        });
+      });
+
+      // Capture sequence
+      function executeCapture() {
+        captureFlash.hidden = false;
+        captureFlash.classList.remove('shutter-flash-anim');
+        void captureFlash.offsetWidth;
+        captureFlash.classList.add('shutter-flash-anim');
+
+        sessionStorage.setItem('postmark_captured_photo', cameraFeedImg.getAttribute('src'));
+        setTimeout(() => {
+          isCapturing = false;
+          nextScreenLink.click();
+        }, 280);
+      }
+
+      btnShutter.addEventListener('click', () => {
+        if (isCapturing) return;
+        isCapturing = true;
+
+        if (currentTimer === 0) {
+          executeCapture();
+          return;
+        }
+
+        let remaining = currentTimer;
+        timerCountdownValue.textContent = String(remaining);
+        timerCountdown.hidden = false;
+
+        const interval = setInterval(() => {
+          remaining -= 1;
+          if (remaining <= 0) {
+            clearInterval(interval);
+            timerCountdown.hidden = true;
+            executeCapture();
+          } else {
+            timerCountdownValue.textContent = String(remaining);
+          }
+        }, 1000);
+      });
+    })();
+  </script>
+
+
+</body></html>

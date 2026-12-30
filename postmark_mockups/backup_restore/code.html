@@ -1,0 +1,658 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>POSTMARK — Backup &amp; Restore</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C2503D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFF0EB',
+        'on-primary-container': '#282522',
+        'accent': '#E98270',
+        'accent-peach': '#F5C3A8',
+        'accent-sage': '#A8B99D',
+        'accent-butter': '#F0D995',
+        'accent-blush': '#FFF0EB',
+        'secondary': '#77736E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FCFBF8',
+        'on-secondary-container': '#282522',
+        'background': '#FFFFFF',
+        'on-background': '#282522',
+        'surface': '#FFFFFF',
+        'surface-bright': '#FFFFFF',
+        'surface-dim': '#F5F2EC',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FCFBF8',
+        'surface-container': '#F7F4EE',
+        'surface-container-high': '#EFECE5',
+        'surface-container-highest': '#E6E2D9',
+        'on-surface': '#282522',
+        'on-surface-variant': '#77736E',
+        'outline': '#77736E',
+        'outline-variant': '#ECE9E3',
+        'success': '#2E6F4E',
+        'warning': '#A3621B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '14px',
+        'lg': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['38px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '33px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '15px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'slide-enter': '900ms',
+        'pill-morph': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'slide-enter': '0ms',
+        'pill-morph': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'slide-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'pill-morph': 'cubic-bezier(0.4, 0, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    :root {
+      --pm-accent: #E98270;
+      --pm-primary: #C2503D;
+      --pm-blush: #FFF0EB;
+    }
+
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .pm-text-primary { color: var(--pm-primary); }
+    .pm-bg-primary { background-color: var(--pm-primary); }
+    .pm-bg-blush { background-color: var(--pm-blush); }
+
+    .pm-switch {
+      background-color: #E6E2D9;
+      transition: background-color 180ms ease;
+    }
+    .pm-switch[aria-checked="true"] {
+      background-color: var(--pm-primary);
+    }
+    .pm-switch-thumb {
+      transition: transform 180ms ease;
+    }
+    .pm-switch[aria-checked="true"] .pm-switch-thumb {
+      transform: translateX(18px);
+    }
+
+    .pm-seg-btn[aria-pressed="true"] {
+      background-color: #FFFFFF;
+      color: #282522;
+      box-shadow: 0 1px 2px rgba(40, 37, 34, 0.08);
+    }
+
+    @keyframes pm-spin {
+      to { transform: rotate(360deg); }
+    }
+    .pm-spinner {
+      animation: pm-spin 800ms linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-accent-blush selection:text-on-surface">
+  <div id="backup-restore-screen" data-screen-id="backup_restore_17" class="relative min-h-[884px] w-full max-w-[393px] mx-auto bg-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Compact Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant/60 px-5 h-12 flex items-center gap-2">
+      <a href="../settings/SettingsScreen.html" aria-label="Back to Settings" class="w-9 h-9 -ml-2 rounded-full inline-flex items-center justify-center text-on-surface hover:text-primary hover:bg-surface-container-low active:scale-95 transition-all duration-state-change">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 data-design-text-token="headline-md" class="font-display text-headline-md text-on-surface">Backup &amp; Restore</h1>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 flex flex-col gap-4 px-5 pt-4 pb-10">
+
+      <!-- 2. Google Drive Connection -->
+      <section aria-labelledby="section-drive" class="flex flex-col gap-2">
+        <h2 id="section-drive" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase px-1">
+          Google Drive
+        </h2>
+
+        <div class="bg-surface-container-low border border-outline-variant rounded-lg p-3.5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <!-- Google Drive Mark -->
+            <div class="w-10 h-10 rounded-lg bg-surface border border-outline-variant flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M8.5 3.5H15.5L21.5 14H14.5L8.5 3.5Z" fill="#FBBC04"></path>
+                <path d="M2.5 14L6 20.5H18L21.5 14H2.5Z" fill="#34A853" opacity="0.9"></path>
+                <path d="M8.5 3.5L2.5 14L6 20.5L12 10L8.5 3.5Z" fill="#4285F4"></path>
+              </svg>
+            </div>
+
+            <div class="flex flex-col min-w-0">
+              <span id="drive-primary-text" data-design-text-token="body-md" class="font-body text-body-md text-on-surface truncate">
+                Google Drive
+              </span>
+              <span id="drive-status-text" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">
+                Not connected
+              </span>
+            </div>
+          </div>
+
+          <button type="button" id="btn-drive-connect" class="px-3.5 py-2 rounded-full pm-bg-primary text-on-primary font-label text-label-sm shrink-0 hover:opacity-95 active:scale-95 transition-all">
+            Connect Drive
+          </button>
+
+          <button type="button" id="btn-drive-disconnect" hidden class="px-3 py-1.5 rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-sm shrink-0 hover:bg-surface-container active:scale-95 transition-all">
+            Disconnect
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. Last Backup Info, 4. Back Up Now Button, 5. Automatic Backup Toggle -->
+      <section aria-labelledby="section-backup" class="flex flex-col gap-2">
+        <h2 id="section-backup" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase px-1">
+          App Data Backup
+        </h2>
+
+        <div class="bg-surface border border-outline-variant rounded-lg p-3.5 flex flex-col gap-3.5">
+          <!-- Last Backup Information -->
+          <div class="grid grid-cols-3 gap-2 bg-surface-container-low border border-outline-variant/80 rounded-md p-2.5">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Last backup</span>
+              <span id="last-backup-date" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface truncate">Never</span>
+            </div>
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Size</span>
+              <span id="last-backup-size" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface truncate">—</span>
+            </div>
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Status</span>
+              <span id="last-backup-status" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant truncate">Not backed up</span>
+            </div>
+          </div>
+
+          <!-- Primary Action: Back Up Now -->
+          <button type="button" id="btn-backup-now" class="w-full h-11 rounded-full pm-bg-primary text-on-primary font-label text-label-lg flex items-center justify-center gap-2 hover:opacity-95 active:scale-[0.99] transition-all">
+            <span id="backup-now-icon" class="material-symbols-outlined text-lg" aria-hidden="true">backup</span>
+            <span id="backup-now-label">Back Up Now</span>
+          </button>
+
+          <div class="h-px bg-outline-variant"></div>
+
+          <!-- Automatic Backup Toggle & Frequency -->
+          <div class="flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-xl text-on-surface-variant shrink-0" aria-hidden="true">schedule</span>
+                <span id="label-auto-backup" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Automatic Backup</span>
+              </div>
+              <button type="button" id="switch-auto-backup" role="switch" aria-checked="false" aria-labelledby="label-auto-backup" class="pm-switch relative w-11 h-6 rounded-full p-0.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-on-surface">
+                <span class="pm-switch-thumb block w-5 h-5 rounded-full bg-surface shadow-sm"></span>
+              </button>
+            </div>
+
+            <div id="auto-frequency-row" hidden class="flex items-center justify-between gap-3 pt-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant pl-8">Frequency</span>
+              <div role="group" aria-label="Automatic backup frequency" class="inline-flex items-center p-0.5 rounded-full bg-surface-container border border-outline-variant shrink-0">
+                <button type="button" data-frequency="Daily" aria-pressed="true" class="pm-seg-btn frequency-btn px-3 py-1 rounded-full font-label text-label-sm text-on-surface transition-all">
+                  Daily
+                </button>
+                <button type="button" data-frequency="Weekly" aria-pressed="false" class="pm-seg-btn frequency-btn px-3 py-1 rounded-full font-label text-label-sm text-on-surface transition-all">
+                  Weekly
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Previous Backups List -->
+      <section aria-labelledby="section-history" class="flex flex-col gap-2">
+        <div class="flex items-center justify-between px-1">
+          <h2 id="section-history" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">
+            Previous Backups
+          </h2>
+          <span id="history-count" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant"></span>
+        </div>
+
+        <!-- Empty State -->
+        <div id="history-empty" class="bg-surface-container-low border border-outline-variant rounded-lg px-4 py-5 flex flex-col items-center justify-center gap-1.5 text-center">
+          <span class="material-symbols-outlined text-2xl text-on-surface-variant" aria-hidden="true">cloud_queue</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">No backups yet.</span>
+        </div>
+
+        <!-- Compact Vertical List -->
+        <div id="history-list" hidden class="bg-surface border border-outline-variant rounded-lg divide-y divide-outline-variant overflow-hidden"></div>
+      </section>
+
+    </main>
+
+    <!-- Backdrop for Dialogs & Action Sheets -->
+    <div id="modal-backdrop" hidden class="fixed inset-0 z-40 bg-on-surface/35 backdrop-blur-[1px]"></div>
+
+    <!-- Backup Row Action Sheet (Restore / Delete) -->
+    <div id="row-action-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="row-action-title" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] z-50 bg-surface rounded-t-xl border-t border-outline-variant px-5 pt-3 pb-7 shadow-xl">
+      <div class="w-10 h-1 rounded-full bg-outline-variant mx-auto mb-3"></div>
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="row-action-title" class="font-headline text-headline-md text-on-surface">Backup Options</h3>
+        <button type="button" id="close-action-sheet" aria-label="Close" class="p-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-1">
+        <button type="button" id="sheet-restore-btn" class="w-full px-3 py-2.5 rounded-md hover:bg-surface-container-low flex items-center gap-3 text-left font-body text-body-md text-on-surface">
+          <span class="material-symbols-outlined text-xl pm-text-primary" aria-hidden="true">restore</span>
+          <span>Restore</span>
+        </button>
+        <button type="button" id="sheet-delete-btn" class="w-full px-3 py-2.5 rounded-md hover:bg-accent-blush/50 flex items-center gap-3 text-left font-body text-body-md text-error">
+          <span class="material-symbols-outlined text-xl text-error" aria-hidden="true">delete_outline</span>
+          <span>Delete</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Restore Confirmation Dialog -->
+    <div id="restore-dialog" hidden role="alertdialog" aria-modal="true" aria-labelledby="restore-dialog-title" aria-describedby="restore-dialog-desc" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100%-2.5rem)] max-w-[340px] z-50 bg-surface rounded-xl border border-outline-variant p-5 shadow-xl">
+      <h3 id="restore-dialog-title" class="font-headline text-headline-md text-on-surface mb-2">Restore Backup</h3>
+      <p id="restore-dialog-desc" class="font-body text-body-md text-on-surface-variant mb-4">
+        Restore this backup? Your current local collection will be replaced.
+      </p>
+
+      <!-- Progress Indicator (shown while restoring) -->
+      <div id="restore-progress" hidden class="flex items-center gap-2.5 bg-surface-container-low border border-outline-variant rounded-md px-3 py-2.5 mb-4">
+        <span class="material-symbols-outlined text-lg pm-text-primary pm-spinner" aria-hidden="true">progress_activity</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Restoring stamps &amp; collections...</span>
+      </div>
+
+      <div id="restore-dialog-actions" class="flex items-center justify-end gap-2">
+        <button type="button" id="cancel-restore-btn" class="px-4 py-2 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface hover:bg-surface-container active:scale-95 transition-all">
+          Cancel
+        </button>
+        <button type="button" id="confirm-restore-btn" class="px-4 py-2 rounded-full pm-bg-primary text-on-primary font-label text-label-md hover:opacity-95 active:scale-95 transition-all">
+          Restore
+        </button>
+      </div>
+    </div>
+
+    <!-- Lightweight Toast -->
+    <div id="toast" hidden role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-on-surface text-surface font-label text-label-sm shadow-lg whitespace-nowrap"></div>
+
+  </div>
+
+  <script>
+    (function () {
+      const themeMap = {
+        coral: { accent: '#E98270', primary: '#C2503D', blush: '#FFF0EB' },
+        lavender: { accent: '#A995D4', primary: '#6D56A3', blush: '#F4F0FA' },
+        sage: { accent: '#91A98A', primary: '#4B6943', blush: '#F0F5EE' },
+        butter: { accent: '#E7C56D', primary: '#8C6A16', blush: '#FBF6E6' },
+        rose: { accent: '#D98DA0', primary: '#A34860', blush: '#FBF0F3' },
+        teal: { accent: '#66AFA6', primary: '#2D736A', blush: '#EDF6F5' }
+      };
+      const savedTheme = localStorage.getItem('postmark_accent_theme') || 'coral';
+      const activePalette = themeMap[savedTheme] || themeMap.coral;
+      document.documentElement.style.setProperty('--pm-accent', activePalette.accent);
+      document.documentElement.style.setProperty('--pm-primary', activePalette.primary);
+      document.documentElement.style.setProperty('--pm-blush', activePalette.blush);
+
+      const drivePrimaryText = document.getElementById('drive-primary-text');
+      const driveStatusText = document.getElementById('drive-status-text');
+      const btnDriveConnect = document.getElementById('btn-drive-connect');
+      const btnDriveDisconnect = document.getElementById('btn-drive-disconnect');
+
+      const lastBackupDate = document.getElementById('last-backup-date');
+      const lastBackupSize = document.getElementById('last-backup-size');
+      const lastBackupStatus = document.getElementById('last-backup-status');
+
+      const btnBackupNow = document.getElementById('btn-backup-now');
+      const backupNowIcon = document.getElementById('backup-now-icon');
+      const backupNowLabel = document.getElementById('backup-now-label');
+
+      const switchAutoBackup = document.getElementById('switch-auto-backup');
+      const autoFrequencyRow = document.getElementById('auto-frequency-row');
+      const frequencyBtns = document.querySelectorAll('.frequency-btn');
+
+      const historyEmpty = document.getElementById('history-empty');
+      const historyList = document.getElementById('history-list');
+      const historyCount = document.getElementById('history-count');
+
+      const modalBackdrop = document.getElementById('modal-backdrop');
+      const rowActionSheet = document.getElementById('row-action-sheet');
+      const restoreDialog = document.getElementById('restore-dialog');
+      const restoreProgress = document.getElementById('restore-progress');
+      const restoreDialogActions = document.getElementById('restore-dialog-actions');
+      const toast = document.getElementById('toast');
+
+      let toastTimer = null;
+      let selectedBackupId = null;
+      let isBusy = false;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.hidden = true;
+        }, 2400);
+      }
+
+      function getBackups() {
+        try {
+          const raw = localStorage.getItem('postmark_backup_history');
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveBackups(list) {
+        localStorage.setItem('postmark_backup_history', JSON.stringify(list));
+      }
+
+      function measureLocalAppDataBytes() {
+        let total = 0;
+        try {
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i) || '';
+            if (k === 'postmark_backup_history') continue;
+            const v = localStorage.getItem(k) || '';
+            total += (k.length + v.length) * 2;
+          }
+        } catch (e) {
+          total = 0;
+        }
+        return Math.max(total, 512);
+      }
+
+      function formatBytes(bytes) {
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+      }
+
+      function formatTimestamp(ts) {
+        const d = new Date(ts);
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) +
+          ' · ' +
+          d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+      }
+
+      function renderDriveState() {
+        const connected = localStorage.getItem('postmark_drive_connected') === 'true';
+        const email = localStorage.getItem('postmark_drive_email') || 'elena.vance@gmail.com';
+
+        if (connected) {
+          drivePrimaryText.textContent = email;
+          driveStatusText.textContent = 'Connected';
+          driveStatusText.classList.remove('text-on-surface-variant');
+          driveStatusText.classList.add('text-success');
+          btnDriveConnect.hidden = true;
+          btnDriveDisconnect.hidden = false;
+        } else {
+          drivePrimaryText.textContent = 'Google Drive';
+          driveStatusText.textContent = 'Not connected';
+          driveStatusText.classList.add('text-on-surface-variant');
+          driveStatusText.classList.remove('text-success');
+          btnDriveConnect.hidden = false;
+          btnDriveDisconnect.hidden = true;
+        }
+      }
+
+      function renderLastBackupSummary(backups) {
+        if (!backups.length) {
+          lastBackupDate.textContent = 'Never';
+          lastBackupSize.textContent = '—';
+          lastBackupStatus.textContent = 'Not backed up';
+          lastBackupStatus.className = 'font-label text-label-sm text-on-surface-variant truncate';
+          return;
+        }
+        const latest = backups[0];
+        lastBackupDate.textContent = latest.dateLabel;
+        lastBackupSize.textContent = latest.sizeLabel;
+        lastBackupStatus.textContent = latest.status;
+        lastBackupStatus.className = 'font-label text-label-sm text-success truncate';
+      }
+
+      function renderHistory() {
+        const backups = getBackups();
+        renderLastBackupSummary(backups);
+        historyCount.textContent = backups.length ? backups.length + (backups.length === 1 ? ' backup' : ' backups') : '';
+
+        if (!backups.length) {
+          historyEmpty.hidden = false;
+          historyList.hidden = true;
+          historyList.innerHTML = '';
+          return;
+        }
+
+        historyEmpty.hidden = true;
+        historyList.hidden = false;
+        historyList.innerHTML = backups.map((item) => `
+          <div class="px-3.5 py-2.5 flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="material-symbols-outlined text-xl text-on-surface-variant shrink-0" aria-hidden="true">cloud_done</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface truncate">${item.dateLabel}</span>
+                <div class="flex items-center gap-1.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">${item.sizeLabel}</span>
+                  <span class="text-on-surface-variant" aria-hidden="true">·</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">${item.status}</span>
+                </div>
+              </div>
+            </div>
+            <button
+              type="button"
+              data-backup-id="${item.id}"
+              aria-label="Backup actions"
+              class="backup-menu-btn w-8 h-8 rounded-full inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low active:scale-95 transition-all shrink-0"
+            >
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">more_vert</span>
+            </button>
+          </div>
+        `).join('');
+
+        historyList.querySelectorAll('.backup-menu-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedBackupId = btn.dataset.backupId;
+            openActionSheet();
+          });
+        });
+      }
+
+      function closeAllModals() {
+        if (isBusy) return;
+        modalBackdrop.hidden = true;
+        rowActionSheet.hidden = true;
+        restoreDialog.hidden = true;
+      }
+
+      function openActionSheet() {
+        modalBackdrop.hidden = false;
+        rowActionSheet.hidden = false;
+      }
+
+      function openRestoreDialog() {
+        rowActionSheet.hidden = true;
+        restoreProgress.hidden = true;
+        restoreDialogActions.hidden = false;
+        modalBackdrop.hidden = false;
+        restoreDialog.hidden = false;
+      }
+
+      modalBackdrop.addEventListener('click', closeAllModals);
+      document.getElementById('close-action-sheet').addEventListener('click', closeAllModals);
+      document.getElementById('cancel-restore-btn').addEventListener('click', closeAllModals);
+
+      btnDriveConnect.addEventListener('click', () => {
+        localStorage.setItem('postmark_drive_connected', 'true');
+        localStorage.setItem('postmark_drive_email', 'elena.vance@gmail.com');
+        renderDriveState();
+        showToast('Google Drive connected');
+      });
+
+      btnDriveDisconnect.addEventListener('click', () => {
+        localStorage.setItem('postmark_drive_connected', 'false');
+        renderDriveState();
+        showToast('Google Drive disconnected');
+      });
+
+      btnBackupNow.addEventListener('click', () => {
+        if (isBusy) return;
+        const connected = localStorage.getItem('postmark_drive_connected') === 'true';
+        if (!connected) {
+          showToast('Connect Google Drive first to back up');
+          return;
+        }
+
+        isBusy = true;
+        btnBackupNow.disabled = true;
+        backupNowIcon.textContent = 'progress_activity';
+        backupNowIcon.classList.add('pm-spinner');
+        backupNowLabel.textContent = 'Backing up...';
+
+        setTimeout(() => {
+          const now = Date.now();
+          const bytes = measureLocalAppDataBytes();
+          const entry = {
+            id: 'bk_' + now,
+            timestamp: now,
+            dateLabel: formatTimestamp(now),
+            sizeLabel: formatBytes(bytes),
+            status: 'Success'
+          };
+          const list = getBackups();
+          list.unshift(entry);
+          saveBackups(list);
+          localStorage.setItem('postmark_last_backup', entry.dateLabel);
+
+          isBusy = false;
+          btnBackupNow.disabled = false;
+          backupNowIcon.textContent = 'backup';
+          backupNowIcon.classList.remove('pm-spinner');
+          backupNowLabel.textContent = 'Back Up Now';
+
+          renderHistory();
+          showToast('Backup saved to Google Drive');
+        }, 700);
+      });
+
+      function renderAutoBackup() {
+        const enabled = localStorage.getItem('postmark_auto_backup') === 'true';
+        const freq = localStorage.getItem('postmark_auto_backup_freq') || 'Weekly';
+        switchAutoBackup.setAttribute('aria-checked', String(enabled));
+        autoFrequencyRow.hidden = !enabled;
+        frequencyBtns.forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.frequency === freq));
+        });
+      }
+
+      switchAutoBackup.addEventListener('click', () => {
+        const next = switchAutoBackup.getAttribute('aria-checked') !== 'true';
+        localStorage.setItem('postmark_auto_backup', String(next));
+        renderAutoBackup();
+        showToast('Automatic backup ' + (next ? 'enabled' : 'disabled'));
+      });
+
+      frequencyBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          localStorage.setItem('postmark_auto_backup_freq', btn.dataset.frequency);
+          renderAutoBackup();
+          showToast('Backup frequency: ' + btn.dataset.frequency);
+        });
+      });
+
+      document.getElementById('sheet-restore-btn').addEventListener('click', () => {
+        if (!selectedBackupId) return;
+        openRestoreDialog();
+      });
+
+      document.getElementById('sheet-delete-btn').addEventListener('click', () => {
+        if (!selectedBackupId) return;
+        const next = getBackups().filter((b) => b.id !== selectedBackupId);
+        saveBackups(next);
+        selectedBackupId = null;
+        closeAllModals();
+        renderHistory();
+        showToast('Backup deleted');
+      });
+
+      document.getElementById('confirm-restore-btn').addEventListener('click', () => {
+        if (isBusy) return;
+        isBusy = true;
+        restoreProgress.hidden = false;
+        restoreDialogActions.hidden = true;
+
+        setTimeout(() => {
+          isBusy = false;
+          modalBackdrop.hidden = true;
+          restoreDialog.hidden = true;
+          selectedBackupId = null;
+          showToast('Collection restored successfully');
+        }, 900);
+      });
+
+      renderDriveState();
+      renderAutoBackup();
+      renderHistory();
+    })();
+  </script>
+
+
+</body></html>
