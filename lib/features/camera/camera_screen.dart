@@ -15,6 +15,7 @@ import '../../core/theme/pm_theme.dart';
 import '../../core/widgets/pm_controls.dart';
 import '../../core/widgets/pm_overlays.dart';
 import '../../core/widgets/pm_pressable.dart';
+import '../../data/draft_store.dart';
 import '../../data/photo_import.dart';
 import '../../data/photo_library.dart';
 import '../../l10n/l10n.dart';
@@ -209,7 +210,12 @@ class _CameraScreenState extends ConsumerState<CameraScreen> {
       if (_started) {
         draft.replacePhoto(photo: photo, takenAt: now);
       } else {
-        draft.start(photo: photo, takenAt: now, templateId: ref.read(selectedTemplateProvider));
+        draft.start(
+          photo: photo,
+          takenAt: now,
+          templateId: ref.read(selectedTemplateProvider),
+          step: CreateStep.review,
+        );
       }
       _started = true;
       unawaited(_review());

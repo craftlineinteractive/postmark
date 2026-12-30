@@ -31,6 +31,7 @@ void runRepositoryContract(FutureOr<Repos> Function() open) {
     final a = await stamp(), b = await stamp();
     await stamps.delete(b.id);
     expect(b.number, a.number + 1);
+    expect(await stamps.watchNextNumber().first, b.number + 1);
     expect((await stamp()).number, a.number + 2);
   });
 

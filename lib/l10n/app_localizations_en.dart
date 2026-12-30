@@ -1854,4 +1854,32 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get noRoomForPhoto =>
       'There is no room for this photo. Free some space and try again.';
+
+  @override
+  String get continueDraft => 'Continue your draft?';
+
+  @override
+  String get draftOrNew =>
+      'You have an unfinished stamp. Starting a new one deletes it.';
+
+  @override
+  String get draftOrEdit =>
+      'You have an unfinished stamp. Editing this one deletes it.';
+
+  @override
+  String get draftOrStartOver =>
+      'You have unsaved changes to this stamp. Starting over deletes them.';
+
+  @override
+  String get startNew => 'Start new';
+
+  @override
+  String get editThisOne => 'Edit this one';
+
+  @override
+  String get startOver => 'Start over';
+
+  @override
+  String get draftNotSaved =>
+      'The draft could not be saved. Free some space and try again.';
 }

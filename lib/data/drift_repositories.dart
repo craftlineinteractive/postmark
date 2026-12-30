@@ -108,6 +108,14 @@ class DriftStampRepository implements StampRepository {
   @override
   Stream<int> watchCount() => _db.live({_db.stamps}, () => _db.stamps.count().getSingle());
 
+  Future<int> _nextNumber() async {
+    final counter = _db.select(_db.counters)..where((c) => c.name.equals(_stampCounter));
+    return ((await counter.getSingleOrNull())?.value ?? 0) + 1;
+  }
+
+  @override
+  Stream<int> watchNextNumber() => _db.live({_db.counters}, _nextNumber);
+
   @override
   Future<Stamp> create({
     required String name,
@@ -117,8 +125,7 @@ class DriftStampRepository implements StampRepository {
     required StampDesign design,
   }) =>
       _db.transaction(() async {
-        final counter = _db.select(_db.counters)..where((c) => c.name.equals(_stampCounter));
-        final number = ((await counter.getSingleOrNull())?.value ?? 0) + 1;
+        final number = await _nextNumber();
         await _db.into(_db.counters).insertOnConflictUpdate(Counter(name: _stampCounter, value: number));
         final now = _now();
         final stamp = Stamp(

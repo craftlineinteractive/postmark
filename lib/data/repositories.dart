@@ -45,6 +45,9 @@ abstract interface class StampRepository {
   Stream<List<Stamp>> watchIn(String? collectionId, {StampSort sort = StampSort.newest});
   Stream<Stamp?> watch(String id);
   Stream<int> watchCount();
+
+  /// The number the next new stamp will get.
+  Stream<int> watchNextNumber();
   Future<Stamp> create({
     required String name,
     required DateTime date,
@@ -86,6 +89,11 @@ final databaseProvider = Provider<PostmarkDatabase>((ref) {
 final stampRepositoryProvider = Provider<StampRepository>((ref) => DriftStampRepository(ref.watch(databaseProvider)));
 final collectionRepositoryProvider =
     Provider<CollectionRepository>((ref) => DriftCollectionRepository(ref.watch(databaseProvider)));
+
+final nextStampNumberProvider =
+    StreamProvider.autoDispose<int>((ref) => ref.watch(stampRepositoryProvider).watchNextNumber());
+
+final stampCountProvider = StreamProvider<int>((ref) => ref.watch(stampRepositoryProvider).watchCount());
 
 typedef AlbumsQuery = ({CollectionSort sort, String text});
 

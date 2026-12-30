@@ -1,12 +1,14 @@
-import 'package:flutter/foundation.dart';
+import 'dart:async';
+
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../data/draft_store.dart';
 import '../../data/models.dart';
+import '../../data/repositories.dart';
+import '../../data/settings_store.dart';
 import '../../stamp/stamp_design.dart';
 import '../../stamp/template_catalog.dart';
-
-/// The number shown on a stamp that has not been saved yet.
-const draftNumber = 24;
 
 /// The stamp being made or edited, from choosing a photo to saving.
 @immutable
@@ -21,38 +23,165 @@ class StampDraft {
   /// The saved stamp being edited; null for a new one.
   final Stamp? original;
 
-  int get number => original?.number ?? draftNumber;
-
   StampDraft copyWith({StampDesign? design}) =>
       StampDraft(design: design ?? this.design, takenAt: takenAt, original: original);
 }
 
+/// Changes the stamp in the making and keeps a copy on the phone, so that it
+/// survives the app being closed.
 class StampDraftController extends Notifier<StampDraft> {
-  @override
-  StampDraft build() => StampDraft(design: templateCatalog.first.design, takenAt: DateTime.now());
+  static const _quiet = Duration(milliseconds: 800);
 
-  void start({required String photo, required DateTime takenAt, String? templateId}) {
+  CreateStep _step = CreateStep.format;
+  Timer? _timer;
+
+  /// True from the first photo until the stamp is saved or thrown away.
+  bool _open = false;
+
+  /// True once there is something worth keeping. Only looking at a saved stamp
+  /// is not.
+  bool _touched = false;
+
+  /// Writes wait for each other, so that a slow one never lands last.
+  Future<void> _last = Future.value();
+
+  @override
+  StampDraft build() {
+    final lifecycle = AppLifecycleListener(onHide: () {
+      if (_timer?.isActive ?? false) _autoSave();
+    });
+    ref.onDispose(() {
+      lifecycle.dispose();
+      _timer?.cancel();
+    });
+    return StampDraft(design: templateCatalog.first.design, takenAt: DateTime.now());
+  }
+
+  void _begin(StampDraft draft, CreateStep step, {required bool touched}) {
+    _timer?.cancel();
+    state = draft;
+    _step = step;
+    _open = true;
+    _touched = touched;
+  }
+
+  void _changed() {
+    if (!_open) return;
+    _touched = true;
+    if (!ref.read(settingsProvider).autoSaveDrafts) return;
+    _timer?.cancel();
+    _timer = Timer(_quiet, _autoSave);
+  }
+
+  Future<void> _autoSave() async {
+    try {
+      await save();
+    } catch (e) {
+      // The next change tries again, and "Save Draft" tells what is wrong.
+      debugPrint('draft: $e');
+    }
+  }
+
+  Future<void> _inTurn(Future<void> Function() work) {
+    final result = _last.then((_) => work());
+    _last = result.then((_) {}, onError: (_) {});
+    return result;
+  }
+
+  /// Writes the draft now.
+  Future<void> save() => _inTurn(() async {
+        if (!_open) return;
+        _timer?.cancel();
+        await ref.read(draftStoreProvider).save(SavedDraft(
+              design: state.design,
+              step: _step,
+              takenAt: state.takenAt,
+              editingStampId: state.original?.id,
+            ));
+      });
+
+  /// The stamp is saved: its draft is no longer needed.
+  Future<void> finish() {
+    _open = false;
+    _timer?.cancel();
+    return _inTurn(ref.read(draftStoreProvider).clear);
+  }
+
+  /// Throws the draft away. A saved stamp being edited stays as it was.
+  Future<void> discard() => finish();
+
+  /// Goes on with a draft from the phone. [original] is the stamp it changes,
+  /// if that still exists.
+  void resume(SavedDraft draft, Stamp? original) => _begin(
+        StampDraft(design: draft.design, takenAt: draft.takenAt, original: original),
+        draft.step,
+        touched: true,
+      );
+
+  /// The screen that is open now.
+  void at(CreateStep step) {
+    if (step == _step) return;
+    _step = step;
+    if (_touched) _changed();
+  }
+
+  void start({
+    required String photo,
+    required DateTime takenAt,
+    String? templateId,
+    CreateStep step = CreateStep.format,
+  }) {
     final template = templateById(templateId ?? templateCatalog.first.id);
-    state = StampDraft(design: template.design.copyWith(photoHash: () => photo), takenAt: takenAt);
+    _begin(
+      StampDraft(design: template.design.copyWith(photoHash: () => photo), takenAt: takenAt),
+      step,
+      touched: true,
+    );
+    _changed();
   }
 
   /// Starts editing a saved stamp.
-  void open(Stamp stamp) => state = StampDraft(design: stamp.design, takenAt: stamp.date, original: stamp);
+  void open(Stamp stamp) => _begin(
+        StampDraft(design: stamp.design, takenAt: stamp.date, original: stamp),
+        CreateStep.editor,
+        touched: false,
+      );
 
-  void update(StampDesign design) => state = state.copyWith(design: design);
+  void update(StampDesign design) {
+    if (design == state.design) return;
+    state = state.copyWith(design: design);
+    _changed();
+  }
+
+  /// Another look for the same photo. A caption the user typed stays; the old
+  /// template's own one goes.
+  void applyTemplate(String id) => edit((d) {
+        final styled = d.withStyleOf(templateById(id).design);
+        final typed = d.caption != templateById(d.templateId).design.caption;
+        return typed ? styled.copyWith(caption: d.caption) : styled;
+      });
 
   /// For changes that can come faster than the screen rebuilds.
   void edit(StampDesign Function(StampDesign design) change) => update(change(state.design));
 
   /// The old photo's edits go with it; everything else stays.
-  void replacePhoto({required String photo, required DateTime takenAt}) => state = StampDraft(
-        design: state.design.withoutPhotoEdits().copyWith(photoHash: () => photo),
-        takenAt: takenAt,
-        original: state.original,
-      );
+  void replacePhoto({required String photo, required DateTime takenAt}) {
+    state = StampDraft(
+      design: state.design.withoutPhotoEdits().copyWith(photoHash: () => photo),
+      takenAt: takenAt,
+      original: state.original,
+    );
+    _changed();
+  }
 }
 
 final stampDraftProvider = NotifierProvider<StampDraftController, StampDraft>(StampDraftController.new);
+
+/// The number on the stamp in the making: its own, or the next free one.
+final draftNumberProvider = Provider<int>((ref) {
+  final original = ref.watch(stampDraftProvider.select((d) => d.original));
+  return original?.number ?? ref.watch(nextStampNumberProvider).value ?? 1;
+});
 
 /// The album whose "Add Stamp" started the new stamp, if any.
 class TargetAlbum extends Notifier<String?> {

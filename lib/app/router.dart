@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -7,6 +9,7 @@ import '../features/backup/backup_screen.dart';
 import '../features/camera/camera_screen.dart';
 import '../features/collection_details/collection_details_screen.dart';
 import '../features/collections/my_collections_screen.dart';
+import '../features/create/start_stamp.dart';
 import '../features/create_collection/create_collection_screen.dart';
 import '../features/editor/editor_screen.dart';
 import '../features/explore/explore_screen.dart';
@@ -74,13 +77,13 @@ GoRouter createRouter({String initial = '/splash'}) {
 }
 
 /// The tabs. Each keeps its own pages and scroll position.
-class _TabShell extends StatelessWidget {
+class _TabShell extends ConsumerWidget {
   const _TabShell(this.shell);
 
   final StatefulNavigationShell shell;
 
   @override
-  Widget build(BuildContext context) => PopScope(
+  Widget build(BuildContext context, WidgetRef ref) => PopScope(
         // Back on another tab's first page goes to Home before leaving the app.
         canPop: shell.currentIndex == 0,
         onPopInvokedWithResult: (didPop, _) {
@@ -99,7 +102,9 @@ class _TabShell extends StatelessWidget {
             current: PmTab.values[shell.currentIndex],
             // Tapping the current tab returns to its first page.
             onTab: (tab) => shell.goBranch(tab.index, initialLocation: tab.index == shell.currentIndex),
-            onCreate: () => context.push('/create/photo'),
+            onCreate: () async {
+              if (await mayStartStamp(context, ref) && context.mounted) unawaited(context.push('/create/photo'));
+            },
           ),
         ),
       );

@@ -3405,6 +3405,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'There is no room for this photo. Free some space and try again.'**
   String get noRoomForPhoto;
+
+  /// No description provided for @continueDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue your draft?'**
+  String get continueDraft;
+
+  /// No description provided for @draftOrNew.
+  ///
+  /// In en, this message translates to:
+  /// **'You have an unfinished stamp. Starting a new one deletes it.'**
+  String get draftOrNew;
+
+  /// No description provided for @draftOrEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'You have an unfinished stamp. Editing this one deletes it.'**
+  String get draftOrEdit;
+
+  /// No description provided for @draftOrStartOver.
+  ///
+  /// In en, this message translates to:
+  /// **'You have unsaved changes to this stamp. Starting over deletes them.'**
+  String get draftOrStartOver;
+
+  /// No description provided for @startNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Start new'**
+  String get startNew;
+
+  /// No description provided for @editThisOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit this one'**
+  String get editThisOne;
+
+  /// No description provided for @startOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Start over'**
+  String get startOver;
+
+  /// No description provided for @draftNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'The draft could not be saved. Free some space and try again.'**
+  String get draftNotSaved;
 }
 
 class _AppLocalizationsDelegate

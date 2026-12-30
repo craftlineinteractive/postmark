@@ -157,6 +157,9 @@ class _MemoryStamps implements StampRepository {
   Stream<int> watchCount() => _data._watch(() => _data._stamps.length);
 
   @override
+  Stream<int> watchNextNumber() => _data._watch(() => _data._lastNumber + 1);
+
+  @override
   Future<Stamp> create({
     required String name,
     required DateTime date,

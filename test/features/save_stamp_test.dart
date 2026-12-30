@@ -130,6 +130,7 @@ void main() {
 
   testWidgets('if saving fails, the form keeps its values and a toast explains', (t) async {
     final stamps = _FailingStamps();
+    when(stamps.watchNextNumber).thenAnswer((_) => Stream.value(1));
     when(() => stamps.create(
           name: any(named: 'name'),
           date: any(named: 'date'),

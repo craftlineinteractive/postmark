@@ -12,6 +12,7 @@ import '../../core/widgets/pm_buttons.dart';
 import '../../core/widgets/pm_headers.dart';
 import '../../core/widgets/pm_overlays.dart';
 import '../../core/widgets/pm_pressable.dart';
+import '../../data/draft_store.dart';
 import '../../l10n/l10n.dart';
 import '../../premium/plans.dart';
 import '../../stamp/stamp_design.dart';
@@ -35,6 +36,12 @@ class StampFormatScreen extends ConsumerStatefulWidget {
 class _StampFormatScreenState extends ConsumerState<StampFormatScreen> {
   final _preview = GlobalKey();
   bool _adjusting = false;
+
+  @override
+  void initState() {
+    super.initState();
+    ref.read(stampDraftProvider.notifier).at(CreateStep.format);
+  }
 
   void _edit(StampDesign Function(StampDesign) change) => ref.read(stampDraftProvider.notifier).edit(change);
 
@@ -141,7 +148,7 @@ class _StampFormatScreenState extends ConsumerState<StampFormatScreen> {
                     constraints: const BoxConstraints(minHeight: 224),
                     padding: const EdgeInsets.symmetric(vertical: 4),
                     alignment: Alignment.center,
-                    child: _Preview(design, number: draft.number, onAdjust: _adjusting ? _edit : null),
+                    child: _Preview(design, number: ref.watch(draftNumberProvider), onAdjust: _adjusting ? _edit : null),
                   ),
                 ]),
               ),

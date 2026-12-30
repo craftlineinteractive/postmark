@@ -1026,5 +1026,13 @@
   "albumFavourites": "Favourites",
   "albumDownloads": "Downloads",
   "photoNotOpened": "This photo can't be opened. Try another one.",
-  "noRoomForPhoto": "There is no room for this photo. Free some space and try again."
+  "noRoomForPhoto": "There is no room for this photo. Free some space and try again.",
+  "continueDraft": "Continue your draft?",
+  "draftOrNew": "You have an unfinished stamp. Starting a new one deletes it.",
+  "draftOrEdit": "You have an unfinished stamp. Editing this one deletes it.",
+  "draftOrStartOver": "You have unsaved changes to this stamp. Starting over deletes them.",
+  "startNew": "Start new",
+  "editThisOne": "Edit this one",
+  "startOver": "Start over",
+  "draftNotSaved": "The draft could not be saved. Free some space and try again."
 }

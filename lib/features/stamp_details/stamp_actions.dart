@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -15,10 +17,13 @@ import '../../l10n/l10n.dart';
 import '../../premium/plans.dart';
 import '../collections/album_cover.dart';
 import '../create/stamp_draft.dart';
+import '../create/start_stamp.dart';
 
-void editStamp(BuildContext context, WidgetRef ref, Stamp stamp) {
-  ref.read(stampDraftProvider.notifier).open(stamp);
-  context.push('/create/editor');
+Future<void> editStamp(BuildContext context, WidgetRef ref, Stamp stamp) async {
+  final draft = ref.read(stampDraftProvider.notifier);
+  if (!await mayStartStamp(context, ref, editing: stamp) || !context.mounted) return;
+  draft.open(stamp);
+  unawaited(context.push('/create/editor'));
 }
 
 Future<String> duplicateStamp(BuildContext context, WidgetRef ref, Stamp stamp) async {

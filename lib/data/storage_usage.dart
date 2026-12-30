@@ -1,4 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Bytes the app keeps on the phone. Nothing is stored before Phase 2.
-final storageUsageProvider = FutureProvider<int>((_) async => 0);
+import 'media_store.dart';
+import 'repositories.dart';
+
+/// Bytes the user's photos take on the phone. Counted again after a stamp is
+/// made or deleted.
+final storageUsageProvider = FutureProvider<int>((ref) {
+  ref.watch(stampCountProvider);
+  return ref.watch(mediaStoreProvider).bytesUsed();
+});

@@ -21,6 +21,7 @@ import '../../l10n/l10n.dart';
 import '../../premium/plans.dart';
 import '../../stamp/stamp_view.dart';
 import '../../stamp/template_catalog.dart';
+import '../create/start_stamp.dart';
 import '../explore/template_card.dart';
 import '../explore/template_query.dart';
 
@@ -76,9 +77,10 @@ class _TemplatePreviewScreenState extends ConsumerState<TemplatePreviewScreen> {
     });
   }
 
-  void _use() {
+  Future<void> _use() async {
+    if (!await mayStartStamp(context, ref) || !mounted) return;
     ref.read(selectedTemplateProvider.notifier).select(_template.id);
-    context.push('/create/photo');
+    unawaited(context.push('/create/photo'));
   }
 
   Future<void> _unlock() async {

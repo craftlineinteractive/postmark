@@ -171,7 +171,7 @@ class PhotoReviewScreen extends ConsumerWidget {
                         selected: t.id == design.templateId,
                         onTap: () => t.premium && !premium
                             ? context.push('/premium')
-                            : update(design.withStyleOf(t.design)),
+                            : ref.read(stampDraftProvider.notifier).applyTemplate(t.id),
                       ),
                   ]),
                 ),

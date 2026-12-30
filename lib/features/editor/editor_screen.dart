@@ -11,6 +11,7 @@ import '../../core/theme/pm_theme.dart';
 import '../../core/widgets/pm_buttons.dart';
 import '../../core/widgets/pm_overlays.dart';
 import '../../core/widgets/pm_pressable.dart';
+import '../../data/draft_store.dart';
 import '../../l10n/l10n.dart';
 import '../../premium/plans.dart';
 import '../../stamp/stamp_design.dart';
@@ -39,6 +40,24 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
   CanvasLayer _selected = CanvasLayer.photo;
   int _zoom = 100;
   bool _guides = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _draft.at(CreateStep.editor);
+  }
+
+  Future<void> _saveDraft() async {
+    final l = context.l10n;
+    String message;
+    try {
+      await _draft.save();
+      message = l.draftSaved;
+    } catch (_) {
+      message = l.draftNotSaved;
+    }
+    if (mounted) _toast(message);
+  }
 
   StampDraftController get _draft => ref.read(stampDraftProvider.notifier);
   EditorPalette get _palette => ref.read(editorDarkProvider) ? EditorPalette.dark : EditorPalette.light;
@@ -93,7 +112,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
       case _More.reset:
         _draft.edit((d) => d.withoutPhotoEdits().withStyleOf(templateById(d.templateId).design));
       case _More.save:
-        _toast(context.l10n.draftSaved);
+        await _saveDraft();
       case null:
     }
   }
@@ -140,7 +159,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
             Expanded(
               child: EditorCanvas(
                 design: design,
-                number: draft.number,
+                number: ref.watch(draftNumberProvider),
                 zoom: _zoom,
                 guides: _guides,
                 selected: _selected,
@@ -166,7 +185,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
               decoration: BoxDecoration(color: e.header, border: Border(top: line)),
               child: Row(spacing: 12, children: [
                 PmPressable(
-                  onTap: () => _toast(context.l10n.draftSaved),
+                  onTap: _saveDraft,
                   scale: .95,
                   child: Container(
                     height: 48,

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -20,6 +22,7 @@ import '../../data/repositories.dart';
 import '../../l10n/l10n.dart';
 import '../collections/album_cover.dart';
 import '../../stamp/template_catalog.dart';
+import '../create/start_stamp.dart';
 import '../explore/template_query.dart';
 
 const _degree = 3.14159265 / 180;
@@ -94,13 +97,13 @@ class _Greeting extends StatelessWidget {
   }
 }
 
-class _Hero extends StatelessWidget {
+class _Hero extends ConsumerWidget {
   const _Hero({required this.onExplore});
 
   final VoidCallback onExplore;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final c = context.pm;
     final l = context.l10n;
     return Container(
@@ -124,7 +127,9 @@ class _Hero extends StatelessWidget {
               height: 48,
               gap: 6,
               shadow: PmShadows.sm,
-              onPressed: () => context.push('/create/photo'),
+              onPressed: () async {
+                if (await mayStartStamp(context, ref) && context.mounted) unawaited(context.push('/create/photo'));
+              },
             ),
             const SizedBox(height: 8),
             PmTextLink(l.exploreTemplates, onTap: onExplore, color: c.onSurfaceVariant, underlined: true),

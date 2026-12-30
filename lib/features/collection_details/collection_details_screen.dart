@@ -26,6 +26,7 @@ import '../collections/album_cover.dart';
 import '../collections/change_cover_sheet.dart';
 import '../collections/collection_tiles.dart';
 import '../create/stamp_draft.dart';
+import '../create/start_stamp.dart';
 import '../stamp_details/stamp_actions.dart';
 
 enum _StampAction { edit, move, duplicate, remove, delete }
@@ -70,6 +71,7 @@ class _CollectionDetailsScreenState extends ConsumerState<CollectionDetailsScree
   }
 
   Future<void> _add() async {
+    if (!await mayStartStamp(context, ref) || !mounted) return;
     final target = ref.read(targetAlbumProvider.notifier)..set(widget.id);
     await context.push('/create/photo');
     // Backed out without saving.

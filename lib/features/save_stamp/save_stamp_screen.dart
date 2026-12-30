@@ -14,6 +14,7 @@ import '../../core/widgets/pm_controls.dart';
 import '../../core/widgets/pm_headers.dart';
 import '../../core/widgets/pm_overlays.dart';
 import '../../core/widgets/pm_pressable.dart';
+import '../../data/draft_store.dart';
 import '../../data/models.dart';
 import '../../data/repositories.dart';
 import '../../l10n/l10n.dart';
@@ -48,6 +49,12 @@ class _SaveStampScreenState extends ConsumerState<SaveStampScreen> {
   late bool _albumChosen = _draft.original != null || _target != null;
   late String? _albumId = _draft.original == null ? _target : _draft.original!.collectionId;
   bool _saving = false;
+
+  @override
+  void initState() {
+    super.initState();
+    ref.read(stampDraftProvider.notifier).at(CreateStep.save);
+  }
 
   @override
   void dispose() {
@@ -115,6 +122,7 @@ class _SaveStampScreenState extends ConsumerState<SaveStampScreen> {
         ));
       }
       if (!mounted) return;
+      unawaited(ref.read(stampDraftProvider.notifier).finish());
       ref.read(targetAlbumProvider.notifier).set(null);
       showPmToast(context, album == null ? l.stampSavedLocally : l.savedTo(album.name));
       // Replaces the whole creation flow, so back leads to the album.
@@ -170,7 +178,7 @@ class _SaveStampScreenState extends ConsumerState<SaveStampScreen> {
                     ),
                     child: DraftStamp(
                       design: draft.design,
-                      number: draft.number,
+                      number: ref.watch(draftNumberProvider),
                       shadows: const [(14, 28, .14, -10), (4, 10, .06, -2)],
                     ),
                   ),

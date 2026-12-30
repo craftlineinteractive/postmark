@@ -10,14 +10,17 @@ import 'package:postmark/app/app.dart';
 import 'package:postmark/app/router.dart';
 import 'package:postmark/core/theme/pm_colors.dart';
 import 'package:postmark/core/theme/pm_theme.dart';
+import 'package:postmark/data/draft_store.dart';
 import 'package:postmark/data/photo_import.dart';
 import 'package:postmark/data/photo_library.dart';
 import 'package:postmark/data/repositories.dart';
 import 'package:postmark/data/settings_store.dart';
+import 'package:postmark/data/storage_usage.dart';
 import 'package:postmark/features/camera/camera_gateway.dart';
 import 'package:postmark/l10n/app_localizations.dart';
 
 import 'fixtures.dart';
+import 'memory_drafts.dart';
 import 'memory_settings.dart';
 import 'sample_camera.dart';
 import 'sample_library.dart';
@@ -27,6 +30,8 @@ List<Override> _stores() => [
       settingsProvider.overrideWith((_) => MemorySettings()),
       stampRepositoryProvider.overrideWith((ref) => ref.watch(testStampsProvider)),
       collectionRepositoryProvider.overrideWith((ref) => ref.watch(memoryDataProvider).collections),
+      draftStoreProvider.overrideWith((ref) => ref.watch(testDraftsProvider)),
+      storageUsageProvider.overrideWith((_) async => 0),
       photoLibraryProvider.overrideWith((ref) => ref.watch(testLibraryProvider)),
       importPhotoProvider.overrideWith((ref) => ref.watch(testImportProvider)),
       cameraGatewayProvider.overrideWith((ref) => ref.watch(testCameraProvider)),
