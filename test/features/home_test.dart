@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:postmark/data/fixtures.dart';
 import 'package:postmark/data/repositories.dart';
 import 'package:postmark/features/explore/template_query.dart';
@@ -62,6 +63,12 @@ void main() {
     await t.tap(find.text('See all'));
     await t.pumpAndSettle();
     expect(container.read(templateQueryProvider).category, 'All');
+  });
+
+  testWidgets('no style tile is marked Premium, as they all open free templates', (t) async {
+    await pumpApp(t, initial: '/home');
+    await t.pumpAndSettle();
+    expect(find.byIcon(Symbols.workspace_premium), findsNothing);
   });
 
   testWidgets('Floral opens its preview and Premium opens the plans', (t) async {

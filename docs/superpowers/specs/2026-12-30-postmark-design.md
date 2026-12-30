@@ -90,9 +90,10 @@ Catalogue is a constant in the app; nothing is downloaded. Sixteen templates: 10
 - A stamp gets the next number once (NO. 001, 002…). Numbers are not reused after deletion and do not change on edit.
 - Deleting an album moves its stamps to Unsorted. "Remove from collection" does the same for one stamp. Deleting a stamp asks first and is permanent. Duplicate adds " (Copy)" and gets a new number.
 - Album name up to 32 characters, description up to 120. Cover: a style (Classic, Travel, Minimal, Floral, Artistic, Vintage), the user's own photo, or the album's latest two stamps once it has any.
+- Collection Details shows the description under the name, at most two lines, and nothing when it is empty. No mockup shows it.
 - Album tag: first word of the latest stamp's location (else of the album name), capitals, max 8 characters, then ` · ` and the two-digit year; empty album shows `NEW · yy`.
 - "Organize" opens Unsorted as a collection-style list, where the existing Move sheet files stamps.
-- Home: with no albums or stamps it matches the mockup. Afterwards the same card shows the latest stamp and "N albums · M stamps". Both there and on My Collections, M counts stamps in albums; Unsorted has its own count.
+- Home: with no albums or stamps it matches the mockup, except that the Floral tile has no Premium crown, because Little Blooms is free. Afterwards the same card shows the latest stamp and "N albums · M stamps". Both there and on My Collections, M counts stamps in albums; Unsorted has its own count.
 
 ### Export
 - Share opens a sheet in the existing sheet style: Instagram Story, Instagram Post, More apps (the system share sheet). Free users see a fourth row, "Remove POSTMARK label", which opens Premium.

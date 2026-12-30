@@ -294,7 +294,6 @@ class _Styles extends StatelessWidget {
           ),
           _StyleTile(
             name: l.styleFloral,
-            premium: true,
             onTap: () => context.push('/templates/little-blooms'),
             paper: c.surfaceLow,
             dashed: c.accentSage,
@@ -330,7 +329,6 @@ class _StyleTile extends StatelessWidget {
     this.header,
     this.footer,
     this.footerRule = false,
-    this.premium = false,
   });
 
   final String name, photo;
@@ -341,7 +339,7 @@ class _StyleTile extends StatelessWidget {
   final Color? photoBorder, paper, dashed;
   final double photoPadding, padding;
   final List<Widget>? header, footer;
-  final bool footerRule, premium;
+  final bool footerRule;
 
   @override
   Widget build(BuildContext context) {
@@ -401,10 +399,7 @@ class _StyleTile extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 6),
-          Row(children: [
-            Expanded(child: Text(name, style: PmText.labelSm.copyWith(color: c.onSurface))),
-            if (premium) Icon(Symbols.workspace_premium, size: 13, color: c.primary, semanticLabel: context.l10n.premium),
-          ]),
+          Text(name, style: PmText.labelSm.copyWith(color: c.onSurface)),
         ]),
       ),
     );

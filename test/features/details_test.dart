@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:postmark/core/theme/pm_text.dart';
 import 'package:postmark/data/fixtures.dart';
 import 'package:postmark/data/models.dart';
 import 'package:postmark/data/repositories.dart';
@@ -65,6 +66,20 @@ void main() {
   }
 
   group('Collection Details', () {
+    testWidgets('the description is under the name, two lines at most; nothing when empty', (t) async {
+      final (data, id) = await lake();
+      await open(t, data, at: '/collections/$id', size: const Size(360, 640), scale: 1.3);
+      expect(find.byKey(const Key('album-description')), findsNothing);
+      final long = List.filled(24, 'dune').join(' ');
+      final album = (await now(t, data.collections.watch(id)))!.collection;
+      await data.collections.update(album.copyWith(description: long));
+      await t.pumpAndSettle();
+      final text = t.widget<Text>(find.byKey(const Key('album-description')));
+      expect((text.data, text.maxLines, text.style!.fontSize), (long, 2, PmText.bodyMd.fontSize));
+      expect(t.getTopLeft(find.text(long)).dy, greaterThan(t.getBottomLeft(find.text('Lake')).dy - 1));
+      expect(t.takeException(), isNull);
+    });
+
     testWidgets('sort Newest/Oldest/Name', (t) async {
       final (data, id) = await lake();
       await open(t, data, at: '/collections/$id');

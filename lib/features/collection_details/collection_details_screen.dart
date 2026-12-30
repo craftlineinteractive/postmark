@@ -188,6 +188,7 @@ class _CollectionDetailsScreenState extends ConsumerState<CollectionDetailsScree
                 SliverToBoxAdapter(
                   child: _Summary(
                     title: album?.collection.name ?? l.unsorted,
+                    description: album?.collection.description ?? '',
                     count: stamps.length,
                     cover: album != null
                         ? albumFront(album)
@@ -279,9 +280,15 @@ class _Print extends StatelessWidget {
 }
 
 class _Summary extends StatelessWidget {
-  const _Summary({required this.title, required this.count, required this.cover, required this.onRename});
+  const _Summary({
+    required this.title,
+    required this.description,
+    required this.count,
+    required this.cover,
+    required this.onRename,
+  });
 
-  final String title;
+  final String title, description;
   final int count;
   final Widget cover;
   final VoidCallback? onRename;
@@ -322,6 +329,14 @@ class _Summary extends StatelessWidget {
                   onTap: rename,
                 ),
             ]),
+            if (description.isNotEmpty)
+              Text(
+                description,
+                key: const Key('album-description'),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: PmText.bodyMd.copyWith(color: c.onSurfaceVariant),
+              ),
             Text(l.stampCount(count), style: PmText.labelSm.copyWith(color: c.onSurfaceVariant)),
           ]),
         ),
