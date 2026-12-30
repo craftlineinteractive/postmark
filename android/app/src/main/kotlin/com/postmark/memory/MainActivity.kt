@@ -1,4 +1,4 @@
-package com.postmark.memory.postmark
+package com.postmark.memory
 
 import android.Manifest.permission.CAMERA
 import android.content.Context

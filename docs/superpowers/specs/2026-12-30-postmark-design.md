@@ -176,7 +176,7 @@ A stamp is stored as its design plus the photo, never as a flat image, so it can
 
 | Needed for | Item |
 |---|---|
-| Drive (Phase 4) | Google Cloud project with Drive API on; OAuth consent screen; Android client (package `com.postmark.memory.postmark` + debug, upload and Play signing SHA-1); Web client id |
+| Drive (Phase 4) | Google Cloud project with Drive API on; OAuth consent screen; Android client (package `com.postmark.memory` + debug, upload and Play signing SHA-1); Web client id |
 | Premium (Phase 3) | Play Console account and app; the three subscriptions above with prices; license-tester email |
 | Instagram Story (Phase 2) | A free Meta developer App ID. Instagram Post works without it. |
 | Release (Phase 5) | Privacy policy and terms web pages, support email, upload keystore |

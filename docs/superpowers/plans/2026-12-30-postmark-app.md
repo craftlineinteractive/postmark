@@ -14,7 +14,7 @@
 
 - **The UI matches the mockups exactly.** Sizes, colours, spacing, copy and hidden states (sheets, menus, dialogs, toasts, empty states) come from that screen's `code.html`. 1 CSS px = 1 logical px. Only spec decisions D1–D7 deviate.
 - Phases run in order: all UI (Tasks 1–16) before any real data, premium or Drive work.
-- Android first; `applicationId` stays `com.postmark.memory.postmark`. Portrait orientation only.
+- Android first; `applicationId` is `com.postmark.memory`. Portrait orientation only.
 - No login, no server, no analytics. Drive scope is `https://www.googleapis.com/auth/drive.file` and nothing wider.
 - Never name a colour, font size or radius in a screen: use `PmColors`, `PmText`, `PmRadius` (Task 1). Every user-visible string goes in `lib/l10n/app_en.arb`.
 - Layouts use `EdgeInsetsDirectional`, `AlignmentDirectional` and `PositionedDirectional`, so Arabic mirrors. Stamps are always laid out left to right and never mirrored.
@@ -576,7 +576,7 @@ test('editing a saved stamp and discarding leaves the stamp unchanged', …);
 test('changing shape re-clamps the photo so Fill has no gap', …);
 ```
 - [ ] **Steps 2–4:** fail, implement, pass. `imageProviderFor` now reads `MediaStore`, falling back to the template sample when `photoHash` is null. At launch, `collectGarbage` runs with every hash used by stamps, album covers and the draft. A failed import keeps the user on the same screen with "This photo can't be opened. Try another one."
-- [ ] **Step 5: Emulator check:** edit, `adb shell am kill com.postmark.memory.postmark` from the background, reopen, tap Create → "Continue your draft?" restores it. **Step 6: Commit and push:** `feat: connect create flow and drafts`
+- [ ] **Step 5: Emulator check:** edit, `adb shell am kill com.postmark.memory` from the background, reopen, tap Create → "Continue your draft?" restores it. **Step 6: Commit and push:** `feat: connect create flow and drafts`
 
 ### Task 22: Editing
 
@@ -813,5 +813,7 @@ test('photos already on the phone are not downloaded again', …);
   - The upload key comes from `android/key.properties`. Without it the folder's name ends in `-unsigned` and the script says that Google Play will not accept the file. The signature of the finished bundle is checked, not assumed.
   - `docs/RELEASING.md`, short plain steps: create the upload key once (`keytool`, own password), back it up, fill in `key.properties`, raise the version, run the command, upload the `.aab` in Play Console.
   - Try it for real: a normal run, a second run on the same version, a run without the key. A throwaway key stays outside the tracked files and is deleted afterwards with its test release.
-  - After the final review and its fixes, run it for the current version.
+  - Leave no production bundle behind: that one waits for the phone test and the upload key.
+- [ ] **Step 6c: Test build for a real phone,** after the final review and its fixes. One release-mode APK for arm64 and 32-bit arm, signed with the debug key, at `releases/test/Postmark-<version>+<build>-test.apk` (git-ignored); check its package name, version and signature. `docs/PHONE_TEST_CHECKLIST.md`: a short checklist in the order someone uses the app, with everything the emulator cannot show (flash, 2x zoom, front camera, large photos, refused and limited photo access, saving to the gallery, WhatsApp and Instagram, page turning, languages including Arabic, large text, offline, closing mid-edit, Drive if set up). Premium purchases can only be tested through a Play Console test track.
+- [ ] **Step 6d: Production bundle,** only after the phone test, with the upload key in place: run `tool/release.ps1`.
 - [ ] **Step 7: Commit and push:** `chore: prepare release build`. Then Prince submits the photo-permission declaration; if refused, switch `PhotoLibrary` to the fallback in spec section 5.

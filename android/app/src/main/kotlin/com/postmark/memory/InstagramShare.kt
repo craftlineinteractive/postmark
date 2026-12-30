@@ -1,4 +1,4 @@
-package com.postmark.memory.postmark
+package com.postmark.memory
 
 import android.app.Activity
 import android.content.ActivityNotFoundException
