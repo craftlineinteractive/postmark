@@ -9,6 +9,7 @@ import '../../core/theme/pm_colors.dart';
 import '../../core/theme/pm_shadows.dart';
 import '../../core/theme/pm_text.dart';
 import '../../core/theme/pm_theme.dart';
+import '../../core/widgets/dot_grid.dart';
 import '../../core/widgets/pm_buttons.dart';
 import '../../core/widgets/pm_controls.dart';
 import '../../core/widgets/pm_headers.dart';
@@ -279,8 +280,8 @@ class _Cover extends StatelessWidget {
             border: Border.all(color: c.outlineVariant),
             borderRadius: radius,
           ),
-          child: CustomPaint(
-            painter: _GrainPainter(c.onSurface.withValues(alpha: .05)),
+          child: DotGrid(
+            step: 12,
             child: Stack(children: [
               Positioned(
                 left: 1,
@@ -359,26 +360,6 @@ class _Cover extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Faint dots, 12 px apart.
-class _GrainPainter extends CustomPainter {
-  _GrainPainter(this.color);
-
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = color;
-    for (var y = 7.0; y < size.height; y += 12) {
-      for (var x = 7.0; x < size.width; x += 12) {
-        canvas.drawCircle(Offset(x, y), 1, paint);
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(_GrainPainter old) => old.color != color;
 }
 
 /// The mockup's 40 × 40 postmark: a dashed ring with a line through it.

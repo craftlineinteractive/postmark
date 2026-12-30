@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../core/widgets/pm_nav_bar.dart';
 import '../features/camera/camera_screen.dart';
+import '../features/collection_details/collection_details_screen.dart';
 import '../features/collections/my_collections_screen.dart';
 import '../features/create_collection/create_collection_screen.dart';
 import '../features/editor/editor_screen.dart';
@@ -13,6 +14,7 @@ import '../features/onboarding/onboarding_screen.dart';
 import '../features/photo_review/photo_review_screen.dart';
 import '../features/photo_selection/photo_selection_screen.dart';
 import '../features/save_stamp/save_stamp_screen.dart';
+import '../features/stamp_details/stamp_details_screen.dart';
 import '../features/stamp_format/stamp_format_screen.dart';
 import '../features/splash/splash_screen.dart';
 import '../features/template_preview/template_preview_screen.dart';
@@ -55,7 +57,13 @@ GoRouter createRouter({String initial = '/splash'}) {
         branches: [
           branch([screen('/home', (_) => const HomeScreen())]),
           branch([screen('/explore', (_) => const ExploreScreen())]),
-          branch([screen('/collections', (_) => const MyCollectionsScreen()), screen('/collections/:id'), screen('/stamps/:id')]),
+          branch([screen('/collections', (_) => const MyCollectionsScreen()), 
+            screen('/collections/:id', (s) {
+              final id = s.pathParameters['id']!;
+              return CollectionDetailsScreen(id == 'unsorted' ? null : id);
+            }),
+            screen('/stamps/:id', (s) => StampDetailsScreen(s.pathParameters['id']!)),
+          ]),
           branch([screen('/settings')]),
         ],
       ),

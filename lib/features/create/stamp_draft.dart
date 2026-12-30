@@ -53,3 +53,13 @@ class StampDraftController extends Notifier<StampDraft> {
 }
 
 final stampDraftProvider = NotifierProvider<StampDraftController, StampDraft>(StampDraftController.new);
+
+/// The album whose "Add Stamp" started the new stamp, if any.
+class TargetAlbum extends Notifier<String?> {
+  @override
+  String? build() => null;
+
+  void set(String? id) => state = id;
+}
+
+final targetAlbumProvider = NotifierProvider<TargetAlbum, String?>(TargetAlbum.new);

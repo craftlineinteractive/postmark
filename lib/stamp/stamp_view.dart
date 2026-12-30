@@ -1,8 +1,12 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_symbols_icons/symbols.dart';
 
+import '../core/theme/pm_colors.dart';
 import '../core/theme/pm_shadows.dart';
+import '../core/theme/pm_text.dart';
+import '../l10n/l10n.dart';
 import 'stamp_design.dart';
 import 'stamp_geometry.dart';
 import 'stamp_painter.dart';
@@ -65,8 +69,10 @@ class StampView extends ConsumerStatefulWidget {
 
 class _StampViewState extends ConsumerState<StampView> {
   ImageStream? _stream;
-  late final _listener = ImageStreamListener(_onImage, onError: (_, _) {});
+  late final _listener = ImageStreamListener(_onImage, onError: (_, _) => setState(() => _missing = true));
   ImageInfo? _info;
+  bool _missing = false;
+  (ImageProvider, int)? _asked;
 
   void _onImage(ImageInfo info, bool synchronous) {
     _info?.dispose();
@@ -82,10 +88,13 @@ class _StampViewState extends ConsumerState<StampView> {
     final needed = geometry.photo.longestSide * scale * widget.design.photoScale * 2;
     final bound = (needed / 256).ceil() * 256;
     final source = widget.photo ?? ref.watch(imageProviderFor)(widget.design);
+    // Asked once: a photo that failed would otherwise be tried on every build.
+    if (_asked == (source, bound)) return;
+    _asked = (source, bound);
     final stream = ResizeImage(source, width: bound, height: bound, policy: ResizeImagePolicy.fit)
         .resolve(createLocalImageConfiguration(context));
-    if (stream.key == _stream?.key) return;
     // The old photo stays up until the new one has loaded.
+    _missing = false;
     final old = _stream;
     _stream = stream..addListener(_listener);
     old?.removeListener(_listener);
@@ -117,8 +126,10 @@ class _StampViewState extends ConsumerState<StampView> {
     final geometry = StampGeometry.of(widget.design);
     _resolve(geometry);
     if (widget.photoOnly) {
+      if (_missing) return const _MissingPhoto(text: false);
       return CustomPaint(size: Size.infinite, painter: StampPhotoPainter(widget.design, _info?.image));
     }
+    final scale = widget.width / geometry.size.width;
     final stamp = RepaintBoundary(
       child: CustomPaint(
         size: Size(widget.width, widget.width * geometry.size.height / geometry.size.width),
@@ -128,6 +139,15 @@ class _StampViewState extends ConsumerState<StampView> {
           photo: _info?.image,
           shadows: widget.shadows,
         ),
+        child: _missing
+            ? Align(
+                alignment: Alignment.topLeft,
+                child: Padding(
+                  padding: EdgeInsets.only(left: geometry.photo.left * scale, top: geometry.photo.top * scale),
+                  child: SizedBox.fromSize(size: geometry.photo.size * scale, child: const _MissingPhoto()),
+                ),
+              )
+            : null,
       ),
     );
     if (widget.onAdjust == null) return stamp;
@@ -142,6 +162,28 @@ class _StampViewState extends ConsumerState<StampView> {
         ),
       },
       child: stamp,
+    );
+  }
+}
+
+/// Stands in for a photo that cannot be read any more.
+class _MissingPhoto extends StatelessWidget {
+  const _MissingPhoto({this.text = true});
+
+  final bool text;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = context.pm.onSurfaceVariant;
+    return Padding(
+      padding: EdgeInsets.all(text ? 16 : 2),
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Column(spacing: 6, children: [
+          Icon(Symbols.broken_image, size: 24, color: color),
+          if (text) Text(context.l10n.imageUnavailable, style: PmText.labelSm.copyWith(color: color)),
+        ]),
+      ),
     );
   }
 }

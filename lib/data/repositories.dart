@@ -67,3 +67,10 @@ final stampsInProvider = StreamProvider.autoDispose.family<List<Stamp>, ({String
   (ref, q) => ref.watch(stampRepositoryProvider).watchIn(q.album, sort: q.sort),
 );
 final unsortedProvider = stampsInProvider((album: null, sort: StampSort.newest));
+
+final albumProvider = StreamProvider.autoDispose.family<CollectionSummary?, String>(
+  (ref, id) => ref.watch(collectionRepositoryProvider).watch(id),
+);
+final stampProvider = StreamProvider.autoDispose.family<Stamp?, String>(
+  (ref, id) => ref.watch(stampRepositoryProvider).watch(id),
+);

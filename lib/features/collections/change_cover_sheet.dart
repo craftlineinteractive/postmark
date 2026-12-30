@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../core/theme/pm_colors.dart';
 import '../../core/widgets/pm_overlays.dart';
+import '../../data/models.dart';
+import '../../data/photo_library.dart';
+import '../../data/repositories.dart';
 import '../../l10n/l10n.dart';
+import 'album_cover.dart';
 
 enum CoverChange { gallery, builtIn }
 
@@ -25,3 +30,19 @@ Future<CoverChange?> showChangeCoverSheet(BuildContext context) => showPmSheet<C
         ),
       ]),
     );
+
+/// Lets the user change a saved album's cover. False when nothing changed.
+Future<bool> changeCover(BuildContext context, WidgetRef ref, CollectionSummary album) async {
+  final albums = ref.read(collectionRepositoryProvider);
+  final library = ref.read(photoLibraryProvider);
+  final change = await showChangeCoverSheet(context);
+  if (change == null) return false;
+  if (change == CoverChange.builtIn) {
+    await albums.update(nextBuiltInCover(album));
+    return true;
+  }
+  final photo = await library.pickWithSystemPicker();
+  if (photo == null) return false;
+  await albums.update(album.collection.copyWith(coverPhoto: () => photo.id));
+  return true;
+}

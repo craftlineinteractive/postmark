@@ -41,9 +41,12 @@ class _SaveStampScreenState extends ConsumerState<SaveStampScreen> {
   final _albumScroll = ScrollController();
   late DateTime _date = DateUtils.dateOnly(_draft.takenAt);
 
-  /// Until the user chooses, a new stamp goes to the album used last.
-  late bool _albumChosen = _draft.original != null;
-  late String? _albumId = _draft.original?.collectionId;
+  late final String? _target = ref.read(targetAlbumProvider);
+
+  /// Until the user chooses, a new stamp goes to the album it was started
+  /// from, or the one used last.
+  late bool _albumChosen = _draft.original != null || _target != null;
+  late String? _albumId = _draft.original == null ? _target : _draft.original!.collectionId;
   bool _saving = false;
 
   @override
@@ -112,6 +115,7 @@ class _SaveStampScreenState extends ConsumerState<SaveStampScreen> {
         ));
       }
       if (!mounted) return;
+      ref.read(targetAlbumProvider.notifier).set(null);
       showPmToast(context, album == null ? l.stampSavedLocally : l.savedTo(album.name));
       // Replaces the whole creation flow, so back leads to the album.
       final router = GoRouter.of(context)..go('/collections');

@@ -1305,4 +1305,153 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get collectionMenu => 'Collection options';
+
+  @override
+  String get editCollection => 'Edit collection';
+
+  @override
+  String get renameCollectionTitle => 'Rename collection';
+
+  @override
+  String get deleteCollection => 'Delete collection';
+
+  @override
+  String get collectionCoverUpdated => 'Collection cover updated';
+
+  @override
+  String get albumDeletedKept => 'Album deleted · stamps kept in library';
+
+  @override
+  String get stampsHeading => 'Stamps';
+
+  @override
+  String get sortStamps => 'Sort stamps';
+
+  @override
+  String get sortOldest => 'Oldest';
+
+  @override
+  String get sortName => 'Name';
+
+  @override
+  String get nothingCollected => 'Nothing collected yet.';
+
+  @override
+  String get addStamp => 'Add Stamp';
+
+  @override
+  String stampOptions(String name) {
+    return 'Options for $name';
+  }
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get moveToAnother => 'Move to another collection';
+
+  @override
+  String get moveToCollectionMenu => 'Move to Collection';
+
+  @override
+  String get moveToCollection => 'Move to collection';
+
+  @override
+  String get duplicate => 'Duplicate';
+
+  @override
+  String get removeFromCollection => 'Remove from collection';
+
+  @override
+  String get deleteStamp => 'Delete stamp';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get deleteStampTitle => 'Delete stamp?';
+
+  @override
+  String get deleteStampBody =>
+      'This permanently deletes the stamp from your library.';
+
+  @override
+  String get removeStampBody =>
+      'This permanently removes the stamp from your library.';
+
+  @override
+  String duplicated(String name) {
+    return 'Duplicated \"$name\"';
+  }
+
+  @override
+  String removedFromAlbum(String name) {
+    return 'Removed \"$name\" from album · stamp kept';
+  }
+
+  @override
+  String deletedNamed(String name) {
+    return 'Deleted \"$name\"';
+  }
+
+  @override
+  String get stampDeleted => 'Stamp deleted';
+
+  @override
+  String movedTo(String name) {
+    return 'Moved to $name';
+  }
+
+  @override
+  String get renameStamp => 'Rename stamp';
+
+  @override
+  String get toggleFavourite => 'Toggle favourite';
+
+  @override
+  String get stampAddedToFavourites => 'Added to favourites';
+
+  @override
+  String get moreOptionsMenu => 'More options';
+
+  @override
+  String get openFullScreen => 'Open full-screen stamp preview';
+
+  @override
+  String get closeFullScreen => 'Close full-screen preview';
+
+  @override
+  String get zoomStamp => 'Zoom stamp';
+
+  @override
+  String get share => 'Share';
+
+  @override
+  String get shareStamp => 'Share stamp';
+
+  @override
+  String get instagramStory => 'Instagram Story';
+
+  @override
+  String get instagramPost => 'Instagram Post';
+
+  @override
+  String get moreApps => 'More apps';
+
+  @override
+  String get removeLabel => 'Remove POSTMARK label';
+
+  @override
+  String readyToShare(String name) {
+    return 'Ready to share \"$name\"';
+  }
+
+  @override
+  String get savedToGallery => 'Saved to device gallery';
+
+  @override
+  String get imageUnavailable => 'Image file unavailable';
 }

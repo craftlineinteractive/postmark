@@ -690,5 +690,92 @@
         "type": "int"
       }
     }
-  }
+  },
+  "collectionMenu": "Collection options",
+  "editCollection": "Edit collection",
+  "renameCollectionTitle": "Rename collection",
+  "deleteCollection": "Delete collection",
+  "collectionCoverUpdated": "Collection cover updated",
+  "albumDeletedKept": "Album deleted · stamps kept in library",
+  "stampsHeading": "Stamps",
+  "sortStamps": "Sort stamps",
+  "sortOldest": "Oldest",
+  "sortName": "Name",
+  "nothingCollected": "Nothing collected yet.",
+  "addStamp": "Add Stamp",
+  "stampOptions": "Options for {name}",
+  "@stampOptions": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "edit": "Edit",
+  "moveToAnother": "Move to another collection",
+  "moveToCollectionMenu": "Move to Collection",
+  "moveToCollection": "Move to collection",
+  "duplicate": "Duplicate",
+  "removeFromCollection": "Remove from collection",
+  "deleteStamp": "Delete stamp",
+  "delete": "Delete",
+  "deleteStampTitle": "Delete stamp?",
+  "deleteStampBody": "This permanently deletes the stamp from your library.",
+  "removeStampBody": "This permanently removes the stamp from your library.",
+  "duplicated": "Duplicated \"{name}\"",
+  "@duplicated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "removedFromAlbum": "Removed \"{name}\" from album · stamp kept",
+  "@removedFromAlbum": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deletedNamed": "Deleted \"{name}\"",
+  "@deletedNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stampDeleted": "Stamp deleted",
+  "movedTo": "Moved to {name}",
+  "@movedTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "renameStamp": "Rename stamp",
+  "toggleFavourite": "Toggle favourite",
+  "stampAddedToFavourites": "Added to favourites",
+  "moreOptionsMenu": "More options",
+  "openFullScreen": "Open full-screen stamp preview",
+  "closeFullScreen": "Close full-screen preview",
+  "zoomStamp": "Zoom stamp",
+  "share": "Share",
+  "shareStamp": "Share stamp",
+  "instagramStory": "Instagram Story",
+  "instagramPost": "Instagram Post",
+  "moreApps": "More apps",
+  "removeLabel": "Remove POSTMARK label",
+  "readyToShare": "Ready to share \"{name}\"",
+  "@readyToShare": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "savedToGallery": "Saved to device gallery",
+  "imageUnavailable": "Image file unavailable"
 }

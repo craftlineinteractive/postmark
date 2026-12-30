@@ -2427,6 +2427,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n, plural, =0{Album deleted} =1{Album deleted · 1 stamp moved to Unsorted} other{Album deleted · {n} stamps moved to Unsorted}}'**
   String albumDeleted(int n);
+
+  /// No description provided for @collectionMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection options'**
+  String get collectionMenu;
+
+  /// No description provided for @editCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit collection'**
+  String get editCollection;
+
+  /// No description provided for @renameCollectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename collection'**
+  String get renameCollectionTitle;
+
+  /// No description provided for @deleteCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete collection'**
+  String get deleteCollection;
+
+  /// No description provided for @collectionCoverUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection cover updated'**
+  String get collectionCoverUpdated;
+
+  /// No description provided for @albumDeletedKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Album deleted · stamps kept in library'**
+  String get albumDeletedKept;
+
+  /// No description provided for @stampsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamps'**
+  String get stampsHeading;
+
+  /// No description provided for @sortStamps.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort stamps'**
+  String get sortStamps;
+
+  /// No description provided for @sortOldest.
+  ///
+  /// In en, this message translates to:
+  /// **'Oldest'**
+  String get sortOldest;
+
+  /// No description provided for @sortName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get sortName;
+
+  /// No description provided for @nothingCollected.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing collected yet.'**
+  String get nothingCollected;
+
+  /// No description provided for @addStamp.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Stamp'**
+  String get addStamp;
+
+  /// No description provided for @stampOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Options for {name}'**
+  String stampOptions(String name);
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @moveToAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to another collection'**
+  String get moveToAnother;
+
+  /// No description provided for @moveToCollectionMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to Collection'**
+  String get moveToCollectionMenu;
+
+  /// No description provided for @moveToCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to collection'**
+  String get moveToCollection;
+
+  /// No description provided for @duplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get duplicate;
+
+  /// No description provided for @removeFromCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from collection'**
+  String get removeFromCollection;
+
+  /// No description provided for @deleteStamp.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete stamp'**
+  String get deleteStamp;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @deleteStampTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete stamp?'**
+  String get deleteStampTitle;
+
+  /// No description provided for @deleteStampBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently deletes the stamp from your library.'**
+  String get deleteStampBody;
+
+  /// No description provided for @removeStampBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently removes the stamp from your library.'**
+  String get removeStampBody;
+
+  /// No description provided for @duplicated.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicated \"{name}\"'**
+  String duplicated(String name);
+
+  /// No description provided for @removedFromAlbum.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed \"{name}\" from album · stamp kept'**
+  String removedFromAlbum(String name);
+
+  /// No description provided for @deletedNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted \"{name}\"'**
+  String deletedNamed(String name);
+
+  /// No description provided for @stampDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamp deleted'**
+  String get stampDeleted;
+
+  /// No description provided for @movedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to {name}'**
+  String movedTo(String name);
+
+  /// No description provided for @renameStamp.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename stamp'**
+  String get renameStamp;
+
+  /// No description provided for @toggleFavourite.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle favourite'**
+  String get toggleFavourite;
+
+  /// No description provided for @stampAddedToFavourites.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to favourites'**
+  String get stampAddedToFavourites;
+
+  /// No description provided for @moreOptionsMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get moreOptionsMenu;
+
+  /// No description provided for @openFullScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open full-screen stamp preview'**
+  String get openFullScreen;
+
+  /// No description provided for @closeFullScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Close full-screen preview'**
+  String get closeFullScreen;
+
+  /// No description provided for @zoomStamp.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom stamp'**
+  String get zoomStamp;
+
+  /// No description provided for @share.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get share;
+
+  /// No description provided for @shareStamp.
+  ///
+  /// In en, this message translates to:
+  /// **'Share stamp'**
+  String get shareStamp;
+
+  /// No description provided for @instagramStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Instagram Story'**
+  String get instagramStory;
+
+  /// No description provided for @instagramPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Instagram Post'**
+  String get instagramPost;
+
+  /// No description provided for @moreApps.
+  ///
+  /// In en, this message translates to:
+  /// **'More apps'**
+  String get moreApps;
+
+  /// No description provided for @removeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove POSTMARK label'**
+  String get removeLabel;
+
+  /// No description provided for @readyToShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to share \"{name}\"'**
+  String readyToShare(String name);
+
+  /// No description provided for @savedToGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to device gallery'**
+  String get savedToGallery;
+
+  /// No description provided for @imageUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Image file unavailable'**
+  String get imageUnavailable;
 }
 
 class _AppLocalizationsDelegate
