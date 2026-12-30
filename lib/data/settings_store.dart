@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/legacy.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/theme/pm_colors.dart';
 
@@ -47,71 +50,86 @@ abstract interface class SettingsStore extends ChangeNotifier {
   set favouriteTemplates(Set<String> value);
 }
 
-/// Forgets everything when the app closes. Phase 2 stores the choices.
-class MemorySettings extends ChangeNotifier implements SettingsStore {
-  final _values = <Symbol, Object?>{};
+/// The choices, kept on the phone. Reading never waits; writing happens behind
+/// the scenes.
+class PrefsSettingsStore extends ChangeNotifier implements SettingsStore {
+  PrefsSettingsStore._(this._prefs);
 
-  T _get<T>(Symbol key, T initial) => _values.containsKey(key) ? _values[key] as T : initial;
+  static Future<PrefsSettingsStore> open() async =>
+      PrefsSettingsStore._(await SharedPreferencesWithCache.create(cacheOptions: const SharedPreferencesWithCacheOptions()));
 
-  void _set(Symbol key, Object? value) {
-    _values[key] = value;
+  final SharedPreferencesWithCache _prefs;
+
+  bool _flag(String key, {required bool initial}) => _prefs.getBool(key) ?? initial;
+  T _choice<T extends Enum>(String key, List<T> values, T initial) =>
+      values.asNameMap()[_prefs.getString(key)] ?? initial;
+
+  void _write(String key, Object? value) {
+    unawaited(switch (value) {
+      null => _prefs.remove(key),
+      final bool v => _prefs.setBool(key, v),
+      final Enum v => _prefs.setString(key, v.name),
+      final Set<String> v => _prefs.setStringList(key, [...v]),
+      _ => _prefs.setString(key, '$value'),
+    });
     notifyListeners();
   }
 
   @override
-  PmAccent get accent => _get(#accent, PmAccent.coral);
+  PmAccent get accent => _choice('accent', PmAccent.values, PmAccent.coral);
   @override
-  set accent(PmAccent value) => _set(#accent, value);
+  set accent(PmAccent value) => _write('accent', value);
 
   @override
-  bool get editorDark => _get(#editorDark, true);
+  bool get editorDark => _flag('editorDark', initial: true);
   @override
-  set editorDark(bool value) => _set(#editorDark, value);
+  set editorDark(bool value) => _write('editorDark', value);
 
   @override
-  bool get haptics => _get(#haptics, true);
+  bool get haptics => _flag('haptics', initial: true);
   @override
-  set haptics(bool value) => _set(#haptics, value);
+  set haptics(bool value) => _write('haptics', value);
 
   @override
-  ExportFormat get exportFormat => _get(#exportFormat, ExportFormat.png);
+  ExportFormat get exportFormat => _choice('exportFormat', ExportFormat.values, ExportFormat.png);
   @override
-  set exportFormat(ExportFormat value) => _set(#exportFormat, value);
+  set exportFormat(ExportFormat value) => _write('exportFormat', value);
 
   @override
-  bool get autoSaveDrafts => _get(#autoSaveDrafts, true);
+  bool get autoSaveDrafts => _flag('autoSaveDrafts', initial: true);
   @override
-  set autoSaveDrafts(bool value) => _set(#autoSaveDrafts, value);
+  set autoSaveDrafts(bool value) => _write('autoSaveDrafts', value);
 
   @override
-  String? get localeCode => _get(#localeCode, null);
+  String? get localeCode => _prefs.getString('localeCode');
   @override
-  set localeCode(String? value) => _set(#localeCode, value);
+  set localeCode(String? value) => _write('localeCode', value);
 
   @override
-  bool get autoBackup => _get(#autoBackup, false);
+  bool get autoBackup => _flag('autoBackup', initial: false);
   @override
-  set autoBackup(bool value) => _set(#autoBackup, value);
+  set autoBackup(bool value) => _write('autoBackup', value);
 
   @override
-  BackupFrequency get backupFrequency => _get(#backupFrequency, BackupFrequency.weekly);
+  BackupFrequency get backupFrequency => _choice('backupFrequency', BackupFrequency.values, BackupFrequency.weekly);
   @override
-  set backupFrequency(BackupFrequency value) => _set(#backupFrequency, value);
+  set backupFrequency(BackupFrequency value) => _write('backupFrequency', value);
 
   @override
-  DateTime? get lastBackup => _get(#lastBackup, null);
+  DateTime? get lastBackup => DateTime.tryParse(_prefs.getString('lastBackup') ?? '');
   @override
-  set lastBackup(DateTime? value) => _set(#lastBackup, value);
+  set lastBackup(DateTime? value) => _write('lastBackup', value?.toIso8601String());
 
   @override
-  bool get onboardingDone => _get(#onboardingDone, false);
+  bool get onboardingDone => _flag('onboardingDone', initial: false);
   @override
-  set onboardingDone(bool value) => _set(#onboardingDone, value);
+  set onboardingDone(bool value) => _write('onboardingDone', value);
 
   @override
-  Set<String> get favouriteTemplates => _get(#favouriteTemplates, const {});
+  Set<String> get favouriteTemplates => {...?_prefs.getStringList('favouriteTemplates')};
   @override
-  set favouriteTemplates(Set<String> value) => _set(#favouriteTemplates, value);
+  set favouriteTemplates(Set<String> value) => _write('favouriteTemplates', value);
 }
 
-final settingsProvider = ChangeNotifierProvider<SettingsStore>((_) => MemorySettings());
+/// Given its store in `main`, once it has loaded.
+final settingsProvider = ChangeNotifierProvider<SettingsStore>((_) => throw UnimplementedError('settingsProvider'));

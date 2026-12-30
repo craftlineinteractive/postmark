@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:postmark/l10n/app_localizations_en.dart';
-import 'package:postmark/data/fixtures.dart';
 import 'package:postmark/data/repositories.dart';
 
+import '../support/fixtures.dart';
 import 'repository_contract.dart';
 
 void main() {

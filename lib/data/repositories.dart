@@ -1,12 +1,43 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../stamp/stamp_design.dart';
-import 'fixtures.dart';
+import 'database.dart';
+import 'drift_repositories.dart';
 import 'models.dart';
 
-enum StampSort { newest, oldest, name }
+enum StampSort {
+  newest,
+  oldest,
+  name;
 
-enum CollectionSort { recent, newest, alphabetical }
+  static int _newest(Stamp a, Stamp b) {
+    final byDate = b.date.compareTo(a.date);
+    return byDate != 0 ? byDate : b.number.compareTo(a.number);
+  }
+
+  int compare(Stamp a, Stamp b) => switch (this) {
+        newest => _newest(a, b),
+        oldest => _newest(b, a),
+        name => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
+      };
+}
+
+enum CollectionSort {
+  recent,
+  newest,
+  alphabetical;
+
+  int compare(Collection a, Collection b) => switch (this) {
+        recent => b.updatedAt.compareTo(a.updatedAt),
+        newest => b.createdAt.compareTo(a.createdAt),
+        alphabetical => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
+      };
+}
+
+String cleanStampName(String name) => name.trim().isEmpty ? 'Untitled Stamp' : name.trim();
+
+String cleanAlbumName(String name) =>
+    name.trim().isEmpty ? throw ArgumentError.value(name, 'name', 'must not be blank') : name.trim();
 
 /// Every `watch` gives the current value at once, then again after each change.
 abstract interface class StampRepository {
@@ -47,13 +78,14 @@ abstract interface class CollectionRepository {
   Future<void> delete(String id);
 }
 
-/// Phase 1 keeps everything in memory. `--dart-define=EMPTY=true` starts empty.
-final memoryDataProvider = Provider<MemoryData>(
-  (ref) => const bool.fromEnvironment('EMPTY') ? MemoryData.empty() : MemoryData.sample(),
-);
-final stampRepositoryProvider = Provider<StampRepository>((ref) => ref.watch(memoryDataProvider).stamps);
+final databaseProvider = Provider<PostmarkDatabase>((ref) {
+  final db = PostmarkDatabase();
+  ref.onDispose(db.close);
+  return db;
+});
+final stampRepositoryProvider = Provider<StampRepository>((ref) => DriftStampRepository(ref.watch(databaseProvider)));
 final collectionRepositoryProvider =
-    Provider<CollectionRepository>((ref) => ref.watch(memoryDataProvider).collections);
+    Provider<CollectionRepository>((ref) => DriftCollectionRepository(ref.watch(databaseProvider)));
 
 typedef AlbumsQuery = ({CollectionSort sort, String text});
 

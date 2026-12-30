@@ -2,14 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:postmark/core/widgets/pm_controls.dart';
-import 'package:postmark/data/fixtures.dart';
 import 'package:postmark/data/models.dart';
-import 'package:postmark/data/repositories.dart';
 import 'package:postmark/features/collections/album_cover.dart';
 import 'package:postmark/features/collections/time_ago.dart';
 import 'package:postmark/l10n/app_localizations_en.dart';
 import 'package:postmark/stamp/stamp_design.dart';
 
+import '../support/fixtures.dart';
 import '../support/harness.dart';
 
 const _names = [

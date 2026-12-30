@@ -10,7 +10,19 @@ import 'package:postmark/app/app.dart';
 import 'package:postmark/app/router.dart';
 import 'package:postmark/core/theme/pm_colors.dart';
 import 'package:postmark/core/theme/pm_theme.dart';
+import 'package:postmark/data/repositories.dart';
+import 'package:postmark/data/settings_store.dart';
 import 'package:postmark/l10n/app_localizations.dart';
+
+import 'fixtures.dart';
+import 'memory_settings.dart';
+
+/// The app's stores, in memory.
+List<Override> _stores() => [
+      settingsProvider.overrideWith((_) => MemorySettings()),
+      stampRepositoryProvider.overrideWith((ref) => ref.watch(testStampsProvider)),
+      collectionRepositoryProvider.overrideWith((ref) => ref.watch(memoryDataProvider).collections),
+    ];
 
 bool _fontsLoaded = false;
 
@@ -48,7 +60,7 @@ Future<void> pumpScreen(
   setTestView(t, size: size, textScale: textScale);
   await t.runAsync(loadAppFonts);
   await t.pumpWidget(ProviderScope(
-    overrides: overrides,
+    overrides: [..._stores(), ...overrides],
     child: MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: pmTheme(PmAccent.coral),
@@ -75,7 +87,7 @@ Future<GoRouter> pumpApp(
   addTearDown(router.dispose);
   await t.pumpWidget(ProviderScope(
     key: UniqueKey(),
-    overrides: [routerProvider.overrideWithValue(router), ...overrides],
+    overrides: [routerProvider.overrideWithValue(router), ..._stores(), ...overrides],
     // No right-to-left language is translated yet, so the direction is forced.
     child: rightToLeft
         ? MaterialApp.router(

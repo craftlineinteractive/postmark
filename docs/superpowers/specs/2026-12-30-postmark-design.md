@@ -144,7 +144,7 @@ Six accents (Warm Coral, Lavender, Sage, Butter, Rose, Teal: hex values in `sett
 collections(id TEXT PK, name, description, coverStyle, coverPhoto?, tint, favourite, createdAt, updatedAt)
 stamps(id TEXT PK, number INT UNIQUE, name, date, location, collectionId? → collections ON DELETE SET NULL,
        favourite, designJson, createdAt, updatedAt)
-drafts(id = 'active', designJson, step, editingStampId?, updatedAt)
+drafts(id = 'active', designJson, step, editingStampId?, takenAt, updatedAt)
 counters(name PK, value)              -- next stamp number
 photos: <app support>/media/<sha256>.jpg
 settings: shared_preferences

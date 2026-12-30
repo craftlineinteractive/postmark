@@ -1,5 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Nothing is copied to the cloud unless the user starts a backup. -->
     <application
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:label="Postmark"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">

@@ -1,13 +1,19 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:postmark/data/models.dart';
+import 'package:postmark/data/repositories.dart';
+import 'package:postmark/stamp/stamp_design.dart';
 
-import '../stamp/stamp_design.dart';
-import 'models.dart';
-import 'repositories.dart';
+/// The albums a test starts with: the sample ones, unless it says otherwise.
+final memoryDataProvider = Provider<MemoryData>((_) => MemoryData.sample());
 
-/// Stamps and albums held in memory, until Phase 2 adds the database.
+/// A test can put its own repository here.
+final testStampsProvider = Provider<StampRepository>((ref) => ref.watch(memoryDataProvider).stamps);
+
+/// Stamps and albums held in memory.
 class MemoryData {
   MemoryData.empty();
 
@@ -44,17 +50,7 @@ class MemoryData {
 
   List<Stamp> _in(String? collectionId, StampSort sort) {
     final found = _stamps.values.where((s) => s.collectionId == collectionId).toList();
-    int newest(Stamp a, Stamp b) {
-      final byDate = b.date.compareTo(a.date);
-      return byDate != 0 ? byDate : b.number.compareTo(a.number);
-    }
-
-    return found
-      ..sort(switch (sort) {
-        StampSort.newest => newest,
-        StampSort.oldest => (a, b) => newest(b, a),
-        StampSort.name => (a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
-      });
+    return found..sort(sort.compare);
   }
 
   CollectionSummary _summary(Collection c) {
@@ -145,11 +141,6 @@ const _samples = [
   ('Slow Morning', 'cafe_table', 'SUNDAY COFFEE', 'Daily Corner'),
 ];
 
-String _stampName(String name) => name.trim().isEmpty ? 'Untitled Stamp' : name.trim();
-
-String _albumName(String name) =>
-    name.trim().isEmpty ? throw ArgumentError.value(name, 'name', 'must not be blank') : name.trim();
-
 class _MemoryStamps implements StampRepository {
   _MemoryStamps(this._data);
 
@@ -177,7 +168,7 @@ class _MemoryStamps implements StampRepository {
     final stamp = Stamp(
       id: _data._id(),
       number: ++_data._lastNumber,
-      name: _stampName(name),
+      name: cleanStampName(name),
       date: date,
       location: location.trim(),
       collectionId: collectionId,
@@ -197,7 +188,7 @@ class _MemoryStamps implements StampRepository {
     final old = _data._stamps[stamp.id];
     if (old == null) return;
     _data._stamps[stamp.id] = stamp.copyWith(
-      name: _stampName(stamp.name),
+      name: cleanStampName(stamp.name),
       location: stamp.location.trim(),
       updatedAt: _data._now(),
     );
@@ -243,11 +234,7 @@ class _MemoryCollections implements CollectionRepository {
     final words = query.trim().toLowerCase();
     return _data._watch(() {
       final found = _data._collections.values.where((c) => c.name.toLowerCase().contains(words)).toList()
-        ..sort(switch (sort) {
-          CollectionSort.recent => (a, b) => b.updatedAt.compareTo(a.updatedAt),
-          CollectionSort.newest => (a, b) => b.createdAt.compareTo(a.createdAt),
-          CollectionSort.alphabetical => (a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
-        });
+        ..sort(sort.compare);
       return found.map(_data._summary).toList();
     });
   }
@@ -269,7 +256,7 @@ class _MemoryCollections implements CollectionRepository {
     final now = _data._now();
     final c = Collection(
       id: _data._id(),
-      name: _albumName(name),
+      name: cleanAlbumName(name),
       description: description.trim(),
       coverStyle: coverStyle,
       coverPhoto: coverPhoto,
@@ -286,7 +273,7 @@ class _MemoryCollections implements CollectionRepository {
   Future<void> update(Collection collection) async {
     final old = _data._collections[collection.id];
     if (old == null) return;
-    final name = _albumName(collection.name), description = collection.description.trim();
+    final name = cleanAlbumName(collection.name), description = collection.description.trim();
     _data._collections[collection.id] = collection.copyWith(
       name: name,
       description: description,

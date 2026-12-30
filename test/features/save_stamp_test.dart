@@ -5,12 +5,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:postmark/data/fixtures.dart';
 import 'package:postmark/data/models.dart';
 import 'package:postmark/data/repositories.dart';
 import 'package:postmark/features/create/stamp_draft.dart';
 import 'package:postmark/stamp/stamp_design.dart';
 
+import '../support/fixtures.dart';
 import '../support/harness.dart';
 
 class _FailingStamps extends Mock implements StampRepository {}
@@ -36,7 +36,7 @@ void main() {
       textScale: scale,
       overrides: [
         memoryDataProvider.overrideWithValue(data),
-        if (stamps != null) stampRepositoryProvider.overrideWithValue(stamps),
+        if (stamps != null) testStampsProvider.overrideWithValue(stamps),
       ],
     );
     for (final step in ['photo', 'format', 'editor', 'save']) {

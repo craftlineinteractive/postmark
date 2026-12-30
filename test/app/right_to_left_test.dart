@@ -6,13 +6,12 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:postmark/core/widgets/pm_controls.dart';
-import 'package:postmark/data/fixtures.dart';
-import 'package:postmark/data/repositories.dart';
 import 'package:postmark/features/explore/template_card.dart';
 import 'package:postmark/stamp/stamp_design.dart';
 import 'package:postmark/stamp/stamp_view.dart';
 import 'package:postmark/stamp/template_catalog.dart';
 
+import '../support/fixtures.dart';
 import '../support/harness.dart';
 
 void main() {
