@@ -1633,6 +1633,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get driveNowDisconnected => 'Google Drive disconnected';
 
   @override
+  String get driveNotSetUp =>
+      'Google Drive backup isn\'t available in this version yet.';
+
+  @override
+  String get driveOffline =>
+      'No internet connection. Try again when you are online.';
+
+  @override
+  String get driveFull => 'Your Google Drive is full.';
+
+  @override
+  String get driveAccessLost =>
+      'Google Drive needs your permission. Connect it again.';
+
+  @override
+  String get driveUnknown =>
+      'Something went wrong with Google Drive. Try again later.';
+
+  @override
   String get appDataBackup => 'App Data Backup';
 
   @override

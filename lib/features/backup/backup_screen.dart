@@ -20,13 +20,24 @@ import '../../l10n/l10n.dart';
 void _toast(BuildContext context, String message) =>
     showPmToast(context, message, bottom: 24 + MediaQuery.viewPaddingOf(context).bottom);
 
+String _explain(AppLocalizations l, BackupProblem problem) => switch (problem) {
+      BackupProblem.notSetUp => l.driveNotSetUp,
+      BackupProblem.offline => l.driveOffline,
+      BackupProblem.driveFull => l.driveFull,
+      BackupProblem.accessLost => l.driveAccessLost,
+      BackupProblem.unknown => l.driveUnknown,
+    };
+
 class BackupScreen extends ConsumerWidget {
   const BackupScreen({super.key});
 
-  /// Does [work], then shows why it failed or [done].
-  Future<void> _run(BuildContext context, WidgetRef ref, Future<void> Function() work, String done) async {
-    await work();
-    if (context.mounted) _toast(context, ref.read(backupProvider).error ?? done);
+  /// Does [work], then shows [done] or why it failed. Says nothing if the user
+  /// changed their mind.
+  Future<void> _run(BuildContext context, WidgetRef ref, Future<bool> Function() work, String done) async {
+    final ok = await work();
+    if (!context.mounted) return;
+    final problem = ref.read(backupProvider).error;
+    if (ok || problem != null) _toast(context, problem == null ? done : _explain(context.l10n, problem));
   }
 
   Future<void> _options(BuildContext context, WidgetRef ref, BackupEntry backup) async {
@@ -55,7 +66,8 @@ class BackupScreen extends ConsumerWidget {
     }
     final restored = await showPmDialog<bool>(context, builder: (_) => _RestoreDialog(backup));
     if ((restored ?? false) && context.mounted) {
-      _toast(context, ref.read(backupProvider).error ?? l.backupRestored);
+      final problem = ref.read(backupProvider).error;
+      _toast(context, problem == null ? l.backupRestored : _explain(l, problem));
     }
   }
 

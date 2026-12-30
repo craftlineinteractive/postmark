@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/clock.dart';
 import '../data/settings_store.dart';
 import 'plans.dart';
 import 'store_gateway.dart';
@@ -57,8 +58,6 @@ class PremiumState {
         event: event ?? this.event,
       );
 }
-
-final clockProvider = Provider<DateTime Function()>((_) => DateTime.now);
 
 /// Knows whether the user has Premium. The store is asked at launch, on
 /// return to the app and around each purchase. There is no server, so its

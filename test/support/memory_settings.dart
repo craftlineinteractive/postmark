@@ -55,6 +55,11 @@ class MemorySettings extends ChangeNotifier implements SettingsStore {
   set backupFrequency(BackupFrequency value) => _set(#backupFrequency, value);
 
   @override
+  String? get driveEmail => _get(#driveEmail, null);
+  @override
+  set driveEmail(String? value) => _set(#driveEmail, value);
+
+  @override
   DateTime? get lastBackup => _get(#lastBackup, null);
   @override
   set lastBackup(DateTime? value) => _set(#lastBackup, value);

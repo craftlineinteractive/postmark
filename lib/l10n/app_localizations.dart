@@ -3016,6 +3016,36 @@ abstract class AppLocalizations {
   /// **'Google Drive disconnected'**
   String get driveNowDisconnected;
 
+  /// No description provided for @driveNotSetUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Drive backup isn\'t available in this version yet.'**
+  String get driveNotSetUp;
+
+  /// No description provided for @driveOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection. Try again when you are online.'**
+  String get driveOffline;
+
+  /// No description provided for @driveFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Google Drive is full.'**
+  String get driveFull;
+
+  /// No description provided for @driveAccessLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Drive needs your permission. Connect it again.'**
+  String get driveAccessLost;
+
+  /// No description provided for @driveUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong with Google Drive. Try again later.'**
+  String get driveUnknown;
+
   /// No description provided for @appDataBackup.
   ///
   /// In en, this message translates to:

@@ -10,13 +10,13 @@ void main() {
 
   List<Object?> all(SettingsStore s) => [
         s.accent, s.editorDark, s.haptics, s.exportFormat, s.autoSaveDrafts, s.localeCode, //
-        s.autoBackup, s.backupFrequency, s.lastBackup, s.onboardingDone, s.favouriteTemplates, s.premium,
+        s.autoBackup, s.backupFrequency, s.lastBackup, s.driveEmail, s.onboardingDone, s.favouriteTemplates, s.premium,
       ];
 
   test('defaults: coral, dark editor, haptics on, PNG, auto-save on, backup off, Weekly', () async {
     expect(all(await PrefsSettingsStore.open()), [
       PmAccent.coral, true, true, ExportFormat.png, true, null, //
-      false, BackupFrequency.weekly, null, false, <String>{}, null,
+      false, BackupFrequency.weekly, null, null, false, <String>{}, null,
     ]);
   });
 
@@ -35,14 +35,15 @@ void main() {
       ..autoBackup = true
       ..backupFrequency = BackupFrequency.daily
       ..lastBackup = time
+      ..driveEmail = 'someone@example.com'
       ..onboardingDone = true
       ..favouriteTemplates = {'keepsake', 'atelier'}
       ..premium = (plan: PremiumPlan.weekly, seen: seen, age: const Duration(hours: 5));
     final expected = [
       PmAccent.teal, false, false, ExportFormat.jpeg, false, 'zh_Hant', //
-      true, BackupFrequency.daily, time, true, {'keepsake', 'atelier'}, (plan: PremiumPlan.weekly, seen: seen, age: const Duration(hours: 5)),
+      true, BackupFrequency.daily, time, 'someone@example.com', true, {'keepsake', 'atelier'}, (plan: PremiumPlan.weekly, seen: seen, age: const Duration(hours: 5)),
     ];
-    expect(told, 12);
+    expect(told, 13);
     expect(all(store), expected);
     await pumpEventQueue();
     final next = await PrefsSettingsStore.open();

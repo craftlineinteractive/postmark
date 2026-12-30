@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:postmark/app/app.dart';
 import 'package:postmark/app/router.dart';
+import 'package:postmark/backup/drive_gateway.dart';
 import 'package:postmark/core/theme/pm_colors.dart';
 import 'package:postmark/core/theme/pm_theme.dart';
 import 'package:postmark/data/draft_store.dart';
@@ -23,6 +24,7 @@ import 'package:postmark/l10n/app_localizations.dart';
 import 'package:postmark/premium/store_gateway.dart';
 import 'package:postmark/stamp/stamp_exporter.dart';
 
+import 'fake_drive.dart';
 import 'fake_store.dart';
 import 'fixtures.dart';
 import 'memory_drafts.dart';
@@ -44,6 +46,7 @@ List<Override> _stores() => [
       instagramShareProvider.overrideWith((ref) => ref.watch(testShareProvider)),
       shareServiceProvider.overrideWith((ref) => ref.watch(testShareProvider)),
       stampExporterProvider.overrideWith((ref) => ref.watch(testShareProvider)),
+      driveGatewayProvider.overrideWith((ref) => ref.watch(testDriveProvider)),
       storeGatewayProvider.overrideWith((ref) => ref.watch(testStoreProvider)),
       importCaptureProvider.overrideWith((ref) => ref.watch(testCaptureProvider)),
     ];

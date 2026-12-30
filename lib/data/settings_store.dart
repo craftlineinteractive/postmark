@@ -40,6 +40,11 @@ abstract interface class SettingsStore extends ChangeNotifier {
   BackupFrequency get backupFrequency;
   set backupFrequency(BackupFrequency value);
 
+  /// The Google account that backups go to.
+  String? get driveEmail;
+  set driveEmail(String? value);
+
+  /// When this phone last made a backup.
   DateTime? get lastBackup;
   set lastBackup(DateTime? value);
 
@@ -119,6 +124,11 @@ class PrefsSettingsStore extends ChangeNotifier implements SettingsStore {
   BackupFrequency get backupFrequency => _choice('backupFrequency', BackupFrequency.values, BackupFrequency.weekly);
   @override
   set backupFrequency(BackupFrequency value) => _write('backupFrequency', value);
+
+  @override
+  String? get driveEmail => _prefs.getString('driveEmail');
+  @override
+  set driveEmail(String? value) => _write('driveEmail', value);
 
   @override
   DateTime? get lastBackup => DateTime.tryParse(_prefs.getString('lastBackup') ?? '');

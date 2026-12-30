@@ -2,15 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:postmark/backup/backup_state.dart';
+import 'package:postmark/backup/drive_gateway.dart';
+import 'package:postmark/core/config.dart';
 import 'package:postmark/core/widgets/pm_controls.dart';
 import 'package:postmark/data/settings_store.dart';
 
+import '../support/fake_drive.dart';
 import '../support/harness.dart';
+import '../support/memory_settings.dart';
 
 /// Refuses every backup.
-class _FailingBackup extends FakeBackupController {
+class _FailingBackup extends BackupController {
   @override
-  Future<void> backUp() async => state = state.copyWith(error: 'Google Drive is full');
+  Future<bool> backUp() => run(null, () async => throw const DriveFull());
 }
 
 void main() {
@@ -21,9 +25,11 @@ void main() {
     WidgetTester t, {
     Size size = const Size(390, 884),
     double scale = 1,
-    FakeBackupController Function()? controller,
+    BackupController Function()? controller,
+    FakeDrive? drive,
   }) async {
     await pumpApp(t, initial: '/backup', size: size, textScale: scale, overrides: [
+      if (drive != null) testDriveProvider.overrideWithValue(drive),
       if (controller != null) backupProvider.overrideWith(controller),
     ]);
     await t.pumpAndSettle();
@@ -64,6 +70,41 @@ void main() {
     expect(find.text('Connect Drive'), findsOneWidget);
   });
 
+  testWidgets('an account connected earlier is still there', (t) async {
+    await open(t, drive: FakeDrive(email: FakeDrive.account));
+    expect(find.text(FakeDrive.account), findsOneWidget);
+    expect(find.text('Disconnect'), findsOneWidget);
+  });
+
+  testWidgets('changing your mind while connecting says nothing', (t) async {
+    await open(t, drive: FakeDrive()..cancels = true);
+    await tap(t, find.text('Connect Drive'));
+    expect(find.text('Not connected'), findsOneWidget);
+    expect(find.byKey(const ValueKey('toast')), findsNothing);
+  });
+
+  for (final (failure, text) in const [
+    (DriveNotSetUp(), "Google Drive backup isn't available in this version yet."),
+    (DriveOffline(), 'No internet connection. Try again when you are online.'),
+    (DriveAccessLost(), 'Google Drive needs your permission. Connect it again.'),
+    (DriveUnknown(), 'Something went wrong with Google Drive. Try again later.'),
+  ]) {
+    testWidgets('connecting fails with ${failure.runtimeType}: "$text"', (t) async {
+      await open(t, drive: FakeDrive()..failure = failure);
+      await tap(t, find.text('Connect Drive'));
+      expect(find.text(text), findsOneWidget);
+      expect(find.text('Not connected'), findsOneWidget);
+      expect(find.text('Google Drive connected'), findsNothing);
+    });
+  }
+
+  testWidgets('the app as built, without a client id, cannot connect', (t) async {
+    expect(googleServerClientId, isEmpty, reason: 'once it is set, delete this test');
+    final app = ProviderContainer(overrides: [settingsProvider.overrideWith((_) => MemorySettings())]);
+    addTearDown(app.dispose);
+    await expectLater(app.read(driveGatewayProvider).connect(), throwsA(isA<DriveNotSetUp>()));
+  });
+
   testWidgets('a backup shows its progress, then joins the list once', (t) async {
     final scope = await open(t);
     expect(find.text('Never'), findsOneWidget);
@@ -85,7 +126,7 @@ void main() {
     await open(t, controller: _FailingBackup.new);
     await tap(t, find.text('Connect Drive'));
     await tap(t, find.text('Back Up Now'));
-    expect(find.text('Google Drive is full'), findsOneWidget);
+    expect(find.text('Your Google Drive is full.'), findsOneWidget);
     expect(find.text('Backup saved to Google Drive'), findsNothing);
   });
 
