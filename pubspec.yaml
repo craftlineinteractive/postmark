@@ -27,6 +27,9 @@ dependencies:
   camera: ^0.12.2
   share_plus: ^13.3.1
   gal: ^3.0.2
+  in_app_purchase: ^3.3.2
+  in_app_purchase_android: ^0.5.5
+  in_app_purchase_platform_interface: ^1.4.1
 dev_dependencies:
   flutter_test:
     sdk: flutter
