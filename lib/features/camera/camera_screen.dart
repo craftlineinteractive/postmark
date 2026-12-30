@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -14,6 +15,8 @@ import '../../core/theme/pm_theme.dart';
 import '../../core/widgets/pm_controls.dart';
 import '../../core/widgets/pm_overlays.dart';
 import '../../core/widgets/pm_pressable.dart';
+import '../../data/photo_import.dart';
+import '../../data/photo_library.dart';
 import '../../l10n/l10n.dart';
 import '../create/stamp_draft.dart';
 import '../explore/template_query.dart';
@@ -68,21 +71,72 @@ class _CameraScreenState extends ConsumerState<CameraScreen> {
   @override
   void initState() {
     super.initState();
+    _lifecycle;
+    _camera.lens.addListener(_lensChanged);
     _open();
+    _loadNewest();
+  }
+
+  late final _lifecycle = AppLifecycleListener(onHide: _pause, onShow: _resume);
+
+  /// Lets go of the camera a moment after the next screen covers this one.
+  Timer? _release;
+
+  /// True while another screen is on top.
+  bool _covered = false;
+  ImageProvider? _newest;
+
+  void _pause() {
+    _timer?.cancel();
+    if (_countdown != null) {
+      _capturing = false;
+      setState(() => _countdown = null);
+    }
+    if (!_covered) unawaited(_camera.close());
+  }
+
+  void _resume() {
+    if (!_covered) _open(ask: false);
+  }
+
+  void _lensChanged() {
+    if (_zoom != 1) _setZoom(_zoom);
+    if (mounted) setState(() {});
+  }
+
+  /// For the gallery button. Does not ask for access to the photos.
+  Future<void> _loadNewest() async {
+    final library = ref.read(photoLibraryProvider);
+    try {
+      if (await library.currentAccess() == LibraryAccess.denied) return;
+      final photos = await library.photos(albumId: libraryAlbums.first, page: 0);
+      if (mounted) setState(() => _newest = photos.firstOrNull?.thumbnail);
+    } catch (_) {
+      // The icon stays.
+    }
   }
 
   @override
   void dispose() {
     _timer?.cancel();
+    _release?.cancel();
+    _lifecycle.dispose();
+    _camera.lens.removeListener(_lensChanged);
     _settings.dispose();
     unawaited(_camera.close());
     super.dispose();
   }
 
-  Future<void> _open() async {
+  /// Reopens with the flash and zoom that were chosen.
+  Future<void> _open({bool ask = true}) async {
+    final again = _allowed == true;
     bool allowed;
     try {
-      allowed = await _camera.open();
+      allowed = await _camera.open(ask: ask);
+      if (allowed && again && mounted) {
+        unawaited(_camera.setFlash(_settings.value.flash));
+        _setZoom(_zoom);
+      }
     } catch (_) {
       allowed = false;
     }
@@ -112,7 +166,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen> {
 
   void _setZoom(double zoom) {
     setState(() => _zoom = zoom);
-    _camera.setZoom(zoom);
+    _camera.setZoom(min(zoom, _camera.lens.value.maxZoom));
   }
 
   void _setPortrait(bool portrait) {
@@ -144,10 +198,11 @@ class _CameraScreenState extends ConsumerState<CameraScreen> {
     setState(() => _flashCount++);
     try {
       // The white flash is seen in full, even if the camera is faster.
-      final (photo, _) = await (
-        _camera.takePicture(),
+      final aspect = _settings.value.ratio.aspect;
+      final [photo as String, _] = await Future.wait<Object?>([
+        _camera.takePicture().then((path) => ref.read(importCaptureProvider)(path, aspect)),
         Future<void>.delayed(const Duration(milliseconds: 280)),
-      ).wait;
+      ]);
       if (!mounted) return;
       final draft = ref.read(stampDraftProvider.notifier);
       final now = DateTime.now();
@@ -157,12 +212,26 @@ class _CameraScreenState extends ConsumerState<CameraScreen> {
         draft.start(photo: photo, takenAt: now, templateId: ref.read(selectedTemplateProvider));
       }
       _started = true;
-      unawaited(context.push('/create/review'));
-    } catch (_) {
-      if (mounted) showPmToast(context, context.l10n.cameraFailed, bottom: 160);
+      unawaited(_review());
+    } catch (e) {
+      if (mounted) {
+        final l = context.l10n;
+        showPmToast(context, e is FileSystemException ? l.noRoomForPhoto : l.cameraFailed, bottom: 160);
+      }
     } finally {
       _capturing = false;
     }
+  }
+
+  Future<void> _review() async {
+    _covered = true;
+    _release = Timer(const Duration(milliseconds: 500), () => unawaited(_camera.close()));
+    await context.push('/create/review');
+    _covered = false;
+    if (!mounted) return;
+    final released = !_release!.isActive;
+    _release!.cancel();
+    if (released) await _open(ask: false);
   }
 
   void _leave() => context.canPop() ? context.pop() : context.go('/create/photo');
@@ -175,6 +244,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen> {
           valueListenable: _settings,
           builder: (_, s, _) => _SettingsSheet(
             settings: s,
+            hasFlash: _camera.lens.value.hasFlash,
             onFlash: _setFlash,
             onGrid: _setGrid,
             onTimer: _setTimer,
@@ -227,7 +297,10 @@ class _CameraScreenState extends ConsumerState<CameraScreen> {
                         color: c.onSurface,
                         borderRadius: BorderRadius.circular(PmRadius.md),
                       ),
-                      child: Image.asset('assets/samples/cafe_table.jpg', fit: BoxFit.cover),
+                      child: switch (_newest) {
+                        final photo? => Image(image: photo, fit: BoxFit.cover),
+                        null => const Icon(Symbols.photo_library, size: 22, color: _white),
+                      },
                     ),
                   ),
                   PmPressable(
@@ -365,7 +438,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen> {
       ),
       child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
         button(Symbols.close, l.closeCamera, _leave),
-        button(
+        if (_camera.lens.value.hasFlash) button(
           switch (s.flash) {
             CameraFlash.auto => Symbols.flash_auto,
             CameraFlash.on => Symbols.flash_on,
@@ -529,6 +602,7 @@ class _NoAccess extends StatelessWidget {
 class _SettingsSheet extends StatelessWidget {
   const _SettingsSheet({
     required this.settings,
+    required this.hasFlash,
     required this.onFlash,
     required this.onGrid,
     required this.onTimer,
@@ -536,6 +610,7 @@ class _SettingsSheet extends StatelessWidget {
   });
 
   final _Settings settings;
+  final bool hasFlash;
   final ValueChanged<CameraFlash> onFlash;
   final ValueChanged<bool> onGrid;
   final ValueChanged<int> onTimer;
@@ -557,7 +632,7 @@ class _SettingsSheet extends StatelessWidget {
           ],
         );
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 16, children: [
-      row(
+      if (hasFlash) row(
         l.flash,
         PmSegmented(
           options: [for (final f in CameraFlash.values) (f, _flashName(l, f))],

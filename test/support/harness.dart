@@ -14,10 +14,12 @@ import 'package:postmark/data/photo_import.dart';
 import 'package:postmark/data/photo_library.dart';
 import 'package:postmark/data/repositories.dart';
 import 'package:postmark/data/settings_store.dart';
+import 'package:postmark/features/camera/camera_gateway.dart';
 import 'package:postmark/l10n/app_localizations.dart';
 
 import 'fixtures.dart';
 import 'memory_settings.dart';
+import 'sample_camera.dart';
 import 'sample_library.dart';
 
 /// The app's stores, in memory.
@@ -27,6 +29,8 @@ List<Override> _stores() => [
       collectionRepositoryProvider.overrideWith((ref) => ref.watch(memoryDataProvider).collections),
       photoLibraryProvider.overrideWith((ref) => ref.watch(testLibraryProvider)),
       importPhotoProvider.overrideWith((ref) => ref.watch(testImportProvider)),
+      cameraGatewayProvider.overrideWith((ref) => ref.watch(testCameraProvider)),
+      importCaptureProvider.overrideWith((ref) => ref.watch(testCaptureProvider)),
     ];
 
 bool _fontsLoaded = false;
@@ -44,6 +48,14 @@ Future<void> loadAppFonts() async {
   }
   _fontsLoaded = true;
 }
+
+/// The app goes to the background, as when Home is pressed.
+void leaveApp(WidgetTester t) => _states(t, [AppLifecycleState.inactive, AppLifecycleState.hidden, AppLifecycleState.paused]);
+
+/// And comes back.
+void returnToApp(WidgetTester t) => _states(t, [AppLifecycleState.hidden, AppLifecycleState.inactive, AppLifecycleState.resumed]);
+
+void _states(WidgetTester t, List<AppLifecycleState> states) => states.forEach(t.binding.handleAppLifecycleStateChanged);
 
 /// Sizes the test view and text scale, and restores both afterwards.
 void setTestView(WidgetTester t, {required Size size, required double textScale}) {

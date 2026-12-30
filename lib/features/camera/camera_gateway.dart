@@ -1,12 +1,30 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'device_camera.dart';
+
 enum CameraFlash { auto, on, off }
+
+/// What the lens in use can do.
+@immutable
+class CameraLens {
+  const CameraLens({this.hasFlash = true, this.maxZoom = double.infinity});
+
+  final bool hasFlash;
+  final double maxZoom;
+}
 
 /// The device's camera.
 abstract interface class CameraGateway {
-  /// Returns false if the person has not allowed the camera.
-  Future<bool> open();
+  /// Changes when the camera opens and when the lens is switched.
+  ValueListenable<CameraLens> get lens;
+
+  /// Returns false if the person has not allowed the camera. With [ask] false
+  /// they are not asked.
+  Future<bool> open({bool ask = true});
+
+  /// Lets other apps use the camera.
   Future<void> close();
   Future<void> setFlash(CameraFlash flash);
   Future<void> setZoom(double zoom);
@@ -22,48 +40,4 @@ abstract interface class CameraGateway {
   Widget preview();
 }
 
-final cameraGatewayProvider = Provider<CameraGateway>((_) => SampleCamera());
-
-/// Shows the mockup's two photos instead of a camera.
-class SampleCamera implements CameraGateway {
-  final _view = ValueNotifier((zoom: 1.0, front: false));
-
-  String get _photo => 'assets/samples/${_view.value.front ? 'friends_pier' : 'amalfi_steps'}.jpg';
-
-  @override
-  Future<bool> open() async {
-    _view.value = (zoom: 1, front: false);
-    return true;
-  }
-
-  @override
-  Future<void> close() async {}
-
-  @override
-  Future<void> setFlash(CameraFlash flash) async {}
-
-  @override
-  Future<void> setZoom(double zoom) async => _view.value = (zoom: zoom, front: _view.value.front);
-
-  @override
-  Future<void> switchCamera() async => _view.value = (zoom: _view.value.zoom, front: !_view.value.front);
-
-  @override
-  Future<void> focusAt(Offset point) async {}
-
-  @override
-  Future<String> takePicture() async => _photo;
-
-  @override
-  Widget preview() => ValueListenableBuilder(
-        valueListenable: _view,
-        builder: (_, view, _) => AnimatedScale(
-          scale: view.zoom,
-          duration: const Duration(milliseconds: 200),
-          child: Transform.flip(
-            flipX: view.front,
-            child: SizedBox.expand(child: Image.asset(_photo, fit: BoxFit.cover, gaplessPlayback: true)),
-          ),
-        ),
-      );
-}
+final cameraGatewayProvider = Provider<CameraGateway>((_) => DeviceCamera());

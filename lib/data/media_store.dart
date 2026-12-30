@@ -39,11 +39,13 @@ class MediaStore {
 
   File fileFor(String hash) => File(p.join(root.path, '$hash.jpg'));
 
-  /// Copies [source] in. Throws [PhotoImportException] if it cannot be read as
+  /// Copies [source] in, keeping only its middle if [aspect] is given (width ÷
+  /// height of an upright photo; a wide one is cropped the other way). Throws [PhotoImportException] if it cannot be read as
   /// a picture, and [FileSystemException] if there is no room for it.
-  Future<StoredPhoto> import(File source) async {
+  Future<StoredPhoto> import(File source, {double? aspect}) async {
     final (rgba, width, height) = await _decode(source);
-    final (jpeg, hash) = await Isolate.run(() => _encode(rgba, width, height));
+    final crop = _middle(width, height, aspect);
+    final (jpeg, hash) = await Isolate.run(() => _encode(rgba, width, crop));
     final file = fileFor(hash);
     if (await file.exists()) {
       // As good as new, so that the garbage collection leaves it alone.
@@ -59,7 +61,7 @@ class MediaStore {
         rethrow;
       }
     }
-    return StoredPhoto(hash: hash, width: width, height: height, bytes: jpeg.length);
+    return StoredPhoto(hash: hash, width: crop.width, height: crop.height, bytes: jpeg.length);
   }
 
   /// The platform's decoder turns the photo upright, knows HEIC, and shrinks a
@@ -131,7 +133,27 @@ bool _isCutOff(Uint8List b) {
   return true;
 }
 
-(Uint8List, String) _encode(Uint8List rgba, int width, int height) {
+typedef _Crop = ({int x, int y, int width, int height});
+
+_Crop _middle(int width, int height, double? aspect) {
+  if (aspect == null) return (x: 0, y: 0, width: width, height: height);
+  final wanted = width > height ? 1 / aspect : aspect;
+  final w = min(width, (height * wanted).round()), h = min(height, (width / wanted).round());
+  return (x: (width - w) ~/ 2, y: (height - h) ~/ 2, width: w, height: h);
+}
+
+/// Encodes the [crop] of a picture that is [stride] pixels wide.
+(Uint8List, String) _encode(Uint8List all, int stride, _Crop crop) {
+  final (:x, :y, :width, :height) = crop;
+  final Uint8List rgba;
+  if (width * height * 4 == all.length) {
+    rgba = all;
+  } else {
+    rgba = Uint8List(width * height * 4);
+    for (var row = 0; row < height; row++) {
+      rgba.setRange(row * width * 4, (row + 1) * width * 4, all, ((y + row) * stride + x) * 4);
+    }
+  }
   // JPEG has no transparency: what shows through is white.
   for (var i = 0; i < rgba.length; i += 4) {
     final alpha = rgba[i + 3];

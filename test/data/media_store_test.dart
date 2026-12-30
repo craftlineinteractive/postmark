@@ -33,6 +33,34 @@ void main() {
     expect(result.bytes, store.fileFor(result.hash).lengthSync());
   });
 
+  test('a ratio keeps the middle of the photo, whichever way it was held', () async {
+    // Green in the middle, red at both ends.
+    File striped(int width, int height) {
+      final picture = img.fill(img.Image(width: width, height: height), color: img.ColorRgb8(220, 30, 30));
+      final middle = img.ColorRgb8(30, 200, 30);
+      width > height
+          ? img.fillRect(picture, x1: 80, y1: 0, x2: width - 81, y2: height, color: middle)
+          : img.fillRect(picture, x1: 0, y1: 80, x2: width, y2: height - 81, color: middle);
+      return File('${folder.path}/$width.png')..writeAsBytesSync(img.encodePng(picture));
+    }
+
+    final sizes = <(int, int)>[];
+    for (final (width, height, aspect) in [(300, 400, 1.0), (300, 400, 3 / 4), (300, 400, 9 / 16), (400, 300, 9 / 16)]) {
+      final result = await store.import(striped(width, height), aspect: aspect);
+      final read = img.decodeJpg(store.fileFor(result.hash).readAsBytesSync())!;
+      expect((read.width, read.height), (result.width, result.height));
+      sizes.add((result.width, result.height));
+      final centre = read.getPixel(read.width ~/ 2, read.height ~/ 2);
+      expect(centre.g > 150 && centre.r < 80, isTrue);
+    }
+    expect(sizes, [(300, 300), (300, 400), (225, 400), (400, 225)]);
+    final square = await store.import(striped(300, 440), aspect: 1);
+    final read = img.decodeJpg(store.fileFor(square.hash).readAsBytesSync())!;
+    // Rows 70 to 369 are kept: ten red ones at each end.
+    expect((read.getPixel(150, 2).r > 150, read.getPixel(150, 20).g > 150), (true, true));
+    expect((read.getPixel(150, 297).r > 150, read.getPixel(150, 280).g > 150), (true, true));
+  });
+
   test('longest side is capped at 4096, small photos are not enlarged', () async {
     final large = await store.import(photo(5000, 2500));
     expect((large.width, large.height), (4096, 2048));

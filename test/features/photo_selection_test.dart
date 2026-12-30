@@ -227,16 +227,8 @@ void main() {
       takenAt: DateTime(2026, 12, 30),
       thumbnail: const AssetImage('assets/samples/splash_front.jpg'),
     ));
-    for (final state in [
-      AppLifecycleState.inactive,
-      AppLifecycleState.hidden,
-      AppLifecycleState.paused,
-      AppLifecycleState.hidden,
-      AppLifecycleState.inactive,
-      AppLifecycleState.resumed,
-    ]) {
-      t.binding.handleAppLifecycleStateChanged(state);
-    }
+    leaveApp(t);
+    returnToApp(t);
     await t.pumpAndSettle();
     await t.drag(find.byType(CustomScrollView), const Offset(0, -600));
     await t.pumpAndSettle();
