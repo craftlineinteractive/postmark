@@ -46,11 +46,13 @@ void main() {
   }
 
   /// Restoring [id] fails with [error] and leaves the phone as it was.
-  Future<void> refuses(Phone phone, String id, Matcher error) async {
+  /// Photos fetched so far may wait beside it if [goesOn].
+  Future<void> refuses(Phone phone, String id, Matcher error, {bool goesOn = false}) async {
     final before = await phone.contents();
     await expectLater(phone.service.restore(id), throwsA(error));
     expect(await phone.contents(), before);
-    expect(phone.folder.listSync().map((f) => f.uri.pathSegments.lastWhere((s) => s.isNotEmpty)), ['media']);
+    expect(phone.folder.listSync().map((f) => f.uri.pathSegments.lastWhere((s) => s.isNotEmpty)),
+        unorderedEquals(['media', if (goesOn) 'restore']));
   }
 
   test('back up, wipe, restore gives equal albums, stamps, numbers, photos and bookmarks', () async {
@@ -110,7 +112,7 @@ void main() {
     old.drive.onDownload = (_) {
       if (++downloads == 3) throw const DriveOffline();
     };
-    await refuses(phone, entry.id, isA<DriveOffline>());
+    await refuses(phone, entry.id, isA<DriveOffline>(), goesOn: true);
   });
 
   test('failure during the database swap rolls back completely', () async {
@@ -239,5 +241,66 @@ void main() {
       ..writeAsStringSync('x');
     await phone.service.restore(entry.id);
     expect(phone.folder.listSync(), hasLength(1));
+  });
+
+  group('an interrupted restore', () {
+    List<String> fetched(FakeDrive drive) =>
+        [for (final c in drive.calls) if (c.startsWith('download') && c.endsWith('.jpg')) c];
+
+    /// A phone that lost the connection at the third photo of four.
+    Future<(Phone, String, Object)> halfWay() async {
+      final old = await full();
+      final expected = await old.contents();
+      final (:entry, skipped: _) = await old.service.backUp();
+      final phone = Phone(drive: old.drive);
+      var photos = 0;
+      old.drive.onDownload = (name) {
+        if (name.endsWith('.jpg') && ++photos == 3) throw const DriveOffline();
+      };
+      await expectLater(phone.service.restore(entry.id), throwsA(isA<DriveOffline>()));
+      expect(fetched(old.drive), hasLength(2));
+      old.drive
+        ..onDownload = null
+        ..calls.clear();
+      return (phone, entry.id, expected);
+    }
+
+    test('goes on with the photos it already has', () async {
+      final (phone, id, expected) = await halfWay();
+      final seen = <double>[];
+      await phone.service.restore(id, onProgress: seen.add);
+      expect(fetched(phone.drive), hasLength(2));
+      expect(await phone.contents(), expected);
+      expect(seen, [...seen]..sort());
+      expect(seen[1], greaterThan(.3), reason: 'the bar starts where it was');
+      expect(phone.folder.listSync(), hasLength(1), reason: 'nothing is left of the download');
+    });
+
+    test('fetches a photo again that was cut off by a kill', () async {
+      final (phone, id, expected) = await halfWay();
+      final part = Directory('${phone.folder.path}/restore').listSync().whereType<File>().first;
+      part.writeAsStringSync('x');
+      await phone.service.restore(id);
+      expect(fetched(phone.drive), hasLength(3));
+      expect(await phone.contents(), expected);
+    });
+
+    test('needs room only for what is still to come', () async {
+      final (phone, id, expected) = await halfWay();
+      final left = phone.drive.files.values.where((f) => f.$1.kind == RemoteKind.media).fold(0, (n, f) => n + f.$1.bytes);
+      phone.free = (50 << 20) + left - 1;
+      await phone.service.restore(id);
+      expect(await phone.contents(), expected);
+    });
+
+    test('leaves nothing behind once another backup is restored', () async {
+      final (phone, _, _) = await halfWay();
+      final other = Phone(drive: phone.drive);
+      await other.stamp('other');
+      final (:entry, skipped: _) = await other.service.backUp();
+      await phone.service.restore(entry.id);
+      expect(await phone.contents(), await other.contents());
+      expect(phone.folder.listSync(), hasLength(1));
+    });
   });
 }

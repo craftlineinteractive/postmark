@@ -37,6 +37,10 @@ class MediaStore {
 
   final Directory root;
 
+  /// Where a restore collects its photos. Beside [root], so that moving them in
+  /// is only a new name.
+  Directory get stagingFolder => Directory(p.join(root.parent.path, 'restore'));
+
   File fileFor(String hash) => File(p.join(root.path, '$hash.jpg'));
 
   /// Copies [source] in, keeping only its middle if [aspect] is given (width ÷
@@ -114,7 +118,19 @@ class MediaStore {
       await file.delete();
       deleted++;
     }
+    await _dropOldStaging();
     return deleted;
+  }
+
+  /// Gives back the room of an interrupted restore that nobody went on with
+  /// for a week.
+  Future<void> _dropOldStaging() async {
+    if (!await stagingFolder.exists()) return;
+    final limit = DateTime.now().subtract(const Duration(days: 7));
+    await for (final file in stagingFolder.list()) {
+      if ((await file.stat()).modified.isAfter(limit)) return;
+    }
+    await stagingFolder.delete(recursive: true);
   }
 }
 

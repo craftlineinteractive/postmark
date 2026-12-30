@@ -199,16 +199,16 @@ class BackupService {
   /// Puts a backup in place of the collection on the phone. All of it is
   /// fetched and checked before anything changes, and whatever fails leaves
   /// the phone as it was. Throws [BackupTooNew], [BackupDamaged] or
-  /// [PhoneFull], or a [DriveFailure].
+  /// [PhoneFull], or a [DriveFailure]. After a [DriveFailure], or if the app is
+  /// closed, the next restore goes on with the photos fetched so far.
   Future<void> restore(String id, {void Function(double progress)? onProgress}) async {
-    // Beside the photos, so that moving them in is only a new name.
-    final staging = Directory(p.join(_media.root.parent.path, 'restore'));
+    final staging = _media.stagingFolder;
     Future<void> clear() async {
       if (await staging.exists()) await staging.delete(recursive: true);
     }
 
     onProgress?.call(0);
-    await clear();
+    var goesOn = false;
     try {
       final manifest = await _readIndex(id);
       final photos = await _download(manifest, staging, onProgress ?? (_) {});
@@ -227,11 +227,14 @@ class BackupService {
       }
       final known = {for (final t in templateCatalog) t.id};
       _settings.favouriteTemplates = manifest.favouriteTemplates.intersection(known);
+    } on DriveFailure {
+      goesOn = true;
+      rethrow;
     } on FileSystemException catch (e) {
       if (e.osError?.errorCode == _noSpaceLeft) throw const PhoneFull();
       rethrow;
     } finally {
-      await clear();
+      if (!goesOn) await clear();
     }
     try {
       await cleanUpPhotos(_library.db, _media);
@@ -245,6 +248,7 @@ class BackupService {
   static const _noSpaceLeft = 28;
 
   /// The photos this phone does not have, whole and checked, in [staging].
+  /// Those an interrupted restore left there are used again.
   Future<Map<String, File>> _download(
     BackupManifest manifest,
     Directory staging,
@@ -252,23 +256,34 @@ class BackupService {
   ) async {
     final needed = [for (final photo in manifest.media) if (await _intactSize(photo) == null) photo];
     if (needed.isEmpty) return const {};
-    final remote = {for (final f in await _drive.list(RemoteKind.media)) p.basenameWithoutExtension(f.name): f};
-    var total = 0;
-    for (final photo in needed) {
-      total += (remote[photo] ?? (throw BackupDamaged('photo $photo is gone'))).bytes;
-    }
-    if (await _freeSpace() case final free? when free < total + _spareBytes) throw const PhoneFull();
-
-    await staging.create(recursive: true);
-    final photos = <String, File>{};
+    final photos = {for (final photo in needed) photo: File(p.join(staging.path, '$photo.jpg'))};
+    final missing = <String>[];
     var done = 0;
-    for (final photo in needed) {
+    for (final MapEntry(key: photo, value: file) in photos.entries) {
+      if (await file.exists() && await _hash(file) == photo) {
+        done += await file.length();
+      } else {
+        missing.add(photo);
+      }
+    }
+    if (missing.isEmpty) return photos;
+    final remote = {for (final f in await _drive.list(RemoteKind.media)) p.basenameWithoutExtension(f.name): f};
+    var toCome = 0;
+    for (final photo in missing) {
+      toCome += (remote[photo] ?? (throw BackupDamaged('photo $photo is gone'))).bytes;
+    }
+    if (await _freeSpace() case final free? when free < toCome + _spareBytes) throw const PhoneFull();
+
+    final total = max(done + toCome, 1);
+    if (done > 0) onProgress(.99 * done / total);
+    await staging.create(recursive: true);
+    for (final photo in missing) {
       final RemoteFile(:id, :bytes) = remote[photo]!;
-      final file = photos[photo] = File(p.join(staging.path, '$photo.jpg'));
+      final file = photos[photo]!;
       await _drive.download(id, file);
       if (await _hash(file) != photo) throw BackupDamaged('photo $photo is broken');
       done += bytes;
-      onProgress(.99 * done / max(total, 1));
+      onProgress(.99 * done / total);
     }
     return photos;
   }

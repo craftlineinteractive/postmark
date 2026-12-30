@@ -18,7 +18,7 @@ void main() {
   setUp(() async {
     folder = Directory.systemTemp.createTempSync('postmark');
     db = PostmarkDatabase(NativeDatabase.memory());
-    media = MediaStore(folder);
+    media = MediaStore(Directory('${folder.path}/media')..createSync());
     for (final name in ['stamp', 'cover', 'draft', 'unused']) {
       media.fileFor(name)
         ..writeAsBytesSync([1])
@@ -38,11 +38,22 @@ void main() {
     folder.deleteSync(recursive: true);
   });
 
-  List<String> left() => [for (final f in folder.listSync()) f.path.split(RegExp(r'[/\\]')).last]..sort();
+  List<String> left() => [for (final f in media.root.listSync()) f.path.split(RegExp(r'[/\\]')).last]..sort();
 
   test('photos of stamps, covers and the draft stay; the rest goes', () async {
     expect(await cleanUpPhotos(db, media), 1);
     expect(left(), ['cover.jpg', 'draft.jpg', 'stamp.jpg']);
+  });
+
+  test('photos of a restore nobody went on with go after a week', () async {
+    final waiting = File('${media.stagingFolder.path}/x.jpg');
+    for (final (days, stays) in [(6, true), (8, false)]) {
+      waiting
+        ..createSync(recursive: true)
+        ..setLastModifiedSync(DateTime.now().subtract(Duration(days: days)));
+      await cleanUpPhotos(db, media);
+      expect(media.stagingFolder.existsSync(), stays, reason: '$days days');
+    }
   });
 
   test('nothing is deleted when a stamp cannot be read', () async {
