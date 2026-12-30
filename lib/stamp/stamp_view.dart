@@ -24,6 +24,7 @@ class StampView extends ConsumerStatefulWidget {
     this.photo,
     this.shadows = const [],
     this.onAdjust,
+    this.adjustFirst = true,
   }) : photoOnly = false;
 
   /// Only the photo, as large as its parent allows.
@@ -32,6 +33,7 @@ class StampView extends ConsumerStatefulWidget {
         photo = null,
         shadows = const [],
         onAdjust = null,
+        adjustFirst = true,
         photoOnly = true;
 
   final StampDesign design;
@@ -49,6 +51,10 @@ class StampView extends ConsumerStatefulWidget {
   /// When set, dragging and pinching move and zoom the photo in its window.
   /// Called with a change to apply to the newest design.
   final void Function(StampDesign Function(StampDesign design) change)? onAdjust;
+
+  /// Takes every touch before the page can scroll. Turn off where taps on the
+  /// stamp matter and nothing scrolls.
+  final bool adjustFirst;
 
   /// The shadow on Photo Review, and the default elsewhere.
   static final softShadow = [cssShadow(12, 26, .18, spread: -10), cssShadow(3, 8, .08, spread: -2)];
@@ -128,8 +134,8 @@ class _StampViewState extends ConsumerState<StampView> {
     return RawGestureDetector(
       behavior: HitTestBehavior.opaque,
       gestures: {
-        _EagerScale: GestureRecognizerFactoryWithHandlers<_EagerScale>(
-          _EagerScale.new,
+        _PhotoScale: GestureRecognizerFactoryWithHandlers<_PhotoScale>(
+          () => _PhotoScale(eager: widget.adjustFirst),
           (g) => g
             ..onStart = ((_) => _pinchStart = widget.design.photoScale)
             ..onUpdate = _adjust,
@@ -140,11 +146,15 @@ class _StampViewState extends ConsumerState<StampView> {
   }
 }
 
-/// Takes every touch at once, so the page around the stamp does not scroll.
-class _EagerScale extends ScaleGestureRecognizer {
+/// When eager, takes every touch at once, so the page around does not scroll.
+class _PhotoScale extends ScaleGestureRecognizer {
+  _PhotoScale({required this.eager});
+
+  final bool eager;
+
   @override
   void addAllowedPointer(PointerDownEvent event) {
     super.addAllowedPointer(event);
-    resolve(GestureDisposition.accepted);
+    if (eager) resolve(GestureDisposition.accepted);
   }
 }

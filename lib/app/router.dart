@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../core/widgets/pm_nav_bar.dart';
 import '../features/camera/camera_screen.dart';
+import '../features/editor/editor_screen.dart';
 import '../features/explore/explore_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
@@ -40,7 +41,8 @@ GoRouter createRouter({String initial = '/splash'}) {
       screen('/create/camera', (_) => const CameraScreen()),
       screen('/create/review', (_) => const PhotoReviewScreen()),
       screen('/create/format', (_) => const StampFormatScreen()),
-      for (final step in ['editor', 'save']) screen('/create/$step'),
+      screen('/create/editor', (_) => const EditorScreen()),
+      for (final step in ['save']) screen('/create/$step'),
       // Before the shell, whose "/collections/:id" would match it too.
       screen('/collections/new'),
       screen('/backup'),

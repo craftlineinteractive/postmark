@@ -405,5 +405,111 @@
     }
   },
   "applySize": "Apply Size",
-  "customSizeApplied": "Custom size applied"
+  "customSizeApplied": "Custom size applied",
+  "editor": "Editor",
+  "closeEditor": "Close editor",
+  "undo": "Undo last edit",
+  "redo": "Redo edit",
+  "lightWorkspace": "Light editor workspace",
+  "darkWorkspace": "Dark editor workspace",
+  "moreEditorOptions": "More editor options",
+  "zoomIn": "Zoom in",
+  "zoomOut": "Zoom out",
+  "fit": "Fit",
+  "fitCanvas": "Fit canvas",
+  "layers": "Layers",
+  "showGuides": "Show guides",
+  "hideGuides": "Hide guides",
+  "resetDesign": "Reset design",
+  "saveDraft": "Save Draft",
+  "saveDraftMenu": "Save draft",
+  "draftSaved": "Draft saved locally",
+  "selectPhotoLayer": "Select photograph layer",
+  "selectCaptionLayer": "Edit caption text",
+  "editCaption": "Edit caption",
+  "toolPhoto": "Photo",
+  "toolFrame": "Frame",
+  "toolBorder": "Border",
+  "toolBackground": "Background",
+  "toolText": "Text",
+  "toolElements": "Elements",
+  "toolEffects": "Effects",
+  "toolLayout": "Layout",
+  "photoAdjustments": "Photo Adjustments",
+  "restoreOriginal": "Restore original",
+  "photoRestored": "Photo restored",
+  "flipHorizontal": "Flip H",
+  "flipVertical": "Flip V",
+  "warmth": "Warmth",
+  "stampFrame": "Stamp Frame",
+  "frameClassic": "Classic",
+  "frameMinimal": "Minimal",
+  "frameDouble": "Double",
+  "frameOrnate": "Ornate",
+  "perforatedBorder": "Perforated Border",
+  "edgeStyle": "Edge style",
+  "edgeClassic": "Classic Perf",
+  "edgeFine": "Fine Perf",
+  "edgeScalloped": "Scalloped",
+  "edgeStraight": "Straight",
+  "stampPaperColour": "Stamp Paper Colour",
+  "artworkOnly": "Artwork only",
+  "paperWhite": "White paper",
+  "paperIvory": "Warm ivory paper",
+  "paperBlush": "Pale blush paper",
+  "paperPeach": "Warm peach paper",
+  "paperSage": "Muted sage paper",
+  "paperButter": "Butter yellow paper",
+  "typographyCaptions": "Typography & Captions",
+  "cycleCaption": "Cycle caption",
+  "fontSerif": "Instrument Serif",
+  "fontSans": "Manrope",
+  "fontItalic": "Editorial Italic",
+  "postalDetails": "Postal Details & Stickers",
+  "tapToToggle": "Tap to toggle",
+  "postmarkSeal": "Postmark Seal",
+  "destinationBadge": "Destination Badge",
+  "botanicalPack": "Botanical Pack",
+  "photoEffects": "Photo Effects",
+  "photoOnly": "Photo only",
+  "effectNatural": "Natural",
+  "effectWarm": "Warm Film",
+  "effectVintage": "Soft Vintage",
+  "effectMatte": "Matte",
+  "effectBw": "B&W",
+  "compositionLayout": "Composition Layout",
+  "preservesPhoto": "Preserves photo",
+  "layoutClassic": "Classic Postage",
+  "layoutFull": "Full Photo",
+  "layoutEditorial": "Editorial",
+  "stampLayers": "Stamp layers",
+  "layerPostmark": "Postmark Decoration",
+  "layerTitle": "Title & Date",
+  "layerFrame": "Inner Frame",
+  "layerPhoto": "Main Photo",
+  "layerPaper": "Paper Background",
+  "showLayer": "Show {name}",
+  "@showLayer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hideLayer": "Hide {name}",
+  "@hideLayer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "styleCount": "{n, plural, one{{n} style} other{{n} styles}}",
+  "@styleCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

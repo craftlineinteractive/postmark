@@ -320,12 +320,15 @@ class PmSlider extends StatelessWidget {
     this.onChangeEnd,
     this.thumbRadius = 8,
     this.trackHeight = 6,
+    this.thumbColor,
+    this.thumbBorder,
   });
 
   final int value, min, max;
   final String label;
   final Color activeColor, trackColor;
   final double thumbRadius, trackHeight;
+  final Color? thumbColor, thumbBorder;
   final ValueChanged<int> onChanged;
   final ValueChanged<int>? onChangeEnd;
 
@@ -335,9 +338,11 @@ class PmSlider extends StatelessWidget {
           trackHeight: trackHeight,
           activeTrackColor: activeColor,
           inactiveTrackColor: trackColor,
-          thumbColor: activeColor,
+          thumbColor: thumbColor ?? activeColor,
           overlayShape: SliderComponentShape.noOverlay,
-          thumbShape: RoundSliderThumbShape(enabledThumbRadius: thumbRadius, elevation: 0, pressedElevation: 0),
+          thumbShape: thumbBorder == null
+              ? RoundSliderThumbShape(enabledThumbRadius: thumbRadius, elevation: 0, pressedElevation: 0)
+              : _RingedThumb(thumbRadius, thumbBorder!),
           trackShape: _FullWidthTrack(thumbRadius),
           showValueIndicator: ShowValueIndicator.never,
         ),
@@ -385,5 +390,36 @@ class _FullWidthTrack extends RoundedRectSliderTrackShape {
         RRect.fromRectAndRadius(Rect.fromLTRB(full.left, full.top, thumbCenter.dx, full.bottom), radius),
         Paint()..color = sliderTheme.activeTrackColor!,
       );
+  }
+}
+
+/// A thumb with a 2 px ring, as in the editor.
+class _RingedThumb extends SliderComponentShape {
+  const _RingedThumb(this.radius, this.border);
+
+  final double radius;
+  final Color border;
+
+  @override
+  Size getPreferredSize(bool isEnabled, bool isDiscrete) => Size.fromRadius(radius);
+
+  @override
+  void paint(
+    PaintingContext context,
+    Offset center, {
+    required Animation<double> activationAnimation,
+    required Animation<double> enableAnimation,
+    required bool isDiscrete,
+    required TextPainter labelPainter,
+    required RenderBox parentBox,
+    required SliderThemeData sliderTheme,
+    required TextDirection textDirection,
+    required double value,
+    required double textScaleFactor,
+    required Size sizeWithOverflow,
+  }) {
+    context.canvas
+      ..drawCircle(center, radius, Paint()..color = border)
+      ..drawCircle(center, radius - 2, Paint()..color = sliderTheme.thumbColor!);
   }
 }

@@ -758,4 +758,271 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get customSizeApplied => 'Custom size applied';
+
+  @override
+  String get editor => 'Editor';
+
+  @override
+  String get closeEditor => 'Close editor';
+
+  @override
+  String get undo => 'Undo last edit';
+
+  @override
+  String get redo => 'Redo edit';
+
+  @override
+  String get lightWorkspace => 'Light editor workspace';
+
+  @override
+  String get darkWorkspace => 'Dark editor workspace';
+
+  @override
+  String get moreEditorOptions => 'More editor options';
+
+  @override
+  String get zoomIn => 'Zoom in';
+
+  @override
+  String get zoomOut => 'Zoom out';
+
+  @override
+  String get fit => 'Fit';
+
+  @override
+  String get fitCanvas => 'Fit canvas';
+
+  @override
+  String get layers => 'Layers';
+
+  @override
+  String get showGuides => 'Show guides';
+
+  @override
+  String get hideGuides => 'Hide guides';
+
+  @override
+  String get resetDesign => 'Reset design';
+
+  @override
+  String get saveDraft => 'Save Draft';
+
+  @override
+  String get saveDraftMenu => 'Save draft';
+
+  @override
+  String get draftSaved => 'Draft saved locally';
+
+  @override
+  String get selectPhotoLayer => 'Select photograph layer';
+
+  @override
+  String get selectCaptionLayer => 'Edit caption text';
+
+  @override
+  String get editCaption => 'Edit caption';
+
+  @override
+  String get toolPhoto => 'Photo';
+
+  @override
+  String get toolFrame => 'Frame';
+
+  @override
+  String get toolBorder => 'Border';
+
+  @override
+  String get toolBackground => 'Background';
+
+  @override
+  String get toolText => 'Text';
+
+  @override
+  String get toolElements => 'Elements';
+
+  @override
+  String get toolEffects => 'Effects';
+
+  @override
+  String get toolLayout => 'Layout';
+
+  @override
+  String get photoAdjustments => 'Photo Adjustments';
+
+  @override
+  String get restoreOriginal => 'Restore original';
+
+  @override
+  String get photoRestored => 'Photo restored';
+
+  @override
+  String get flipHorizontal => 'Flip H';
+
+  @override
+  String get flipVertical => 'Flip V';
+
+  @override
+  String get warmth => 'Warmth';
+
+  @override
+  String get stampFrame => 'Stamp Frame';
+
+  @override
+  String get frameClassic => 'Classic';
+
+  @override
+  String get frameMinimal => 'Minimal';
+
+  @override
+  String get frameDouble => 'Double';
+
+  @override
+  String get frameOrnate => 'Ornate';
+
+  @override
+  String get perforatedBorder => 'Perforated Border';
+
+  @override
+  String get edgeStyle => 'Edge style';
+
+  @override
+  String get edgeClassic => 'Classic Perf';
+
+  @override
+  String get edgeFine => 'Fine Perf';
+
+  @override
+  String get edgeScalloped => 'Scalloped';
+
+  @override
+  String get edgeStraight => 'Straight';
+
+  @override
+  String get stampPaperColour => 'Stamp Paper Colour';
+
+  @override
+  String get artworkOnly => 'Artwork only';
+
+  @override
+  String get paperWhite => 'White paper';
+
+  @override
+  String get paperIvory => 'Warm ivory paper';
+
+  @override
+  String get paperBlush => 'Pale blush paper';
+
+  @override
+  String get paperPeach => 'Warm peach paper';
+
+  @override
+  String get paperSage => 'Muted sage paper';
+
+  @override
+  String get paperButter => 'Butter yellow paper';
+
+  @override
+  String get typographyCaptions => 'Typography & Captions';
+
+  @override
+  String get cycleCaption => 'Cycle caption';
+
+  @override
+  String get fontSerif => 'Instrument Serif';
+
+  @override
+  String get fontSans => 'Manrope';
+
+  @override
+  String get fontItalic => 'Editorial Italic';
+
+  @override
+  String get postalDetails => 'Postal Details & Stickers';
+
+  @override
+  String get tapToToggle => 'Tap to toggle';
+
+  @override
+  String get postmarkSeal => 'Postmark Seal';
+
+  @override
+  String get destinationBadge => 'Destination Badge';
+
+  @override
+  String get botanicalPack => 'Botanical Pack';
+
+  @override
+  String get photoEffects => 'Photo Effects';
+
+  @override
+  String get photoOnly => 'Photo only';
+
+  @override
+  String get effectNatural => 'Natural';
+
+  @override
+  String get effectWarm => 'Warm Film';
+
+  @override
+  String get effectVintage => 'Soft Vintage';
+
+  @override
+  String get effectMatte => 'Matte';
+
+  @override
+  String get effectBw => 'B&W';
+
+  @override
+  String get compositionLayout => 'Composition Layout';
+
+  @override
+  String get preservesPhoto => 'Preserves photo';
+
+  @override
+  String get layoutClassic => 'Classic Postage';
+
+  @override
+  String get layoutFull => 'Full Photo';
+
+  @override
+  String get layoutEditorial => 'Editorial';
+
+  @override
+  String get stampLayers => 'Stamp layers';
+
+  @override
+  String get layerPostmark => 'Postmark Decoration';
+
+  @override
+  String get layerTitle => 'Title & Date';
+
+  @override
+  String get layerFrame => 'Inner Frame';
+
+  @override
+  String get layerPhoto => 'Main Photo';
+
+  @override
+  String get layerPaper => 'Paper Background';
+
+  @override
+  String showLayer(String name) {
+    return 'Show $name';
+  }
+
+  @override
+  String hideLayer(String name) {
+    return 'Hide $name';
+  }
+
+  @override
+  String styleCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n styles',
+      one: '$n style',
+    );
+    return '$_temp0';
+  }
 }

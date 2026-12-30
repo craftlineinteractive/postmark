@@ -1431,6 +1431,516 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Custom size applied'**
   String get customSizeApplied;
+
+  /// No description provided for @editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Editor'**
+  String get editor;
+
+  /// No description provided for @closeEditor.
+  ///
+  /// In en, this message translates to:
+  /// **'Close editor'**
+  String get closeEditor;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo last edit'**
+  String get undo;
+
+  /// No description provided for @redo.
+  ///
+  /// In en, this message translates to:
+  /// **'Redo edit'**
+  String get redo;
+
+  /// No description provided for @lightWorkspace.
+  ///
+  /// In en, this message translates to:
+  /// **'Light editor workspace'**
+  String get lightWorkspace;
+
+  /// No description provided for @darkWorkspace.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark editor workspace'**
+  String get darkWorkspace;
+
+  /// No description provided for @moreEditorOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'More editor options'**
+  String get moreEditorOptions;
+
+  /// No description provided for @zoomIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get zoomIn;
+
+  /// No description provided for @zoomOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get zoomOut;
+
+  /// No description provided for @fit.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit'**
+  String get fit;
+
+  /// No description provided for @fitCanvas.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit canvas'**
+  String get fitCanvas;
+
+  /// No description provided for @layers.
+  ///
+  /// In en, this message translates to:
+  /// **'Layers'**
+  String get layers;
+
+  /// No description provided for @showGuides.
+  ///
+  /// In en, this message translates to:
+  /// **'Show guides'**
+  String get showGuides;
+
+  /// No description provided for @hideGuides.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide guides'**
+  String get hideGuides;
+
+  /// No description provided for @resetDesign.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset design'**
+  String get resetDesign;
+
+  /// No description provided for @saveDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Draft'**
+  String get saveDraft;
+
+  /// No description provided for @saveDraftMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Save draft'**
+  String get saveDraftMenu;
+
+  /// No description provided for @draftSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft saved locally'**
+  String get draftSaved;
+
+  /// No description provided for @selectPhotoLayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Select photograph layer'**
+  String get selectPhotoLayer;
+
+  /// No description provided for @selectCaptionLayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit caption text'**
+  String get selectCaptionLayer;
+
+  /// No description provided for @editCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit caption'**
+  String get editCaption;
+
+  /// No description provided for @toolPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get toolPhoto;
+
+  /// No description provided for @toolFrame.
+  ///
+  /// In en, this message translates to:
+  /// **'Frame'**
+  String get toolFrame;
+
+  /// No description provided for @toolBorder.
+  ///
+  /// In en, this message translates to:
+  /// **'Border'**
+  String get toolBorder;
+
+  /// No description provided for @toolBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Background'**
+  String get toolBackground;
+
+  /// No description provided for @toolText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get toolText;
+
+  /// No description provided for @toolElements.
+  ///
+  /// In en, this message translates to:
+  /// **'Elements'**
+  String get toolElements;
+
+  /// No description provided for @toolEffects.
+  ///
+  /// In en, this message translates to:
+  /// **'Effects'**
+  String get toolEffects;
+
+  /// No description provided for @toolLayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Layout'**
+  String get toolLayout;
+
+  /// No description provided for @photoAdjustments.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo Adjustments'**
+  String get photoAdjustments;
+
+  /// No description provided for @restoreOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore original'**
+  String get restoreOriginal;
+
+  /// No description provided for @photoRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo restored'**
+  String get photoRestored;
+
+  /// No description provided for @flipHorizontal.
+  ///
+  /// In en, this message translates to:
+  /// **'Flip H'**
+  String get flipHorizontal;
+
+  /// No description provided for @flipVertical.
+  ///
+  /// In en, this message translates to:
+  /// **'Flip V'**
+  String get flipVertical;
+
+  /// No description provided for @warmth.
+  ///
+  /// In en, this message translates to:
+  /// **'Warmth'**
+  String get warmth;
+
+  /// No description provided for @stampFrame.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamp Frame'**
+  String get stampFrame;
+
+  /// No description provided for @frameClassic.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get frameClassic;
+
+  /// No description provided for @frameMinimal.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimal'**
+  String get frameMinimal;
+
+  /// No description provided for @frameDouble.
+  ///
+  /// In en, this message translates to:
+  /// **'Double'**
+  String get frameDouble;
+
+  /// No description provided for @frameOrnate.
+  ///
+  /// In en, this message translates to:
+  /// **'Ornate'**
+  String get frameOrnate;
+
+  /// No description provided for @perforatedBorder.
+  ///
+  /// In en, this message translates to:
+  /// **'Perforated Border'**
+  String get perforatedBorder;
+
+  /// No description provided for @edgeStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edge style'**
+  String get edgeStyle;
+
+  /// No description provided for @edgeClassic.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic Perf'**
+  String get edgeClassic;
+
+  /// No description provided for @edgeFine.
+  ///
+  /// In en, this message translates to:
+  /// **'Fine Perf'**
+  String get edgeFine;
+
+  /// No description provided for @edgeScalloped.
+  ///
+  /// In en, this message translates to:
+  /// **'Scalloped'**
+  String get edgeScalloped;
+
+  /// No description provided for @edgeStraight.
+  ///
+  /// In en, this message translates to:
+  /// **'Straight'**
+  String get edgeStraight;
+
+  /// No description provided for @stampPaperColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamp Paper Colour'**
+  String get stampPaperColour;
+
+  /// No description provided for @artworkOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Artwork only'**
+  String get artworkOnly;
+
+  /// No description provided for @paperWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'White paper'**
+  String get paperWhite;
+
+  /// No description provided for @paperIvory.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm ivory paper'**
+  String get paperIvory;
+
+  /// No description provided for @paperBlush.
+  ///
+  /// In en, this message translates to:
+  /// **'Pale blush paper'**
+  String get paperBlush;
+
+  /// No description provided for @paperPeach.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm peach paper'**
+  String get paperPeach;
+
+  /// No description provided for @paperSage.
+  ///
+  /// In en, this message translates to:
+  /// **'Muted sage paper'**
+  String get paperSage;
+
+  /// No description provided for @paperButter.
+  ///
+  /// In en, this message translates to:
+  /// **'Butter yellow paper'**
+  String get paperButter;
+
+  /// No description provided for @typographyCaptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Typography & Captions'**
+  String get typographyCaptions;
+
+  /// No description provided for @cycleCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle caption'**
+  String get cycleCaption;
+
+  /// No description provided for @fontSerif.
+  ///
+  /// In en, this message translates to:
+  /// **'Instrument Serif'**
+  String get fontSerif;
+
+  /// No description provided for @fontSans.
+  ///
+  /// In en, this message translates to:
+  /// **'Manrope'**
+  String get fontSans;
+
+  /// No description provided for @fontItalic.
+  ///
+  /// In en, this message translates to:
+  /// **'Editorial Italic'**
+  String get fontItalic;
+
+  /// No description provided for @postalDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Postal Details & Stickers'**
+  String get postalDetails;
+
+  /// No description provided for @tapToToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to toggle'**
+  String get tapToToggle;
+
+  /// No description provided for @postmarkSeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Postmark Seal'**
+  String get postmarkSeal;
+
+  /// No description provided for @destinationBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Destination Badge'**
+  String get destinationBadge;
+
+  /// No description provided for @botanicalPack.
+  ///
+  /// In en, this message translates to:
+  /// **'Botanical Pack'**
+  String get botanicalPack;
+
+  /// No description provided for @photoEffects.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo Effects'**
+  String get photoEffects;
+
+  /// No description provided for @photoOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo only'**
+  String get photoOnly;
+
+  /// No description provided for @effectNatural.
+  ///
+  /// In en, this message translates to:
+  /// **'Natural'**
+  String get effectNatural;
+
+  /// No description provided for @effectWarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm Film'**
+  String get effectWarm;
+
+  /// No description provided for @effectVintage.
+  ///
+  /// In en, this message translates to:
+  /// **'Soft Vintage'**
+  String get effectVintage;
+
+  /// No description provided for @effectMatte.
+  ///
+  /// In en, this message translates to:
+  /// **'Matte'**
+  String get effectMatte;
+
+  /// No description provided for @effectBw.
+  ///
+  /// In en, this message translates to:
+  /// **'B&W'**
+  String get effectBw;
+
+  /// No description provided for @compositionLayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Composition Layout'**
+  String get compositionLayout;
+
+  /// No description provided for @preservesPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Preserves photo'**
+  String get preservesPhoto;
+
+  /// No description provided for @layoutClassic.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic Postage'**
+  String get layoutClassic;
+
+  /// No description provided for @layoutFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Photo'**
+  String get layoutFull;
+
+  /// No description provided for @layoutEditorial.
+  ///
+  /// In en, this message translates to:
+  /// **'Editorial'**
+  String get layoutEditorial;
+
+  /// No description provided for @stampLayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamp layers'**
+  String get stampLayers;
+
+  /// No description provided for @layerPostmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Postmark Decoration'**
+  String get layerPostmark;
+
+  /// No description provided for @layerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title & Date'**
+  String get layerTitle;
+
+  /// No description provided for @layerFrame.
+  ///
+  /// In en, this message translates to:
+  /// **'Inner Frame'**
+  String get layerFrame;
+
+  /// No description provided for @layerPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Main Photo'**
+  String get layerPhoto;
+
+  /// No description provided for @layerPaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper Background'**
+  String get layerPaper;
+
+  /// No description provided for @showLayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Show {name}'**
+  String showLayer(String name);
+
+  /// No description provided for @hideLayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide {name}'**
+  String hideLayer(String name);
+
+  /// No description provided for @styleCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} style} other{{n} styles}}'**
+  String styleCount(int n);
 }
 
 class _AppLocalizationsDelegate

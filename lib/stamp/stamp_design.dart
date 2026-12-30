@@ -236,6 +236,19 @@ class StampDesign {
   StampDesign flipped({required bool horizontal}) =>
       horizontal == quarterTurns.isEven ? copyWith(flipH: !flipH) : copyWith(flipV: !flipV);
 
+  /// The seal can be off in Elements or hidden in Layers; this settles both.
+  StampDesign withPostmark(bool shown) => copyWith(
+        showPostmark: shown,
+        hiddenLayers: hiddenLayers.difference({StampLayer.postmark}),
+      );
+
+  StampDesign toggled(StampLayer layer) {
+    if (layer == StampLayer.postmark) return withPostmark(!(showPostmark && shows(layer)));
+    return copyWith(
+      hiddenLayers: shows(layer) ? {...hiddenLayers, layer} : hiddenLayers.difference({layer}),
+    );
+  }
+
   StampDesign withoutPhotoEdits() => copyWith(
         quarterTurns: 0,
         flipH: false,

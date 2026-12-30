@@ -1,0 +1,390 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_symbols_icons/symbols.dart';
+
+import '../../core/theme/pm_colors.dart';
+import '../../core/theme/pm_shadows.dart';
+import '../../core/theme/pm_text.dart';
+import '../../core/theme/pm_theme.dart';
+import '../../core/widgets/pm_buttons.dart';
+import '../../core/widgets/pm_overlays.dart';
+import '../../core/widgets/pm_pressable.dart';
+import '../../data/photo_library.dart';
+import '../../l10n/l10n.dart';
+import '../../premium/plans.dart';
+import '../../stamp/stamp_design.dart';
+import '../../stamp/template_catalog.dart';
+import '../create/stamp_draft.dart';
+import 'editor_canvas.dart';
+import 'editor_palette.dart';
+import 'layers_sheet.dart';
+import 'photo_panel.dart';
+import 'style_panels.dart';
+
+enum _Tool { photo, frame, border, background, text, elements, effects, layout }
+
+enum _More { guides, layers, reset, save }
+
+class EditorScreen extends ConsumerStatefulWidget {
+  const EditorScreen({super.key});
+
+  @override
+  ConsumerState<EditorScreen> createState() => _EditorScreenState();
+}
+
+class _EditorScreenState extends ConsumerState<EditorScreen> {
+  _Tool _tool = _Tool.photo;
+  CanvasLayer _selected = CanvasLayer.photo;
+  int _zoom = 100;
+  bool _guides = false;
+
+  StampDraftController get _draft => ref.read(stampDraftProvider.notifier);
+  EditorPalette get _palette => ref.read(editorDarkProvider) ? EditorPalette.dark : EditorPalette.light;
+
+  void _toast(String message) => showPmToast(context, message, bottom: 80, color: context.pm.primary);
+
+  void _choose(_Tool tool) => setState(() {
+        _tool = tool;
+        if (tool == _Tool.photo) _selected = CanvasLayer.photo;
+        if (tool == _Tool.text) _selected = CanvasLayer.caption;
+      });
+
+  Future<void> _editCaption() async {
+    _choose(_Tool.text);
+    final text = await showPmTextDialog(
+      context,
+      title: context.l10n.editCaption,
+      initial: ref.read(stampDraftProvider).design.caption,
+      maxLength: 40,
+    );
+    if (text != null && mounted) _draft.edit((d) => d.copyWith(caption: text.trim()));
+  }
+
+  Future<void> _replace() async {
+    final photo = await ref.read(photoLibraryProvider).pickWithSystemPicker();
+    if (photo != null && mounted) _draft.replacePhoto(photo: photo.id, takenAt: photo.takenAt);
+  }
+
+  void _restore() {
+    _draft.edit((d) => d.withoutPhotoEdits());
+    _toast(context.l10n.photoRestored);
+  }
+
+  void _layers() => showLayersSheet(context, _palette);
+
+  Future<void> _more() async {
+    final choice = await showGeneralDialog<_More>(
+      context: context,
+      barrierDismissible: true,
+      barrierLabel: context.l10n.close,
+      barrierColor: Colors.transparent,
+      transitionDuration: const Duration(milliseconds: 120),
+      transitionBuilder: (_, animation, _, child) => FadeTransition(opacity: animation, child: child),
+      pageBuilder: (_, _, _) => EditorColors(palette: _palette, child: _MoreMenu(guides: _guides)),
+    );
+    if (!mounted) return;
+    switch (choice) {
+      case _More.guides:
+        setState(() => _guides = !_guides);
+      case _More.layers:
+        _layers();
+      case _More.reset:
+        _draft.edit((d) => d.withoutPhotoEdits().withStyleOf(templateById(d.templateId).design));
+      case _More.save:
+        _toast(context.l10n.draftSaved);
+      case null:
+    }
+  }
+
+  void _setDark(bool dark) => ref.read(editorDarkProvider.notifier).set(dark);
+
+  @override
+  Widget build(BuildContext context) {
+    final design = ref.watch(stampDraftProvider).design;
+    final premium = ref.watch(isPremiumProvider);
+    final dark = ref.watch(editorDarkProvider);
+    final e = dark ? EditorPalette.dark : EditorPalette.light;
+    void locked() => context.push('/premium');
+    final panel = switch (_tool) {
+      _Tool.photo => PhotoPanel(
+          design,
+          _draft.update,
+          locked,
+          premium: premium,
+          onReplace: _replace,
+          onRestore: _restore,
+        ),
+      _Tool.frame => FramePanel(design, _draft.update, locked, premium: premium),
+      _Tool.border => BorderPanel(design, _draft.update, locked, premium: premium),
+      _Tool.background => BackgroundPanel(design, _draft.update, locked, premium: premium),
+      _Tool.text => TextPanel(design, _draft.update, locked, premium: premium),
+      _Tool.elements => ElementsPanel(design, _draft.update, locked, premium: premium),
+      _Tool.effects => EffectsPanel(design, _draft.update, locked, premium: premium),
+      _Tool.layout => LayoutPanel(design, _draft.update, locked, premium: premium),
+    };
+    final line = BorderSide(color: e.border);
+
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: (dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark)
+          .copyWith(statusBarColor: Colors.transparent),
+      child: EditorColors(
+        palette: e,
+        child: Scaffold(
+          backgroundColor: e.workspace,
+          resizeToAvoidBottomInset: false,
+          body: Column(children: [
+            _header(e, design, dark),
+            Expanded(
+              child: EditorCanvas(
+                design: design,
+                zoom: _zoom,
+                guides: _guides,
+                selected: _selected,
+                onAdjust: _draft.edit,
+                onPhoto: () => _choose(_Tool.photo),
+                onCaption: _editCaption,
+                onZoom: (zoom) => setState(() => _zoom = zoom),
+                onLayers: _layers,
+              ),
+            ),
+            Container(
+              width: double.infinity,
+              decoration: BoxDecoration(color: e.toolbar, border: Border(top: line)),
+              child: _ToolBar(selected: _tool, onChanged: _choose),
+            ),
+            Container(
+              padding: EdgeInsets.only(top: 12, bottom: _tool == _Tool.photo ? 4 : 12),
+              decoration: BoxDecoration(color: e.toolbar, border: Border(top: line)),
+              child: panel,
+            ),
+            Container(
+              padding: EdgeInsets.fromLTRB(16, 12, 16, 12 + MediaQuery.viewPaddingOf(context).bottom * .5),
+              decoration: BoxDecoration(color: e.header, border: Border(top: line)),
+              child: Row(spacing: 12, children: [
+                PmPressable(
+                  onTap: () => _toast(context.l10n.draftSaved),
+                  scale: .95,
+                  child: Container(
+                    height: 48,
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    decoration: BoxDecoration(
+                      color: e.panel,
+                      border: Border.fromBorderSide(line),
+                      borderRadius: BorderRadius.circular(PmRadius.full),
+                    ),
+                    child: Row(spacing: 6, children: [
+                      Icon(Symbols.save, size: 17, color: e.text),
+                      Text(
+                        context.l10n.saveDraft,
+                        style: PmText.labelSm.weight(FontWeight.w600).copyWith(color: e.text),
+                      ),
+                    ]),
+                  ),
+                ),
+                Expanded(
+                  child: PmPrimaryButton(
+                    label: context.l10n.done,
+                    icon: Symbols.check,
+                    iconAfter: true,
+                    height: 48,
+                    radius: PmRadius.full,
+                    onPressed: () => context.push('/create/save'),
+                  ),
+                ),
+              ]),
+            ),
+          ]),
+        ),
+      ),
+    );
+  }
+
+  Widget _header(EditorPalette e, StampDesign design, bool dark) {
+    final l = context.l10n;
+    final template = templateById(design.templateId);
+    Widget mode(IconData icon, String label, bool value) => PmPressable(
+          onTap: () => _setDark(value),
+          label: label,
+          // The two sit side by side, so a wider target would cover the other.
+          expandTarget: false,
+          selected: dark == value,
+          child: Container(
+            width: 24,
+            height: 24,
+            decoration: BoxDecoration(color: dark == value ? e.selected : null, shape: BoxShape.circle),
+            child: Icon(icon, size: 14, color: dark == value ? e.accent : e.textMuted),
+          ),
+        );
+    Widget history(IconData icon, String label) => Opacity(
+          opacity: .4,
+          child: PmIconButton(icon: icon, label: label, size: 32, iconSize: 18, color: e.textMuted, onTap: null),
+        );
+    return Container(
+      padding: EdgeInsets.fromLTRB(12, MediaQuery.viewPaddingOf(context).top, 12, 0),
+      decoration: BoxDecoration(color: e.header, border: Border(bottom: BorderSide(color: e.border))),
+      child: SizedBox(
+        height: 47,
+        child: Row(spacing: 8, children: [
+          PmPressable(
+            onTap: () => context.canPop() ? context.pop() : context.go('/create/format'),
+            label: l.closeEditor,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(0, 6, 4, 6),
+              child: ExcludeSemantics(
+                child: Row(spacing: 4, children: [
+                  Icon(Symbols.close, size: 20, color: e.text),
+                  Text(l.editor, style: PmText.labelSm.copyWith(color: e.text)),
+                ]),
+              ),
+            ),
+          ),
+          Expanded(
+            child: Align(
+              child: PmPressable(
+                // The name is often cut short here.
+                onTap: () => _toast('${template.name} · ${template.premium ? l.premium : l.free}'),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  child: Row(mainAxisSize: MainAxisSize.min, spacing: 2, children: [
+                    Flexible(
+                      child: Text(
+                        template.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: PmText.labelSm.copyWith(color: e.text),
+                      ),
+                    ),
+                    Icon(Symbols.expand_more, size: 16, color: e.textMuted),
+                  ]),
+                ),
+              ),
+            ),
+          ),
+          Row(mainAxisSize: MainAxisSize.min, spacing: 2, children: [
+            history(Symbols.undo, l.undo),
+            history(Symbols.redo, l.redo),
+            const SizedBox(),
+            Container(
+              padding: const EdgeInsets.all(2),
+              decoration: BoxDecoration(
+                color: e.panel,
+                border: Border.all(color: e.border),
+                borderRadius: BorderRadius.circular(PmRadius.full),
+              ),
+              child: Row(children: [
+                mode(Symbols.light_mode, l.lightWorkspace, false),
+                mode(Symbols.dark_mode, l.darkWorkspace, true),
+              ]),
+            ),
+            PmIconButton(
+              icon: Symbols.more_vert,
+              label: l.moreEditorOptions,
+              size: 32,
+              iconSize: 18,
+              color: e.text,
+              onTap: _more,
+            ),
+          ]),
+        ]),
+      ),
+    );
+  }
+}
+
+class _ToolBar extends StatelessWidget {
+  const _ToolBar({required this.selected, required this.onChanged});
+
+  final _Tool selected;
+  final ValueChanged<_Tool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final e = EditorPalette.of(context);
+    final l = context.l10n;
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+      child: Row(spacing: 4, children: [
+        for (final (tool, icon, label) in [
+          (_Tool.photo, Symbols.image, l.toolPhoto),
+          (_Tool.frame, Symbols.filter_frames, l.toolFrame),
+          (_Tool.border, Symbols.border_outer, l.toolBorder),
+          (_Tool.background, Symbols.format_color_fill, l.toolBackground),
+          (_Tool.text, Symbols.title, l.toolText),
+          (_Tool.elements, Symbols.auto_awesome, l.toolElements),
+          (_Tool.effects, Symbols.auto_fix_high, l.toolEffects),
+          (_Tool.layout, Symbols.dashboard, l.toolLayout),
+        ])
+          PmPressable(
+            onTap: () => onChanged(tool),
+            selected: tool == selected,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              decoration: BoxDecoration(
+                color: tool == selected ? e.selected : null,
+                borderRadius: BorderRadius.circular(PmRadius.md),
+              ),
+              child: Column(spacing: 2, children: [
+                Icon(icon, size: 18, color: tool == selected ? e.accent : e.textMuted),
+                Text(label, style: PmText.labelSm.copyWith(color: tool == selected ? e.accent : e.textMuted)),
+              ]),
+            ),
+          ),
+      ]),
+    );
+  }
+}
+
+class _MoreMenu extends StatelessWidget {
+  const _MoreMenu({required this.guides});
+
+  final bool guides;
+
+  @override
+  Widget build(BuildContext context) {
+    final e = EditorPalette.of(context);
+    final l = context.l10n;
+    Widget item(_More value, String label, IconData icon) => PmPressable(
+          onTap: () => Navigator.pop(context, value),
+          scale: 1,
+          expandTarget: false,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            child: Row(spacing: 8, children: [
+              Expanded(child: Text(label, style: PmText.labelSm.copyWith(color: e.text))),
+              Icon(icon, size: 16, color: e.textMuted),
+            ]),
+          ),
+        );
+    return Stack(children: [
+      Positioned(
+        top: 48 + MediaQuery.viewPaddingOf(context).top,
+        right: 12,
+        width: 208,
+        child: Material(
+          type: MaterialType.transparency,
+          child: Container(
+            padding: const EdgeInsets.all(6),
+            decoration: BoxDecoration(
+              color: e.header,
+              border: Border.all(color: e.border),
+              borderRadius: BorderRadius.circular(PmRadius.md),
+              boxShadow: [
+                cssShadow(22, 44, .42, spread: -12, color: Colors.black),
+                cssShadow(6, 16, .22, spread: -4, color: Colors.black),
+              ],
+            ),
+            child: Column(children: [
+              item(_More.guides, guides ? l.hideGuides : l.showGuides, guides ? Symbols.grid_off : Symbols.grid_on),
+              item(_More.layers, l.layers, Symbols.layers),
+              item(_More.reset, l.resetDesign, Symbols.restart_alt),
+              item(_More.save, l.saveDraftMenu, Symbols.save),
+            ]),
+          ),
+        ),
+      ),
+    ]);
+  }
+}

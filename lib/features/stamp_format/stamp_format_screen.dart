@@ -308,7 +308,7 @@ class _Preview extends StatelessWidget {
       duration: const Duration(milliseconds: 200),
       child: StampView(
         design: design,
-        number: 24,
+        number: draftNumber,
         width: width,
         onAdjust: onAdjust,
         shadows: [

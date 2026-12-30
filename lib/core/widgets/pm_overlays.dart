@@ -250,13 +250,14 @@ class _TextDialogState extends State<_TextDialog> {
 OverlayEntry? _toast;
 
 /// Shows a short message for 2.2 s, replacing any message still on screen.
-void showPmToast(BuildContext context, String message, {double bottom = 96}) {
+void showPmToast(BuildContext context, String message, {double bottom = 96, Color? color}) {
   if (_toast?.mounted ?? false) _toast!.remove();
   late final OverlayEntry entry;
   entry = OverlayEntry(
     builder: (_) => _Toast(
       message: message,
       bottom: bottom,
+      color: color,
       onDone: () {
         if (entry.mounted) entry.remove();
       },
@@ -267,10 +268,11 @@ void showPmToast(BuildContext context, String message, {double bottom = 96}) {
 }
 
 class _Toast extends StatefulWidget {
-  const _Toast({required this.message, required this.bottom, required this.onDone});
+  const _Toast({required this.message, required this.bottom, required this.color, required this.onDone});
 
   final String message;
   final double bottom;
+  final Color? color;
   final VoidCallback onDone;
 
   @override
@@ -306,7 +308,7 @@ class _ToastState extends State<_Toast> {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               decoration: BoxDecoration(
-                color: c.onSurface,
+                color: widget.color ?? c.onSurface,
                 borderRadius: BorderRadius.circular(PmRadius.lg),
                 boxShadow: PmShadows.lg,
               ),

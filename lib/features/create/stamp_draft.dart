@@ -4,6 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../stamp/stamp_design.dart';
 import '../../stamp/template_catalog.dart';
 
+/// The number shown on a stamp that has not been saved yet.
+const draftNumber = 24;
+
 /// The stamp being made or edited, from choosing a photo to saving.
 @immutable
 class StampDraft {
