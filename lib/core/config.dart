@@ -7,7 +7,7 @@ const supportEmail = 'craftlineinteractive@gmail.com';
 
 /// Postmark's App ID at Meta, which is public. While it is empty, sharing to
 /// an Instagram story is not offered.
-const metaAppId = '';
+const metaAppId = '1187214800583377';
 
 /// The id of the *web* client in Postmark's Google Cloud project, which is
 /// public. While it is empty, Google Drive cannot be connected.

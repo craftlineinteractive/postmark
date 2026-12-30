@@ -42,7 +42,7 @@ This test app is signed with a test key. Before you install Postmark from Google
 - [ ] Save a stamp to the gallery. It is in your gallery app, in the album POSTMARK.
 - [ ] Share a stamp to **WhatsApp**. The picture arrives with the POSTMARK label below it.
 - [ ] Share a stamp as an **Instagram post**. The label is there too.
-- [ ] Instagram **Story** shows only after the Meta App ID is set up.
+- [ ] Share a stamp as an Instagram **Story**. The label is there too.
 
 ## Languages and large text
 

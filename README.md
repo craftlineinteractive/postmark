@@ -25,7 +25,7 @@ The last one replaces Postmark on that device and removes it, with its stamps, a
 
 ## Set it up
 
-These settings are in `lib/core/config.dart`. While one is empty, the app says that the feature is not available yet. Only `metaAppId` is still empty.
+These settings are in `lib/core/config.dart`. While one is empty, the app says that the feature is not available yet.
 
 | Setting | Turns on |
 | --- | --- |
