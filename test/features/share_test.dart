@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:postmark/data/instagram_share.dart';
 import 'package:postmark/data/models.dart';
 import 'package:postmark/data/settings_store.dart';
 import 'package:postmark/data/share_service.dart';
@@ -22,13 +23,13 @@ void main() {
 
   setUp(() => phone = SampleShare());
 
-  Future<GoRouter> open(WidgetTester t, {String? at, bool premium = false, List<Override> more = const []}) async {
+  Future<GoRouter> open(WidgetTester t, {String? at, bool? premium = false, List<Override> more = const []}) async {
     final data = MemoryData.sample();
     stamp = (await t.runAsync(() => data.stamps.watchIn(null).first))!.first;
     final router = await pumpApp(t, initial: at ?? '/stamps/${stamp.id}', overrides: [
       memoryDataProvider.overrideWithValue(data),
       testShareProvider.overrideWithValue(phone),
-      isPremiumProvider.overrideWithValue(premium),
+      if (premium != null) isPremiumProvider.overrideWithValue(premium),
       ...more,
     ]);
     await t.pumpAndSettle();
@@ -116,4 +117,93 @@ void main() {
     expect(phone.shared, [imageFileName(template.name, ExportFormat.png)]);
     await toastGone(t);
   });
+
+  group('Instagram', () {
+    testWidgets('missing: neither row is offered', (t) async {
+      await open(t, more: [metaAppIdProvider.overrideWithValue('123')]);
+      await tap(t, find.text('Share'));
+      expect(find.text('More apps'), findsOneWidget);
+      expect(find.text('Instagram Story'), findsNothing);
+      expect(find.text('Instagram Post'), findsNothing);
+    });
+
+    testWidgets('no App ID hides Story', (t) async {
+      phone.hasInstagram = true;
+      await open(t);
+      await tap(t, find.text('Share'));
+      expect(find.text('Instagram Story'), findsNothing);
+      expect(find.text('Instagram Post'), findsOneWidget);
+    });
+
+    testWidgets('Story and Post each get their own card, as a JPEG with the label', (t) async {
+      phone.hasInstagram = true;
+      await open(t, more: [metaAppIdProvider.overrideWithValue('123')]);
+      await tap(t, find.text('Share'));
+      await tap(t, find.text('Instagram Story'));
+      await tap(t, find.text('Share'));
+      await tap(t, find.text('Instagram Post'));
+      expect([for (final (card, label) in phone.cards) (card, label?.text)], [
+        (ShareCard.story, 'Made with POSTMARK'),
+        (ShareCard.post, 'Made with POSTMARK'),
+      ]);
+      final file = imageFileName(stamp.name, ExportFormat.jpeg);
+      expect((phone.stories.single, phone.posts.single), (file, file));
+      expect(phone.shared, isEmpty);
+      await toastGone(t);
+    });
+
+    testWidgets('a refused intent falls back to the system sheet', (t) async {
+      phone
+        ..hasInstagram = true
+        ..instagramRefuses = true;
+      await open(t);
+      await tap(t, find.text('Share'));
+      await tap(t, find.text('Instagram Post'));
+      expect(phone.shared, [imageFileName(stamp.name, ExportFormat.jpeg)]);
+      await toastGone(t);
+    });
+  });
+
+  group('when premium changes', () {
+    final bought = NotifierProvider<_Bought, bool>(_Bought.new);
+    final follows = [isPremiumProvider.overrideWith((ref) => ref.watch(bought))];
+
+    testWidgets('buying from Remove POSTMARK label returns to the sheet and shares without it', (t) async {
+      phone.hasInstagram = true;
+      final router = await open(t, premium: null, more: follows);
+      await tap(t, find.text('Share'));
+      await tap(t, find.text('Remove POSTMARK label'));
+      expect(router.state.uri.path, '/premium');
+      app(t).read(bought.notifier).set(true);
+      router.pop();
+      await t.pumpAndSettle();
+      expect(find.text('Remove POSTMARK label'), findsNothing);
+      await tap(t, find.text('Instagram Post'));
+      expect(phone.cards.single, (ShareCard.post, null));
+      await toastGone(t);
+    });
+
+    testWidgets('after it ends, new saves carry the label again, in either format', (t) async {
+      await open(t, premium: null, more: follows);
+      for (final format in ExportFormat.values) {
+        app(t).read(settingsProvider).exportFormat = format;
+        for (final premium in [true, false]) {
+          app(t).read(bought.notifier).set(premium);
+          await t.pumpAndSettle();
+          await tap(t, find.text('Save'));
+          final last = phone.rendered.last;
+          expect((last.format, last.hiRes, last.label == null), (format, premium, premium));
+          await toastGone(t);
+        }
+      }
+      expect(phone.saved, hasLength(4));
+    });
+  });
+}
+
+class _Bought extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  void set(bool value) => state = value;
 }

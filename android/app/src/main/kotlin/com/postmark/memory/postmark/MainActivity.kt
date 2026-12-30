@@ -15,6 +15,8 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "postmark/instagram")
+            .setMethodCallHandler(InstagramShare(this))
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "postmark/camera")
             .setMethodCallHandler { call, result ->
                 when (call.method) {

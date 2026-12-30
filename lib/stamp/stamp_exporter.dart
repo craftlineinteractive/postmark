@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image/image.dart' as img;
 
 import '../core/theme/pm_colors.dart';
+import '../core/theme/pm_shadows.dart';
 import '../core/theme/pm_text.dart';
 import '../core/widgets/pm_logo.dart';
 import '../data/media_store.dart' show maxPhotoSide;
@@ -35,6 +36,20 @@ class StampLabel {
 
   final String text;
   final TextDirection direction;
+}
+
+/// A picture made for Instagram: the stamp in the middle of its paper colour.
+enum ShareCard {
+  /// Instagram puts its own buttons over the top and bottom 250 px.
+  story(Size(1080, 1920), 250),
+  post(Size(1080, 1350), 60);
+
+  const ShareCard(this.size, this.margin);
+
+  final Size size;
+
+  /// Kept free above the stamp, and below the label.
+  final double margin;
 }
 
 /// Makes the picture of a stamp that leaves the app.
@@ -81,11 +96,45 @@ class StampExporter {
     }
   }
 
-  void _stamp(Canvas canvas, Rect place, StampDesign design, int number, ui.Image photo) {
+  /// The stamp as an Instagram picture, always a JPEG. Throws
+  /// [StampPhotoMissing] if its photo cannot be read.
+  Future<Uint8List> renderCard(
+    StampDesign design, {
+    required int number,
+    required ShareCard card,
+    StampLabel? label,
+  }) async {
+    final mark = label == null ? null : _Mark(label, 1);
+    final bottom = card.size.height - card.margin;
+    final room = Rect.fromLTRB(
+      90,
+      card.margin,
+      card.size.width - 90,
+      mark == null ? bottom : bottom - mark.size.height - 70,
+    );
+    final stamp = applyBoxFit(BoxFit.contain, StampGeometry.of(design).size, room.size).destination;
+    final place = Alignment.center.inscribe(stamp, room);
+    final photo = await _photo(design, stamp);
+    try {
+      return await _picture(card.size.width.toInt(), card.size.height.toInt(), ExportFormat.jpeg, 95, (canvas) {
+        canvas.drawColor(design.paper, BlendMode.src);
+        _stamp(canvas, place, design, number, photo, _cardShadows);
+        mark?.paint(canvas, Offset((card.size.width - mark.size.width) / 2, bottom - mark.size.height));
+      });
+    } finally {
+      photo.dispose();
+    }
+  }
+
+  /// Lifts the stamp off a background of its own colour.
+  static final _cardShadows = [cssShadow(12, 36, .16, spread: -8), cssShadow(2, 8, .10)];
+
+  void _stamp(Canvas canvas, Rect place, StampDesign design, int number, ui.Image photo,
+      [List<BoxShadow> shadows = const []]) {
     canvas
       ..save()
       ..translate(place.left, place.top);
-    StampPainter(design: design, number: number, photo: photo).paint(canvas, place.size);
+    StampPainter(design: design, number: number, photo: photo, shadows: shadows).paint(canvas, place.size);
     canvas.restore();
   }
 

@@ -15,6 +15,7 @@ import 'package:postmark/data/photo_import.dart';
 import 'package:postmark/data/photo_library.dart';
 import 'package:postmark/data/repositories.dart';
 import 'package:postmark/data/settings_store.dart';
+import 'package:postmark/data/instagram_share.dart';
 import 'package:postmark/data/share_service.dart';
 import 'package:postmark/data/storage_usage.dart';
 import 'package:postmark/features/camera/camera_gateway.dart';
@@ -38,6 +39,7 @@ List<Override> _stores() => [
       photoLibraryProvider.overrideWith((ref) => ref.watch(testLibraryProvider)),
       importPhotoProvider.overrideWith((ref) => ref.watch(testImportProvider)),
       cameraGatewayProvider.overrideWith((ref) => ref.watch(testCameraProvider)),
+      instagramShareProvider.overrideWith((ref) => ref.watch(testShareProvider)),
       shareServiceProvider.overrideWith((ref) => ref.watch(testShareProvider)),
       stampExporterProvider.overrideWith((ref) => ref.watch(testShareProvider)),
       importCaptureProvider.overrideWith((ref) => ref.watch(testCaptureProvider)),
