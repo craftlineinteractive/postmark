@@ -1,0 +1,348 @@
+import 'dart:ui';
+
+import 'package:flutter/foundation.dart';
+
+enum StampShape { portrait, landscape, square, circle }
+
+enum StampSize { small, medium, large }
+
+enum PhotoFraming { fill, fit }
+
+enum FrameStyle { classic, minimal, double, ornate }
+
+enum EdgeStyle { classicPerf, finePerf, scalloped, straight }
+
+enum CaptionFont { serif, sans, italic }
+
+enum StampLayout { classic, full, editorial }
+
+/// Layers the user can hide. The paper itself is always shown.
+enum StampLayer { postmark, title, frame, photo }
+
+/// Percentages, as in the mockups: 100 is unchanged, except [warmth] where 0 is.
+@immutable
+class PhotoAdjustments {
+  const PhotoAdjustments({this.brightness = 100, this.contrast = 100, this.saturation = 100, this.warmth = 0});
+
+  final int brightness, contrast, saturation, warmth;
+
+  PhotoAdjustments copyWith({int? brightness, int? contrast, int? saturation, int? warmth}) => PhotoAdjustments(
+        brightness: brightness ?? this.brightness,
+        contrast: contrast ?? this.contrast,
+        saturation: saturation ?? this.saturation,
+        warmth: warmth ?? this.warmth,
+      );
+
+  @override
+  bool operator ==(Object other) =>
+      other is PhotoAdjustments &&
+      other.brightness == brightness &&
+      other.contrast == contrast &&
+      other.saturation == saturation &&
+      other.warmth == warmth;
+
+  @override
+  int get hashCode => Object.hash(brightness, contrast, saturation, warmth);
+
+  @override
+  String toString() => 'PhotoAdjustments($brightness, $contrast, $saturation, $warmth)';
+}
+
+enum PhotoEffect {
+  natural(PhotoAdjustments()),
+  warm(PhotoAdjustments(brightness: 104, contrast: 105, saturation: 112, warmth: 18)),
+  vintage(PhotoAdjustments(brightness: 98, contrast: 92, saturation: 85, warmth: 32)),
+  matte(PhotoAdjustments(brightness: 105, contrast: 88, saturation: 92, warmth: 6)),
+  bw(PhotoAdjustments(brightness: 102, contrast: 115, saturation: 0));
+
+  const PhotoEffect(this.adjustments);
+
+  final PhotoAdjustments adjustments;
+}
+
+@immutable
+class CustomSize {
+  const CustomSize(this.widthMm, this.heightMm);
+
+  final double widthMm, heightMm;
+
+  @override
+  bool operator ==(Object other) =>
+      other is CustomSize && other.widthMm == widthMm && other.heightMm == heightMm;
+
+  @override
+  int get hashCode => Object.hash(widthMm, heightMm);
+}
+
+/// Everything needed to draw a stamp, except the photo's pixels and the
+/// stamp's number.
+@immutable
+class StampDesign {
+  const StampDesign({
+    this.templateId = 'sunday-memories',
+    this.shape = StampShape.portrait,
+    this.size = StampSize.medium,
+    this.customSize,
+    this.framing = PhotoFraming.fill,
+    this.photoHash,
+    this.quarterTurns = 0,
+    this.flipH = false,
+    this.flipV = false,
+    this.photoScale = 1,
+    this.photoOffset = Offset.zero,
+    this.adjustments = const PhotoAdjustments(),
+    this.frame = FrameStyle.classic,
+    this.edge = EdgeStyle.classicPerf,
+    this.paper = const Color(0xFFFFFFFF),
+    this.rule = const Color(0xCCF5C3A8),
+    this.dot = const Color(0xFFE98270),
+    this.captionFont = CaptionFont.serif,
+    this.layout = StampLayout.classic,
+    this.topLeft = 'POSTAGE',
+    this.topRight,
+    this.caption = '',
+    this.dateMark = '',
+    this.showPostmark = true,
+    this.showBadge = false,
+    this.showBotanical = false,
+    this.badgeText = '',
+    this.hiddenLayers = const {},
+  });
+
+  /// Reads saved JSON. A missing, unknown or malformed value becomes the
+  /// default, so a stamp from another app version still opens.
+  factory StampDesign.fromJson(Map<String, dynamic> json) {
+    const d = StampDesign();
+    T read<T>(String key, T fallback) => json[key] is T ? json[key] as T : fallback;
+    double number(String key, double fallback) => (json[key] is num ? json[key] as num : fallback).toDouble();
+    T pick<T extends Enum>(List<T> values, String key, T fallback) =>
+        values.where((v) => v.name == json[key]).firstOrNull ?? fallback;
+    List<num>? numbers(String key, int length) {
+      final list = json[key];
+      return list is List && list.length == length && list.every((v) => v is num) ? list.cast<num>() : null;
+    }
+
+    Color color(String key, Color fallback) => json[key] is int ? Color(json[key] as int) : fallback;
+
+    final custom = numbers('customSize', 2);
+    final offset = numbers('photoOffset', 2);
+    final adjust = numbers('adjustments', 4);
+    final hidden = json['hiddenLayers'];
+    return StampDesign(
+      templateId: read('templateId', d.templateId),
+      shape: pick(StampShape.values, 'shape', d.shape),
+      size: pick(StampSize.values, 'size', d.size),
+      customSize: custom == null ? null : CustomSize(custom[0].toDouble(), custom[1].toDouble()),
+      framing: pick(PhotoFraming.values, 'framing', d.framing),
+      photoHash: read<String?>('photoHash', null),
+      quarterTurns: read('quarterTurns', d.quarterTurns) % 4,
+      flipH: read('flipH', d.flipH),
+      flipV: read('flipV', d.flipV),
+      photoScale: number('photoScale', d.photoScale),
+      photoOffset: offset == null ? d.photoOffset : Offset(offset[0].toDouble(), offset[1].toDouble()),
+      adjustments: adjust == null
+          ? d.adjustments
+          : PhotoAdjustments(
+              brightness: adjust[0].round(),
+              contrast: adjust[1].round(),
+              saturation: adjust[2].round(),
+              warmth: adjust[3].round(),
+            ),
+      frame: pick(FrameStyle.values, 'frame', d.frame),
+      edge: pick(EdgeStyle.values, 'edge', d.edge),
+      paper: color('paper', d.paper),
+      rule: color('rule', d.rule),
+      dot: color('dot', d.dot),
+      captionFont: pick(CaptionFont.values, 'captionFont', d.captionFont),
+      layout: pick(StampLayout.values, 'layout', d.layout),
+      topLeft: read('topLeft', d.topLeft),
+      topRight: read<String?>('topRight', null),
+      caption: read('caption', d.caption),
+      dateMark: read('dateMark', d.dateMark),
+      showPostmark: read('showPostmark', d.showPostmark),
+      showBadge: read('showBadge', d.showBadge),
+      showBotanical: read('showBotanical', d.showBotanical),
+      badgeText: read('badgeText', d.badgeText),
+      hiddenLayers: hidden is List
+          ? {
+              for (final layer in StampLayer.values)
+                if (hidden.contains(layer.name)) layer,
+            }
+          : d.hiddenLayers,
+    );
+  }
+
+  final String templateId;
+  final StampShape shape;
+  final StampSize size;
+
+  /// Overrides [size]. Premium.
+  final CustomSize? customSize;
+  final PhotoFraming framing;
+
+  /// The user's photo; null shows the template's sample.
+  final String? photoHash;
+  final int quarterTurns;
+  final bool flipH, flipV;
+
+  /// Zoom inside the photo window, 1–4.
+  final double photoScale;
+
+  /// Position inside the window: −1…1 of the spare room on each axis.
+  final Offset photoOffset;
+  final PhotoAdjustments adjustments;
+  final FrameStyle frame;
+  final EdgeStyle edge;
+  final Color paper, rule, dot;
+  final CaptionFont captionFont;
+  final StampLayout layout;
+  final String topLeft;
+
+  /// Null shows the stamp's own number.
+  final String? topRight;
+  final String caption, dateMark;
+  final bool showPostmark, showBadge, showBotanical;
+  final String badgeText;
+  final Set<StampLayer> hiddenLayers;
+
+  bool shows(StampLayer layer) => !hiddenLayers.contains(layer);
+
+  ({double w, double h}) get sizeMm {
+    if (customSize case final custom?) return (w: custom.widthMm, h: custom.heightMm);
+    final (double w, double h) = switch (size) {
+      StampSize.small => (28, 36),
+      StampSize.medium => (36, 48),
+      StampSize.large => (46, 60),
+    };
+    return switch (shape) {
+      StampShape.portrait => (w: w, h: h),
+      StampShape.landscape => (w: h, h: w),
+      StampShape.square || StampShape.circle => (w: w, h: w),
+    };
+  }
+
+  /// Width ÷ height of the photo window.
+  double get photoAspect {
+    if (customSize case final custom?) return custom.widthMm / custom.heightMm;
+    return switch (shape) {
+      StampShape.portrait => 3 / 4,
+      StampShape.landscape => 4 / 3,
+      StampShape.square || StampShape.circle => 1,
+    };
+  }
+
+  /// Nullable fields take a function, so they can be set back to null.
+  StampDesign copyWith({
+    String? templateId,
+    StampShape? shape,
+    StampSize? size,
+    CustomSize? Function()? customSize,
+    PhotoFraming? framing,
+    String? Function()? photoHash,
+    int? quarterTurns,
+    bool? flipH,
+    bool? flipV,
+    double? photoScale,
+    Offset? photoOffset,
+    PhotoAdjustments? adjustments,
+    FrameStyle? frame,
+    EdgeStyle? edge,
+    Color? paper,
+    Color? rule,
+    Color? dot,
+    CaptionFont? captionFont,
+    StampLayout? layout,
+    String? topLeft,
+    String? Function()? topRight,
+    String? caption,
+    String? dateMark,
+    bool? showPostmark,
+    bool? showBadge,
+    bool? showBotanical,
+    String? badgeText,
+    Set<StampLayer>? hiddenLayers,
+  }) =>
+      StampDesign(
+        templateId: templateId ?? this.templateId,
+        shape: shape ?? this.shape,
+        size: size ?? this.size,
+        customSize: customSize == null ? this.customSize : customSize(),
+        framing: framing ?? this.framing,
+        photoHash: photoHash == null ? this.photoHash : photoHash(),
+        quarterTurns: quarterTurns ?? this.quarterTurns,
+        flipH: flipH ?? this.flipH,
+        flipV: flipV ?? this.flipV,
+        photoScale: photoScale ?? this.photoScale,
+        photoOffset: photoOffset ?? this.photoOffset,
+        adjustments: adjustments ?? this.adjustments,
+        frame: frame ?? this.frame,
+        edge: edge ?? this.edge,
+        paper: paper ?? this.paper,
+        rule: rule ?? this.rule,
+        dot: dot ?? this.dot,
+        captionFont: captionFont ?? this.captionFont,
+        layout: layout ?? this.layout,
+        topLeft: topLeft ?? this.topLeft,
+        topRight: topRight == null ? this.topRight : topRight(),
+        caption: caption ?? this.caption,
+        dateMark: dateMark ?? this.dateMark,
+        showPostmark: showPostmark ?? this.showPostmark,
+        showBadge: showBadge ?? this.showBadge,
+        showBotanical: showBotanical ?? this.showBotanical,
+        badgeText: badgeText ?? this.badgeText,
+        hiddenLayers: hiddenLayers ?? this.hiddenLayers,
+      );
+
+  Map<String, dynamic> toJson() => {
+        'templateId': templateId,
+        'shape': shape.name,
+        'size': size.name,
+        'customSize': customSize == null ? null : [customSize!.widthMm, customSize!.heightMm],
+        'framing': framing.name,
+        'photoHash': photoHash,
+        'quarterTurns': quarterTurns,
+        'flipH': flipH,
+        'flipV': flipV,
+        'photoScale': photoScale,
+        'photoOffset': [photoOffset.dx, photoOffset.dy],
+        'adjustments': [
+          adjustments.brightness,
+          adjustments.contrast,
+          adjustments.saturation,
+          adjustments.warmth,
+        ],
+        'frame': frame.name,
+        'edge': edge.name,
+        'paper': paper.toARGB32(),
+        'rule': rule.toARGB32(),
+        'dot': dot.toARGB32(),
+        'captionFont': captionFont.name,
+        'layout': layout.name,
+        'topLeft': topLeft,
+        'topRight': topRight,
+        'caption': caption,
+        'dateMark': dateMark,
+        'showPostmark': showPostmark,
+        'showBadge': showBadge,
+        'showBotanical': showBotanical,
+        'badgeText': badgeText,
+        'hiddenLayers': [
+          for (final layer in StampLayer.values)
+            if (hiddenLayers.contains(layer)) layer.name,
+        ],
+      };
+
+  List<Object?> get _fields => [
+        templateId, shape, size, customSize, framing, photoHash, quarterTurns, flipH, flipV, //
+        photoScale, photoOffset, adjustments, frame, edge, paper, rule, dot, captionFont, layout,
+        topLeft, topRight, caption, dateMark, showPostmark, showBadge, showBotanical, badgeText,
+      ];
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is StampDesign && listEquals(other._fields, _fields) && setEquals(other.hiddenLayers, hiddenLayers);
+
+  @override
+  int get hashCode => Object.hash(Object.hashAll(_fields), Object.hashAllUnordered(hiddenLayers));
+}
