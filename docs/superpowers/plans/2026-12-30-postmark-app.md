@@ -275,7 +275,7 @@ abstract interface class StampRepository {
   Stream<List<Stamp>> watchIn(String? collectionId, {StampSort sort});   // null = Unsorted
   Stream<Stamp?> watch(String id); Stream<int> watchCount();
   Future<Stamp> create({required String name, required DateTime date, String location, String? collectionId, required StampDesign design});
-  Future<void> update(Stamp s); Future<Stamp> duplicate(String id);
+  Future<void> update(Stamp s); Future<Stamp> duplicate(String id, {required String name});
   Future<void> move(String id, String? collectionId); Future<void> delete(String id); }
 abstract interface class CollectionRepository {
   Stream<List<CollectionSummary>> watchAll({CollectionSort sort, String query});

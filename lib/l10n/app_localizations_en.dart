@@ -1814,4 +1814,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String dateAndPlace(String date, String place) {
     return '$date · $place';
   }
+
+  @override
+  String twoParts(String first, String second) {
+    return '$first · $second';
+  }
+
+  @override
+  String copyName(String name) {
+    return '$name (Copy)';
+  }
+
+  @override
+  String get newAlbumTag => 'NEW';
+
+  @override
+  String get albumTagFallback => 'ALBUM';
+
+  @override
+  String sliderValue(String label, String value) {
+    return '$label $value';
+  }
 }

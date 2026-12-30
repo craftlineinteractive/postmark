@@ -332,7 +332,7 @@ class _AlbumCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(PmRadius.sm),
                   ),
                   child: Text(
-                    album.tag,
+                    album.tag(context.l10n),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: PmText.labelSm.copyWith(color: c.onSurfaceVariant),

@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../l10n/app_localizations.dart';
 import '../stamp/stamp_design.dart';
 
 enum CoverStyle { classic, travel, minimal, floral, artistic, vintage }
@@ -113,12 +114,12 @@ class CollectionSummary {
   final List<Stamp> latest;
 
   /// "AMALFI · 26": where and when the newest stamp is from.
-  String get tag {
+  String tag(AppLocalizations l) {
     final newest = latest.firstOrNull;
     String year(DateTime d) => (d.year % 100).toString().padLeft(2, '0');
-    if (newest == null) return 'NEW · ${year(collection.createdAt)}';
-    final word = _firstWord(newest.location) ?? _firstWord(collection.name) ?? 'ALBUM';
-    return '$word · ${year(newest.date)}';
+    if (newest == null) return l.twoParts(l.newAlbumTag, year(collection.createdAt));
+    final word = _firstWord(newest.location) ?? _firstWord(collection.name) ?? l.albumTagFallback;
+    return l.twoParts(word, year(newest.date));
   }
 
   static String? _firstWord(String text) {

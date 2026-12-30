@@ -246,7 +246,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
             child: Align(
               child: PmPressable(
                 // The name is often cut short here.
-                onTap: () => _toast('${template.name} · ${template.premium ? l.premium : l.free}'),
+                onTap: () => _toast(l.twoParts(template.name, template.premium ? l.premium : l.free)),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   child: Row(mainAxisSize: MainAxisSize.min, spacing: 2, children: [

@@ -352,7 +352,7 @@ class PmSlider extends StatelessWidget {
             value: value.clamp(min, max).toDouble(),
             min: min.toDouble(),
             max: max.toDouble(),
-            semanticFormatterCallback: (v) => '$label ${v.round()}',
+            semanticFormatterCallback: (v) => context.l10n.sliderValue(label, '${v.round()}'),
             onChanged: (v) => onChanged(v.round()),
             onChangeEnd: onChangeEnd == null ? null : (v) => onChangeEnd!(v.round()),
           ),

@@ -988,5 +988,37 @@
         "type": "String"
       }
     }
+  },
+  "twoParts": "{first} · {second}",
+  "@twoParts": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "copyName": "{name} (Copy)",
+  "@copyName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newAlbumTag": "NEW",
+  "albumTagFallback": "ALBUM",
+  "sliderValue": "{label} {value}",
+  "@sliderValue": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
   }
 }

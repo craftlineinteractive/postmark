@@ -480,7 +480,7 @@ class _Suggestion extends StatelessWidget {
                 ],
                 Flexible(
                   child: Text(
-                    '${t.category} · ${t.premium ? l.premium : l.free}',
+                    l.twoParts(t.category, t.premium ? l.premium : l.free),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: PmText.labelSm.copyWith(color: c.onSurfaceVariant),

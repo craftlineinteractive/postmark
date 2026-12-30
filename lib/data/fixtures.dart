@@ -210,10 +210,10 @@ class _MemoryStamps implements StampRepository {
   }
 
   @override
-  Future<Stamp> duplicate(String id) {
+  Future<Stamp> duplicate(String id, {required String name}) {
     final s = _data._stamps[id]!;
     return create(
-      name: '${s.name} (Copy)',
+      name: name,
       date: s.date,
       location: s.location,
       collectionId: s.collectionId,

@@ -136,7 +136,7 @@ class PhotoReviewScreen extends ConsumerWidget {
                   heading(
                     l.stampSize,
                     Text(
-                      '${sizeName(l, design.size)} · ${sizeInMm(l, design)}',
+                      l.twoParts(sizeName(l, design.size), sizeInMm(l, design)),
                       style: PmText.labelSm.copyWith(color: c.onSurfaceVariant),
                     ),
                   ),

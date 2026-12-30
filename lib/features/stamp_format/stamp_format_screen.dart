@@ -135,7 +135,7 @@ class _StampFormatScreenState extends ConsumerState<StampFormatScreen> {
                         style: PmText.labelTiny.copyWith(color: c.onSurfaceVariant),
                       ),
                     ),
-                    Text('$size · $shape', style: PmText.labelSm.copyWith(color: c.onSurface)),
+                    Text(l.twoParts(size, shape), style: PmText.labelSm.copyWith(color: c.onSurface)),
                   ]),
                   Container(
                     constraints: const BoxConstraints(minHeight: 224),
@@ -273,7 +273,7 @@ class _StampFormatScreenState extends ConsumerState<StampFormatScreen> {
               radius: PmRadius.full,
               onPressed: () => context.push('/create/editor'),
             ),
-            Text('$shape · $size', style: PmText.bodyTiny.copyWith(color: c.onSurfaceVariant)),
+            Text(l.twoParts(shape, size), style: PmText.bodyTiny.copyWith(color: c.onSurfaceVariant)),
           ]),
         ),
       ]),

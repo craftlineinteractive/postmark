@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:postmark/l10n/app_localizations_en.dart';
 import 'package:postmark/data/fixtures.dart';
 import 'package:postmark/data/repositories.dart';
 
@@ -21,7 +22,7 @@ void main() {
       'Special Days': 6,
       'Everyday Stories': 5,
     });
-    expect(albums.map((a) => a.tag),
+    expect(albums.map((a) => a.tag(AppLocalizationsEn())),
         ['AMALFI · 26', 'HOME · 19', 'ALPINE · 08', 'MAY · 14', 'FEST · 26', 'DAILY · 03']);
     expect((await data.stamps.watchIn(null).first).length, 3);
     expect(await data.stamps.watchCount().first, 55);

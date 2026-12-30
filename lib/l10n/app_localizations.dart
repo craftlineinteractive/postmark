@@ -3339,6 +3339,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{date} · {place}'**
   String dateAndPlace(String date, String place);
+
+  /// No description provided for @twoParts.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} · {second}'**
+  String twoParts(String first, String second);
+
+  /// No description provided for @copyName.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (Copy)'**
+  String copyName(String name);
+
+  /// No description provided for @newAlbumTag.
+  ///
+  /// In en, this message translates to:
+  /// **'NEW'**
+  String get newAlbumTag;
+
+  /// No description provided for @albumTagFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'ALBUM'**
+  String get albumTagFallback;
+
+  /// No description provided for @sliderValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} {value}'**
+  String sliderValue(String label, String value);
 }
 
 class _AppLocalizationsDelegate

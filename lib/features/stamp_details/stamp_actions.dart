@@ -22,9 +22,9 @@ void editStamp(BuildContext context, WidgetRef ref, Stamp stamp) {
 }
 
 Future<String> duplicateStamp(BuildContext context, WidgetRef ref, Stamp stamp) async {
-  final message = context.l10n.duplicated(stamp.name);
-  await ref.read(stampRepositoryProvider).duplicate(stamp.id);
-  return message;
+  final l = context.l10n;
+  await ref.read(stampRepositoryProvider).duplicate(stamp.id, name: l.copyName(stamp.name));
+  return l.duplicated(stamp.name);
 }
 
 /// Asks for an album and moves the stamp there. Null when cancelled.

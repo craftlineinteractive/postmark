@@ -22,7 +22,7 @@ abstract interface class StampRepository {
     required StampDesign design,
   });
   Future<void> update(Stamp stamp);
-  Future<Stamp> duplicate(String id);
+  Future<Stamp> duplicate(String id, {required String name});
   Future<void> move(String id, String? collectionId);
   Future<void> delete(String id);
 }
