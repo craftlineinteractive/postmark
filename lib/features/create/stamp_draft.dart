@@ -1,0 +1,38 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../stamp/stamp_design.dart';
+import '../../stamp/template_catalog.dart';
+
+/// The stamp being made or edited, from choosing a photo to saving.
+@immutable
+class StampDraft {
+  const StampDraft({required this.design, required this.takenAt, this.stampId});
+
+  final StampDesign design;
+
+  /// When the photo was taken. The save form starts with this date.
+  final DateTime takenAt;
+
+  /// Set when an existing stamp is being edited.
+  final String? stampId;
+
+  StampDraft copyWith({StampDesign? design}) =>
+      StampDraft(design: design ?? this.design, takenAt: takenAt, stampId: stampId);
+}
+
+class StampDraftController extends Notifier<StampDraft?> {
+  @override
+  StampDraft? build() => null;
+
+  void start({required String photo, required DateTime takenAt, String? templateId}) {
+    final template = templateById(templateId ?? templateCatalog.first.id);
+    state = StampDraft(design: template.design.copyWith(photoHash: () => photo), takenAt: takenAt);
+  }
+
+  void update(StampDesign design) => state = state?.copyWith(design: design);
+
+  void clear() => state = null;
+}
+
+final stampDraftProvider = NotifierProvider<StampDraftController, StampDraft?>(StampDraftController.new);

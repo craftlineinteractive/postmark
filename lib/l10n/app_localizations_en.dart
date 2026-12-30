@@ -406,4 +406,90 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get newStamp => 'New Stamp';
+
+  @override
+  String get chooseYourPhoto => 'Choose your photo.';
+
+  @override
+  String get chooseYourPhotoBody =>
+      'Pick a moment you\'d love to turn into a stamp.';
+
+  @override
+  String get yourSelectedTemplate => 'Your selected template';
+
+  @override
+  String get change => 'Change';
+
+  @override
+  String get chooseFromGallery => 'Choose from Gallery';
+
+  @override
+  String get selectFromPhotos => 'Select from your photos';
+
+  @override
+  String get takeAPhoto => 'Take a Photo';
+
+  @override
+  String get captureNewMoment => 'Capture a new moment';
+
+  @override
+  String get recentPhotos => 'Recent photos';
+
+  @override
+  String get recent => 'Recent';
+
+  @override
+  String get albums => 'Albums';
+
+  @override
+  String get photos => 'Photos';
+
+  @override
+  String get screenshots => 'Screenshots';
+
+  @override
+  String get noPhotosYet => 'No photos yet.';
+
+  @override
+  String get noPhotosYetBody =>
+      'Choose a photo from your device or capture a new moment.';
+
+  @override
+  String get selectedPhoto => 'Selected photo';
+
+  @override
+  String get removeSelectedPhoto => 'Remove selected photo';
+
+  @override
+  String get photoStaysOnDevice => 'Your photo stays on your device.';
+
+  @override
+  String get photoAlbums => 'Photo albums';
+
+  @override
+  String get chooseMorePhotos => 'Choose more photos';
+
+  @override
+  String photoSize(String width, String height, String format) {
+    return '$width × $height · $format';
+  }
+
+  @override
+  String photoCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n photos',
+      one: '1 photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String photoTile(int n) {
+    return 'Photo $n';
+  }
 }

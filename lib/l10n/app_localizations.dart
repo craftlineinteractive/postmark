@@ -783,6 +783,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n, plural, =1{1 design} other{{n} designs}}'**
   String designCount(int n);
+
+  /// No description provided for @newStamp.
+  ///
+  /// In en, this message translates to:
+  /// **'New Stamp'**
+  String get newStamp;
+
+  /// No description provided for @chooseYourPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your photo.'**
+  String get chooseYourPhoto;
+
+  /// No description provided for @chooseYourPhotoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a moment you\'d love to turn into a stamp.'**
+  String get chooseYourPhotoBody;
+
+  /// No description provided for @yourSelectedTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Your selected template'**
+  String get yourSelectedTemplate;
+
+  /// No description provided for @change.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get change;
+
+  /// No description provided for @chooseFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from Gallery'**
+  String get chooseFromGallery;
+
+  /// No description provided for @selectFromPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Select from your photos'**
+  String get selectFromPhotos;
+
+  /// No description provided for @takeAPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a Photo'**
+  String get takeAPhoto;
+
+  /// No description provided for @captureNewMoment.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture a new moment'**
+  String get captureNewMoment;
+
+  /// No description provided for @recentPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent photos'**
+  String get recentPhotos;
+
+  /// No description provided for @recent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get recent;
+
+  /// No description provided for @albums.
+  ///
+  /// In en, this message translates to:
+  /// **'Albums'**
+  String get albums;
+
+  /// No description provided for @photos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get photos;
+
+  /// No description provided for @screenshots.
+  ///
+  /// In en, this message translates to:
+  /// **'Screenshots'**
+  String get screenshots;
+
+  /// No description provided for @noPhotosYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No photos yet.'**
+  String get noPhotosYet;
+
+  /// No description provided for @noPhotosYetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo from your device or capture a new moment.'**
+  String get noPhotosYetBody;
+
+  /// No description provided for @selectedPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected photo'**
+  String get selectedPhoto;
+
+  /// No description provided for @removeSelectedPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove selected photo'**
+  String get removeSelectedPhoto;
+
+  /// No description provided for @photoStaysOnDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photo stays on your device.'**
+  String get photoStaysOnDevice;
+
+  /// No description provided for @photoAlbums.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo albums'**
+  String get photoAlbums;
+
+  /// No description provided for @chooseMorePhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose more photos'**
+  String get chooseMorePhotos;
+
+  /// No description provided for @photoSize.
+  ///
+  /// In en, this message translates to:
+  /// **'{width} × {height} · {format}'**
+  String photoSize(String width, String height, String format);
+
+  /// No description provided for @photoCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 photo} other{{n} photos}}'**
+  String photoCount(int n);
+
+  /// No description provided for @photoTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo {n}'**
+  String photoTile(int n);
 }
 
 class _AppLocalizationsDelegate

@@ -204,5 +204,56 @@
         "type": "int"
       }
     }
+  },
+  "newStamp": "New Stamp",
+  "chooseYourPhoto": "Choose your photo.",
+  "chooseYourPhotoBody": "Pick a moment you'd love to turn into a stamp.",
+  "yourSelectedTemplate": "Your selected template",
+  "change": "Change",
+  "chooseFromGallery": "Choose from Gallery",
+  "selectFromPhotos": "Select from your photos",
+  "takeAPhoto": "Take a Photo",
+  "captureNewMoment": "Capture a new moment",
+  "recentPhotos": "Recent photos",
+  "recent": "Recent",
+  "albums": "Albums",
+  "photos": "Photos",
+  "screenshots": "Screenshots",
+  "noPhotosYet": "No photos yet.",
+  "noPhotosYetBody": "Choose a photo from your device or capture a new moment.",
+  "selectedPhoto": "Selected photo",
+  "removeSelectedPhoto": "Remove selected photo",
+  "photoStaysOnDevice": "Your photo stays on your device.",
+  "photoAlbums": "Photo albums",
+  "chooseMorePhotos": "Choose more photos",
+  "photoSize": "{width} × {height} · {format}",
+  "@photoSize": {
+    "placeholders": {
+      "width": {
+        "type": "String"
+      },
+      "height": {
+        "type": "String"
+      },
+      "format": {
+        "type": "String"
+      }
+    }
+  },
+  "photoCount": "{n, plural, =1{1 photo} other{{n} photos}}",
+  "@photoCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "photoTile": "Photo {n}",
+  "@photoTile": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
   }
 }

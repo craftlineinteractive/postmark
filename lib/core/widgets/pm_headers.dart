@@ -58,12 +58,15 @@ class PmBrandHeader extends StatelessWidget {
 
 /// Back arrow, title and actions, 48 dp high. Used by every pushed screen.
 class PmBackHeader extends StatelessWidget {
-  const PmBackHeader({super.key, this.title, this.small = false, this.actions = const [], this.onBack});
+  const PmBackHeader({super.key, this.title, this.small = false, this.inset = 16, this.actions = const [], this.onBack});
 
   final String? title;
 
   /// Shows [title] as small text beside the arrow.
   final bool small;
+
+  /// Space beside the arrow and the actions when [small].
+  final double inset;
   final List<Widget> actions;
   final VoidCallback? onBack;
 
@@ -72,11 +75,12 @@ class PmBackHeader extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 47),
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: small ? 8 : 12),
+            padding: EdgeInsets.only(left: small ? inset - 6 : 12, right: small ? inset : 12),
             child: Row(children: [
               PmIconButton(
                 icon: Symbols.arrow_back,
                 label: context.l10n.back,
+                size: small ? 32 : 36,
                 onTap: onBack ?? () => pmGoBack(context),
               ),
               SizedBox(width: small ? 0 : 8),
@@ -94,7 +98,6 @@ class PmBackHeader extends StatelessWidget {
                       ),
               ),
               ...actions,
-              if (small) const SizedBox(width: 8),
             ]),
           ),
         ),

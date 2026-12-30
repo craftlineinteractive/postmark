@@ -6,6 +6,7 @@ import '../core/widgets/pm_nav_bar.dart';
 import '../features/explore/explore_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
+import '../features/photo_selection/photo_selection_screen.dart';
 import '../features/splash/splash_screen.dart';
 import '../features/template_preview/template_preview_screen.dart';
 
@@ -32,7 +33,8 @@ GoRouter createRouter({String initial = '/splash'}) {
       screen('/splash', (_) => const SplashScreen()),
       screen('/onboarding', (_) => const OnboardingScreen()),
       screen('/templates/:id', (s) => TemplatePreviewScreen(s.pathParameters['id']!)),
-      for (final step in ['photo', 'camera', 'review', 'format', 'editor', 'save']) screen('/create/$step'),
+      screen('/create/photo', (_) => const PhotoSelectionScreen()),
+      for (final step in ['camera', 'review', 'format', 'editor', 'save']) screen('/create/$step'),
       // Before the shell, whose "/collections/:id" would match it too.
       screen('/collections/new'),
       screen('/backup'),
