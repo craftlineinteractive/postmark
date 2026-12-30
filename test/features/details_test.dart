@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:postmark/features/create/stamp_draft.dart';
 import 'package:postmark/core/theme/pm_text.dart';
 import 'package:postmark/data/models.dart';
 import 'package:postmark/stamp/stamp_design.dart';
@@ -134,6 +136,13 @@ void main() {
       await toastGone(t);
       await tap(t, label('Collection options'));
       await tap(t, find.text('Delete collection'));
+      expect(find.text('Its 3 stamps are not deleted. They move to Unsorted.'), findsOneWidget);
+      await tap(t, find.text('Cancel'));
+      expect(router.state.uri.path, '/collections/$id');
+      expect(await stampsIn(t, data, id), hasLength(3));
+      await tap(t, label('Collection options'));
+      await tap(t, find.text('Delete collection'));
+      await tap(t, find.text('Delete'));
       expect(router.state.uri.path, '/collections');
       expect(find.text('Album deleted · stamps kept in library'), findsOneWidget);
       expect(await stampsIn(t, data, null), hasLength(3));
@@ -162,6 +171,9 @@ void main() {
       expect(find.text('Nothing collected yet.'), findsOneWidget);
       await tap(t, find.text('Add Stamp'));
       expect(router.state.uri.path, '/create/photo');
+      ProviderScope.containerOf(t.element(find.byType(Scaffold).last))
+          .read(stampDraftProvider.notifier)
+          .start(photo: 'assets/samples/cafe_table.jpg', takenAt: DateTime(2026));
       for (final step in ['format', 'editor', 'save']) {
         router.push('/create/$step').ignore();
         await t.pumpAndSettle();

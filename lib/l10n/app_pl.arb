@@ -407,6 +407,8 @@
   "removeFromCollection": "Usuń z kolekcji",
   "deleteStamp": "Usuń znaczek",
   "delete": "Usuń",
+  "deleteAlbumTitle": "Usunąć album?",
+  "deleteAlbumBody": "{n, plural, =0{W tym albumie nie ma znaczków.} one{{n} znaczek z tego albumu nie zostanie usunięty, tylko przeniesiony do Bez albumu.} few{{n} znaczki z tego albumu nie zostaną usunięte, tylko przeniesione do Bez albumu.} many{{n} znaczków z tego albumu nie zostanie usuniętych, tylko przeniesionych do Bez albumu.} other{{n} znaczka z tego albumu nie zostanie usunięte, tylko przeniesione do Bez albumu.}}",
   "deleteStampTitle": "Usunąć znaczek?",
   "deleteStampBody": "Znaczek zostanie trwale usunięty z Twojej biblioteki.",
   "removeStampBody": "Znaczek na stałe zniknie z Twojej biblioteki.",

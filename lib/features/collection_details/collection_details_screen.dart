@@ -63,11 +63,18 @@ class _CollectionDetailsScreenState extends ConsumerState<CollectionDetailsScree
     return l.renamedTo(name);
   }
 
-  Future<String?> _delete(Collection album) async {
-    final message = context.l10n.albumDeletedKept;
-    await ref.read(collectionRepositoryProvider).delete(album.id);
+  Future<String?> _delete(CollectionSummary album) async {
+    final l = context.l10n;
+    final sure = await showPmConfirm(
+      context,
+      title: l.deleteAlbumTitle,
+      body: l.deleteAlbumBody(album.stampCount),
+      confirm: l.delete,
+    );
+    if (!sure || !mounted) return null;
+    await ref.read(collectionRepositoryProvider).delete(album.collection.id);
     if (mounted) _back();
-    return message;
+    return l.albumDeletedKept;
   }
 
   Future<void> _add() async {
@@ -178,7 +185,7 @@ class _CollectionDetailsScreenState extends ConsumerState<CollectionDetailsScree
                       icon: Symbols.delete,
                       label: l.deleteCollection,
                       danger: true,
-                      onTap: run(() => _delete(album.collection)),
+                      onTap: run(() => _delete(album)),
                     ),
                   ];
                 },

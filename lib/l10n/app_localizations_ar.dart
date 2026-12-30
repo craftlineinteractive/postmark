@@ -1381,6 +1381,24 @@ class AppLocalizationsAr extends AppLocalizations {
   String get delete => 'حذف';
 
   @override
+  String get deleteAlbumTitle => 'حذف الألبوم؟';
+
+  @override
+  String deleteAlbumBody(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'لن تُحذف الطوابع الموجودة فيه ($n)، بل ستُنقل إلى غير مصنفة.',
+      many: 'لن تُحذف الطوابع الموجودة فيه ($n)، بل ستُنقل إلى غير مصنفة.',
+      few: 'لن تُحذف الطوابع الموجودة فيه ($n)، بل ستُنقل إلى غير مصنفة.',
+      two: 'لن يُحذف الطابعان الموجودان فيه، بل سيُنقلان إلى غير مصنفة.',
+      one: 'لن يُحذف الطابع الموجود فيه، بل سيُنقل إلى غير مصنفة.',
+      zero: 'لا توجد طوابع في هذا الألبوم.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get deleteStampTitle => 'حذف الطابع؟';
 
   @override

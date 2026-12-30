@@ -1356,6 +1356,21 @@ class AppLocalizationsHi extends AppLocalizations {
   String get delete => 'मिटाएँ';
 
   @override
+  String get deleteAlbumTitle => 'एल्बम मिटाएँ?';
+
+  @override
+  String deleteAlbumBody(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'इसके $n टिकट नहीं मिटेंगे। वे “बिना एल्बम” में चले जाएँगे।',
+      one: 'इसका $n टिकट नहीं मिटेगा। वह “बिना एल्बम” में चला जाएगा।',
+      zero: 'इस एल्बम में कोई टिकट नहीं है।',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get deleteStampTitle => 'टिकट मिटाएँ?';
 
   @override

@@ -1358,6 +1358,21 @@ class AppLocalizationsBn extends AppLocalizations {
   String get delete => 'মুছুন';
 
   @override
+  String get deleteAlbumTitle => 'অ্যালবাম মুছবেন?';
+
+  @override
+  String deleteAlbumBody(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'এর $nটি ডাকটিকিট মুছবে না, “অ্যালবাম ছাড়া”-তে যাবে।',
+      one: 'এর $nটি ডাকটিকিট মুছবে না, “অ্যালবাম ছাড়া”-তে যাবে।',
+      zero: 'এই অ্যালবামে কোনো ডাকটিকিট নেই।',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get deleteStampTitle => 'ডাকটিকিট মুছবেন?';
 
   @override

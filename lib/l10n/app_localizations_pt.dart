@@ -1362,6 +1362,21 @@ class AppLocalizationsPt extends AppLocalizations {
   String get delete => 'Excluir';
 
   @override
+  String get deleteAlbumTitle => 'Excluir o álbum?';
+
+  @override
+  String deleteAlbumBody(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Os $n selos dele não serão excluídos. Eles vão para Sem álbum.',
+      one: 'O $n selo dele não será excluído. Ele vai para Sem álbum.',
+      zero: 'Este álbum não tem selos.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get deleteStampTitle => 'Excluir o selo?';
 
   @override

@@ -407,6 +407,8 @@
   "removeFromCollection": "コレクションから外す",
   "deleteStamp": "切手を削除",
   "delete": "削除",
+  "deleteAlbumTitle": "アルバムを削除しますか？",
+  "deleteAlbumBody": "{n, plural, =0{このアルバムに切手はありません。} other{中の切手{n}枚は削除されず、未整理に移動します。}}",
   "deleteStampTitle": "切手を削除しますか？",
   "deleteStampBody": "切手はライブラリから完全に削除されます。",
   "removeStampBody": "切手はライブラリから完全に取り除かれます。",

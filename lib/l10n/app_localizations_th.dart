@@ -1348,6 +1348,20 @@ class AppLocalizationsTh extends AppLocalizations {
   String get delete => 'ลบ';
 
   @override
+  String get deleteAlbumTitle => 'ลบอัลบั้มไหม';
+
+  @override
+  String deleteAlbumBody(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'แสตมป์ $n ดวงในอัลบั้มจะไม่ถูกลบ แต่จะย้ายไปที่ยังไม่จัด',
+      zero: 'อัลบั้มนี้ไม่มีแสตมป์',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get deleteStampTitle => 'ลบแสตมป์ไหม';
 
   @override

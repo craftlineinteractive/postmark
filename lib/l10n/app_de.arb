@@ -407,6 +407,8 @@
   "removeFromCollection": "Aus Sammlung entfernen",
   "deleteStamp": "Marke löschen",
   "delete": "Löschen",
+  "deleteAlbumTitle": "Album löschen?",
+  "deleteAlbumBody": "{n, plural, =0{Dieses Album enthält keine Marken.} one{Die {n} Marke darin wird nicht gelöscht, sondern nach Unsortiert verschoben.} other{Die {n} Marken darin werden nicht gelöscht, sondern nach Unsortiert verschoben.}}",
   "deleteStampTitle": "Marke löschen?",
   "deleteStampBody": "Die Marke wird endgültig aus deiner Bibliothek gelöscht.",
   "removeStampBody": "Die Marke wird endgültig aus deiner Bibliothek entfernt.",

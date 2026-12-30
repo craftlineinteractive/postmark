@@ -1346,6 +1346,20 @@ class AppLocalizationsKo extends AppLocalizations {
   String get delete => '삭제';
 
   @override
+  String get deleteAlbumTitle => '앨범을 삭제할까요?';
+
+  @override
+  String deleteAlbumBody(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '안에 있는 우표 $n장은 삭제되지 않고 미분류로 옮겨져요.',
+      zero: '이 앨범에는 우표가 없어요.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get deleteStampTitle => '우표를 삭제할까요?';
 
   @override

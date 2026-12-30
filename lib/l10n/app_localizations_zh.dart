@@ -1342,6 +1342,20 @@ class AppLocalizationsZh extends AppLocalizations {
   String get delete => '删除';
 
   @override
+  String get deleteAlbumTitle => '删除相册？';
+
+  @override
+  String deleteAlbumBody(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '其中的 $n 枚邮票不会被删除，将移至未整理。',
+      zero: '此相册中没有邮票。',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get deleteStampTitle => '删除邮票？';
 
   @override
@@ -3464,6 +3478,20 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get delete => '刪除';
+
+  @override
+  String get deleteAlbumTitle => '刪除相簿？';
+
+  @override
+  String deleteAlbumBody(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '其中的 $n 枚郵票不會被刪除，將移至未整理。',
+      zero: '此相簿中沒有郵票。',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get deleteStampTitle => '刪除郵票？';

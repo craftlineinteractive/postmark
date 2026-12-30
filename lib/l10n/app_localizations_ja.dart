@@ -1344,6 +1344,20 @@ class AppLocalizationsJa extends AppLocalizations {
   String get delete => '削除';
 
   @override
+  String get deleteAlbumTitle => 'アルバムを削除しますか？';
+
+  @override
+  String deleteAlbumBody(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '中の切手$n枚は削除されず、未整理に移動します。',
+      zero: 'このアルバムに切手はありません。',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get deleteStampTitle => '切手を削除しますか？';
 
   @override

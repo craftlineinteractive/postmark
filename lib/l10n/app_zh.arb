@@ -407,6 +407,8 @@
   "removeFromCollection": "从收藏中移除",
   "deleteStamp": "删除邮票",
   "delete": "删除",
+  "deleteAlbumTitle": "删除相册？",
+  "deleteAlbumBody": "{n, plural, =0{此相册中没有邮票。} other{其中的 {n} 枚邮票不会被删除，将移至未整理。}}",
   "deleteStampTitle": "删除邮票？",
   "deleteStampBody": "这枚邮票将从库中永久删除。",
   "removeStampBody": "这枚邮票将从库中永久移除。",

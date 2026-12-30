@@ -407,6 +407,8 @@
   "removeFromCollection": "นำออกจากคอลเลกชัน",
   "deleteStamp": "ลบแสตมป์",
   "delete": "ลบ",
+  "deleteAlbumTitle": "ลบอัลบั้มไหม",
+  "deleteAlbumBody": "{n, plural, =0{อัลบั้มนี้ไม่มีแสตมป์} other{แสตมป์ {n} ดวงในอัลบั้มจะไม่ถูกลบ แต่จะย้ายไปที่ยังไม่จัด}}",
   "deleteStampTitle": "ลบแสตมป์ไหม",
   "deleteStampBody": "แสตมป์จะถูกลบออกจากคลังของคุณอย่างถาวร",
   "removeStampBody": "แสตมป์จะถูกนำออกจากคลังของคุณอย่างถาวร",

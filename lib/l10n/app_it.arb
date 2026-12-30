@@ -407,6 +407,8 @@
   "removeFromCollection": "Rimuovi dalla raccolta",
   "deleteStamp": "Elimina francobollo",
   "delete": "Elimina",
+  "deleteAlbumTitle": "Eliminare l’album?",
+  "deleteAlbumBody": "{n, plural, =0{Questo album non contiene francobolli.} one{Il suo {n} francobollo non viene eliminato: passa in Da ordinare.} other{I suoi {n} francobolli non vengono eliminati: passano in Da ordinare.}}",
   "deleteStampTitle": "Eliminare il francobollo?",
   "deleteStampBody": "Il francobollo verrà eliminato per sempre dalla tua biblioteca.",
   "removeStampBody": "Il francobollo verrà rimosso per sempre dalla tua biblioteca.",

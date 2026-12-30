@@ -407,6 +407,8 @@
   "removeFromCollection": "Quitar de la colección",
   "deleteStamp": "Eliminar sello",
   "delete": "Eliminar",
+  "deleteAlbumTitle": "¿Eliminar el álbum?",
+  "deleteAlbumBody": "{n, plural, =0{Este álbum no tiene sellos.} one{Su {n} sello no se elimina: pasa a Sin clasificar.} other{Sus {n} sellos no se eliminan: pasan a Sin clasificar.}}",
   "deleteStampTitle": "¿Eliminar el sello?",
   "deleteStampBody": "El sello se eliminará para siempre de tu biblioteca.",
   "removeStampBody": "El sello se quitará para siempre de tu biblioteca.",

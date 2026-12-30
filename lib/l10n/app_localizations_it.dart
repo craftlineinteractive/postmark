@@ -1362,6 +1362,22 @@ class AppLocalizationsIt extends AppLocalizations {
   String get delete => 'Elimina';
 
   @override
+  String get deleteAlbumTitle => 'Eliminare l’album?';
+
+  @override
+  String deleteAlbumBody(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          'I suoi $n francobolli non vengono eliminati: passano in Da ordinare.',
+      one: 'Il suo $n francobollo non viene eliminato: passa in Da ordinare.',
+      zero: 'Questo album non contiene francobolli.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get deleteStampTitle => 'Eliminare il francobollo?';
 
   @override

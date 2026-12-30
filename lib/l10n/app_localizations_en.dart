@@ -1361,6 +1361,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get delete => 'Delete';
 
   @override
+  String get deleteAlbumTitle => 'Delete album?';
+
+  @override
+  String deleteAlbumBody(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Its $n stamps are not deleted. They move to Unsorted.',
+      one: 'Its 1 stamp is not deleted. It moves to Unsorted.',
+      zero: 'This album has no stamps.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get deleteStampTitle => 'Delete stamp?';
 
   @override

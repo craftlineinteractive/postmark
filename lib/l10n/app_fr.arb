@@ -407,6 +407,8 @@
   "removeFromCollection": "Retirer de la collection",
   "deleteStamp": "Supprimer le timbre",
   "delete": "Supprimer",
+  "deleteAlbumTitle": "Supprimer l’album ?",
+  "deleteAlbumBody": "{n, plural, =0{Cet album ne contient aucun timbre.} one{Son {n} timbre n’est pas supprimé : il est déplacé dans Non classés.} other{Ses {n} timbres ne sont pas supprimés : ils sont déplacés dans Non classés.}}",
   "deleteStampTitle": "Supprimer le timbre ?",
   "deleteStampBody": "Le timbre sera définitivement supprimé de votre bibliothèque.",
   "removeStampBody": "Le timbre sera définitivement retiré de votre bibliothèque.",

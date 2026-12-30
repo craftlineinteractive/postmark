@@ -1376,6 +1376,23 @@ class AppLocalizationsRu extends AppLocalizations {
   String get delete => 'Удалить';
 
   @override
+  String get deleteAlbumTitle => 'Удалить альбом?';
+
+  @override
+  String deleteAlbumBody(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n марки из него не удалятся, а останутся без альбома.',
+      many: '$n марок из него не удалятся, а останутся без альбома.',
+      few: '$n марки из него не удалятся, а останутся без альбома.',
+      one: '$n марка из него не удалится, а останется без альбома.',
+      zero: 'В этом альбоме нет марок.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get deleteStampTitle => 'Удалить марку?';
 
   @override

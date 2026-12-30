@@ -407,6 +407,8 @@
   "removeFromCollection": "Uit collectie halen",
   "deleteStamp": "Postzegel verwijderen",
   "delete": "Verwijderen",
+  "deleteAlbumTitle": "Album verwijderen?",
+  "deleteAlbumBody": "{n, plural, =0{Dit album bevat geen postzegels.} one{De {n} postzegel erin wordt niet gewist, maar verplaatst naar Los.} other{De {n} postzegels erin worden niet gewist, maar verplaatst naar Los.}}",
   "deleteStampTitle": "Postzegel verwijderen?",
   "deleteStampBody": "De postzegel wordt voorgoed uit je bibliotheek gewist.",
   "removeStampBody": "De postzegel wordt voorgoed uit je bibliotheek verwijderd.",

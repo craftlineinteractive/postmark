@@ -1377,6 +1377,27 @@ class AppLocalizationsPl extends AppLocalizations {
   String get delete => 'Usuń';
 
   @override
+  String get deleteAlbumTitle => 'Usunąć album?';
+
+  @override
+  String deleteAlbumBody(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          '$n znaczka z tego albumu nie zostanie usunięte, tylko przeniesione do Bez albumu.',
+      many:
+          '$n znaczków z tego albumu nie zostanie usuniętych, tylko przeniesionych do Bez albumu.',
+      few:
+          '$n znaczki z tego albumu nie zostaną usunięte, tylko przeniesione do Bez albumu.',
+      one:
+          '$n znaczek z tego albumu nie zostanie usunięty, tylko przeniesiony do Bez albumu.',
+      zero: 'W tym albumie nie ma znaczków.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get deleteStampTitle => 'Usunąć znaczek?';
 
   @override

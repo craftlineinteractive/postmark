@@ -407,6 +407,8 @@
   "removeFromCollection": "Koleksiyondan çıkar",
   "deleteStamp": "Pulu sil",
   "delete": "Sil",
+  "deleteAlbumTitle": "Albüm silinsin mi?",
+  "deleteAlbumBody": "{n, plural, =0{Bu albümde pul yok.} one{İçindeki {n} pul silinmez, Albümsüz bölümüne taşınır.} other{İçindeki {n} pul silinmez, Albümsüz bölümüne taşınır.}}",
   "deleteStampTitle": "Pul silinsin mi?",
   "deleteStampBody": "Pul, kitaplığından kalıcı olarak silinir.",
   "removeStampBody": "Pul, kitaplığından kalıcı olarak kaldırılır.",

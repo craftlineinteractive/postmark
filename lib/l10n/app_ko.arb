@@ -407,6 +407,8 @@
   "removeFromCollection": "컬렉션에서 빼기",
   "deleteStamp": "우표 삭제",
   "delete": "삭제",
+  "deleteAlbumTitle": "앨범을 삭제할까요?",
+  "deleteAlbumBody": "{n, plural, =0{이 앨범에는 우표가 없어요.} other{안에 있는 우표 {n}장은 삭제되지 않고 미분류로 옮겨져요.}}",
   "deleteStampTitle": "우표를 삭제할까요?",
   "deleteStampBody": "우표가 라이브러리에서 영구적으로 삭제됩니다.",
   "removeStampBody": "우표가 라이브러리에서 영구적으로 제거됩니다.",

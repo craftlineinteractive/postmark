@@ -1351,6 +1351,20 @@ class AppLocalizationsVi extends AppLocalizations {
   String get delete => 'Xóa';
 
   @override
+  String get deleteAlbumTitle => 'Xóa album?';
+
+  @override
+  String deleteAlbumBody(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n con tem trong album không bị xóa mà chuyển vào Chưa xếp.',
+      zero: 'Album này không có con tem nào.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get deleteStampTitle => 'Xóa con tem?';
 
   @override

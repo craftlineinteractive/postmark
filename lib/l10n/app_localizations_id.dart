@@ -1353,6 +1353,21 @@ class AppLocalizationsId extends AppLocalizations {
   String get delete => 'Hapus';
 
   @override
+  String get deleteAlbumTitle => 'Hapus album?';
+
+  @override
+  String deleteAlbumBody(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          '$n prangko di dalamnya tidak dihapus, tetapi dipindahkan ke Tanpa album.',
+      zero: 'Album ini tidak berisi prangko.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get deleteStampTitle => 'Hapus prangko?';
 
   @override

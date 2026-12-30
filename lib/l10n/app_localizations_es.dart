@@ -1363,6 +1363,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get delete => 'Eliminar';
 
   @override
+  String get deleteAlbumTitle => '¿Eliminar el álbum?';
+
+  @override
+  String deleteAlbumBody(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Sus $n sellos no se eliminan: pasan a Sin clasificar.',
+      one: 'Su $n sello no se elimina: pasa a Sin clasificar.',
+      zero: 'Este álbum no tiene sellos.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get deleteStampTitle => '¿Eliminar el sello?';
 
   @override

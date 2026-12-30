@@ -1365,6 +1365,22 @@ class AppLocalizationsNl extends AppLocalizations {
   String get delete => 'Verwijderen';
 
   @override
+  String get deleteAlbumTitle => 'Album verwijderen?';
+
+  @override
+  String deleteAlbumBody(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          'De $n postzegels erin worden niet gewist, maar verplaatst naar Los.',
+      one: 'De $n postzegel erin wordt niet gewist, maar verplaatst naar Los.',
+      zero: 'Dit album bevat geen postzegels.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get deleteStampTitle => 'Postzegel verwijderen?';
 
   @override

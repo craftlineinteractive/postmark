@@ -1360,6 +1360,21 @@ class AppLocalizationsTr extends AppLocalizations {
   String get delete => 'Sil';
 
   @override
+  String get deleteAlbumTitle => 'Albüm silinsin mi?';
+
+  @override
+  String deleteAlbumBody(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'İçindeki $n pul silinmez, Albümsüz bölümüne taşınır.',
+      one: 'İçindeki $n pul silinmez, Albümsüz bölümüne taşınır.',
+      zero: 'Bu albümde pul yok.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get deleteStampTitle => 'Pul silinsin mi?';
 
   @override

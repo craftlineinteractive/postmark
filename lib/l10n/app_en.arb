@@ -709,6 +709,15 @@
   "removeFromCollection": "Remove from collection",
   "deleteStamp": "Delete stamp",
   "delete": "Delete",
+  "deleteAlbumTitle": "Delete album?",
+  "deleteAlbumBody": "{n, plural, =0{This album has no stamps.} =1{Its 1 stamp is not deleted. It moves to Unsorted.} other{Its {n} stamps are not deleted. They move to Unsorted.}}",
+  "@deleteAlbumBody": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "deleteStampTitle": "Delete stamp?",
   "deleteStampBody": "This permanently deletes the stamp from your library.",
   "removeStampBody": "This permanently removes the stamp from your library.",

@@ -407,6 +407,8 @@
   "removeFromCollection": "Keluarkan dari koleksi",
   "deleteStamp": "Hapus prangko",
   "delete": "Hapus",
+  "deleteAlbumTitle": "Hapus album?",
+  "deleteAlbumBody": "{n, plural, =0{Album ini tidak berisi prangko.} other{{n} prangko di dalamnya tidak dihapus, tetapi dipindahkan ke Tanpa album.}}",
   "deleteStampTitle": "Hapus prangko?",
   "deleteStampBody": "Prangko akan dihapus permanen dari pustaka Anda.",
   "removeStampBody": "Prangko akan dikeluarkan permanen dari pustaka Anda.",

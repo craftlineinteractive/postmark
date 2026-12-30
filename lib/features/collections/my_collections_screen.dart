@@ -95,6 +95,13 @@ class _MyCollectionsScreenState extends ConsumerState<MyCollectionsScreen> {
           await albums.update(c.copyWith(favourite: !c.favourite));
           return c.favourite ? l.removedFromFavourites : l.addedToFavourites(c.name);
         case _Action.delete:
+          final sure = await showPmConfirm(
+            context,
+            title: l.deleteAlbumTitle,
+            body: l.deleteAlbumBody(album.stampCount),
+            confirm: l.delete,
+          );
+          if (!sure) return null;
           await albums.delete(c.id);
           return l.albumDeleted(album.stampCount);
       }

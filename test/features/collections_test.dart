@@ -104,6 +104,12 @@ void main() {
     await open(t, MemoryData.sample());
     expect(find.text('3'), findsOneWidget);
     await menu(t, 'Special Days', 'Delete album');
+    expect(find.text('Delete album?'), findsOneWidget);
+    expect(find.text('Its 6 stamps are not deleted. They move to Unsorted.'), findsOneWidget);
+    await tap(t, find.text('Cancel'));
+    expect(shown(t), _names, reason: 'nothing is deleted before the answer');
+    await menu(t, 'Special Days', 'Delete album');
+    await tap(t, find.text('Delete'));
     expect(find.text('Album deleted · 6 stamps moved to Unsorted'), findsOneWidget);
     expect(find.text('9'), findsOneWidget);
     expect(find.text('5 albums · 46 stamps'), findsOneWidget);

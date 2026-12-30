@@ -1368,6 +1368,23 @@ class AppLocalizationsFr extends AppLocalizations {
   String get delete => 'Supprimer';
 
   @override
+  String get deleteAlbumTitle => 'Supprimer l’album ?';
+
+  @override
+  String deleteAlbumBody(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          'Ses $n timbres ne sont pas supprimés : ils sont déplacés dans Non classés.',
+      one:
+          'Son $n timbre n’est pas supprimé : il est déplacé dans Non classés.',
+      zero: 'Cet album ne contient aucun timbre.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get deleteStampTitle => 'Supprimer le timbre ?';
 
   @override

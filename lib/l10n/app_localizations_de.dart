@@ -1363,6 +1363,23 @@ class AppLocalizationsDe extends AppLocalizations {
   String get delete => 'Löschen';
 
   @override
+  String get deleteAlbumTitle => 'Album löschen?';
+
+  @override
+  String deleteAlbumBody(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          'Die $n Marken darin werden nicht gelöscht, sondern nach Unsortiert verschoben.',
+      one:
+          'Die $n Marke darin wird nicht gelöscht, sondern nach Unsortiert verschoben.',
+      zero: 'Dieses Album enthält keine Marken.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get deleteStampTitle => 'Marke löschen?';
 
   @override

@@ -407,6 +407,8 @@
   "removeFromCollection": "Bỏ khỏi bộ sưu tập",
   "deleteStamp": "Xóa tem",
   "delete": "Xóa",
+  "deleteAlbumTitle": "Xóa album?",
+  "deleteAlbumBody": "{n, plural, =0{Album này không có con tem nào.} other{{n} con tem trong album không bị xóa mà chuyển vào Chưa xếp.}}",
   "deleteStampTitle": "Xóa con tem?",
   "deleteStampBody": "Con tem sẽ bị xóa vĩnh viễn khỏi thư viện của bạn.",
   "removeStampBody": "Con tem sẽ bị gỡ vĩnh viễn khỏi thư viện của bạn.",

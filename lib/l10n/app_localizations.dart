@@ -2575,6 +2575,18 @@ abstract class AppLocalizations {
   /// **'Delete'**
   String get delete;
 
+  /// No description provided for @deleteAlbumTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete album?'**
+  String get deleteAlbumTitle;
+
+  /// No description provided for @deleteAlbumBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{This album has no stamps.} =1{Its 1 stamp is not deleted. It moves to Unsorted.} other{Its {n} stamps are not deleted. They move to Unsorted.}}'**
+  String deleteAlbumBody(int n);
+
   /// No description provided for @deleteStampTitle.
   ///
   /// In en, this message translates to:
