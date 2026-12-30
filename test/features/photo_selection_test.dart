@@ -1,13 +1,20 @@
+import 'dart:async';
+import 'dart:io';
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:postmark/core/widgets/pm_buttons.dart';
+import 'package:postmark/data/media_store.dart';
 import 'package:postmark/data/photo_library.dart';
 import 'package:postmark/features/create/stamp_draft.dart';
 import 'package:postmark/features/explore/template_query.dart';
 
 import '../support/harness.dart';
+import '../support/sample_library.dart';
 
 class _Library extends SamplePhotoLibrary {
   _Library({this.access = LibraryAccess.full, this.total = 9});
@@ -15,10 +22,19 @@ class _Library extends SamplePhotoLibrary {
   final LibraryAccess access;
   final int total;
   final pages = <int>[];
-  int managed = 0;
+  int managed = 0, requests = 0;
+
+  /// Photos taken while the app was in the background.
+  final added = <LibraryPhoto>[];
 
   @override
-  Future<LibraryAccess> requestAccess() async => access;
+  Future<LibraryAccess> requestAccess() async {
+    requests++;
+    return access;
+  }
+
+  @override
+  Future<LibraryAccess> currentAccess() async => access;
 
   @override
   Future<void> manageLimited() async => managed++;
@@ -29,7 +45,7 @@ class _Library extends SamplePhotoLibrary {
     PhotoFilter filter = PhotoFilter.all,
     required int page,
   }) async {
-    if (total == 9) return super.photos(albumId: albumId, filter: filter, page: page);
+    if (total == 9) return [...added, ...await super.photos(albumId: albumId, filter: filter, page: page)];
     pages.add(page);
     final from = page * photoPageSize;
     return [
@@ -52,13 +68,17 @@ void main() {
     PhotoLibrary? library,
     Size size = const Size(390, 884),
     double scale = 1,
+    Future<String> Function(LibraryPhoto)? import,
   }) async {
     final router = await pumpApp(
       t,
       initial: '/home',
       size: size,
       textScale: scale,
-      overrides: [photoLibraryProvider.overrideWithValue(library ?? _Library())],
+      overrides: [
+        testLibraryProvider.overrideWithValue(library ?? _Library()),
+        if (import != null) testImportProvider.overrideWithValue(import),
+      ],
     );
     router.push('/create/photo');
     await t.pumpAndSettle();
@@ -152,6 +172,95 @@ void main() {
     await t.tap(find.text('Choose more photos'));
     await t.pumpAndSettle();
     expect(library.managed, 1);
+    // Asking again would open Android's question a second time.
+    expect(library.requests, 1);
+  });
+
+  testWidgets('a photo that cannot be opened keeps you here with a message', (t) async {
+    for (final (error, message) in [
+      (const PhotoImportException('broken'), "This photo can't be opened. Try another one."),
+      (const FileSystemException('full'), 'There is no room for this photo. Free some space and try again.'),
+    ]) {
+      final router = await open(t, import: (_) => Future.error(error));
+      await t.tap(third());
+      await t.pumpAndSettle();
+      await t.tap(find.text('Continue'));
+      await t.pump(const Duration(milliseconds: 300));
+      expect(find.text(message), findsOneWidget);
+      expect(path(router), '/create/photo');
+      await t.pumpAndSettle();
+      expect(canContinue(t), isTrue);
+    }
+  });
+
+  testWidgets('a second tap on Continue while the photo is copied does nothing', (t) async {
+    final copied = Completer<String>();
+    var imports = 0;
+    final router = await open(t, import: (_) {
+      imports++;
+      return copied.future;
+    });
+    await t.tap(third());
+    await t.pumpAndSettle();
+    await t.tap(find.text('Continue'));
+    await t.pump(const Duration(milliseconds: 100));
+    await t.tap(find.byType(PmPrimaryButton).last);
+    await t.pump(const Duration(milliseconds: 100));
+    copied.complete('assets/samples/pastel_street.jpg');
+    await t.pumpAndSettle();
+    expect((imports, path(router)), (1, '/create/format'));
+    router.pop();
+    await t.pumpAndSettle();
+    expect(path(router), '/create/photo');
+  });
+
+  testWidgets('a photo taken meanwhile appears when the app comes back', (t) async {
+    final library = _Library();
+    await open(t, library: library);
+    await t.tap(third());
+    await t.pumpAndSettle();
+    library.added.add(LibraryPhoto(
+      id: 'assets/samples/splash_front.jpg',
+      width: 10,
+      height: 10,
+      format: 'JPG',
+      takenAt: DateTime(2026, 12, 30),
+      thumbnail: const AssetImage('assets/samples/splash_front.jpg'),
+    ));
+    for (final state in [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]) {
+      t.binding.handleAppLifecycleStateChanged(state);
+    }
+    await t.pumpAndSettle();
+    await t.drag(find.byType(CustomScrollView), const Offset(0, -600));
+    await t.pumpAndSettle();
+    expect(find.bySemanticsLabel('Photo 10'), findsOneWidget);
+    // The choice stays, and nothing is asked again.
+    expect(find.text('3024 × 4032 · JPG'), findsOneWidget);
+    expect(library.requests, 1);
+  });
+
+  testWidgets('a photo without a picture shows a plain tile', (t) async {
+    final library = _Library();
+    library.added.add(LibraryPhoto(
+      id: 'broken',
+      width: 10,
+      height: 10,
+      format: 'JPG',
+      takenAt: DateTime(2026, 12, 30),
+      thumbnail: MemoryImage(Uint8List.fromList([1, 2, 3])),
+    ));
+    await open(t, library: library);
+    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+    await t.pumpAndSettle();
+    expect(find.byIcon(Symbols.broken_image), findsOneWidget);
+    expect(find.bySemanticsLabel('Photo 1'), findsOneWidget);
   });
 
   testWidgets('scrolling loads each page once', (t) async {

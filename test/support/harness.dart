@@ -10,18 +10,23 @@ import 'package:postmark/app/app.dart';
 import 'package:postmark/app/router.dart';
 import 'package:postmark/core/theme/pm_colors.dart';
 import 'package:postmark/core/theme/pm_theme.dart';
+import 'package:postmark/data/photo_import.dart';
+import 'package:postmark/data/photo_library.dart';
 import 'package:postmark/data/repositories.dart';
 import 'package:postmark/data/settings_store.dart';
 import 'package:postmark/l10n/app_localizations.dart';
 
 import 'fixtures.dart';
 import 'memory_settings.dart';
+import 'sample_library.dart';
 
 /// The app's stores, in memory.
 List<Override> _stores() => [
       settingsProvider.overrideWith((_) => MemorySettings()),
       stampRepositoryProvider.overrideWith((ref) => ref.watch(testStampsProvider)),
       collectionRepositoryProvider.overrideWith((ref) => ref.watch(memoryDataProvider).collections),
+      photoLibraryProvider.overrideWith((ref) => ref.watch(testLibraryProvider)),
+      importPhotoProvider.overrideWith((ref) => ref.watch(testImportProvider)),
     ];
 
 bool _fontsLoaded = false;

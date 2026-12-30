@@ -1,10 +1,12 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/pm_colors.dart';
 import '../../core/theme/pm_shadows.dart';
 import '../../data/models.dart';
+import '../../data/photo_import.dart';
 import '../../l10n/app_localizations.dart';
 import '../../stamp/stamp_design.dart';
 import '../../stamp/stamp_view.dart';
@@ -83,18 +85,27 @@ Widget _stampOr(StampDesign? design, String photo) =>
     design == null ? CoverPhoto(photo) : StampView.photoOnly(design: design);
 
 /// A photo that fills its box.
-class CoverPhoto extends StatelessWidget {
+class CoverPhoto extends ConsumerWidget {
   const CoverPhoto(this.photo, {super.key});
 
   final String photo;
 
+  /// Covers are at most half a phone wide.
+  static const _decodeSide = 900;
+
   @override
-  Widget build(BuildContext context) => Image.asset(
-        photo,
+  Widget build(BuildContext context, WidgetRef ref) => Image(
+        image: ResizeImage(
+          ref.watch(storedImageProvider)(photo),
+          width: _decodeSide,
+          height: _decodeSide,
+          policy: ResizeImagePolicy.fit,
+        ),
         fit: BoxFit.cover,
         width: double.infinity,
         height: double.infinity,
         excludeFromSemantics: true,
+        errorBuilder: (context, _, _) => ColoredBox(color: context.pm.surfaceContainer),
       );
 }
 

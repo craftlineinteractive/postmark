@@ -11,11 +11,11 @@ import '../../core/theme/pm_theme.dart';
 import '../../core/widgets/pm_buttons.dart';
 import '../../core/widgets/pm_overlays.dart';
 import '../../core/widgets/pm_pressable.dart';
-import '../../data/photo_library.dart';
 import '../../l10n/l10n.dart';
 import '../../premium/plans.dart';
 import '../../stamp/stamp_design.dart';
 import '../../stamp/template_catalog.dart';
+import '../create/pick_photo.dart';
 import '../create/stamp_draft.dart';
 import 'editor_canvas.dart';
 import 'editor_palette.dart';
@@ -63,8 +63,8 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
   }
 
   Future<void> _replace() async {
-    final photo = await ref.read(photoLibraryProvider).pickWithSystemPicker();
-    if (photo != null && mounted) _draft.replacePhoto(photo: photo.id, takenAt: photo.takenAt);
+    final photo = await pickAndImport(context, ref);
+    if (photo != null && mounted) _draft.replacePhoto(photo: photo.photo, takenAt: photo.takenAt);
   }
 
   void _restore() {

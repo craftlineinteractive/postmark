@@ -18,7 +18,7 @@ import '../../core/widgets/pm_timeline.dart';
 import '../../data/models.dart';
 import '../../data/repositories.dart';
 import '../../l10n/l10n.dart';
-import '../../stamp/stamp_view.dart';
+import '../collections/album_cover.dart';
 import '../../stamp/template_catalog.dart';
 import '../explore/template_query.dart';
 
@@ -436,7 +436,7 @@ class _YourCollection extends ConsumerWidget {
             _OpenAlbum(
               photo: latest == null
                   ? const SamplePhoto('friends_pier')
-                  : Image(image: ref.watch(imageProviderFor)(latest.design), fit: BoxFit.cover),
+                  : CoverPhoto(latest.design.photoHash ?? templateById(latest.design.templateId).sampleAsset),
             ),
             const SizedBox(width: 12),
             Expanded(

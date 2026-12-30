@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -15,6 +18,7 @@ import '../../core/widgets/pm_timeline.dart';
 import '../../data/photo_library.dart';
 import '../../l10n/l10n.dart';
 import '../../stamp/template_catalog.dart';
+import '../create/pick_photo.dart';
 import '../create/stamp_draft.dart';
 import '../explore/template_query.dart';
 
@@ -45,10 +49,54 @@ class _PhotoSelectionScreenState extends ConsumerState<PhotoSelectionScreen> {
   int _request = 0;
   LibraryPhoto? _chosen;
 
+  /// True while the chosen photo is copied into the app.
+  bool _importing = false;
+
+  late final _lifecycle = AppLifecycleListener(onResume: _refresh);
+
   @override
   void initState() {
     super.initState();
+    _lifecycle;
     _open();
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  /// Picks up photos taken, deleted or allowed meanwhile, without asking for
+  /// access again. Leaves the grid alone when nothing changed.
+  Future<void> _refresh() async {
+    // Null: the first question is still open, and answering it resumes the app.
+    if (_access == null) return;
+    try {
+      final access = await _library.currentAccess();
+      final albums = access == LibraryAccess.denied ? const <LibraryAlbum>[] : await _library.albums();
+      final album = albums.where((a) => a.id == _album?.id).firstOrNull ?? albums.firstOrNull;
+      final request = _request;
+      final first = album == null
+          ? const <LibraryPhoto>[]
+          : await _library.photos(albumId: album.id, filter: _filter, page: 0);
+      if (!mounted || request != _request) return;
+      final shown = _photos?.take(photoPageSize).map((p) => p.id);
+      final same = access == _access && listEquals(shown?.toList(), [for (final p in first) p.id]);
+      setState(() {
+        _access = access;
+        _albums = albums;
+        _album = album;
+        if (same) return;
+        _request++;
+        _photos = first;
+        _nextPage = 1;
+        _more = first.length == photoPageSize;
+        _loading = false;
+      });
+    } catch (_) {
+      // What is on screen is still the best there is.
+    }
   }
 
   Future<void> _open() async {
@@ -102,7 +150,7 @@ class _PhotoSelectionScreenState extends ConsumerState<PhotoSelectionScreen> {
   }
 
   Future<void> _pick() async {
-    final photo = await _library.pickWithSystemPicker();
+    final photo = await pickPhoto(context, ref);
     if (photo != null && mounted) setState(() => _chosen = photo);
   }
 
@@ -121,7 +169,7 @@ class _PhotoSelectionScreenState extends ConsumerState<PhotoSelectionScreen> {
       await _reload();
     } else {
       await _library.manageLimited();
-      if (mounted) await _open();
+      if (mounted) await _refresh();
     }
   }
 
@@ -130,14 +178,20 @@ class _PhotoSelectionScreenState extends ConsumerState<PhotoSelectionScreen> {
     navigator.canPop() ? navigator.popUntil((route) => route.isFirst) : context.go('/home');
   }
 
-  void _continue() {
+  Future<void> _continue() async {
+    if (_importing) return;
     final photo = _chosen!;
+    setState(() => _importing = true);
+    final stored = await importPhoto(context, ref, photo);
+    if (!mounted) return;
+    setState(() => _importing = false);
+    if (stored == null) return;
     ref.read(stampDraftProvider.notifier).start(
-          photo: photo.id,
+          photo: stored,
           takenAt: photo.takenAt,
           templateId: ref.read(selectedTemplateProvider),
         );
-    context.push('/create/format');
+    unawaited(context.push('/create/format'));
   }
 
   @override
@@ -212,14 +266,14 @@ class _PhotoSelectionScreenState extends ConsumerState<PhotoSelectionScreen> {
                         Row(spacing: 8, children: [
                           Expanded(
                             child: Text(
-                              all ? l.recentPhotos : _album!.name,
+                              all ? l.recentPhotos : libraryAlbumName(l, _album!.id),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: PmText.headlineMd.copyWith(color: c.onSurface),
                             ),
                           ),
                           _AlbumsButton(
-                            label: all ? l.albums : _album!.name,
+                            label: all ? l.albums : libraryAlbumName(l, _album!.id),
                             onTap: _albums.isEmpty ? null : _chooseAlbum,
                           ),
                         ]),
@@ -272,6 +326,7 @@ class _PhotoSelectionScreenState extends ConsumerState<PhotoSelectionScreen> {
         ),
         _Footer(
           chosen: _chosen,
+          busy: _importing,
           onClear: () => setState(() => _chosen = null),
           onContinue: _continue,
         ),
@@ -279,6 +334,14 @@ class _PhotoSelectionScreenState extends ConsumerState<PhotoSelectionScreen> {
     );
   }
 }
+
+String libraryAlbumName(AppLocalizations l, String id) => switch (id) {
+      'camera' => l.albumCamera,
+      'favourites' => l.albumFavourites,
+      'downloads' => l.albumDownloads,
+      'screenshots' => l.screenshots,
+      _ => l.albumRecent,
+    };
 
 class _ChosenTemplate extends StatelessWidget {
   const _ChosenTemplate(this.template, {required this.onChange});
@@ -477,6 +540,7 @@ class _PhotoTile extends StatelessWidget {
               image: ResizeImage(photo.thumbnail, width: 360, height: 360, policy: ResizeImagePolicy.fit),
               fit: BoxFit.cover,
               excludeFromSemantics: true,
+              errorBuilder: (_, _, _) => Icon(Symbols.broken_image, size: 22, color: c.onSurfaceVariant),
             ),
           ),
         ),
@@ -568,9 +632,10 @@ class _NoPhotos extends StatelessWidget {
 }
 
 class _Footer extends StatelessWidget {
-  const _Footer({required this.chosen, required this.onClear, required this.onContinue});
+  const _Footer({required this.chosen, required this.busy, required this.onClear, required this.onContinue});
 
   final LibraryPhoto? chosen;
+  final bool busy;
   final VoidCallback onClear, onContinue;
 
   @override
@@ -633,6 +698,8 @@ class _Footer extends StatelessWidget {
           iconAfter: true,
           radius: PmRadius.full,
           disabled: PmButtonDisabled.grey,
+          busy: busy,
+          spinner: busy,
           onPressed: photo == null ? null : onContinue,
         ),
         Row(mainAxisAlignment: MainAxisAlignment.center, spacing: 6, children: [
@@ -708,7 +775,7 @@ class _AlbumList extends StatelessWidget {
       for (final (i, album) in albums.indexed)
         row(
           result: album,
-          title: album.name,
+          title: libraryAlbumName(l, album.id),
           body: l.photoCount(album.count),
           cover: album.cover,
           selected: album.id == current?.id,

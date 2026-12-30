@@ -12,12 +12,12 @@ import '../../core/widgets/pm_controls.dart';
 import '../../core/widgets/pm_headers.dart';
 import '../../core/widgets/pm_overlays.dart';
 import '../../core/widgets/pm_pressable.dart';
-import '../../data/photo_library.dart';
 import '../../l10n/l10n.dart';
 import '../../premium/plans.dart';
 import '../../stamp/stamp_design.dart';
 import '../../stamp/stamp_view.dart';
 import '../../stamp/template_catalog.dart';
+import '../create/pick_photo.dart';
 import '../create/shape_icon.dart';
 import '../create/stamp_draft.dart';
 import '../create/stamp_labels.dart';
@@ -41,9 +41,9 @@ class PhotoReviewScreen extends ConsumerWidget {
       final gallery = await showPmSheet<bool>(context, title: l.replacePhoto, builder: (_) => const _ReplaceSheet());
       if (gallery == null || !context.mounted) return;
       if (!gallery) return retake();
-      final photo = await ref.read(photoLibraryProvider).pickWithSystemPicker();
+      final photo = await pickAndImport(context, ref);
       if (photo == null || !context.mounted) return;
-      ref.read(stampDraftProvider.notifier).replacePhoto(photo: photo.id, takenAt: photo.takenAt);
+      ref.read(stampDraftProvider.notifier).replacePhoto(photo: photo.photo, takenAt: photo.takenAt);
     }
 
     final styles = [

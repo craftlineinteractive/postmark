@@ -1020,5 +1020,11 @@
         "type": "String"
       }
     }
-  }
+  },
+  "albumRecent": "Recent",
+  "albumCamera": "Camera",
+  "albumFavourites": "Favourites",
+  "albumDownloads": "Downloads",
+  "photoNotOpened": "This photo can't be opened. Try another one.",
+  "noRoomForPhoto": "There is no room for this photo. Free some space and try again."
 }

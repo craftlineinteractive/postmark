@@ -17,11 +17,11 @@ import '../../core/widgets/pm_headers.dart';
 import '../../core/widgets/pm_overlays.dart';
 import '../../core/widgets/pm_pressable.dart';
 import '../../data/models.dart';
-import '../../data/photo_library.dart';
 import '../../data/repositories.dart';
 import '../../l10n/l10n.dart';
 import '../collections/album_cover.dart';
 import '../collections/change_cover_sheet.dart';
+import '../create/pick_photo.dart';
 
 /// A new album with its cover, name and an optional note.
 class CreateCollectionScreen extends ConsumerStatefulWidget {
@@ -46,9 +46,9 @@ class _CreateCollectionScreenState extends ConsumerState<CreateCollectionScreen>
   }
 
   Future<void> _pick() async {
-    final photo = await ref.read(photoLibraryProvider).pickWithSystemPicker();
+    final photo = await pickAndImport(context, ref);
     if (photo == null || !mounted) return;
-    setState(() => _photo = photo.id);
+    setState(() => _photo = photo.photo);
     showPmToast(context, context.l10n.coverPhotoUpdated);
   }
 

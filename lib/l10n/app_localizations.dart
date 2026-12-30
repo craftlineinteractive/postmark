@@ -3369,6 +3369,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{label} {value}'**
   String sliderValue(String label, String value);
+
+  /// No description provided for @albumRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get albumRecent;
+
+  /// No description provided for @albumCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get albumCamera;
+
+  /// No description provided for @albumFavourites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourites'**
+  String get albumFavourites;
+
+  /// No description provided for @albumDownloads.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads'**
+  String get albumDownloads;
+
+  /// No description provided for @photoNotOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo can\'t be opened. Try another one.'**
+  String get photoNotOpened;
+
+  /// No description provided for @noRoomForPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no room for this photo. Free some space and try again.'**
+  String get noRoomForPhoto;
 }
 
 class _AppLocalizationsDelegate

@@ -6,16 +6,16 @@ import 'package:material_symbols_icons/symbols.dart';
 import '../core/theme/pm_colors.dart';
 import '../core/theme/pm_shadows.dart';
 import '../core/theme/pm_text.dart';
+import '../data/photo_import.dart';
 import '../l10n/l10n.dart';
 import 'stamp_design.dart';
 import 'stamp_geometry.dart';
 import 'stamp_painter.dart';
 import 'template_catalog.dart';
 
-/// Where a design's photo comes from. Phase 1 has only the bundled samples, so
-/// `photoHash` may name one of those.
+/// A design's own photo, or its template's sample while it has none.
 final imageProviderFor = Provider<ImageProvider Function(StampDesign)>(
-  (ref) => (design) => AssetImage(design.photoHash ?? templateById(design.templateId).sampleAsset),
+  (ref) => (design) => ref.read(storedImageProvider)(design.photoHash ?? templateById(design.templateId).sampleAsset),
 );
 
 /// A stamp on screen, [width] logical pixels wide.

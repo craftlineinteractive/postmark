@@ -1835,4 +1835,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String sliderValue(String label, String value) {
     return '$label $value';
   }
+
+  @override
+  String get albumRecent => 'Recent';
+
+  @override
+  String get albumCamera => 'Camera';
+
+  @override
+  String get albumFavourites => 'Favourites';
+
+  @override
+  String get albumDownloads => 'Downloads';
+
+  @override
+  String get photoNotOpened => 'This photo can\'t be opened. Try another one.';
+
+  @override
+  String get noRoomForPhoto =>
+      'There is no room for this photo. Free some space and try again.';
 }
