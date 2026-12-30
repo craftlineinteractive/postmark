@@ -94,7 +94,11 @@ Catalogue is a constant in the app; nothing is downloaded. Sixteen templates: 10
 - Home: with no albums or stamps it matches the mockup. Afterwards the same card shows the latest stamp and "N albums · M stamps". Both there and on My Collections, M counts stamps in albums; Unsorted has its own count.
 
 ### Export
-- Share uses the system sheet; Save writes to the gallery album "POSTMARK". Format follows Settings (PNG default; JPEG gets a white background behind the perforations).
+- Share opens a sheet in the existing sheet style: Instagram Story, Instagram Post, More apps (the system share sheet). Free users see a fourth row, "Remove POSTMARK label", which opens Premium.
+- Every shared image carries a "Made with POSTMARK" label (logo plus text) below the stamp for free users, and none for premium. Copies saved to the gallery never carry it.
+- Instagram Story: 1080×1920 JPEG, the stamp centred on its paper colour, the label above the bottom 250 px. Instagram Post: 1080×1350 JPEG, same layout.
+- Both Instagram rows are hidden when Instagram is not installed. Story is also hidden until a Meta App ID is configured.
+- Save writes to the gallery album "POSTMARK". Format follows Settings (PNG default; JPEG gets a white background behind the perforations).
 - Longest side 1080 px free, 3000 px premium.
 
 ### Premium
@@ -106,7 +110,7 @@ Catalogue is a constant in the app; nothing is downloaded. Sixteen templates: 10
 | Weekly | `postmark_premium_weekly` | `<store price> / wk` |
 
 - Weekly copy: "Weekly recurring access"; note "Recurring weekly billing via Google Play. Cancel anytime."
-- Premium unlocks: six premium templates, Ornate frame, Scalloped border, Botanical Pack, B&W, Editorial layout, custom size, 3000 px export. Everything else, including backup, is free.
+- Premium unlocks: six premium templates, Ornate frame, Scalloped border, Botanical Pack, B&W, Editorial layout, custom size, 3000 px export, sharing without the POSTMARK label. Everything else, including backup, is free.
 - Tapping a locked item opens Premium; on purchase the user returns to where they were and the item is applied.
 - With no server, the store is asked on launch, on resume and after a purchase. The last good answer is trusted offline for 7 days.
 - When a plan ends, existing stamps still open, export (1080 px) and keep their premium parts. New premium parts cannot be added.
@@ -145,6 +149,7 @@ A stamp is stored as its design plus the photo, never as a flat image, so it can
 |---|---|
 | Drive (Phase 4) | Google Cloud project with Drive API on; OAuth consent screen; Android client (package `com.postmark.memory.postmark` + debug, upload and Play signing SHA-1); Web client id |
 | Premium (Phase 3) | Play Console account and app; the three subscriptions above with prices; license-tester email |
+| Instagram Story (Phase 2) | A free Meta developer App ID. Instagram Post works without it. |
 | Release (Phase 5) | Privacy policy and terms web pages, support email, upload keystore |
 | Release (Phase 5) | Play's photo-permission declaration. The in-app photo grid needs `READ_MEDIA_IMAGES`, and Google allows that only where its own picker is not enough. **It may be refused.** Fallback: the grid lists photos already used in POSTMARK and "Choose from Gallery" does the rest, with no layout change. |
 | Any time | The repo's LICENSE is GPL v3, which lets anyone who gets the app ask for its source and redistribute it. Check that is intended for a paid app. |

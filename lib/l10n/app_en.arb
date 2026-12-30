@@ -20,5 +20,45 @@
         "type": "int"
       }
     }
-  }
+  },
+  "skip": "Skip",
+  "continueLabel": "Continue",
+  "getStarted": "Get Started",
+  "tagline": "Make moments memorable.",
+  "preparingMemories": "Preparing your memories",
+  "onboardingStep": "Slide {step} of {total}",
+  "@onboardingStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "onboarding1Title": "Your photos,\nreimagined as stamps.",
+  "onboarding1Body": "Turn your favourite moments into beautiful little keepsakes. Create personalised stamps with styles that feel uniquely yours.",
+  "onboarding2Title": "Little moments.\nBeautifully collected.",
+  "onboarding2Body": "Create your own albums, organise your favourite stamps and build a collection filled with memories worth keeping.",
+  "onboarding3Title": "Your memories,\nalways yours.",
+  "onboarding3Body": "Your stamps stay on your device. Back up your collection to Google Drive and restore it whenever you need.",
+  "travelCollection": "Travel Collection",
+  "momentsAndPlaces": "Moments & Places",
+  "memoriesCount": "{n} memories",
+  "@memoriesCount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "travels": "Travels",
+  "family": "Family",
+  "moments": "Moments",
+  "privateAlbum": "Private Album",
+  "onDevice": "On Device",
+  "backup": "Backup",
+  "restore": "Restore",
+  "storedOnDevice": "Stored on your device. Backed up when you choose."
 }

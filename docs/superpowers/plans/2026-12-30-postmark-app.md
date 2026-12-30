@@ -473,7 +473,11 @@ testWidgets('Move sheet lists real albums plus Unsorted and updates the pill', �
 testWidgets('no location hides the dot: "19 December 2026"', …);
 testWidgets('missing photo file shows "Image file unavailable" and still allows rename and delete', …);
 testWidgets('unsorted list hides rename, cover and delete album', …);
+testWidgets('Share opens a sheet: Instagram Story, Instagram Post, More apps, and Remove POSTMARK label', …);
+testWidgets('premium hides Remove POSTMARK label', …);
 ```
+The share rows only show a toast until Phase 2; "Remove POSTMARK label" opens `/premium`.
+
 Commit: `feat: add collection and stamp details`
 
 ### Task 16: Settings, Backup & Restore, Premium
@@ -608,6 +612,39 @@ test('file name: "Amalfi / Steps?" → "Amalfi Steps.png"', …);
 ```
 - [ ] **Steps 2–4:** fail, implement, pass. Storage full and gallery refusal each show a plain message.
 - [ ] **Step 5: Emulator check:** saved stamp appears in Google Photos under POSTMARK; the share sheet shows a preview; template preview Share works. **Step 6: Commit and push:** `feat: export and share stamps`
+
+### Task 31: Instagram sharing and the POSTMARK label
+
+Done right after Task 23, before the Phase 2 gate.
+
+**Files:** Create `lib/stamp/share_card.dart`, `lib/data/instagram_share.dart`, `android/app/src/main/kotlin/.../InstagramShare.kt`, `android/app/src/main/res/xml/share_paths.xml`; Modify `AndroidManifest.xml` (a `FileProvider`, and `<queries>` for `com.instagram.android`), `lib/core/config.dart` (`metaAppId`, empty by default); Test: `test/stamp/share_card_test.dart`, `test/data/instagram_share_test.dart`
+
+**Produces:**
+
+```dart
+enum ShareFormat { story, post, plain }
+Future<Uint8List> renderShareCard(StampDesign d, {required int number, required ShareFormat format, required bool showLabel});
+abstract interface class InstagramShare { Future<bool> isInstalled(); Future<void> shareStory(File image); Future<void> sharePost(File image); }
+```
+
+Both intents go to package `com.instagram.android` and grant URI read permission:
+- Story: action `com.instagram.share.ADD_TO_STORY`, data = content URI with type `image/jpeg`, extra `source_application` = `metaAppId`.
+- Post: `ACTION_SEND`, type `image/jpeg`, `EXTRA_STREAM` = content URI.
+
+- [ ] **Step 1: Failing tests**
+
+```dart
+test('card sizes: story 1080×1920, post 1080×1350', …);
+test('label present when free, absent when premium', …);
+test('story label sits above the bottom 250 px', …);
+test('every shape and a 1:2 custom size stay clear of the label', …);
+test('gallery save has no label', …);
+testWidgets('Instagram missing hides both rows', …);
+testWidgets('no App ID hides Story', …);
+testWidgets('a refused intent falls back to the system sheet', …);
+testWidgets('buying from Remove POSTMARK label returns to the sheet and shares without it', …);
+```
+- [ ] **Steps 2–4:** fail, implement, pass. **Step 5: Emulator check:** the sheet, and both cards through More apps. **Step 6: Commit and push:** `feat: share stamps to Instagram`
 
 **Phase 2 gate:** in airplane mode on a fresh install, take a photo, make and edit a stamp, file it, force-stop, reopen, re-edit, export. Everything works.
 

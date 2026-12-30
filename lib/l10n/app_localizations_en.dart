@@ -51,4 +51,81 @@ class AppLocalizationsEn extends AppLocalizations {
   String percentValue(int value) {
     return '$value%';
   }
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get continueLabel => 'Continue';
+
+  @override
+  String get getStarted => 'Get Started';
+
+  @override
+  String get tagline => 'Make moments memorable.';
+
+  @override
+  String get preparingMemories => 'Preparing your memories';
+
+  @override
+  String onboardingStep(int step, int total) {
+    return 'Slide $step of $total';
+  }
+
+  @override
+  String get onboarding1Title => 'Your photos,\nreimagined as stamps.';
+
+  @override
+  String get onboarding1Body =>
+      'Turn your favourite moments into beautiful little keepsakes. Create personalised stamps with styles that feel uniquely yours.';
+
+  @override
+  String get onboarding2Title => 'Little moments.\nBeautifully collected.';
+
+  @override
+  String get onboarding2Body =>
+      'Create your own albums, organise your favourite stamps and build a collection filled with memories worth keeping.';
+
+  @override
+  String get onboarding3Title => 'Your memories,\nalways yours.';
+
+  @override
+  String get onboarding3Body =>
+      'Your stamps stay on your device. Back up your collection to Google Drive and restore it whenever you need.';
+
+  @override
+  String get travelCollection => 'Travel Collection';
+
+  @override
+  String get momentsAndPlaces => 'Moments & Places';
+
+  @override
+  String memoriesCount(String n) {
+    return '$n memories';
+  }
+
+  @override
+  String get travels => 'Travels';
+
+  @override
+  String get family => 'Family';
+
+  @override
+  String get moments => 'Moments';
+
+  @override
+  String get privateAlbum => 'Private Album';
+
+  @override
+  String get onDevice => 'On Device';
+
+  @override
+  String get backup => 'Backup';
+
+  @override
+  String get restore => 'Restore';
+
+  @override
+  String get storedOnDevice =>
+      'Stored on your device. Backed up when you choose.';
 }

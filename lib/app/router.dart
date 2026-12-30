@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/widgets/pm_nav_bar.dart';
+import '../features/onboarding/onboarding_screen.dart';
+import '../features/splash/splash_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final router = createRouter();
@@ -13,7 +15,10 @@ final routerProvider = Provider<GoRouter>((ref) {
 GoRouter createRouter({String initial = '/splash'}) {
   final root = GlobalKey<NavigatorState>();
 
-  GoRoute screen(String path) => GoRoute(path: path, builder: (_, state) => _Placeholder(state.uri.path));
+  GoRoute screen(String path, [Widget Function(GoRouterState)? build]) => GoRoute(
+        path: path,
+        builder: (_, state) => build?.call(state) ?? _Placeholder(state.uri.path),
+      );
 
   StatefulShellBranch branch(List<RouteBase> routes) => StatefulShellBranch(routes: routes);
 
@@ -21,8 +26,8 @@ GoRouter createRouter({String initial = '/splash'}) {
     navigatorKey: root,
     initialLocation: initial,
     routes: [
-      screen('/splash'),
-      screen('/onboarding'),
+      screen('/splash', (_) => const SplashScreen()),
+      screen('/onboarding', (_) => const OnboardingScreen()),
       screen('/templates/:id'),
       for (final step in ['photo', 'camera', 'review', 'format', 'editor', 'save']) screen('/create/$step'),
       // Before the shell, whose "/collections/:id" would match it too.
@@ -82,10 +87,6 @@ class _Placeholder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        body: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: path == '/splash' ? () => context.go('/home') : null,
-          child: Center(child: Text(path)),
-        ),
+        body: Center(child: Text(path)),
       );
 }

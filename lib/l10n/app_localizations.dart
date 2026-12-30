@@ -177,6 +177,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{value}%'**
   String percentValue(int value);
+
+  /// No description provided for @skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skip;
+
+  /// No description provided for @continueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueLabel;
+
+  /// No description provided for @getStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Started'**
+  String get getStarted;
+
+  /// No description provided for @tagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Make moments memorable.'**
+  String get tagline;
+
+  /// No description provided for @preparingMemories.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing your memories'**
+  String get preparingMemories;
+
+  /// No description provided for @onboardingStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Slide {step} of {total}'**
+  String onboardingStep(int step, int total);
+
+  /// No description provided for @onboarding1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photos,\nreimagined as stamps.'**
+  String get onboarding1Title;
+
+  /// No description provided for @onboarding1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn your favourite moments into beautiful little keepsakes. Create personalised stamps with styles that feel uniquely yours.'**
+  String get onboarding1Body;
+
+  /// No description provided for @onboarding2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Little moments.\nBeautifully collected.'**
+  String get onboarding2Title;
+
+  /// No description provided for @onboarding2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your own albums, organise your favourite stamps and build a collection filled with memories worth keeping.'**
+  String get onboarding2Body;
+
+  /// No description provided for @onboarding3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your memories,\nalways yours.'**
+  String get onboarding3Title;
+
+  /// No description provided for @onboarding3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Your stamps stay on your device. Back up your collection to Google Drive and restore it whenever you need.'**
+  String get onboarding3Body;
+
+  /// No description provided for @travelCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel Collection'**
+  String get travelCollection;
+
+  /// No description provided for @momentsAndPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Moments & Places'**
+  String get momentsAndPlaces;
+
+  /// No description provided for @memoriesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} memories'**
+  String memoriesCount(String n);
+
+  /// No description provided for @travels.
+  ///
+  /// In en, this message translates to:
+  /// **'Travels'**
+  String get travels;
+
+  /// No description provided for @family.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get family;
+
+  /// No description provided for @moments.
+  ///
+  /// In en, this message translates to:
+  /// **'Moments'**
+  String get moments;
+
+  /// No description provided for @privateAlbum.
+  ///
+  /// In en, this message translates to:
+  /// **'Private Album'**
+  String get privateAlbum;
+
+  /// No description provided for @onDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'On Device'**
+  String get onDevice;
+
+  /// No description provided for @backup.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get backup;
+
+  /// No description provided for @restore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restore;
+
+  /// No description provided for @storedOnDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Stored on your device. Backed up when you choose.'**
+  String get storedOnDevice;
 }
 
 class _AppLocalizationsDelegate
