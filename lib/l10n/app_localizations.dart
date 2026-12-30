@@ -1221,6 +1221,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n}s'**
   String timerSeconds(int n);
+
+  /// No description provided for @stampSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamp Setup'**
+  String get stampSetup;
+
+  /// No description provided for @makeItYours.
+  ///
+  /// In en, this message translates to:
+  /// **'Make It Yours'**
+  String get makeItYours;
+
+  /// No description provided for @shapeYourStamp.
+  ///
+  /// In en, this message translates to:
+  /// **'Shape your stamp.'**
+  String get shapeYourStamp;
+
+  /// No description provided for @shapeYourStampBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a format that gives your memory its own character.'**
+  String get shapeYourStampBody;
+
+  /// No description provided for @livePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Live Preview'**
+  String get livePreview;
+
+  /// No description provided for @chooseYourShape.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your shape'**
+  String get chooseYourShape;
+
+  /// No description provided for @selectYourSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Select your size'**
+  String get selectYourSize;
+
+  /// No description provided for @customSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom size'**
+  String get customSize;
+
+  /// No description provided for @sizeSmallHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Compact'**
+  String get sizeSmallHint;
+
+  /// No description provided for @sizeMediumHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended'**
+  String get sizeMediumHint;
+
+  /// No description provided for @sizeLargeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'More detail'**
+  String get sizeLargeHint;
+
+  /// No description provided for @photoFraming.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo framing'**
+  String get photoFraming;
+
+  /// No description provided for @adjustPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust photo'**
+  String get adjustPhoto;
+
+  /// No description provided for @adjustPhotoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag or pinch the photo to position it'**
+  String get adjustPhotoHint;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @fillFrame.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill Frame'**
+  String get fillFrame;
+
+  /// No description provided for @fillFrameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Edge to edge'**
+  String get fillFrameHint;
+
+  /// No description provided for @fitPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit Photo'**
+  String get fitPhoto;
+
+  /// No description provided for @fitPhotoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Full image'**
+  String get fitPhotoHint;
+
+  /// No description provided for @detailShape.
+  ///
+  /// In en, this message translates to:
+  /// **'Shape'**
+  String get detailShape;
+
+  /// No description provided for @detailSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get detailSize;
+
+  /// No description provided for @detailRatio.
+  ///
+  /// In en, this message translates to:
+  /// **'Ratio'**
+  String get detailRatio;
+
+  /// No description provided for @detailExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get detailExport;
+
+  /// No description provided for @printAndWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Print & Web'**
+  String get printAndWeb;
+
+  /// No description provided for @templateDefaultsRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored template defaults'**
+  String get templateDefaultsRestored;
+
+  /// No description provided for @premiumCustomDimensions.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium Custom Dimensions'**
+  String get premiumCustomDimensions;
+
+  /// No description provided for @customStampSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom stamp size'**
+  String get customStampSize;
+
+  /// No description provided for @lockRatio.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock ratio'**
+  String get lockRatio;
+
+  /// No description provided for @width.
+  ///
+  /// In en, this message translates to:
+  /// **'Width'**
+  String get width;
+
+  /// No description provided for @height.
+  ///
+  /// In en, this message translates to:
+  /// **'Height'**
+  String get height;
+
+  /// No description provided for @recommendedRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended range: {min} – {max} {unit}.'**
+  String recommendedRange(String min, String max, String unit);
+
+  /// No description provided for @widthOutOfRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Width must be {min} – {max} {unit}.'**
+  String widthOutOfRange(String min, String max, String unit);
+
+  /// No description provided for @heightOutOfRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Height must be {min} – {max} {unit}.'**
+  String heightOutOfRange(String min, String max, String unit);
+
+  /// No description provided for @applySize.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply Size'**
+  String get applySize;
+
+  /// No description provided for @customSizeApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom size applied'**
+  String get customSizeApplied;
 }
 
 class _AppLocalizationsDelegate

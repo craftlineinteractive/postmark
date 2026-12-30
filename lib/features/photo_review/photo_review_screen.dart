@@ -18,6 +18,7 @@ import '../../premium/plans.dart';
 import '../../stamp/stamp_design.dart';
 import '../../stamp/stamp_view.dart';
 import '../../stamp/template_catalog.dart';
+import '../create/shape_icon.dart';
 import '../create/stamp_draft.dart';
 import '../create/stamp_labels.dart';
 
@@ -346,7 +347,7 @@ class _ShapeButton extends StatelessWidget {
         child: Column(spacing: 6, children: [
           CustomPaint(
             size: const Size(28, 28),
-            painter: _ShapePainter(shape, selected ? c.primary : c.onSurfaceVariant, selected ? .22 : .18),
+            painter: _shapeIcon(shape, selected ? c.primary : c.onSurfaceVariant, selected ? .22 : .18),
           ),
           FittedBox(
             fit: BoxFit.scaleDown,
@@ -358,42 +359,21 @@ class _ShapeButton extends StatelessWidget {
   }
 }
 
-class _ShapePainter extends CustomPainter {
-  const _ShapePainter(this.shape, this.color, this.opacity);
-
-  final StampShape shape;
-  final Color color;
-  final double opacity;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final centre = size.center(Offset.zero);
-    Rect box(double w, double h) => Rect.fromCenter(center: centre, width: w, height: h);
-    final (Rect outer, Rect inner) = switch (shape) {
-      StampShape.portrait => (box(18, 24), box(12, 18)),
-      StampShape.landscape => (box(24, 16), box(18, 10)),
-      StampShape.square => (box(18, 18), box(12, 12)),
-      StampShape.circle => (box(19, 19), box(12, 12)),
-    };
-    final round = shape == StampShape.circle;
-    final path = Path();
-    round ? path.addOval(outer) : path.addRRect(RRect.fromRectAndRadius(outer, const Radius.circular(1.5)));
-    canvas.drawPath(path, Paint()..color = const Color(0xFFFFFFFF));
-    final stroke = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.5;
-    for (final metric in path.computeMetrics()) {
-      for (var at = 0.0; at < metric.length; at += 4) {
-        canvas.drawPath(metric.extractPath(at, at + 2), stroke);
-      }
-    }
-    final fill = Paint()..color = color.withValues(alpha: opacity);
-    round ? canvas.drawOval(inner, fill) : canvas.drawRect(inner, fill);
-  }
-
-  @override
-  bool shouldRepaint(_ShapePainter old) => old.shape != shape || old.color != color;
+ShapeIconPainter _shapeIcon(StampShape shape, Color color, double fillOpacity) {
+  Rect box(double w, double h) => Rect.fromCenter(center: const Offset(14, 14), width: w, height: h);
+  final (outer, inner) = switch (shape) {
+    StampShape.portrait => (box(18, 24), box(12, 18)),
+    StampShape.landscape => (box(24, 16), box(18, 10)),
+    StampShape.square => (box(18, 18), box(12, 12)),
+    StampShape.circle => (box(19, 19), box(12, 12)),
+  };
+  return ShapeIconPainter(
+    outer: outer,
+    inner: inner,
+    round: shape == StampShape.circle,
+    color: color,
+    fillOpacity: fillOpacity,
+  );
 }
 
 class _StyleCard extends StatelessWidget {

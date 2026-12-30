@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -22,6 +23,7 @@ class StampView extends ConsumerStatefulWidget {
     required this.width,
     this.photo,
     this.shadows = const [],
+    this.onAdjust,
   }) : photoOnly = false;
 
   /// Only the photo, as large as its parent allows.
@@ -29,6 +31,7 @@ class StampView extends ConsumerStatefulWidget {
       : number = 0,
         photo = null,
         shadows = const [],
+        onAdjust = null,
         photoOnly = true;
 
   final StampDesign design;
@@ -42,6 +45,10 @@ class StampView extends ConsumerStatefulWidget {
 
   /// In stamp units, so they scale with the stamp.
   final List<BoxShadow> shadows;
+
+  /// When set, dragging and pinching move and zoom the photo in its window.
+  /// Called with a change to apply to the newest design.
+  final void Function(StampDesign Function(StampDesign design) change)? onAdjust;
 
   /// The shadow on Photo Review, and the default elsewhere.
   static final softShadow = [cssShadow(12, 26, .18, spread: -10), cssShadow(3, 8, .08, spread: -2)];
@@ -78,6 +85,20 @@ class _StampViewState extends ConsumerState<StampView> {
     old?.removeListener(_listener);
   }
 
+  double _pinchStart = 1;
+
+  void _adjust(ScaleUpdateDetails d) {
+    final image = _info?.image;
+    if (image == null) return;
+    final natural = Size(image.width.toDouble(), image.height.toDouble());
+    widget.onAdjust?.call((design) {
+      final geometry = StampGeometry.of(design);
+      final zoomed = design.copyWith(photoScale: (_pinchStart * d.scale).clamp(1.0, 4.0));
+      final moved = d.focalPointDelta * (geometry.size.width / widget.width);
+      return zoomed.copyWith(photoOffset: panPhoto(zoomed, geometry.photo, natural, moved));
+    });
+  }
+
   @override
   void dispose() {
     _stream?.removeListener(_listener);
@@ -92,7 +113,7 @@ class _StampViewState extends ConsumerState<StampView> {
     if (widget.photoOnly) {
       return CustomPaint(size: Size.infinite, painter: StampPhotoPainter(widget.design, _info?.image));
     }
-    return RepaintBoundary(
+    final stamp = RepaintBoundary(
       child: CustomPaint(
         size: Size(widget.width, widget.width * geometry.size.height / geometry.size.width),
         painter: StampPainter(
@@ -103,5 +124,27 @@ class _StampViewState extends ConsumerState<StampView> {
         ),
       ),
     );
+    if (widget.onAdjust == null) return stamp;
+    return RawGestureDetector(
+      behavior: HitTestBehavior.opaque,
+      gestures: {
+        _EagerScale: GestureRecognizerFactoryWithHandlers<_EagerScale>(
+          _EagerScale.new,
+          (g) => g
+            ..onStart = ((_) => _pinchStart = widget.design.photoScale)
+            ..onUpdate = _adjust,
+        ),
+      },
+      child: stamp,
+    );
+  }
+}
+
+/// Takes every touch at once, so the page around the stamp does not scroll.
+class _EagerScale extends ScaleGestureRecognizer {
+  @override
+  void addAllowedPointer(PointerDownEvent event) {
+    super.addAllowedPointer(event);
+    resolve(GestureDisposition.accepted);
   }
 }

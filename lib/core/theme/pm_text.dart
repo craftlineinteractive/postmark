@@ -15,6 +15,12 @@ abstract final class PmText {
   static final labelMd = _sans(12, 16, 1.4, FontWeight.w600);
   static final labelSm = _sans(12, 15, .8, FontWeight.w500);
 
+  /// The mockups' 10 px capitals.
+  static final labelTiny = _sans(10, 15, .5, FontWeight.w400);
+
+  /// The mockups' 11 px second line in buttons and cards.
+  static final bodyTiny = _sans(11, 16.5, 0, FontWeight.w400);
+
   static TextStyle _serif(double size, double line, double spacing) => TextStyle(
         fontFamily: serif,
         fontSize: size,

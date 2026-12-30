@@ -331,5 +331,79 @@
         "type": "int"
       }
     }
-  }
+  },
+  "stampSetup": "Stamp Setup",
+  "makeItYours": "Make It Yours",
+  "shapeYourStamp": "Shape your stamp.",
+  "shapeYourStampBody": "Choose a format that gives your memory its own character.",
+  "livePreview": "Live Preview",
+  "chooseYourShape": "Choose your shape",
+  "selectYourSize": "Select your size",
+  "customSize": "Custom size",
+  "sizeSmallHint": "Compact",
+  "sizeMediumHint": "Recommended",
+  "sizeLargeHint": "More detail",
+  "photoFraming": "Photo framing",
+  "adjustPhoto": "Adjust photo",
+  "adjustPhotoHint": "Drag or pinch the photo to position it",
+  "done": "Done",
+  "fillFrame": "Fill Frame",
+  "fillFrameHint": "Edge to edge",
+  "fitPhoto": "Fit Photo",
+  "fitPhotoHint": "Full image",
+  "detailShape": "Shape",
+  "detailSize": "Size",
+  "detailRatio": "Ratio",
+  "detailExport": "Export",
+  "printAndWeb": "Print & Web",
+  "templateDefaultsRestored": "Restored template defaults",
+  "premiumCustomDimensions": "Premium Custom Dimensions",
+  "customStampSize": "Custom stamp size",
+  "lockRatio": "Lock ratio",
+  "width": "Width",
+  "height": "Height",
+  "recommendedRange": "Recommended range: {min} – {max} {unit}.",
+  "@recommendedRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "widthOutOfRange": "Width must be {min} – {max} {unit}.",
+  "@widthOutOfRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "heightOutOfRange": "Height must be {min} – {max} {unit}.",
+  "@heightOutOfRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "applySize": "Apply Size",
+  "customSizeApplied": "Custom size applied"
 }

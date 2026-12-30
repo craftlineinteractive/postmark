@@ -646,4 +646,116 @@ class AppLocalizationsEn extends AppLocalizations {
   String timerSeconds(int n) {
     return '${n}s';
   }
+
+  @override
+  String get stampSetup => 'Stamp Setup';
+
+  @override
+  String get makeItYours => 'Make It Yours';
+
+  @override
+  String get shapeYourStamp => 'Shape your stamp.';
+
+  @override
+  String get shapeYourStampBody =>
+      'Choose a format that gives your memory its own character.';
+
+  @override
+  String get livePreview => 'Live Preview';
+
+  @override
+  String get chooseYourShape => 'Choose your shape';
+
+  @override
+  String get selectYourSize => 'Select your size';
+
+  @override
+  String get customSize => 'Custom size';
+
+  @override
+  String get sizeSmallHint => 'Compact';
+
+  @override
+  String get sizeMediumHint => 'Recommended';
+
+  @override
+  String get sizeLargeHint => 'More detail';
+
+  @override
+  String get photoFraming => 'Photo framing';
+
+  @override
+  String get adjustPhoto => 'Adjust photo';
+
+  @override
+  String get adjustPhotoHint => 'Drag or pinch the photo to position it';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get fillFrame => 'Fill Frame';
+
+  @override
+  String get fillFrameHint => 'Edge to edge';
+
+  @override
+  String get fitPhoto => 'Fit Photo';
+
+  @override
+  String get fitPhotoHint => 'Full image';
+
+  @override
+  String get detailShape => 'Shape';
+
+  @override
+  String get detailSize => 'Size';
+
+  @override
+  String get detailRatio => 'Ratio';
+
+  @override
+  String get detailExport => 'Export';
+
+  @override
+  String get printAndWeb => 'Print & Web';
+
+  @override
+  String get templateDefaultsRestored => 'Restored template defaults';
+
+  @override
+  String get premiumCustomDimensions => 'Premium Custom Dimensions';
+
+  @override
+  String get customStampSize => 'Custom stamp size';
+
+  @override
+  String get lockRatio => 'Lock ratio';
+
+  @override
+  String get width => 'Width';
+
+  @override
+  String get height => 'Height';
+
+  @override
+  String recommendedRange(String min, String max, String unit) {
+    return 'Recommended range: $min – $max $unit.';
+  }
+
+  @override
+  String widthOutOfRange(String min, String max, String unit) {
+    return 'Width must be $min – $max $unit.';
+  }
+
+  @override
+  String heightOutOfRange(String min, String max, String unit) {
+    return 'Height must be $min – $max $unit.';
+  }
+
+  @override
+  String get applySize => 'Apply Size';
+
+  @override
+  String get customSizeApplied => 'Custom size applied';
 }

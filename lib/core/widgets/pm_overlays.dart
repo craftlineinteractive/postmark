@@ -19,6 +19,7 @@ Future<T?> showPmSheet<T>(
   BuildContext context, {
   required String title,
   String? eyebrow,
+  IconData? eyebrowIcon,
   Widget? action,
   required WidgetBuilder builder,
   bool handle = true,
@@ -33,17 +34,20 @@ Future<T?> showPmSheet<T>(
     backgroundColor: Colors.transparent,
     elevation: 0,
     barrierColor: c.onSurface.withValues(alpha: _scrimOpacity),
-    builder: (context) => _PmSheet(title: title, eyebrow: eyebrow, action: action, handle: handle, gap: gap, child: builder(context)),
+    builder: (context) => _PmSheet(title: title, eyebrow: eyebrow, eyebrowIcon: eyebrowIcon, action: action, handle: handle, gap: gap, child: builder(context)),
   );
 }
 
 class _PmSheet extends StatelessWidget {
-  const _PmSheet({required this.title, required this.eyebrow, required this.action, required this.handle, required this.gap, required this.child});
+  const _PmSheet({required this.title, required this.eyebrow, required this.eyebrowIcon, required this.action, required this.handle, required this.gap, required this.child});
 
   final String title;
 
   /// A small line above the title.
   final String? eyebrow;
+
+  /// With an icon the line is smaller, as on Custom stamp size.
+  final IconData? eyebrowIcon;
 
   /// Sits before the close button.
   final Widget? action;
@@ -85,7 +89,14 @@ class _PmSheet extends StatelessWidget {
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, spacing: 4, children: [
                   if (eyebrow != null)
-                    Text(eyebrow!.toUpperCase(), style: PmText.labelMd.copyWith(color: c.primary)),
+                    eyebrowIcon == null
+                        ? Text(eyebrow!.toUpperCase(), style: PmText.labelMd.copyWith(color: c.primary))
+                        : Row(spacing: 4, children: [
+                            Icon(eyebrowIcon, size: 12, color: c.primary),
+                            Flexible(
+                              child: Text(eyebrow!.toUpperCase(), style: PmText.labelTiny.copyWith(color: c.primary)),
+                            ),
+                          ]),
                   Semantics(
                     header: true,
                     child: Text(title, style: PmText.headlineMd.copyWith(color: c.onSurface)),

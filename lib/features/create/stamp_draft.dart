@@ -32,6 +32,9 @@ class StampDraftController extends Notifier<StampDraft> {
 
   void update(StampDesign design) => state = state.copyWith(design: design);
 
+  /// For changes that can come faster than the screen rebuilds.
+  void edit(StampDesign Function(StampDesign design) change) => update(change(state.design));
+
   /// The old photo's edits go with it; everything else stays.
   void replacePhoto({required String photo, required DateTime takenAt}) => state = StampDraft(
         design: state.design.withoutPhotoEdits().copyWith(photoHash: () => photo),
