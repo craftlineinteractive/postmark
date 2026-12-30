@@ -23,6 +23,10 @@ class FakeDrive implements DriveGateway {
   /// Called before each upload; throws to break it.
   void Function(String name)? onUpload;
 
+  /// Ids that [list] does not show yet, as a new file may be missing at first.
+  final unlisted = <String>{};
+  bool slowList = false;
+
   /// The time for new files.
   DateTime Function() clock = DateTime.now;
 
@@ -39,12 +43,14 @@ class FakeDrive implements DriveGateway {
 
   List<String> names(RemoteKind kind) => [for (final (f, _) in files.values) if (f.kind == kind) f.name];
 
-  void put(String name, RemoteKind kind, List<int> bytes, {Map<String, String> props = const {}}) {
+  String put(String name, RemoteKind kind, List<int> bytes, {Map<String, String> props = const {}}) {
     final id = 'file${_next++}';
     files[id] = (
       RemoteFile(id: id, name: name, kind: kind, bytes: bytes.length, createdAt: clock(), props: props),
       Uint8List.fromList(bytes),
     );
+    if (slowList) unlisted.add(id);
+    return id;
   }
 
   @override
@@ -62,11 +68,11 @@ class FakeDrive implements DriveGateway {
   @override
   Future<List<RemoteFile>> list(RemoteKind kind) async {
     _check();
-    return [for (final (f, _) in files.values) if (f.kind == kind) f];
+    return [for (final (f, _) in files.values) if (f.kind == kind && !unlisted.contains(f.id)) f];
   }
 
   @override
-  Future<void> upload(
+  Future<String> upload(
     File file, {
     required String name,
     required RemoteKind kind,
@@ -75,7 +81,7 @@ class FakeDrive implements DriveGateway {
     _check();
     onUpload?.call(name);
     calls.add('upload $name');
-    put(name, kind, file.readAsBytesSync(), props: props);
+    return put(name, kind, file.readAsBytesSync(), props: props);
   }
 
   @override

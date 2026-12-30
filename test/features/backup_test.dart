@@ -7,30 +7,24 @@ import 'package:postmark/core/config.dart';
 import 'package:postmark/core/widgets/pm_controls.dart';
 import 'package:postmark/data/settings_store.dart';
 
+import '../support/fake_backup_service.dart';
 import '../support/fake_drive.dart';
 import '../support/harness.dart';
 import '../support/memory_settings.dart';
 
-/// Refuses every backup.
-class _FailingBackup extends BackupController {
-  @override
-  Future<bool> backUp() => run(null, () async => throw const DriveFull());
-}
-
 void main() {
   const wait = Duration(seconds: 1);
-  final spinner = find.text('Backing up...');
 
   Future<ProviderContainer> open(
     WidgetTester t, {
     Size size = const Size(390, 884),
     double scale = 1,
-    BackupController Function()? controller,
     FakeDrive? drive,
+    FakeBackupService? backups,
   }) async {
     await pumpApp(t, initial: '/backup', size: size, textScale: scale, overrides: [
       if (drive != null) testDriveProvider.overrideWithValue(drive),
-      if (controller != null) backupProvider.overrideWith(controller),
+      testBackupsProvider.overrideWithValue(backups ?? FakeBackupService(work: const Duration(milliseconds: 700))),
     ]);
     await t.pumpAndSettle();
     return ProviderScope.containerOf(t.element(find.byType(Scaffold).first), listen: false);
@@ -55,7 +49,7 @@ void main() {
     expect(find.text('Not connected'), findsOneWidget);
     await tap(t, find.text('Back Up Now'));
     expect(find.text('Connect Google Drive first to back up'), findsOneWidget);
-    expect(scope.read(backupProvider).history, isEmpty);
+    expect(scope.read(backupProvider).history, isNull);
     expect(find.text('No backups yet.'), findsOneWidget);
   });
 
@@ -111,23 +105,52 @@ void main() {
     await tap(t, find.text('Connect Drive'));
     await t.tap(find.text('Back Up Now'));
     await t.pump();
-    expect(spinner, findsOneWidget);
-    await t.tap(spinner);
+    expect(find.text('Backing up...'), findsOneWidget);
+    await t.pump(const Duration(milliseconds: 400));
+    expect(find.text('Backing up... 40%'), findsOneWidget);
+    await t.tap(find.text('Backing up... 40%'));
     await t.pump(wait);
     await t.pumpAndSettle();
     expect(find.text('Backup saved to Google Drive'), findsOneWidget);
     expect(find.text('Never'), findsNothing);
     expect(find.text('1 backup'), findsOneWidget);
     expect(find.text('Success'), findsNWidgets(2));
-    expect(scope.read(settingsProvider).lastBackup, scope.read(backupProvider).last!.time);
+    expect(scope.read(settingsProvider).lastBackup, scope.read(backupProvider).history!.first.time);
   });
 
-  testWidgets('a backup that fails says why', (t) async {
-    await open(t, controller: _FailingBackup.new);
+  for (final (failure, text) in const <(Object, String)>[
+    (DriveFull(), 'Your Google Drive is full.'),
+    (DriveOffline(), 'No internet connection. Try again when you are online.'),
+  ]) {
+    testWidgets('a backup that fails with $failure says why, in the status too', (t) async {
+      final backups = FakeBackupService();
+      await open(t, backups: backups);
+      await tap(t, find.text('Connect Drive'));
+      backups.failure = failure;
+      await tap(t, find.text('Back Up Now'));
+      expect(find.text(text), findsNWidgets(2), reason: 'the message and the status');
+      expect(find.text('Failed'), findsOneWidget);
+      expect(find.text('Backup saved to Google Drive'), findsNothing);
+    });
+  }
+
+  testWidgets('stamps left out of a backup are counted', (t) async {
+    await open(t, backups: FakeBackupService()..skipped = 2);
     await tap(t, find.text('Connect Drive'));
     await tap(t, find.text('Back Up Now'));
-    expect(find.text('Your Google Drive is full.'), findsOneWidget);
-    expect(find.text('Backup saved to Google Drive'), findsNothing);
+    expect(find.text('Backup saved without 2 stamps whose photos are missing'), findsOneWidget);
+  });
+
+  testWidgets('a list that cannot be loaded says why and can be tried again', (t) async {
+    final backups = FakeBackupService(entries: [BackupEntry(id: 'a', time: DateTime(2026, 12), bytes: 2048)])
+      ..failure = const DriveOffline();
+    await open(t, drive: FakeDrive(email: FakeDrive.account), backups: backups);
+    expect(find.text('No backups yet.'), findsNothing);
+    expect(find.text('No internet connection. Try again when you are online.'), findsOneWidget);
+    backups.failure = null;
+    await tap(t, find.text('Try Again'));
+    expect(find.text('1 backup'), findsOneWidget);
+    expect(find.text('2.0 KB'), findsNWidgets(2));
   });
 
   testWidgets('frequency row appears only when Automatic Backup is on', (t) async {

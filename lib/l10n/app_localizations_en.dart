@@ -1679,7 +1679,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backingUp => 'Backing up...';
 
   @override
+  String backingUpPercent(String percent) {
+    return 'Backing up... $percent';
+  }
+
+  @override
+  String get backupFailed => 'Failed';
+
+  @override
   String get backupSaved => 'Backup saved to Google Drive';
+
+  @override
+  String backupSavedWithout(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Backup saved without $n stamps whose photos are missing',
+      one: 'Backup saved without 1 stamp whose photo is missing',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get connectDriveFirst => 'Connect Google Drive first to back up';

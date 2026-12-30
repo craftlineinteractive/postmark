@@ -263,3 +263,19 @@ class DriftCollectionRepository implements CollectionRepository {
   @override
   Future<void> delete(String id) => (_db.delete(_db.collections)..where((c) => c.id.equals(id))).go();
 }
+
+typedef Library = ({List<Collection> collections, List<Stamp> stamps, int lastNumber});
+
+/// The whole collection at once, for backups.
+class DriftLibrary {
+  DriftLibrary(this._db);
+
+  final PostmarkDatabase _db;
+
+  /// All as it was at one moment.
+  Future<Library> read() => _db.transaction(() async => (
+        collections: (await _db.select(_db.collections).get()).map(_collection).toList(),
+        stamps: (await _db.select(_db.stamps).get()).map(_stamp).toList(),
+        lastNumber: await DriftStampRepository(_db)._nextNumber() - 1,
+      ));
+}

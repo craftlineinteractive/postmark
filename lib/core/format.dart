@@ -15,3 +15,6 @@ String formatBytes(AppLocalizations l, int bytes) {
 /// "Dec 30, 2026 · 3:50 PM".
 String formatDateTime(AppLocalizations l, DateTime time) =>
     l.dateAndTime(DateFormat.yMMMd(l.localeName).format(time), DateFormat.jm(l.localeName).format(time));
+
+/// "40%".
+String formatPercent(AppLocalizations l, double part) => NumberFormat.percentPattern(l.localeName).format(part);

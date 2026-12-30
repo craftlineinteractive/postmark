@@ -908,7 +908,25 @@
   "backupSuccess": "Success",
   "backUpNow": "Back Up Now",
   "backingUp": "Backing up...",
+  "backingUpPercent": "Backing up... {percent}",
+  "@backingUpPercent": {
+    "description": "percent is already formatted: 40%",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "backupFailed": "Failed",
   "backupSaved": "Backup saved to Google Drive",
+  "backupSavedWithout": "{n, plural, =1{Backup saved without 1 stamp whose photo is missing} other{Backup saved without {n} stamps whose photos are missing}}",
+  "@backupSavedWithout": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "connectDriveFirst": "Connect Google Drive first to back up",
   "automaticBackup": "Automatic Backup",
   "automaticBackupOn": "Automatic backup enabled",

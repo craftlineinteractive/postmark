@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../backup/backup_state.dart';
 import '../core/theme/pm_theme.dart';
 import '../data/settings_store.dart';
 import '../l10n/app_localizations.dart';
@@ -31,6 +32,8 @@ class PostmarkApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     // From the start, so that a purchase finished elsewhere is not missed.
     ref.watch(isPremiumProvider);
+    // An automatic backup may be due.
+    ref.listen(backupProvider, (_, _) {});
     final accent = ref.watch(settingsProvider.select((s) => s.accent));
     final locale = ref.watch(settingsProvider.select((s) => s.localeCode));
     return MaterialApp.router(

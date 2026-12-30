@@ -3100,11 +3100,29 @@ abstract class AppLocalizations {
   /// **'Backing up...'**
   String get backingUp;
 
+  /// percent is already formatted: 40%
+  ///
+  /// In en, this message translates to:
+  /// **'Backing up... {percent}'**
+  String backingUpPercent(String percent);
+
+  /// No description provided for @backupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get backupFailed;
+
   /// No description provided for @backupSaved.
   ///
   /// In en, this message translates to:
   /// **'Backup saved to Google Drive'**
   String get backupSaved;
+
+  /// No description provided for @backupSavedWithout.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Backup saved without 1 stamp whose photo is missing} other{Backup saved without {n} stamps whose photos are missing}}'**
+  String backupSavedWithout(int n);
 
   /// No description provided for @connectDriveFirst.
   ///

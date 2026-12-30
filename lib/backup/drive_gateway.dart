@@ -43,7 +43,9 @@ abstract interface class DriveGateway {
   Future<String?> connect();
   Future<void> disconnect();
   Future<List<RemoteFile>> list(RemoteKind kind);
-  Future<void> upload(File file, {required String name, required RemoteKind kind, Map<String, String> props});
+
+  /// Returns the new file's id.
+  Future<String> upload(File file, {required String name, required RemoteKind kind, Map<String, String> props});
   Future<void> download(String id, File to);
   Future<void> delete(String id);
 }
@@ -163,7 +165,7 @@ class GoogleDriveGateway implements DriveGateway {
       });
 
   @override
-  Future<void> upload(
+  Future<String> upload(
     File file, {
     required String name,
     required RemoteKind kind,
@@ -171,18 +173,18 @@ class GoogleDriveGateway implements DriveGateway {
   }) async {
     final known = _folder != null;
     try {
-      await _upload(file, name, kind, props);
+      return await _upload(file, name, kind, props);
     } on DriveFailure catch (e) {
       // The user may have deleted the folder since it was found.
       if (!known || !_isGone(e)) rethrow;
       _folder = null;
-      await _upload(file, name, kind, props);
+      return _upload(file, name, kind, props);
     }
   }
 
-  Future<void> _upload(File file, String name, RemoteKind kind, Map<String, String> props) async {
+  Future<String> _upload(File file, String name, RemoteKind kind, Map<String, String> props) async {
     final folder = await _findFolder();
-    await _do((files) async => files.create(
+    final made = await _do((files) async => files.create(
           v3.File(name: name, parents: [folder], appProperties: {...props, 'kind': kind.name}),
           uploadMedia: v3.Media(
             file.openRead(),
@@ -192,6 +194,7 @@ class GoogleDriveGateway implements DriveGateway {
           uploadOptions: v3.ResumableUploadOptions(),
           $fields: 'id',
         ));
+    return made.id!;
   }
 
   @override

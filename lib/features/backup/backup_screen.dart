@@ -28,19 +28,33 @@ String _explain(AppLocalizations l, BackupProblem problem) => switch (problem) {
       BackupProblem.unknown => l.driveUnknown,
     };
 
-class BackupScreen extends ConsumerWidget {
+class BackupScreen extends ConsumerStatefulWidget {
   const BackupScreen({super.key});
+
+  @override
+  ConsumerState<BackupScreen> createState() => _BackupScreenState();
+}
+
+class _BackupScreenState extends ConsumerState<BackupScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // Not while the screen is being built.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ref.read(backupProvider.notifier).load();
+    });
+  }
 
   /// Does [work], then shows [done] or why it failed. Says nothing if the user
   /// changed their mind.
-  Future<void> _run(BuildContext context, WidgetRef ref, Future<bool> Function() work, String done) async {
+  Future<void> _run(Future<bool> Function() work, String Function() done) async {
     final ok = await work();
-    if (!context.mounted) return;
+    if (!mounted) return;
     final problem = ref.read(backupProvider).error;
-    if (ok || problem != null) _toast(context, problem == null ? done : _explain(context.l10n, problem));
+    if (ok || problem != null) _toast(context, problem == null ? done() : _explain(context.l10n, problem));
   }
 
-  Future<void> _options(BuildContext context, WidgetRef ref, BackupEntry backup) async {
+  Future<void> _options(BackupEntry backup) async {
     final l = context.l10n;
     final restore = await showPmSheet<bool>(
       context,
@@ -60,19 +74,19 @@ class BackupScreen extends ConsumerWidget {
         ),
       ]),
     );
-    if (restore == null || !context.mounted) return;
+    if (restore == null || !mounted) return;
     if (!restore) {
-      return _run(context, ref, () => ref.read(backupProvider.notifier).delete(backup), l.backupDeleted);
+      return _run(() => ref.read(backupProvider.notifier).delete(backup), () => l.backupDeleted);
     }
     final restored = await showPmDialog<bool>(context, builder: (_) => _RestoreDialog(backup));
-    if ((restored ?? false) && context.mounted) {
+    if ((restored ?? false) && mounted) {
       final problem = ref.read(backupProvider).error;
       _toast(context, problem == null ? l.backupRestored : _explain(l, problem));
     }
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final c = context.pm;
     final l = context.l10n;
     final state = ref.watch(backupProvider);
@@ -115,8 +129,8 @@ class BackupScreen extends ConsumerWidget {
               ? const EdgeInsets.symmetric(horizontal: 11, vertical: 5)
               : const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           onTap: () => connected
-              ? _run(context, ref, controller.disconnect, l.driveNowDisconnected)
-              : _run(context, ref, controller.connect, l.driveNowConnected),
+              ? _run(controller.disconnect, () => l.driveNowDisconnected)
+              : _run(controller.connect, () => l.driveNowConnected),
         ),
       ]),
     );
@@ -127,7 +141,11 @@ class BackupScreen extends ConsumerWidget {
               Text(text, maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
           ]),
         );
-    final last = state.last;
+    final last = state.history?.firstOrNull;
+    // Known also before the list is.
+    final lastTime = state.history == null ? settings.lastBackup : last?.time;
+    final failed = state.backupProblem;
+    final backingUp = state.busy == BackupWork.backup;
     final value = small.copyWith(color: c.onSurface);
     final appData = PmCard(
       padding: const EdgeInsets.all(14),
@@ -140,21 +158,33 @@ class BackupScreen extends ConsumerWidget {
             borderRadius: BorderRadius.circular(PmRadius.md),
           ),
           child: Row(spacing: 8, children: [
-            fact(l.lastBackup, last == null ? l.never : formatDateTime(l, last.time), value),
+            fact(l.lastBackup, lastTime == null ? l.never : formatDateTime(l, lastTime), value),
             fact(l.backupSize, last == null ? '—' : formatBytes(l, last.bytes), value),
-            fact(l.backupStatus, last == null ? l.notBackedUp : l.backupSuccess, last == null ? small : good),
+            if (failed != null)
+              fact(l.backupStatus, l.backupFailed, small.copyWith(color: c.error))
+            else if (lastTime == null)
+              fact(l.backupStatus, l.notBackedUp, small)
+            else
+              fact(l.backupStatus, l.backupSuccess, good),
           ]),
         ),
+        if (failed != null) Text(_explain(l, failed), style: small),
         PmPrimaryButton(
-          label: state.busy == BackupWork.backup ? l.backingUp : l.backUpNow,
+          label: switch (state.progress) {
+            final progress? when backingUp && progress > 0 => l.backingUpPercent(formatPercent(l, progress)),
+            _ => backingUp ? l.backingUp : l.backUpNow,
+          },
           icon: Symbols.backup,
-          busy: state.busy == BackupWork.backup,
+          busy: backingUp,
           spinner: true,
           height: 44,
           radius: PmRadius.full,
           pressedScale: .99,
           onPressed: () => connected
-              ? _run(context, ref, controller.backUp, l.backupSaved)
+              ? _run(controller.backUp, () {
+                  final skipped = ref.read(backupProvider).skipped;
+                  return skipped == 0 ? l.backupSaved : l.backupSavedWithout(skipped);
+                })
               : _toast(context, l.connectDriveFirst),
         ),
         const PmLine(),
@@ -191,17 +221,38 @@ class BackupScreen extends ConsumerWidget {
       ]),
     );
 
-    final history = state.history.isEmpty
-        ? PmCard(
-            low: true,
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-            child: Column(spacing: 6, children: [
-              Icon(Symbols.cloud_queue, size: 24, color: c.onSurfaceVariant),
-              Text(l.noBackupsYet, style: PmText.bodyMd.copyWith(color: c.onSurfaceVariant)),
-            ]),
-          )
-        : PmCard.list(children: [
-            for (final backup in state.history)
+    Widget note(List<Widget> children) => PmCard(
+          low: true,
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+          child: Column(spacing: 6, children: children),
+        );
+    final backups = state.history ?? const <BackupEntry>[];
+    final Widget history;
+    if (connected && state.historyProblem != null) {
+      history = note([
+        Text(
+          _explain(l, state.historyProblem!),
+          textAlign: TextAlign.center,
+          style: PmText.bodyMd.copyWith(color: c.onSurfaceVariant),
+        ),
+        const SizedBox(height: 4),
+        _PillButton(
+          l.tryAgain,
+          primary: false,
+          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 7),
+          onTap: controller.load,
+        ),
+      ]);
+    } else if (connected && state.history == null) {
+      history = note([PmSpinner(size: 24, color: c.primary)]);
+    } else if (backups.isEmpty) {
+      history = note([
+        Icon(Symbols.cloud_queue, size: 24, color: c.onSurfaceVariant),
+        Text(l.noBackupsYet, style: PmText.bodyMd.copyWith(color: c.onSurfaceVariant)),
+      ]);
+    } else {
+      history = PmCard.list(children: [
+            for (final backup in backups)
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                 child: Row(spacing: 10, children: [
@@ -226,11 +277,12 @@ class BackupScreen extends ConsumerWidget {
                     label: l.backupActions,
                     size: 32,
                     color: c.onSurfaceVariant,
-                    onTap: () => _options(context, ref, backup),
+                    onTap: () => _options(backup),
                   ),
                 ]),
               ),
           ]);
+    }
 
     return Scaffold(
       backgroundColor: c.surface,
@@ -244,7 +296,7 @@ class BackupScreen extends ConsumerWidget {
               PmSection(title: l.appDataBackup, child: appData),
               PmSection(
                 title: l.previousBackups,
-                trailing: state.history.isEmpty ? null : l.backupCount(state.history.length),
+                trailing: backups.isEmpty ? null : l.backupCount(backups.length),
                 child: history,
               ),
             ]),
