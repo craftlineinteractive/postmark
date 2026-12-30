@@ -18,6 +18,7 @@ import '../../data/draft_store.dart';
 import '../../data/models.dart';
 import '../../data/repositories.dart';
 import '../../l10n/l10n.dart';
+import '../../stamp/stamp_date.dart';
 import '../../stamp/template_catalog.dart';
 import '../collections/album_cover.dart';
 import '../create/draft_stamp.dart';
@@ -177,7 +178,7 @@ class _SaveStampScreenState extends ConsumerState<SaveStampScreen> {
                       child: Transform.translate(offset: Offset(0, 8 * (1 - t)), child: child),
                     ),
                     child: DraftStamp(
-                      design: draft.design,
+                      design: draft.design.dated(_date, l),
                       number: ref.watch(draftNumberProvider),
                       shadows: const [(14, 28, .14, -10), (4, 10, .06, -2)],
                     ),

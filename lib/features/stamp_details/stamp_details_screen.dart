@@ -19,6 +19,7 @@ import '../../core/widgets/pm_pressable.dart';
 import '../../data/models.dart';
 import '../../data/repositories.dart';
 import '../../l10n/l10n.dart';
+import '../../stamp/stamp_date.dart';
 import '../../stamp/stamp_geometry.dart';
 import '../../stamp/stamp_view.dart';
 import '../collections/album_cover.dart';
@@ -171,7 +172,7 @@ class _Art extends StatelessWidget {
     final size = StampGeometry.of(stamp.design).size;
     final scale = [unitScale, maxWidth / size.width, maxHeight / size.height].reduce(min);
     return StampView(
-      design: stamp.design,
+      design: stamp.design.dated(stamp.date, context.l10n),
       number: stamp.number,
       width: size.width * scale,
       shadows: [
@@ -280,7 +281,7 @@ class _Actions extends ConsumerWidget {
             ),
           ),
         );
-    final picture = (design: stamp.design, number: stamp.number, name: stamp.name);
+    final picture = (design: stamp.design.dated(stamp.date, l), number: stamp.number, name: stamp.name);
     return Row(spacing: 8, children: [
       action(Symbols.edit, l.edit, () => editStamp(context, ref, stamp), primary: true),
       action(Symbols.share, l.share, () => shareStamp(context, ref, picture)),

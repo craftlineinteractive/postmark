@@ -15,6 +15,7 @@ import '../../core/widgets/pm_pressable.dart';
 import '../../data/draft_store.dart';
 import '../../l10n/l10n.dart';
 import '../../premium/premium_gate.dart';
+import '../../stamp/stamp_date.dart';
 import '../../stamp/stamp_design.dart';
 import '../../stamp/template_catalog.dart';
 import '../create/draft_stamp.dart';
@@ -145,7 +146,11 @@ class _StampFormatScreenState extends ConsumerState<StampFormatScreen> {
                     constraints: const BoxConstraints(minHeight: 224),
                     padding: const EdgeInsets.symmetric(vertical: 4),
                     alignment: Alignment.center,
-                    child: _Preview(design, number: ref.watch(draftNumberProvider), onAdjust: _adjusting ? _edit : null),
+                    child: _Preview(
+                      design.dated(draft.takenAt, l),
+                      number: ref.watch(draftNumberProvider),
+                      onAdjust: _adjusting ? _edit : null,
+                    ),
                   ),
                 ]),
               ),

@@ -9,6 +9,7 @@ import '../../core/theme/pm_shadows.dart';
 import '../../core/widgets/pm_pressable.dart';
 import '../../data/models.dart';
 import '../../l10n/l10n.dart';
+import '../../stamp/stamp_date.dart';
 import '../../stamp/stamp_geometry.dart';
 import '../../stamp/stamp_view.dart';
 import '../collections/collection_tiles.dart';
@@ -43,7 +44,7 @@ class StampTile extends StatelessWidget {
               final scale = min(box.maxWidth / size.width, box.maxHeight / size.height);
               return Center(
                 child: StampView(
-                  design: stamp.design,
+                  design: stamp.design.dated(stamp.date, context.l10n),
                   number: stamp.number,
                   width: size.width * scale,
                   shadows: [

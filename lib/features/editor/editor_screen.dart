@@ -15,6 +15,7 @@ import '../../data/draft_store.dart';
 import '../../l10n/l10n.dart';
 import '../../premium/premium_controller.dart';
 import '../../premium/premium_gate.dart';
+import '../../stamp/stamp_date.dart';
 import '../../stamp/stamp_design.dart';
 import '../../stamp/template_catalog.dart';
 import '../create/pick_photo.dart';
@@ -213,7 +214,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
             _header(e, design, dark, history),
             Expanded(
               child: EditorCanvas(
-                design: design,
+                design: design.dated(draft.takenAt, context.l10n),
                 number: ref.watch(draftNumberProvider),
                 zoom: _zoom,
                 guides: _guides,
