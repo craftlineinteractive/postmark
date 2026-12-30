@@ -783,7 +783,8 @@ test('photos already on the phone are not downloaded again', …);
   - in Arabic the back arrow is on the right and the stamp's pixels are identical;
   - a zh-TW phone gets Traditional and a zh-CN phone Simplified; an unsupported language falls back to English;
   - Russian, Polish and Arabic plurals for 1, 2, 5 and 21;
-  - dates follow the chosen language.
+  - dates follow the chosen language, including the day-month-year order on Collection Details and Stamp Details;
+  - template descriptions, categories, features and specifications, which live in `template_catalog.dart` and not in the arb, are translated in every language; search and filters still work.
 - [ ] **Steps 2–4:** fail, translate, pass. Stamp artwork text and template names stay as designed.
 - [ ] **Step 5: Emulator check:** switch to every language without restarting; no missing-letter boxes; Hindi and Arabic captions export correctly. **Step 6: Commit and push:** `feat: support 20 languages`
 
