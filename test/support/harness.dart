@@ -5,7 +5,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:postmark/app/app.dart';
+import 'package:postmark/app/router.dart';
 import 'package:postmark/core/theme/pm_colors.dart';
 import 'package:postmark/core/theme/pm_theme.dart';
 import 'package:postmark/l10n/app_localizations.dart';
@@ -56,4 +58,25 @@ Future<void> pumpScreen(
       home: Scaffold(body: child),
     ),
   ));
+}
+
+/// Pumps the whole app at [initial] and returns its router.
+Future<GoRouter> pumpApp(
+  WidgetTester t, {
+  required String initial,
+  Size size = const Size(390, 884),
+  double textScale = 1,
+  List<Override> overrides = const [],
+}) async {
+  setTestView(t, size: size, textScale: textScale);
+  await t.runAsync(loadAppFonts);
+  final router = createRouter(initial: initial);
+  addTearDown(router.dispose);
+  await t.pumpWidget(ProviderScope(
+    key: UniqueKey(),
+    overrides: [routerProvider.overrideWithValue(router), ...overrides],
+    child: const PostmarkApp(),
+  ));
+  await t.pump();
+  return router;
 }

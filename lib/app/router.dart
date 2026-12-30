@@ -1,0 +1,91 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../core/widgets/pm_nav_bar.dart';
+
+final routerProvider = Provider<GoRouter>((ref) {
+  final router = createRouter();
+  ref.onDispose(router.dispose);
+  return router;
+});
+
+GoRouter createRouter({String initial = '/splash'}) {
+  final root = GlobalKey<NavigatorState>();
+
+  GoRoute screen(String path) => GoRoute(path: path, builder: (_, state) => _Placeholder(state.uri.path));
+
+  StatefulShellBranch branch(List<RouteBase> routes) => StatefulShellBranch(routes: routes);
+
+  return GoRouter(
+    navigatorKey: root,
+    initialLocation: initial,
+    routes: [
+      screen('/splash'),
+      screen('/onboarding'),
+      screen('/templates/:id'),
+      for (final step in ['photo', 'camera', 'review', 'format', 'editor', 'save']) screen('/create/$step'),
+      // Before the shell, whose "/collections/:id" would match it too.
+      screen('/collections/new'),
+      screen('/backup'),
+      screen('/premium'),
+      StatefulShellRoute.indexedStack(
+        builder: (_, _, shell) => _TabShell(shell),
+        branches: [
+          branch([screen('/home')]),
+          branch([screen('/explore')]),
+          branch([screen('/collections'), screen('/collections/:id'), screen('/stamps/:id')]),
+          branch([screen('/settings')]),
+        ],
+      ),
+    ],
+  );
+}
+
+/// The tabs. Each keeps its own pages and scroll position.
+class _TabShell extends StatelessWidget {
+  const _TabShell(this.shell);
+
+  final StatefulNavigationShell shell;
+
+  @override
+  Widget build(BuildContext context) => PopScope(
+        // Back on another tab's first page goes to Home before leaving the app.
+        canPop: shell.currentIndex == 0,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop) shell.goBranch(0);
+        },
+        child: Scaffold(
+          extendBody: true,
+          resizeToAvoidBottomInset: false,
+          // A tab's own navigator reports "nothing to go back to", which would
+          // make Android close the app instead of asking the PopScope above.
+          body: NotificationListener<NavigationNotification>(
+            onNotification: (n) => !n.canHandlePop && shell.currentIndex != 0,
+            child: shell,
+          ),
+          bottomNavigationBar: PmNavBar(
+            current: PmTab.values[shell.currentIndex],
+            // Tapping the current tab returns to its first page.
+            onTab: (tab) => shell.goBranch(tab.index, initialLocation: tab.index == shell.currentIndex),
+            onCreate: () => context.push('/create/photo'),
+          ),
+        ),
+      );
+}
+
+/// Stands in for screens that are not built yet.
+class _Placeholder extends StatelessWidget {
+  const _Placeholder(this.path);
+
+  final String path;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        body: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: path == '/splash' ? () => context.go('/home') : null,
+          child: Center(child: Text(path)),
+        ),
+      );
+}
