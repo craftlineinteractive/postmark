@@ -60,5 +60,56 @@
   "onDevice": "On Device",
   "backup": "Backup",
   "restore": "Restore",
-  "storedOnDevice": "Stored on your device. Backed up when you choose."
+  "storedOnDevice": "Stored on your device. Backed up when you choose.",
+  "yourMemoryStudio": "Your memory studio",
+  "homeTitle": "Make something memorable.",
+  "homeSubtitle": "Turn favourite photos into collectible stamps.",
+  "nextMemoryAwaits": "Your next memory awaits.",
+  "createStamp": "Create Stamp",
+  "exploreTemplates": "Explore templates",
+  "findYourStyle": "Find your style",
+  "seeAll": "See all",
+  "viewAll": "View all",
+  "yourCollection": "Your collection",
+  "memoriesWillLiveHere": "Your memories will live here.",
+  "createCollection": "Create collection",
+  "styleVintage": "Vintage",
+  "styleTravel": "Travel",
+  "styleFloral": "Floral",
+  "styleMinimal": "Minimal",
+  "albumCount": "{n, plural, =1{1 album} other{{n} albums}}",
+  "@albumCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "stampCount": "{n, plural, =1{1 stamp} other{{n} stamps}}",
+  "@stampCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "unsortedStampCount": "{n, plural, =1{1 unsorted stamp} other{{n} unsorted stamps}}",
+  "@unsortedStampCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "albumsAndStamps": "{albums} · {stamps}",
+  "@albumsAndStamps": {
+    "placeholders": {
+      "albums": {
+        "type": "String"
+      },
+      "stamps": {
+        "type": "String"
+      }
+    }
+  }
 }

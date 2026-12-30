@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/widgets/pm_nav_bar.dart';
+import '../features/home/home_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/splash/splash_screen.dart';
 
@@ -37,7 +38,7 @@ GoRouter createRouter({String initial = '/splash'}) {
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => _TabShell(shell),
         branches: [
-          branch([screen('/home')]),
+          branch([screen('/home', (_) => const HomeScreen())]),
           branch([screen('/explore')]),
           branch([screen('/collections'), screen('/collections/:id'), screen('/stamps/:id')]),
           branch([screen('/settings')]),

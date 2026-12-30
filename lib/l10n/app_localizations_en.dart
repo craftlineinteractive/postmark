@@ -128,4 +128,90 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get storedOnDevice =>
       'Stored on your device. Backed up when you choose.';
+
+  @override
+  String get yourMemoryStudio => 'Your memory studio';
+
+  @override
+  String get homeTitle => 'Make something memorable.';
+
+  @override
+  String get homeSubtitle => 'Turn favourite photos into collectible stamps.';
+
+  @override
+  String get nextMemoryAwaits => 'Your next memory awaits.';
+
+  @override
+  String get createStamp => 'Create Stamp';
+
+  @override
+  String get exploreTemplates => 'Explore templates';
+
+  @override
+  String get findYourStyle => 'Find your style';
+
+  @override
+  String get seeAll => 'See all';
+
+  @override
+  String get viewAll => 'View all';
+
+  @override
+  String get yourCollection => 'Your collection';
+
+  @override
+  String get memoriesWillLiveHere => 'Your memories will live here.';
+
+  @override
+  String get createCollection => 'Create collection';
+
+  @override
+  String get styleVintage => 'Vintage';
+
+  @override
+  String get styleTravel => 'Travel';
+
+  @override
+  String get styleFloral => 'Floral';
+
+  @override
+  String get styleMinimal => 'Minimal';
+
+  @override
+  String albumCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n albums',
+      one: '1 album',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stampCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n stamps',
+      one: '1 stamp',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unsortedStampCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n unsorted stamps',
+      one: '1 unsorted stamp',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String albumsAndStamps(String albums, String stamps) {
+    return '$albums · $stamps';
+  }
 }

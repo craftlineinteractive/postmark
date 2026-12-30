@@ -315,6 +315,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stored on your device. Backed up when you choose.'**
   String get storedOnDevice;
+
+  /// No description provided for @yourMemoryStudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Your memory studio'**
+  String get yourMemoryStudio;
+
+  /// No description provided for @homeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make something memorable.'**
+  String get homeTitle;
+
+  /// No description provided for @homeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn favourite photos into collectible stamps.'**
+  String get homeSubtitle;
+
+  /// No description provided for @nextMemoryAwaits.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next memory awaits.'**
+  String get nextMemoryAwaits;
+
+  /// No description provided for @createStamp.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Stamp'**
+  String get createStamp;
+
+  /// No description provided for @exploreTemplates.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore templates'**
+  String get exploreTemplates;
+
+  /// No description provided for @findYourStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find your style'**
+  String get findYourStyle;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get seeAll;
+
+  /// No description provided for @viewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get viewAll;
+
+  /// No description provided for @yourCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Your collection'**
+  String get yourCollection;
+
+  /// No description provided for @memoriesWillLiveHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Your memories will live here.'**
+  String get memoriesWillLiveHere;
+
+  /// No description provided for @createCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Create collection'**
+  String get createCollection;
+
+  /// No description provided for @styleVintage.
+  ///
+  /// In en, this message translates to:
+  /// **'Vintage'**
+  String get styleVintage;
+
+  /// No description provided for @styleTravel.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel'**
+  String get styleTravel;
+
+  /// No description provided for @styleFloral.
+  ///
+  /// In en, this message translates to:
+  /// **'Floral'**
+  String get styleFloral;
+
+  /// No description provided for @styleMinimal.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimal'**
+  String get styleMinimal;
+
+  /// No description provided for @albumCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 album} other{{n} albums}}'**
+  String albumCount(int n);
+
+  /// No description provided for @stampCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 stamp} other{{n} stamps}}'**
+  String stampCount(int n);
+
+  /// No description provided for @unsortedStampCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 unsorted stamp} other{{n} unsorted stamps}}'**
+  String unsortedStampCount(int n);
+
+  /// No description provided for @albumsAndStamps.
+  ///
+  /// In en, this message translates to:
+  /// **'{albums} · {stamps}'**
+  String albumsAndStamps(String albums, String stamps);
 }
 
 class _AppLocalizationsDelegate

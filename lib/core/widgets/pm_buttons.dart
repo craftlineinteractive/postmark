@@ -284,3 +284,29 @@ class PmPill extends StatelessWidget {
   }
 }
 
+
+/// Small text that acts as a button. The mockups give it a 24 px line.
+class PmTextLink extends StatelessWidget {
+  const PmTextLink(this.text, {super.key, required this.onTap, this.color, this.underlined = false});
+
+  final String text;
+  final VoidCallback? onTap;
+  final Color? color;
+  final bool underlined;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.pm;
+    final label = Text(text, style: PmText.labelSm.copyWith(height: 2, color: color ?? c.primary));
+    return PmPressable(
+      onTap: onTap,
+      child: underlined
+          ? Stack(children: [
+              label,
+              // Lower than Flutter's own underline, which cannot be moved.
+              Positioned(left: 0, right: 0, bottom: 3, height: 1, child: ColoredBox(color: c.outlineVariant)),
+            ])
+          : label,
+    );
+  }
+}

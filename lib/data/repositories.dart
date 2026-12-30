@@ -52,3 +52,16 @@ final memoryDataProvider = Provider<MemoryData>(
 final stampRepositoryProvider = Provider<StampRepository>((ref) => ref.watch(memoryDataProvider).stamps);
 final collectionRepositoryProvider =
     Provider<CollectionRepository>((ref) => ref.watch(memoryDataProvider).collections);
+
+typedef AlbumsQuery = ({CollectionSort sort, String text});
+
+final albumsProvider = StreamProvider.autoDispose.family<List<CollectionSummary>, AlbumsQuery>(
+  (ref, q) => ref.watch(collectionRepositoryProvider).watchAll(sort: q.sort, query: q.text),
+);
+final recentAlbumsProvider = albumsProvider((sort: CollectionSort.recent, text: ''));
+
+/// The stamps in one album, or the unsorted ones for null.
+final stampsInProvider = StreamProvider.autoDispose.family<List<Stamp>, ({String? album, StampSort sort})>(
+  (ref, q) => ref.watch(stampRepositoryProvider).watchIn(q.album, sort: q.sort),
+);
+final unsortedProvider = stampsInProvider((album: null, sort: StampSort.newest));
