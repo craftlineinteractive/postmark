@@ -1810,7 +1810,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get benefitFreedom => 'Creatieve vrijheid';
 
   @override
-  String get benefitFreedomNote => 'Eigen maten en letters.';
+  String get benefitFreedomNote => 'Eigen maten en indelingen.';
 
   @override
   String get benefitExport => 'Export in hoge resolutie';

@@ -1793,7 +1793,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get benefitFreedom => 'Kebebasan Berkreasi';
 
   @override
-  String get benefitFreedomNote => 'Ukuran & huruf khusus.';
+  String get benefitFreedomNote => 'Ukuran & tata letak khusus.';
 
   @override
   String get benefitExport => 'Ekspor Resolusi Tinggi';

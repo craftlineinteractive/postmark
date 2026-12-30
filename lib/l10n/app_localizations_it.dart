@@ -1806,7 +1806,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get benefitFreedom => 'Libertà creativa';
 
   @override
-  String get benefitFreedomNote => 'Misure e caratteri su misura.';
+  String get benefitFreedomNote => 'Misure e layout su misura.';
 
   @override
   String get benefitExport => 'Esportazione HD';

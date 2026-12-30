@@ -1803,7 +1803,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get benefitFreedom => 'Creative Freedom';
 
   @override
-  String get benefitFreedomNote => 'Custom sizes & typography.';
+  String get benefitFreedomNote => 'Custom sizes & layouts.';
 
   @override
   String get benefitExport => 'Hi-Res Export';

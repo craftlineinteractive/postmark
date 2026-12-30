@@ -1824,7 +1824,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get benefitFreedom => 'Свобода творчества';
 
   @override
-  String get benefitFreedomNote => 'Свои размеры и шрифты.';
+  String get benefitFreedomNote => 'Свои размеры и макеты.';
 
   @override
   String get benefitExport => 'Высокое качество';

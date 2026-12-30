@@ -1776,7 +1776,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get benefitFreedom => '자유로운 창작';
 
   @override
-  String get benefitFreedomNote => '크기와 글꼴을 마음대로.';
+  String get benefitFreedomNote => '크기와 레이아웃을 마음대로.';
 
   @override
   String get benefitExport => '고해상도 내보내기';

@@ -1795,7 +1795,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get benefitFreedom => 'रचनात्मक आज़ादी';
 
   @override
-  String get benefitFreedomNote => 'अपने माप और अक्षर।';
+  String get benefitFreedomNote => 'अपने माप और लेआउट।';
 
   @override
   String get benefitExport => 'हाई-रेज़ एक्सपोर्ट';

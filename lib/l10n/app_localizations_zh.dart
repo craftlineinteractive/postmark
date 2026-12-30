@@ -1772,7 +1772,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get benefitFreedom => '创作自由';
 
   @override
-  String get benefitFreedomNote => '自定义尺寸与字体。';
+  String get benefitFreedomNote => '自定义尺寸与布局。';
 
   @override
   String get benefitExport => '高清导出';
@@ -3928,7 +3928,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get benefitFreedom => '創作自由';
 
   @override
-  String get benefitFreedomNote => '自訂尺寸與字型。';
+  String get benefitFreedomNote => '自訂尺寸與版面。';
 
   @override
   String get benefitExport => '高解析匯出';

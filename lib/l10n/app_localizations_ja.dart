@@ -1774,7 +1774,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get benefitFreedom => '自由な創作';
 
   @override
-  String get benefitFreedomNote => 'サイズも文字も自由に。';
+  String get benefitFreedomNote => 'サイズもレイアウトも自由に。';
 
   @override
   String get benefitExport => '高解像度の書き出し';

@@ -1790,7 +1790,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get benefitFreedom => 'Tự do sáng tạo';
 
   @override
-  String get benefitFreedomNote => 'Kích thước & kiểu chữ riêng.';
+  String get benefitFreedomNote => 'Kích thước & bố cục riêng.';
 
   @override
   String get benefitExport => 'Xuất độ phân giải cao';

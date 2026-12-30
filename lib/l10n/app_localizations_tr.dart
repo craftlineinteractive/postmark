@@ -1798,7 +1798,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get benefitFreedom => 'Yaratıcı Özgürlük';
 
   @override
-  String get benefitFreedomNote => 'Özel boyut ve yazı tipleri.';
+  String get benefitFreedomNote => 'Özel boyut ve düzenler.';
 
   @override
   String get benefitExport => 'Yüksek Çözünürlük';

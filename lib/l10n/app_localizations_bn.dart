@@ -1795,7 +1795,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get benefitFreedom => 'সৃজনশীল স্বাধীনতা';
 
   @override
-  String get benefitFreedomNote => 'নিজের মাপ ও অক্ষর।';
+  String get benefitFreedomNote => 'নিজের মাপ ও বিন্যাস।';
 
   @override
   String get benefitExport => 'হাই-রেজ এক্সপোর্ট';

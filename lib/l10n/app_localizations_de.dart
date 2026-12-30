@@ -1809,7 +1809,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get benefitFreedom => 'Kreative Freiheit';
 
   @override
-  String get benefitFreedomNote => 'Eigene Größen & Schriften.';
+  String get benefitFreedomNote => 'Eigene Größen & Layouts.';
 
   @override
   String get benefitExport => 'Hochauflösend';

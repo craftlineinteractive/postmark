@@ -3334,7 +3334,7 @@ abstract class AppLocalizations {
   /// No description provided for @benefitFreedomNote.
   ///
   /// In en, this message translates to:
-  /// **'Custom sizes & typography.'**
+  /// **'Custom sizes & layouts.'**
   String get benefitFreedomNote;
 
   /// No description provided for @benefitExport.

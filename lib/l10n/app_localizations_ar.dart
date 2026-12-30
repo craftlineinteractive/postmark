@@ -1829,7 +1829,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get benefitFreedom => 'حرية الإبداع';
 
   @override
-  String get benefitFreedomNote => 'أحجام وخطوط مخصصة.';
+  String get benefitFreedomNote => 'أحجام وتخطيطات مخصصة.';
 
   @override
   String get benefitExport => 'تصدير عالي الدقة';

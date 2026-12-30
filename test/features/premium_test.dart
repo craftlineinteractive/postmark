@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -58,6 +59,30 @@ void main() {
     expect(find.text('Make every\nmemory extraordinary.'), findsOneWidget);
     expect(t.getSize(find.textContaining('extraordinary')).height, 72);
   });
+
+  testWidgets('the benefits name only what Premium adds: the fonts are free', (t) async {
+    await open(t);
+    expect(find.text('Custom sizes & layouts.'), findsOneWidget);
+    expect(find.textContaining('typography'), findsNothing);
+  });
+
+  for (final (language, note) in [('de', 'Eigene Größen & Layouts.'), ('ru', 'Свои размеры и макеты.')]) {
+    testWidgets('the benefits fit in $language, also in large text on a small phone', (t) async {
+      for (final (size, scale) in [(const Size(390, 884), 1.0), (const Size(320, 568), 2.0)]) {
+        final router = await pumpApp(t, initial: '/settings', size: size, textScale: scale, language: language, overrides: [
+          testStoreProvider.overrideWithValue(store),
+        ]);
+        router.push('/premium');
+        await t.pumpAndSettle();
+        await t.ensureVisible(find.text(note));
+        final paragraph = t.renderObject<RenderParagraph>(
+          find.descendant(of: find.text(note), matching: find.byType(RichText)),
+        );
+        expect(paragraph.didExceedMaxLines, isFalse);
+        expect(t.takeException(), isNull);
+      }
+    });
+  }
 
   testWidgets('prices are the store\'s own words', (t) async {
     store.prices = {PremiumPlan.weekly: '₹99.00'};

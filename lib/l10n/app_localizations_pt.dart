@@ -1805,7 +1805,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get benefitFreedom => 'Liberdade criativa';
 
   @override
-  String get benefitFreedomNote => 'Tamanhos e fontes sob medida.';
+  String get benefitFreedomNote => 'Tamanhos e layouts sob medida.';
 
   @override
   String get benefitExport => 'Exportação em alta';

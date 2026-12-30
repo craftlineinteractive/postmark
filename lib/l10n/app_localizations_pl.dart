@@ -1829,7 +1829,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get benefitFreedom => 'Swoboda twórcza';
 
   @override
-  String get benefitFreedomNote => 'Własne rozmiary i pismo.';
+  String get benefitFreedomNote => 'Własne rozmiary i układy.';
 
   @override
   String get benefitExport => 'Eksport w wysokiej jakości';

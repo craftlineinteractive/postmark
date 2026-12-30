@@ -1782,7 +1782,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get benefitFreedom => 'อิสระในการสร้างสรรค์';
 
   @override
-  String get benefitFreedomNote => 'กำหนดขนาดและตัวอักษรเอง';
+  String get benefitFreedomNote => 'กำหนดขนาดและเลย์เอาต์เอง';
 
   @override
   String get benefitExport => 'ส่งออกความละเอียดสูง';
