@@ -119,7 +119,7 @@ void main() {
     await t.tap(find.text('Continue'));
     await t.pumpAndSettle();
     expect(path(router), '/create/format');
-    final draft = container.read(stampDraftProvider)!;
+    final draft = container.read(stampDraftProvider);
     expect(draft.design.templateId, 'golden-hour');
     expect(draft.design.photoHash, 'assets/samples/pastel_street.jpg');
   });

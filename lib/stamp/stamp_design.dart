@@ -231,6 +231,36 @@ class StampDesign {
     };
   }
 
+  /// Mirrors the photo as seen on screen. Flips are stored before turning, so
+  /// a photo on its side needs the other one.
+  StampDesign flipped({required bool horizontal}) =>
+      horizontal == quarterTurns.isEven ? copyWith(flipH: !flipH) : copyWith(flipV: !flipV);
+
+  StampDesign withoutPhotoEdits() => copyWith(
+        quarterTurns: 0,
+        flipH: false,
+        flipV: false,
+        photoScale: 1,
+        photoOffset: Offset.zero,
+        adjustments: const PhotoAdjustments(),
+      );
+
+  /// Takes another template's look and wording, keeping the photo, its edits,
+  /// the shape and the size.
+  StampDesign withStyleOf(StampDesign template) => template.copyWith(
+        shape: shape,
+        size: size,
+        customSize: () => customSize,
+        framing: framing,
+        photoHash: () => photoHash,
+        quarterTurns: quarterTurns,
+        flipH: flipH,
+        flipV: flipV,
+        photoScale: photoScale,
+        photoOffset: photoOffset,
+        adjustments: adjustments,
+      );
+
   /// Nullable fields take a function, so they can be set back to null.
   StampDesign copyWith({
     String? templateId,

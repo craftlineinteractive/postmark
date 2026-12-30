@@ -3,9 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/widgets/pm_nav_bar.dart';
+import '../features/camera/camera_screen.dart';
 import '../features/explore/explore_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
+import '../features/photo_review/photo_review_screen.dart';
 import '../features/photo_selection/photo_selection_screen.dart';
 import '../features/splash/splash_screen.dart';
 import '../features/template_preview/template_preview_screen.dart';
@@ -34,7 +36,9 @@ GoRouter createRouter({String initial = '/splash'}) {
       screen('/onboarding', (_) => const OnboardingScreen()),
       screen('/templates/:id', (s) => TemplatePreviewScreen(s.pathParameters['id']!)),
       screen('/create/photo', (_) => const PhotoSelectionScreen()),
-      for (final step in ['camera', 'review', 'format', 'editor', 'save']) screen('/create/$step'),
+      screen('/create/camera', (_) => const CameraScreen()),
+      screen('/create/review', (_) => const PhotoReviewScreen()),
+      for (final step in ['format', 'editor', 'save']) screen('/create/$step'),
       // Before the shell, whose "/collections/:id" would match it too.
       screen('/collections/new'),
       screen('/backup'),

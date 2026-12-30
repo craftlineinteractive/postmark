@@ -255,5 +255,81 @@
         "type": "int"
       }
     }
+  },
+  "closeCamera": "Close camera",
+  "flash": "Flash",
+  "auto": "Auto",
+  "on": "On",
+  "off": "Off",
+  "toggleGrid": "Toggle composition grid",
+  "moreCameraOptions": "More camera options",
+  "timer": "Timer",
+  "grid": "Grid",
+  "aspectRatio": "Aspect ratio",
+  "cameraSettings": "Camera Settings",
+  "cameraAccessNeeded": "Camera access needed",
+  "cameraAccessNeededBody": "Allow camera permission to capture a photograph for your stamp.",
+  "tryAgain": "Try Again",
+  "useGallery": "Use Gallery",
+  "openPhotoSelection": "Open Photo Selection",
+  "capturePhoto": "Capture photo",
+  "switchCamera": "Switch front or rear camera",
+  "photoMode": "Photo",
+  "portraitMode": "Portrait",
+  "cameraFailed": "The photo could not be taken. Try again.",
+  "labelValue": "{label}: {value}",
+  "@labelValue": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "retake": "Retake",
+  "editPhoto": "Edit Photo",
+  "replace": "Replace",
+  "replacePhoto": "Replace Photo",
+  "takeNewPhoto": "Take a New Photo",
+  "stampShape": "Stamp Shape",
+  "stampSize": "Stamp Size",
+  "shapePortrait": "Portrait",
+  "shapeLandscape": "Landscape",
+  "shapeSquare": "Square",
+  "shapeCircle": "Circle",
+  "sizeSmall": "Small",
+  "sizeMedium": "Medium",
+  "sizeLarge": "Large",
+  "sizeCustom": "Custom",
+  "sizeInMm": "{width}×{height} mm",
+  "@sizeInMm": {
+    "placeholders": {
+      "width": {
+        "type": "String"
+      },
+      "height": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseAStyle": "Choose a Style",
+  "seeAllTitle": "See All",
+  "continueToEditor": "Continue to Editor",
+  "reset": "Reset",
+  "crop": "Crop",
+  "rotate": "Rotate",
+  "flip": "Flip",
+  "brightness": "Brightness",
+  "contrast": "Contrast",
+  "saturation": "Saturation",
+  "timerSeconds": "{n}s",
+  "@timerSeconds": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
   }
 }

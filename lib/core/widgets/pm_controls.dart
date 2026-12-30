@@ -19,6 +19,9 @@ class PmSegmented<T> extends StatelessWidget {
     required this.onChanged,
     this.icons = const {},
     this.style = PmSegmentedStyle.pill,
+    this.itemPadding,
+    this.padding = 2,
+    this.expand = false,
   });
 
   final List<(T, String)> options;
@@ -26,13 +29,18 @@ class PmSegmented<T> extends StatelessWidget {
   final ValueChanged<T> onChanged;
   final Map<T, IconData> icons;
   final PmSegmentedStyle style;
+  final EdgeInsets? itemPadding;
+  final double padding;
+
+  /// Fills the width with equal parts.
+  final bool expand;
 
   @override
   Widget build(BuildContext context) {
     final c = context.pm;
     final pill = style == PmSegmentedStyle.pill;
     return Container(
-      padding: const EdgeInsets.all(2),
+      padding: EdgeInsets.all(padding),
       decoration: BoxDecoration(
         color: pill ? c.surfaceContainer : c.surfaceLow,
         borderRadius: BorderRadius.circular(pill ? PmRadius.full : PmRadius.md),
@@ -40,19 +48,19 @@ class PmSegmented<T> extends StatelessWidget {
       ),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         for (final (option, label) in options)
-          PmPressable(
+          _part(PmPressable(
             onTap: () => onChanged(option),
             scale: 1,
             selected: option == value,
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 160),
-              padding: EdgeInsets.symmetric(horizontal: pill ? 10 : 12, vertical: 4),
+              padding: itemPadding ?? EdgeInsets.symmetric(horizontal: pill ? 10 : 12, vertical: 4),
               decoration: BoxDecoration(
                 color: option == value ? c.surface : c.surface.withValues(alpha: 0),
                 borderRadius: BorderRadius.circular(pill ? PmRadius.full : PmRadius.sm),
                 boxShadow: option == value ? PmShadows.sm : const [],
               ),
-              child: Row(mainAxisSize: MainAxisSize.min, children: [
+              child: Row(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [
                 if (icons[option] case final icon?) ...[
                   Icon(icon, size: 16, color: c.onSurface),
                   const SizedBox(width: 4),
@@ -67,10 +75,12 @@ class PmSegmented<T> extends StatelessWidget {
                 ),
               ]),
             ),
-          ),
+          )),
       ]),
     );
   }
+
+  Widget _part(Widget child) => expand ? Expanded(child: child) : child;
 }
 
 /// A rounded filter chip: solid when selected, outlined otherwise.

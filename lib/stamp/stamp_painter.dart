@@ -95,29 +95,7 @@ class StampPainter extends CustomPainter {
     geometry.round ? canvas.clipPath(Path()..addOval(window)) : canvas.clipRect(window);
     canvas.drawRect(window, Paint()..color = _colors.surfaceContainer);
     final image = photo;
-    if (image != null && design.shows(StampLayer.photo)) {
-      final natural = Size(image.width.toDouble(), image.height.toDouble());
-      final rect = placePhoto(design, window, natural).rect;
-      final drawn = design.quarterTurns.isOdd ? rect.size.flipped : rect.size;
-      final paint = Paint()
-        ..filterQuality = FilterQuality.medium
-        ..isAntiAlias = true;
-      if (design.adjustments != const PhotoAdjustments()) {
-        paint.colorFilter = ColorFilter.matrix(photoColorMatrix(design.adjustments));
-      }
-      canvas
-        ..save()
-        ..translate(rect.center.dx, rect.center.dy)
-        ..rotate(design.quarterTurns * pi / 2)
-        ..scale(design.flipH ? -1 : 1, design.flipV ? -1 : 1)
-        ..drawImageRect(
-          image,
-          Offset.zero & natural,
-          Rect.fromCenter(center: Offset.zero, width: drawn.width, height: drawn.height),
-          paint,
-        )
-        ..restore();
-    }
+    if (image != null && design.shows(StampLayer.photo)) paintStampPhoto(canvas, design, window, image);
     if (design.showBotanical) _paintBotanical(canvas, window);
     if (design.showPostmark && design.shows(StampLayer.postmark)) _paintPostmark(canvas, window);
     if (design.showBadge && design.badgeText.isNotEmpty) _paintBadge(canvas, window);
@@ -330,4 +308,50 @@ class StampPainter extends CustomPainter {
   @override
   bool shouldRepaint(StampPainter old) =>
       old.design != design || old.number != number || old.photo != photo || old.shadows != shadows;
+}
+
+/// Draws the photo into [window] with the design's framing, turns, flips and
+/// colour changes. The caller clips.
+void paintStampPhoto(Canvas canvas, StampDesign design, Rect window, ui.Image image) {
+  final natural = Size(image.width.toDouble(), image.height.toDouble());
+  final rect = placePhoto(design, window, natural).rect;
+  final drawn = design.quarterTurns.isOdd ? rect.size.flipped : rect.size;
+  final paint = Paint()
+    ..filterQuality = FilterQuality.medium
+    ..isAntiAlias = true;
+  if (design.adjustments != const PhotoAdjustments()) {
+    paint.colorFilter = ColorFilter.matrix(photoColorMatrix(design.adjustments));
+  }
+  canvas
+    ..save()
+    ..translate(rect.center.dx, rect.center.dy)
+    ..rotate(design.quarterTurns * pi / 2)
+    ..scale(design.flipH ? -1 : 1, design.flipV ? -1 : 1)
+    ..drawImageRect(
+      image,
+      Offset.zero & natural,
+      Rect.fromCenter(center: Offset.zero, width: drawn.width, height: drawn.height),
+      paint,
+    )
+    ..restore();
+}
+
+/// Only the photo, filling the canvas. Used where the stamp around it is
+/// drawn by widgets.
+class StampPhotoPainter extends CustomPainter {
+  const StampPhotoPainter(this.design, this.photo);
+
+  final StampDesign design;
+  final ui.Image? photo;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final image = photo;
+    if (image == null) return;
+    canvas.clipRect(Offset.zero & size);
+    paintStampPhoto(canvas, design, Offset.zero & size, image);
+  }
+
+  @override
+  bool shouldRepaint(StampPhotoPainter old) => old.design != design || old.photo != photo;
 }

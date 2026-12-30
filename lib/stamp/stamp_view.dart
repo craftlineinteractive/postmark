@@ -22,11 +22,20 @@ class StampView extends ConsumerStatefulWidget {
     required this.width,
     this.photo,
     this.shadows = const [],
-  });
+  }) : photoOnly = false;
+
+  /// Only the photo, as large as its parent allows.
+  const StampView.photoOnly({super.key, required this.design, this.width = 208})
+      : number = 0,
+        photo = null,
+        shadows = const [],
+        photoOnly = true;
 
   final StampDesign design;
   final int number;
   final double width;
+
+  final bool photoOnly;
 
   /// Overrides the design's own photo.
   final ImageProvider? photo;
@@ -80,6 +89,9 @@ class _StampViewState extends ConsumerState<StampView> {
   Widget build(BuildContext context) {
     final geometry = StampGeometry.of(widget.design);
     _resolve(geometry);
+    if (widget.photoOnly) {
+      return CustomPaint(size: Size.infinite, painter: StampPhotoPainter(widget.design, _info?.image));
+    }
     return RepaintBoundary(
       child: CustomPaint(
         size: Size(widget.width, widget.width * geometry.size.height / geometry.size.width),

@@ -19,6 +19,7 @@ Future<T?> showPmSheet<T>(
   BuildContext context, {
   required String title,
   String? eyebrow,
+  Widget? action,
   required WidgetBuilder builder,
   bool handle = true,
   double gap = 12,
@@ -32,17 +33,20 @@ Future<T?> showPmSheet<T>(
     backgroundColor: Colors.transparent,
     elevation: 0,
     barrierColor: c.onSurface.withValues(alpha: _scrimOpacity),
-    builder: (context) => _PmSheet(title: title, eyebrow: eyebrow, handle: handle, gap: gap, child: builder(context)),
+    builder: (context) => _PmSheet(title: title, eyebrow: eyebrow, action: action, handle: handle, gap: gap, child: builder(context)),
   );
 }
 
 class _PmSheet extends StatelessWidget {
-  const _PmSheet({required this.title, required this.eyebrow, required this.handle, required this.gap, required this.child});
+  const _PmSheet({required this.title, required this.eyebrow, required this.action, required this.handle, required this.gap, required this.child});
 
   final String title;
 
   /// A small line above the title.
   final String? eyebrow;
+
+  /// Sits before the close button.
+  final Widget? action;
   final bool handle;
   final double gap;
   final Widget child;
@@ -88,6 +92,7 @@ class _PmSheet extends StatelessWidget {
                   ),
                 ]),
               ),
+              if (action != null) ...[action!, const SizedBox(width: 8)],
               PmIconButton(
                 icon: Symbols.close,
                 label: context.l10n.close,

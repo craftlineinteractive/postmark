@@ -492,4 +492,158 @@ class AppLocalizationsEn extends AppLocalizations {
   String photoTile(int n) {
     return 'Photo $n';
   }
+
+  @override
+  String get closeCamera => 'Close camera';
+
+  @override
+  String get flash => 'Flash';
+
+  @override
+  String get auto => 'Auto';
+
+  @override
+  String get on => 'On';
+
+  @override
+  String get off => 'Off';
+
+  @override
+  String get toggleGrid => 'Toggle composition grid';
+
+  @override
+  String get moreCameraOptions => 'More camera options';
+
+  @override
+  String get timer => 'Timer';
+
+  @override
+  String get grid => 'Grid';
+
+  @override
+  String get aspectRatio => 'Aspect ratio';
+
+  @override
+  String get cameraSettings => 'Camera Settings';
+
+  @override
+  String get cameraAccessNeeded => 'Camera access needed';
+
+  @override
+  String get cameraAccessNeededBody =>
+      'Allow camera permission to capture a photograph for your stamp.';
+
+  @override
+  String get tryAgain => 'Try Again';
+
+  @override
+  String get useGallery => 'Use Gallery';
+
+  @override
+  String get openPhotoSelection => 'Open Photo Selection';
+
+  @override
+  String get capturePhoto => 'Capture photo';
+
+  @override
+  String get switchCamera => 'Switch front or rear camera';
+
+  @override
+  String get photoMode => 'Photo';
+
+  @override
+  String get portraitMode => 'Portrait';
+
+  @override
+  String get cameraFailed => 'The photo could not be taken. Try again.';
+
+  @override
+  String labelValue(String label, String value) {
+    return '$label: $value';
+  }
+
+  @override
+  String get retake => 'Retake';
+
+  @override
+  String get editPhoto => 'Edit Photo';
+
+  @override
+  String get replace => 'Replace';
+
+  @override
+  String get replacePhoto => 'Replace Photo';
+
+  @override
+  String get takeNewPhoto => 'Take a New Photo';
+
+  @override
+  String get stampShape => 'Stamp Shape';
+
+  @override
+  String get stampSize => 'Stamp Size';
+
+  @override
+  String get shapePortrait => 'Portrait';
+
+  @override
+  String get shapeLandscape => 'Landscape';
+
+  @override
+  String get shapeSquare => 'Square';
+
+  @override
+  String get shapeCircle => 'Circle';
+
+  @override
+  String get sizeSmall => 'Small';
+
+  @override
+  String get sizeMedium => 'Medium';
+
+  @override
+  String get sizeLarge => 'Large';
+
+  @override
+  String get sizeCustom => 'Custom';
+
+  @override
+  String sizeInMm(String width, String height) {
+    return '$width×$height mm';
+  }
+
+  @override
+  String get chooseAStyle => 'Choose a Style';
+
+  @override
+  String get seeAllTitle => 'See All';
+
+  @override
+  String get continueToEditor => 'Continue to Editor';
+
+  @override
+  String get reset => 'Reset';
+
+  @override
+  String get crop => 'Crop';
+
+  @override
+  String get rotate => 'Rotate';
+
+  @override
+  String get flip => 'Flip';
+
+  @override
+  String get brightness => 'Brightness';
+
+  @override
+  String get contrast => 'Contrast';
+
+  @override
+  String get saturation => 'Saturation';
+
+  @override
+  String timerSeconds(int n) {
+    return '${n}s';
+  }
 }

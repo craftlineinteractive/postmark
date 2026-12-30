@@ -927,6 +927,300 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Photo {n}'**
   String photoTile(int n);
+
+  /// No description provided for @closeCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Close camera'**
+  String get closeCamera;
+
+  /// No description provided for @flash.
+  ///
+  /// In en, this message translates to:
+  /// **'Flash'**
+  String get flash;
+
+  /// No description provided for @auto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get auto;
+
+  /// No description provided for @on.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get on;
+
+  /// No description provided for @off.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get off;
+
+  /// No description provided for @toggleGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle composition grid'**
+  String get toggleGrid;
+
+  /// No description provided for @moreCameraOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'More camera options'**
+  String get moreCameraOptions;
+
+  /// No description provided for @timer.
+  ///
+  /// In en, this message translates to:
+  /// **'Timer'**
+  String get timer;
+
+  /// No description provided for @grid.
+  ///
+  /// In en, this message translates to:
+  /// **'Grid'**
+  String get grid;
+
+  /// No description provided for @aspectRatio.
+  ///
+  /// In en, this message translates to:
+  /// **'Aspect ratio'**
+  String get aspectRatio;
+
+  /// No description provided for @cameraSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera Settings'**
+  String get cameraSettings;
+
+  /// No description provided for @cameraAccessNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera access needed'**
+  String get cameraAccessNeeded;
+
+  /// No description provided for @cameraAccessNeededBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow camera permission to capture a photograph for your stamp.'**
+  String get cameraAccessNeededBody;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Again'**
+  String get tryAgain;
+
+  /// No description provided for @useGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Gallery'**
+  String get useGallery;
+
+  /// No description provided for @openPhotoSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Photo Selection'**
+  String get openPhotoSelection;
+
+  /// No description provided for @capturePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture photo'**
+  String get capturePhoto;
+
+  /// No description provided for @switchCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch front or rear camera'**
+  String get switchCamera;
+
+  /// No description provided for @photoMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get photoMode;
+
+  /// No description provided for @portraitMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Portrait'**
+  String get portraitMode;
+
+  /// No description provided for @cameraFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo could not be taken. Try again.'**
+  String get cameraFailed;
+
+  /// No description provided for @labelValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {value}'**
+  String labelValue(String label, String value);
+
+  /// No description provided for @retake.
+  ///
+  /// In en, this message translates to:
+  /// **'Retake'**
+  String get retake;
+
+  /// No description provided for @editPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Photo'**
+  String get editPhoto;
+
+  /// No description provided for @replace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get replace;
+
+  /// No description provided for @replacePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace Photo'**
+  String get replacePhoto;
+
+  /// No description provided for @takeNewPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a New Photo'**
+  String get takeNewPhoto;
+
+  /// No description provided for @stampShape.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamp Shape'**
+  String get stampShape;
+
+  /// No description provided for @stampSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamp Size'**
+  String get stampSize;
+
+  /// No description provided for @shapePortrait.
+  ///
+  /// In en, this message translates to:
+  /// **'Portrait'**
+  String get shapePortrait;
+
+  /// No description provided for @shapeLandscape.
+  ///
+  /// In en, this message translates to:
+  /// **'Landscape'**
+  String get shapeLandscape;
+
+  /// No description provided for @shapeSquare.
+  ///
+  /// In en, this message translates to:
+  /// **'Square'**
+  String get shapeSquare;
+
+  /// No description provided for @shapeCircle.
+  ///
+  /// In en, this message translates to:
+  /// **'Circle'**
+  String get shapeCircle;
+
+  /// No description provided for @sizeSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Small'**
+  String get sizeSmall;
+
+  /// No description provided for @sizeMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get sizeMedium;
+
+  /// No description provided for @sizeLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get sizeLarge;
+
+  /// No description provided for @sizeCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get sizeCustom;
+
+  /// No description provided for @sizeInMm.
+  ///
+  /// In en, this message translates to:
+  /// **'{width}×{height} mm'**
+  String sizeInMm(String width, String height);
+
+  /// No description provided for @chooseAStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a Style'**
+  String get chooseAStyle;
+
+  /// No description provided for @seeAllTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'See All'**
+  String get seeAllTitle;
+
+  /// No description provided for @continueToEditor.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to Editor'**
+  String get continueToEditor;
+
+  /// No description provided for @reset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get reset;
+
+  /// No description provided for @crop.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop'**
+  String get crop;
+
+  /// No description provided for @rotate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate'**
+  String get rotate;
+
+  /// No description provided for @flip.
+  ///
+  /// In en, this message translates to:
+  /// **'Flip'**
+  String get flip;
+
+  /// No description provided for @brightness.
+  ///
+  /// In en, this message translates to:
+  /// **'Brightness'**
+  String get brightness;
+
+  /// No description provided for @contrast.
+  ///
+  /// In en, this message translates to:
+  /// **'Contrast'**
+  String get contrast;
+
+  /// No description provided for @saturation.
+  ///
+  /// In en, this message translates to:
+  /// **'Saturation'**
+  String get saturation;
+
+  /// No description provided for @timerSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}s'**
+  String timerSeconds(int n);
 }
 
 class _AppLocalizationsDelegate
