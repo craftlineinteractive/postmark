@@ -106,6 +106,16 @@ class _RenderTapTarget extends RenderProxyBox {
         height: size.height < _minSize ? _minSize : size.height,
       );
 
+  // Screen readers are told the area that takes taps, not the smaller drawing.
+  @override
+  Rect get semanticBounds => _target;
+
+  @override
+  void describeSemanticsConfiguration(SemanticsConfiguration config) {
+    super.describeSemanticsConfiguration(config);
+    config.isSemanticBoundary = true;
+  }
+
   @override
   bool hitTest(BoxHitTestResult result, {required Offset position}) {
     if (size.contains(position)) return super.hitTest(result, position: position);

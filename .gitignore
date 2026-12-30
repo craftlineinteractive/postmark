@@ -45,6 +45,12 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
+# Finished releases and signing keys
+/releases/
+key.properties
+*.jks
+*.keystore
+
 # Local agent workspace
 /.superpowers/
 

@@ -13,6 +13,7 @@ import 'package:postmark/backup/drive_gateway.dart';
 import 'package:postmark/core/theme/pm_colors.dart';
 import 'package:postmark/core/theme/pm_theme.dart';
 import 'package:postmark/data/draft_store.dart';
+import 'package:postmark/features/links/links.dart';
 import 'package:postmark/data/photo_import.dart';
 import 'package:postmark/data/photo_library.dart';
 import 'package:postmark/data/repositories.dart';
@@ -33,6 +34,7 @@ import 'memory_drafts.dart';
 import 'memory_settings.dart';
 import 'sample_camera.dart';
 import 'sample_library.dart';
+import 'sample_links.dart';
 import 'sample_share.dart';
 
 /// The app's stores, in memory.
@@ -42,6 +44,8 @@ List<Override> _stores([String? language]) => [
       collectionRepositoryProvider.overrideWith((ref) => ref.watch(memoryDataProvider).collections),
       draftStoreProvider.overrideWith((ref) => ref.watch(testDraftsProvider)),
       storageUsageProvider.overrideWith((_) async => 0),
+      appVersionProvider.overrideWith((_) async => '4.5.6'),
+      linkOpenerProvider.overrideWith((ref) => ref.watch(testLinksProvider)),
       photoLibraryProvider.overrideWith((ref) => ref.watch(testLibraryProvider)),
       importPhotoProvider.overrideWith((ref) => ref.watch(testImportProvider)),
       cameraGatewayProvider.overrideWith((ref) => ref.watch(testCameraProvider)),

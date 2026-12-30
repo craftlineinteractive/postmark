@@ -19,6 +19,7 @@ import '../../core/widgets/pm_pressable.dart';
 import '../../l10n/l10n.dart';
 import '../../premium/plans.dart';
 import '../../premium/premium_controller.dart';
+import '../links/links.dart';
 
 String _access(AppLocalizations l, PremiumPlan plan) => switch (plan) {
       PremiumPlan.yearly => l.yearlyAccess,
@@ -206,8 +207,8 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                 children: [
                   for (final (i, (label, onTap)) in [
                     (l.restorePurchases, restore),
-                    (l.terms, () => _toast(l.linkUnavailable)),
-                    (l.privacyPolicy, () => _toast(l.linkUnavailable)),
+                    (l.terms, () => openPage(context, ref, ref.read(appLinksProvider).terms)),
+                    (l.privacyPolicy, () => openPage(context, ref, ref.read(appLinksProvider).privacy)),
                   ].indexed) ...[
                     if (i > 0) Text('·', style: tiny),
                     PmPressable(onTap: onTap, child: Text(label, style: tiny)),

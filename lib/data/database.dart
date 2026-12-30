@@ -100,4 +100,12 @@ class PostmarkDatabase extends _$PostmarkDatabase {
   MigrationStrategy get migration => MigrationStrategy(
         beforeOpen: (_) => customStatement('PRAGMA foreign_keys = ON'),
       );
+
+  /// The size of the database file.
+  Future<int> bytesUsed() async {
+    final row = await customSelect(
+      'SELECT page_count * page_size AS bytes FROM pragma_page_count, pragma_page_size',
+    ).getSingle();
+    return row.read<int>('bytes');
+  }
 }

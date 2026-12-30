@@ -373,6 +373,8 @@ class _CameraScreenState extends ConsumerState<CameraScreen> {
             decoration: const BoxDecoration(),
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
+              // Where to focus is chosen by sight.
+              excludeFromSemantics: true,
               onTapUp: (tap) {
                 final p = Offset(tap.localPosition.dx / size.width, tap.localPosition.dy / size.height);
                 setState(() {

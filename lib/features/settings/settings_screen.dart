@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
-import '../../core/config.dart';
 import '../../core/format.dart';
 import '../../core/theme/pm_colors.dart';
 import '../../core/theme/pm_text.dart';
@@ -17,6 +16,7 @@ import '../../core/widgets/pm_section.dart';
 import '../../data/settings_store.dart';
 import '../../data/storage_usage.dart';
 import '../../l10n/l10n.dart';
+import '../links/links.dart';
 
 /// Each language in its own words, so nobody has to read another to find it.
 const _languages = {
@@ -85,6 +85,8 @@ class SettingsScreen extends ConsumerWidget {
     final l = context.l10n;
     final settings = ref.watch(settingsProvider);
     final storage = ref.watch(storageUsageProvider);
+    final version = ref.watch(appVersionProvider).value;
+    final links = ref.watch(appLinksProvider);
     final shown = Localizations.localeOf(context).toString();
     final language = settings.localeCode ?? (_languages.containsKey(shown) ? shown : 'en');
     void toast(String message) => showPmToast(context, message);
@@ -202,14 +204,18 @@ class SettingsScreen extends ConsumerWidget {
               PmSection(
                 title: l.aboutAndSupport,
                 child: PmCard.list(children: [
-                  for (final (icon, label) in [
-                    (Symbols.policy, l.privacyPolicy),
-                    (Symbols.description, l.termsOfService),
-                    (Symbols.mail, l.contactSupport),
-                    (Symbols.star, l.ratePostmark),
+                  for (final (icon, label, onTap) in [
+                    (Symbols.policy, l.privacyPolicy, () => openPage(context, ref, links.privacy)),
+                    (Symbols.description, l.termsOfService, () => openPage(context, ref, links.terms)),
+                    (Symbols.mail, l.contactSupport, () => contactSupport(context, ref)),
+                    (Symbols.star, l.ratePostmark, () => rateApp(context, ref)),
                   ])
-                    _Row(icon: icon, label: label, onTap: () => toast(label)),
-                  _Row(icon: Symbols.info, label: l.appVersionLabel, value: l.versionValue(appVersion)),
+                    _Row(icon: icon, label: label, onTap: onTap),
+                  _Row(
+                    icon: Symbols.info,
+                    label: l.appVersionLabel,
+                    value: version == null ? null : l.versionValue(version),
+                  ),
                 ]),
               ),
             ]),

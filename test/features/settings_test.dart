@@ -1,20 +1,20 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:postmark/core/config.dart';
 import 'package:postmark/core/theme/pm_colors.dart';
 import 'package:postmark/core/widgets/pm_controls.dart';
 import 'package:postmark/core/widgets/pm_logo.dart';
 import 'package:postmark/core/widgets/pm_nav_bar.dart';
 import 'package:postmark/core/widgets/pm_pressable.dart';
+import 'package:postmark/features/links/links.dart';
 import 'package:postmark/data/settings_store.dart';
 import 'package:postmark/features/editor/editor_palette.dart';
 
 import '../support/harness.dart';
+import '../support/sample_links.dart';
 
 void main() {
   Future<(GoRouter, SettingsStore)> open(
@@ -142,11 +142,77 @@ void main() {
     expect(t.getSize(find.text('POSTMARK Premium')).height, 22);
   });
 
-  testWidgets('App Version is the version being built', (t) async {
+  testWidgets('App Version is the version of the installed app', (t) async {
     await open(t);
-    final built = RegExp(r'^version: ([\d.]+)', multiLine: true).firstMatch(File('pubspec.yaml').readAsStringSync())![1];
-    expect(appVersion, built);
-    expect(find.text('v$built'), findsOneWidget);
+    expect(find.text('v4.5.6'), findsOneWidget);
+  });
+
+  group('links', () {
+    const links = AppLinks(privacy: 'https://example.test/privacy', terms: 'https://example.test/terms', support: 'help@example.test');
+
+    Future<SampleLinks> start(WidgetTester t, {AppLinks? to = links, String at = '/settings'}) async {
+      await pumpApp(t, initial: at, overrides: [if (to != null) appLinksProvider.overrideWithValue(to)]);
+      await t.pumpAndSettle();
+      return ProviderScope.containerOf(t.element(find.byType(Scaffold).first), listen: false).read(testLinksProvider);
+    }
+
+    testWidgets('open the pages and a mail to support', (t) async {
+      final opener = await start(t);
+      for (final row in ['Privacy Policy', 'Terms of Service', 'Contact Support']) {
+        await tap(t, find.text(row));
+      }
+      expect(opener.opened.map((u) => '$u'), [links.privacy, links.terms, 'mailto:help@example.test?subject=POSTMARK%204.5.6']);
+      await tap(t, find.text('Rate POSTMARK'));
+      expect(opener.rated, 1);
+    });
+
+    testWidgets('that are not set up yet say so, and open nothing', (t) async {
+      final opener = await start(t, to: null);
+      for (final row in ['Privacy Policy', 'Terms of Service', 'Contact Support']) {
+        await tap(t, find.text(row));
+        expect(find.text("This isn't available in this version yet."), findsOneWidget, reason: row);
+        await t.pump(const Duration(seconds: 5));
+        await t.pumpAndSettle();
+      }
+      expect(opener.opened, isEmpty);
+    });
+
+    testWidgets('that do not open say so', (t) async {
+      (await start(t)).works = false;
+      for (final row in ['Privacy Policy', 'Rate POSTMARK']) {
+        await tap(t, find.text(row));
+        expect(find.text('This page could not be opened. Try again.'), findsOneWidget, reason: row);
+        await t.pump(const Duration(seconds: 5));
+        await t.pumpAndSettle();
+      }
+    });
+
+    testWidgets('without a mail app, the address can be copied', (t) async {
+      final copied = <Object?>[];
+      t.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        if (call.method == 'Clipboard.setData') copied.add((call.arguments as Map)['text']);
+        return null;
+      });
+      addTearDown(() => t.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null));
+      (await start(t)).works = false;
+      await tap(t, find.text('Contact Support'));
+      expect(find.text('Write to us at help@example.test'), findsOneWidget);
+      await t.tap(find.text('Copy'));
+      await t.pumpAndSettle();
+      expect(copied, ['help@example.test']);
+      expect(find.text('Write to us at help@example.test'), findsNothing);
+    });
+
+    testWidgets('Premium opens the same pages', (t) async {
+      final opener = await start(t, at: '/premium');
+      for (final link in ['Terms', 'Privacy Policy']) {
+        await t.ensureVisible(find.text(link));
+        await t.pumpAndSettle();
+        await t.tap(find.text(link));
+        await t.pumpAndSettle();
+      }
+      expect(opener.opened.map((u) => '$u'), [links.terms, links.privacy]);
+    });
   });
 
   testWidgets('settings fits a small phone with large text', (t) async {
