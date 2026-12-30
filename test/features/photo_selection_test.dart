@@ -126,9 +126,9 @@ void main() {
   testWidgets('Take a Photo opens the camera; Continue opens stamp setup', (t) async {
     final router = await open(t);
     final container = ProviderScope.containerOf(t.element(find.text('Choose your photo.')));
-    container.read(selectedTemplateProvider.notifier).select('golden-hour');
+    container.read(selectedTemplateProvider.notifier).select('little-blooms');
     await t.pumpAndSettle();
-    expect(find.text('Golden Hour'), findsOneWidget);
+    expect(find.text('Little Blooms'), findsOneWidget);
     await t.tap(find.text('Take a Photo'));
     await t.pumpAndSettle();
     expect(path(router), '/create/camera');
@@ -140,7 +140,7 @@ void main() {
     await t.pumpAndSettle();
     expect(path(router), '/create/format');
     final draft = container.read(stampDraftProvider);
-    expect(draft.design.templateId, 'golden-hour');
+    expect(draft.design.templateId, 'little-blooms');
     expect(draft.design.photoHash, 'assets/samples/pastel_street.jpg');
   });
 

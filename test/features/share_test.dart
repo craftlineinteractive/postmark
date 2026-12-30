@@ -9,7 +9,7 @@ import 'package:postmark/data/instagram_share.dart';
 import 'package:postmark/data/models.dart';
 import 'package:postmark/data/settings_store.dart';
 import 'package:postmark/data/share_service.dart';
-import 'package:postmark/premium/plans.dart';
+import 'package:postmark/premium/premium_controller.dart';
 import 'package:postmark/stamp/stamp_exporter.dart';
 import 'package:postmark/stamp/template_catalog.dart';
 

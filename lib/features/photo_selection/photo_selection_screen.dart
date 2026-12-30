@@ -189,7 +189,7 @@ class _PhotoSelectionScreenState extends ConsumerState<PhotoSelectionScreen> {
     ref.read(stampDraftProvider.notifier).start(
           photo: stored,
           takenAt: photo.takenAt,
-          templateId: ref.read(selectedTemplateProvider),
+          templateId: ref.read(nextTemplateProvider),
         );
     unawaited(context.push('/create/format'));
   }
@@ -198,7 +198,7 @@ class _PhotoSelectionScreenState extends ConsumerState<PhotoSelectionScreen> {
   Widget build(BuildContext context) {
     final c = context.pm;
     final l = context.l10n;
-    final template = templateById(ref.watch(selectedTemplateProvider) ?? templateCatalog.first.id);
+    final template = templateById(ref.watch(nextTemplateProvider) ?? templateCatalog.first.id);
     final photos = _photos;
     final all = _album == null || _album == _albums.first;
 

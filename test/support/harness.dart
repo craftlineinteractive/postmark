@@ -20,8 +20,10 @@ import 'package:postmark/data/share_service.dart';
 import 'package:postmark/data/storage_usage.dart';
 import 'package:postmark/features/camera/camera_gateway.dart';
 import 'package:postmark/l10n/app_localizations.dart';
+import 'package:postmark/premium/store_gateway.dart';
 import 'package:postmark/stamp/stamp_exporter.dart';
 
+import 'fake_store.dart';
 import 'fixtures.dart';
 import 'memory_drafts.dart';
 import 'memory_settings.dart';
@@ -42,6 +44,7 @@ List<Override> _stores() => [
       instagramShareProvider.overrideWith((ref) => ref.watch(testShareProvider)),
       shareServiceProvider.overrideWith((ref) => ref.watch(testShareProvider)),
       stampExporterProvider.overrideWith((ref) => ref.watch(testShareProvider)),
+      storeGatewayProvider.overrideWith((ref) => ref.watch(testStoreProvider)),
       importCaptureProvider.overrideWith((ref) => ref.watch(testCaptureProvider)),
     ];
 

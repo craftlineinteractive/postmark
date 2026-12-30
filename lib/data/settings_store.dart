@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/legacy.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/theme/pm_colors.dart';
+import '../premium/plans.dart';
 
 enum ExportFormat { png, jpeg }
 
@@ -48,6 +49,10 @@ abstract interface class SettingsStore extends ChangeNotifier {
   /// Ids of bookmarked templates.
   Set<String> get favouriteTemplates;
   set favouriteTemplates(Set<String> value);
+
+  /// What the store last said about Premium.
+  PremiumRecord? get premium;
+  set premium(PremiumRecord? value);
 }
 
 /// The choices, kept on the phone. Reading never waits; writing happens behind
@@ -129,6 +134,24 @@ class PrefsSettingsStore extends ChangeNotifier implements SettingsStore {
   Set<String> get favouriteTemplates => {...?_prefs.getStringList('favouriteTemplates')};
   @override
   set favouriteTemplates(Set<String> value) => _write('favouriteTemplates', value);
+
+  @override
+  PremiumRecord? get premium => switch (_prefs.getString('premium')?.split(' ')) {
+        [final plan, final seen, final age] => switch ((
+            PremiumPlan.values.asNameMap()[plan],
+            DateTime.tryParse(seen),
+            int.tryParse(age),
+          )) {
+            (final plan?, final seen?, final age?) => (plan: plan, seen: seen, age: Duration(seconds: age)),
+            _ => null,
+          },
+        _ => null,
+      };
+  @override
+  set premium(PremiumRecord? value) => _write(
+        'premium',
+        value == null ? null : '${value.plan.name} ${value.seen.toUtc().toIso8601String()} ${value.age.inSeconds}',
+      );
 }
 
 /// Given its store in `main`, once it has loaded.

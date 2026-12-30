@@ -1,9 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/settings_store.dart';
+import '../../premium/premium_controller.dart';
 import '../../stamp/template_catalog.dart';
 
-export '../../premium/plans.dart' show isPremiumProvider;
+export '../../premium/premium_controller.dart' show isPremiumProvider;
 
 /// Explore's search and filters. Home sets it before opening Explore.
 class TemplateQueryController extends Notifier<TemplateQuery> {
@@ -25,6 +26,12 @@ class SelectedTemplate extends Notifier<String?> {
 }
 
 final selectedTemplateProvider = NotifierProvider<SelectedTemplate, String?>(SelectedTemplate.new);
+
+/// The same, unless it needs Premium and that has ended since.
+final nextTemplateProvider = Provider<String?>((ref) {
+  final id = ref.watch(selectedTemplateProvider);
+  return id != null && templateById(id).premium && !ref.watch(isPremiumProvider) ? null : id;
+});
 
 class FavouriteTemplates extends Notifier<Set<String>> {
   @override

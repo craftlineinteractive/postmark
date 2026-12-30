@@ -213,7 +213,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen> {
         draft.start(
           photo: photo,
           takenAt: now,
-          templateId: ref.read(selectedTemplateProvider),
+          templateId: ref.read(nextTemplateProvider),
           step: CreateStep.review,
         );
       }

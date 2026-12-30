@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../core/widgets/left_to_right.dart';
@@ -17,6 +18,7 @@ import '../../core/widgets/pm_overlays.dart';
 import '../../core/widgets/pm_pressable.dart';
 import '../../l10n/l10n.dart';
 import '../../premium/plans.dart';
+import '../../premium/premium_controller.dart';
 
 String _access(AppLocalizations l, PremiumPlan plan) => switch (plan) {
       PremiumPlan.yearly => l.yearlyAccess,
@@ -30,8 +32,19 @@ String _billing(AppLocalizations l, PremiumPlan plan) => switch (plan) {
       PremiumPlan.weekly => l.weeklyBilling,
     };
 
-/// What Premium adds, its plans and the way to buy one. Phase 3 connects the
-/// store; until then the buttons only say what they will do.
+String _message(AppLocalizations l, PremiumState premium, PremiumNotice notice) => switch (notice) {
+      PremiumNotice.welcome => l.premiumWelcome,
+      PremiumNotice.changed => l.planChanged(premium.activePlan!.label(l)),
+      PremiumNotice.restored => l.premiumRestored,
+      PremiumNotice.nothingToRestore => l.noPurchasesFound,
+      PremiumNotice.pending => l.purchasePending,
+      PremiumNotice.failed => l.purchaseFailed,
+      PremiumNotice.unavailable => l.storeUnavailable,
+      PremiumNotice.alreadyYours => l.alreadyYourPlan,
+    };
+
+/// What Premium adds, its plans and the way to buy one. Once the user has it,
+/// the screen closes, back to what they wanted it for.
 class PremiumScreen extends ConsumerStatefulWidget {
   const PremiumScreen({super.key});
 
@@ -40,7 +53,30 @@ class PremiumScreen extends ConsumerStatefulWidget {
 }
 
 class _PremiumScreenState extends ConsumerState<PremiumScreen> {
-  var _plan = PremiumPlan.yearly;
+  /// Null until the user picks one.
+  PremiumPlan? _picked;
+  late final bool _hadPremium;
+
+  @override
+  void initState() {
+    super.initState();
+    _hadPremium = ref.read(isPremiumProvider);
+    // Opened without prices, perhaps because the phone was offline.
+    if (ref.read(planPricesProvider).isEmpty) {
+      Future.microtask(() {
+        if (mounted) ref.read(premiumProvider.notifier).refresh();
+      });
+    }
+  }
+
+  void _tell(PremiumEvent? event) {
+    if (event == null) return;
+    final premium = ref.read(premiumProvider);
+    final message = _message(context.l10n, premium, event.notice);
+    if (_hadPremium || !premium.isPremium) return _toast(message);
+    showPmToast(context, message);
+    context.canPop() ? context.pop() : context.go('/home');
+  }
 
   void _toast(String message) =>
       showPmToast(context, message, bottom: 144 + MediaQuery.viewPaddingOf(context).bottom);
@@ -51,7 +87,14 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
     final l = context.l10n;
     final prices = ref.watch(planPricesProvider);
     final tiny = PmText.bodyTiny.copyWith(height: 1.5, color: c.onSurfaceVariant);
-    void restore() => _toast(l.checkingPurchases);
+    final controller = ref.read(premiumProvider.notifier);
+    final active = ref.watch(premiumProvider.select((p) => p.activePlan));
+    final selected = _picked ?? active ?? PremiumPlan.yearly;
+    ref.listen(premiumProvider.select((p) => p.event), (_, event) => _tell(event));
+    void restore() {
+      _toast(l.checkingPurchases);
+      controller.restore();
+    }
 
     Widget benefit(IconData icon, String title, String note) => Expanded(
           child: Container(
@@ -134,8 +177,9 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                   _PlanCard(
                     plan,
                     price: plan.price(l, prices),
-                    selected: plan == _plan,
-                    onTap: () => setState(() => _plan = plan),
+                    selected: plan == selected,
+                    current: plan == active,
+                    onTap: () => setState(() => _picked = plan),
                   ),
               ]),
             ]),
@@ -149,9 +193,13 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
               PmPrimaryButton(
                 label: l.continueLabel,
                 radius: PmRadius.xl,
-                onPressed: () => _toast(l.openingBilling(_plan.label(l))),
+                busy: ref.watch(premiumProvider.select((p) => p.busy)),
+                onPressed: () {
+                  if (selected != active) _toast(l.openingBilling(selected.label(l)));
+                  controller.buy(selected);
+                },
               ),
-              Text(_billing(l, _plan), textAlign: TextAlign.center, style: tiny.copyWith(height: 1.25)),
+              Text(_billing(l, selected), textAlign: TextAlign.center, style: tiny.copyWith(height: 1.25)),
               Wrap(
                 alignment: WrapAlignment.center,
                 spacing: 12,
@@ -175,11 +223,14 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
 }
 
 class _PlanCard extends StatelessWidget {
-  const _PlanCard(this.plan, {required this.price, required this.selected, required this.onTap});
+  const _PlanCard(this.plan, {required this.price, required this.selected, required this.current, required this.onTap});
 
   final PremiumPlan plan;
   final String price;
   final bool selected;
+
+  /// The user has this plan.
+  final bool current;
   final VoidCallback onTap;
 
   @override
@@ -202,7 +253,7 @@ class _PlanCard extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, spacing: 2, children: [
               Wrap(spacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
                 Text(plan.label(l), style: PmText.titleMd.copyWith(color: c.onSurface)),
-                if (plan == PremiumPlan.yearly)
+                if (current || plan == PremiumPlan.yearly)
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                     decoration: BoxDecoration(
@@ -211,7 +262,7 @@ class _PlanCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(PmRadius.full),
                     ),
                     child: Text(
-                      l.bestValue,
+                      current ? l.currentPlan : l.bestValue,
                       style: PmText.labelTiny.copyWith(letterSpacing: 0, color: c.onSurface),
                     ),
                   ),

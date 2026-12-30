@@ -1797,6 +1797,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restorePurchases => 'Restore Purchases';
 
   @override
+  String get currentPlan => 'Current plan';
+
+  @override
+  String get premiumWelcome => 'Welcome to POSTMARK Premium';
+
+  @override
+  String get premiumRestored => 'Your Premium is active';
+
+  @override
+  String planChanged(String plan) {
+    return 'Your plan is now $plan';
+  }
+
+  @override
+  String get alreadyYourPlan => 'This is already your plan';
+
+  @override
+  String get noPurchasesFound => 'No purchases found';
+
+  @override
+  String get purchasePending =>
+      'Your payment is pending. Premium unlocks when it arrives.';
+
+  @override
+  String get purchaseFailed =>
+      'The purchase did not go through. You can try again.';
+
+  @override
+  String get storeUnavailable =>
+      'Google Play is not available right now. Please try again later.';
+
+  @override
   String get terms => 'Terms';
 
   @override

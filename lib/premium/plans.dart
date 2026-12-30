@@ -1,6 +1,8 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 import '../l10n/app_localizations.dart';
+
+/// The last good answer of the store: the plan, when the clock was last looked
+/// at, and how old the answer was then.
+typedef PremiumRecord = ({PremiumPlan plan, DateTime seen, Duration age});
 
 enum PremiumPlan {
   yearly('postmark_premium_yearly'),
@@ -27,8 +29,3 @@ enum PremiumPlan {
     };
   }
 }
-
-/// Prices as the store words them. Empty until the store is connected.
-final planPricesProvider = Provider<Map<PremiumPlan, String>>((_) => const {});
-
-final isPremiumProvider = Provider<bool>((_) => false);

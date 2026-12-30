@@ -3310,6 +3310,60 @@ abstract class AppLocalizations {
   /// **'Restore Purchases'**
   String get restorePurchases;
 
+  /// No description provided for @currentPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Current plan'**
+  String get currentPlan;
+
+  /// No description provided for @premiumWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to POSTMARK Premium'**
+  String get premiumWelcome;
+
+  /// No description provided for @premiumRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Premium is active'**
+  String get premiumRestored;
+
+  /// No description provided for @planChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan is now {plan}'**
+  String planChanged(String plan);
+
+  /// No description provided for @alreadyYourPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'This is already your plan'**
+  String get alreadyYourPlan;
+
+  /// No description provided for @noPurchasesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No purchases found'**
+  String get noPurchasesFound;
+
+  /// No description provided for @purchasePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Your payment is pending. Premium unlocks when it arrives.'**
+  String get purchasePending;
+
+  /// No description provided for @purchaseFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase did not go through. You can try again.'**
+  String get purchaseFailed;
+
+  /// No description provided for @storeUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Play is not available right now. Please try again later.'**
+  String get storeUnavailable;
+
   /// No description provided for @terms.
   ///
   /// In en, this message translates to:

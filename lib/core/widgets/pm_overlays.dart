@@ -252,7 +252,7 @@ OverlayEntry? _toast;
 
 /// Shows a short message for 2.2 s, replacing any message still on screen.
 void showPmToast(BuildContext context, String message, {double bottom = 96, Color? color}) {
-  if (_toast?.mounted ?? false) _toast!.remove();
+  _toast?.remove();
   late final OverlayEntry entry;
   entry = OverlayEntry(
     builder: (_) => _Toast(
@@ -260,7 +260,9 @@ void showPmToast(BuildContext context, String message, {double bottom = 96, Colo
       bottom: bottom,
       color: color,
       onDone: () {
-        if (entry.mounted) entry.remove();
+        if (_toast != entry) return;
+        entry.remove();
+        _toast = null;
       },
     ),
   );
@@ -307,6 +309,7 @@ class _ToastState extends State<_Toast> {
           child: Semantics(
             liveRegion: true,
             child: Container(
+              key: const Key('toast'),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               decoration: BoxDecoration(
                 color: widget.color ?? c.onSurface,

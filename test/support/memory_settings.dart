@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:postmark/core/theme/pm_colors.dart';
 import 'package:postmark/data/settings_store.dart';
+import 'package:postmark/premium/plans.dart';
 
 /// Settings that forget everything afterwards.
 class MemorySettings extends ChangeNotifier implements SettingsStore {
@@ -67,4 +68,9 @@ class MemorySettings extends ChangeNotifier implements SettingsStore {
   Set<String> get favouriteTemplates => _get(#favouriteTemplates, const {});
   @override
   set favouriteTemplates(Set<String> value) => _set(#favouriteTemplates, value);
+
+  @override
+  PremiumRecord? get premium => _get(#premium, null);
+  @override
+  set premium(PremiumRecord? value) => _set(#premium, value);
 }

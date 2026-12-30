@@ -19,6 +19,8 @@ import '../../core/widgets/pm_pressable.dart';
 import '../../core/widgets/pm_timeline.dart';
 import '../../l10n/l10n.dart';
 import '../../premium/plans.dart';
+import '../../premium/premium_controller.dart';
+import '../../premium/premium_gate.dart';
 import '../../stamp/stamp_view.dart';
 import '../../stamp/stamp_design.dart';
 import '../../stamp/template_catalog.dart';
@@ -94,7 +96,8 @@ class _TemplatePreviewScreenState extends ConsumerState<TemplatePreviewScreen> {
       gap: 16,
       builder: (_) => const _UnlockSheet(),
     );
-    if (open == true && mounted) context.push('/premium');
+    if (open != true || !mounted) return;
+    if (await ensurePremium(context, ref) && mounted) await _use();
   }
 
   void _explore([TemplateQuery query = const TemplateQuery()]) {

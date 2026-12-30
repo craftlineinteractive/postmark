@@ -11,6 +11,25 @@ import 'package:postmark/core/widgets/perforated_paper.dart';
 import '../support/harness.dart';
 
 void main() {
+  testWidgets('a second message in the same moment takes the place of the first', (t) async {
+    await pumpScreen(t, Builder(
+      builder: (context) => TextButton(
+        onPressed: () {
+          showPmToast(context, 'First');
+          showPmToast(context, 'Second');
+        },
+        child: const Text('Tell'),
+      ),
+    ));
+    await t.tap(find.text('Tell'));
+    await t.pump();
+    expect(find.text('First'), findsNothing);
+    expect(find.text('Second'), findsOneWidget);
+    await t.pump(const Duration(seconds: 3));
+    await t.pump();
+    expect(find.text('Second'), findsNothing);
+  });
+
   testWidgets('busy or disabled button ignores taps', (t) async {
     var taps = 0;
     await pumpScreen(t, PmPrimaryButton(label: 'Go', busy: true, onPressed: () => taps++));

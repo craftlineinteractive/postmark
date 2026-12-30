@@ -14,7 +14,7 @@ import '../../data/instagram_share.dart';
 import '../../data/settings_store.dart';
 import '../../data/share_service.dart';
 import '../../l10n/l10n.dart';
-import '../../premium/plans.dart';
+import '../../premium/premium_controller.dart';
 import '../../stamp/stamp_design.dart';
 import '../../stamp/stamp_exporter.dart';
 

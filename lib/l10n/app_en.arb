@@ -964,6 +964,22 @@
   },
   "checkingPurchases": "Checking Google Play purchases...",
   "restorePurchases": "Restore Purchases",
+  "currentPlan": "Current plan",
+  "premiumWelcome": "Welcome to POSTMARK Premium",
+  "premiumRestored": "Your Premium is active",
+  "planChanged": "Your plan is now {plan}",
+  "@planChanged": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "alreadyYourPlan": "This is already your plan",
+  "noPurchasesFound": "No purchases found",
+  "purchasePending": "Your payment is pending. Premium unlocks when it arrives.",
+  "purchaseFailed": "The purchase did not go through. You can try again.",
+  "storeUnavailable": "Google Play is not available right now. Please try again later.",
   "terms": "Terms",
   "openingTerms": "Opening Terms of Service",
   "openingPrivacy": "Opening Privacy Policy",

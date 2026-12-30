@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/theme/pm_theme.dart';
 import '../data/settings_store.dart';
 import '../l10n/app_localizations.dart';
+import '../premium/premium_controller.dart';
 import 'router.dart';
 
 /// Applied around every route: keeps the system text scale within 1.0–1.3.
@@ -28,6 +29,8 @@ class PostmarkApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // From the start, so that a purchase finished elsewhere is not missed.
+    ref.watch(isPremiumProvider);
     final accent = ref.watch(settingsProvider.select((s) => s.accent));
     final locale = ref.watch(settingsProvider.select((s) => s.localeCode));
     return MaterialApp.router(

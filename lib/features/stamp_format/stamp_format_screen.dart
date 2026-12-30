@@ -14,7 +14,7 @@ import '../../core/widgets/pm_overlays.dart';
 import '../../core/widgets/pm_pressable.dart';
 import '../../data/draft_store.dart';
 import '../../l10n/l10n.dart';
-import '../../premium/plans.dart';
+import '../../premium/premium_gate.dart';
 import '../../stamp/stamp_design.dart';
 import '../../stamp/template_catalog.dart';
 import '../create/draft_stamp.dart';
@@ -62,10 +62,7 @@ class _StampFormatScreenState extends ConsumerState<StampFormatScreen> {
   }
 
   Future<void> _customSize() async {
-    if (!ref.read(isPremiumProvider)) {
-      await context.push('/premium');
-      return;
-    }
+    if (!await ensurePremium(context, ref) || !mounted) return;
     final design = ref.read(stampDraftProvider).design;
     final size = await showCustomSizeSheet(context, current: design.customSize, aspect: design.photoAspect);
     if (size == null || !mounted) return;

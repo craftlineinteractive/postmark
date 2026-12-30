@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:postmark/core/widgets/pm_buttons.dart';
 import 'package:postmark/features/create/stamp_draft.dart';
-import 'package:postmark/premium/plans.dart';
+import 'package:postmark/premium/premium_controller.dart';
 import 'package:postmark/stamp/stamp_design.dart';
 import 'package:postmark/stamp/stamp_view.dart';
 

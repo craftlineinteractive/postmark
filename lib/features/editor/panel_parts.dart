@@ -14,11 +14,14 @@ abstract class ToolPanel extends StatelessWidget {
   final StampDesign design;
   final ValueChanged<StampDesign> onChanged;
 
-  /// Called instead of [onChanged] for a premium item the user does not have.
-  final VoidCallback onLocked;
+  /// Asked before [onChanged] for a premium item the user does not have. Says
+  /// whether they have it now.
+  final Future<bool> Function() onLocked;
   final bool premium;
 
-  void apply(StampDesign next, {bool locked = false}) => locked && !premium ? onLocked() : onChanged(next);
+  Future<void> apply(StampDesign next, {bool locked = false}) async {
+    if (!locked || premium || await onLocked()) onChanged(next);
+  }
 }
 
 /// A panel's small heading, a note or action beside it, and its controls.

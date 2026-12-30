@@ -13,7 +13,8 @@ import '../../core/widgets/pm_overlays.dart';
 import '../../core/widgets/pm_pressable.dart';
 import '../../data/draft_store.dart';
 import '../../l10n/l10n.dart';
-import '../../premium/plans.dart';
+import '../../premium/premium_controller.dart';
+import '../../premium/premium_gate.dart';
 import '../../stamp/stamp_design.dart';
 import '../../stamp/template_catalog.dart';
 import '../create/pick_photo.dart';
@@ -173,7 +174,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
     final premium = ref.watch(isPremiumProvider);
     final dark = ref.watch(editorDarkProvider);
     final e = dark ? EditorPalette.dark : EditorPalette.light;
-    void locked() => context.push('/premium');
+    Future<bool> locked() => ensurePremium(context, ref);
     final panel = switch (_tool) {
       _Tool.photo => PhotoPanel(
           design,

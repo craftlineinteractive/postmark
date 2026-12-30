@@ -9,7 +9,7 @@ import 'package:postmark/data/settings_store.dart';
 import 'package:postmark/features/create/stamp_draft.dart';
 import 'package:postmark/features/editor/editor_palette.dart';
 import 'package:postmark/features/editor/panel_parts.dart';
-import 'package:postmark/premium/plans.dart';
+import 'package:postmark/premium/premium_controller.dart';
 import 'package:postmark/stamp/stamp_design.dart';
 import 'package:postmark/stamp/stamp_view.dart';
 

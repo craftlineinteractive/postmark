@@ -13,7 +13,7 @@ import '../../core/widgets/pm_headers.dart';
 import '../../core/widgets/pm_overlays.dart';
 import '../../core/widgets/pm_pressable.dart';
 import '../../l10n/l10n.dart';
-import '../../premium/plans.dart';
+import '../../premium/premium_gate.dart';
 import '../../stamp/stamp_design.dart';
 import '../../stamp/stamp_view.dart';
 import '../../stamp/template_catalog.dart';
@@ -65,7 +65,6 @@ class _PhotoReviewScreenState extends ConsumerState<PhotoReviewScreen> {
     final c = context.pm;
     final l = context.l10n;
     final design = ref.watch(stampDraftProvider).design;
-    final premium = ref.watch(isPremiumProvider);
     void update(StampDesign d) => ref.read(stampDraftProvider.notifier).update(d);
     void retake() => context.canPop() ? context.pop() : context.go('/create/camera');
 
@@ -196,9 +195,10 @@ class _PhotoReviewScreenState extends ConsumerState<PhotoReviewScreen> {
                       _StyleCard(
                         t,
                         selected: t.id == design.templateId,
-                        onTap: () => t.premium && !premium
-                            ? context.push('/premium')
-                            : ref.read(stampDraftProvider.notifier).applyTemplate(t.id),
+                        onTap: () async {
+                          if (t.premium && !await ensurePremium(context, ref)) return;
+                          ref.read(stampDraftProvider.notifier).applyTemplate(t.id);
+                        },
                       ),
                   ]),
                 ),
