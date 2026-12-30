@@ -59,7 +59,11 @@ class PmSegmented<T> extends StatelessWidget {
                 ],
                 Text(
                   label,
-                  style: PmText.labelSm.copyWith(color: pill || option == value ? c.onSurface : c.onSurfaceVariant),
+                  style: PmText.labelSm.copyWith(
+                    // The box's text sits on a 24 px line in the mockup.
+                    height: pill ? null : 2,
+                    color: pill || option == value ? c.onSurface : c.onSurfaceVariant,
+                  ),
                 ),
               ]),
             ),
@@ -97,7 +101,10 @@ class PmChip extends StatelessWidget {
           borderRadius: BorderRadius.circular(PmRadius.full),
           border: Border.all(color: selected ? c.primary : c.outlineVariant),
         ),
-        child: Text(label, style: PmText.labelSm.copyWith(color: selected ? c.onPrimary : c.onSurface)),
+        child: Text(
+          label,
+          style: PmText.labelSm.copyWith(height: 2, color: selected ? c.onPrimary : c.onSurface),
+        ),
       ),
     );
   }
@@ -155,6 +162,7 @@ class PmTextField extends StatelessWidget {
     this.label,
     this.icon,
     this.iconSize = 16,
+    this.iconLeft = 12,
     this.trailing,
     this.maxLength,
     this.maxLines = 1,
@@ -177,7 +185,7 @@ class PmTextField extends StatelessWidget {
   /// [label] is read by screen readers; the visible label sits above the field.
   final String? hint, label;
   final IconData? icon;
-  final double iconSize, height;
+  final double iconSize, iconLeft, height;
   final Widget? trailing;
   final int? maxLength;
   final int maxLines;
@@ -196,6 +204,8 @@ class PmTextField extends StatelessWidget {
     final c = context.pm;
     final text = (style ?? PmText.bodyMd).copyWith(color: c.onSurface);
     OutlineInputBorder border(Color color) => OutlineInputBorder(
+          // The default adds 4 px beside the text.
+          gapPadding: 0,
           borderRadius: BorderRadius.circular(PmRadius.md),
           borderSide: BorderSide(color: color),
         );
@@ -236,7 +246,7 @@ class PmTextField extends StatelessWidget {
           field,
           if (icon != null)
             Positioned(
-              left: 12,
+              left: iconLeft,
               child: IgnorePointer(child: Icon(icon, size: iconSize, color: c.onSurfaceVariant)),
             ),
           if (trailing != null) Positioned(right: 8, child: trailing!),

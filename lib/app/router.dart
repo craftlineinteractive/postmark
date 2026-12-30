@@ -3,9 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/widgets/pm_nav_bar.dart';
+import '../features/explore/explore_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/splash/splash_screen.dart';
+import '../features/template_preview/template_preview_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final router = createRouter();
@@ -29,7 +31,7 @@ GoRouter createRouter({String initial = '/splash'}) {
     routes: [
       screen('/splash', (_) => const SplashScreen()),
       screen('/onboarding', (_) => const OnboardingScreen()),
-      screen('/templates/:id'),
+      screen('/templates/:id', (s) => TemplatePreviewScreen(s.pathParameters['id']!)),
       for (final step in ['photo', 'camera', 'review', 'format', 'editor', 'save']) screen('/create/$step'),
       // Before the shell, whose "/collections/:id" would match it too.
       screen('/collections/new'),
@@ -39,7 +41,7 @@ GoRouter createRouter({String initial = '/splash'}) {
         builder: (_, _, shell) => _TabShell(shell),
         branches: [
           branch([screen('/home', (_) => const HomeScreen())]),
-          branch([screen('/explore')]),
+          branch([screen('/explore', (_) => const ExploreScreen())]),
           branch([screen('/collections'), screen('/collections/:id'), screen('/stamps/:id')]),
           branch([screen('/settings')]),
         ],

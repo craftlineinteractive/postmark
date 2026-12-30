@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../stamp/template_catalog.dart';
 
+export '../../premium/plans.dart' show isPremiumProvider;
+
 /// Explore's search and filters. Home sets it before opening Explore.
 class TemplateQueryController extends Notifier<TemplateQuery> {
   @override
@@ -12,3 +14,28 @@ class TemplateQueryController extends Notifier<TemplateQuery> {
 
 final templateQueryProvider =
     NotifierProvider<TemplateQueryController, TemplateQuery>(TemplateQueryController.new);
+
+/// The template chosen for the next stamp, or null if nobody picked one.
+class SelectedTemplate extends Notifier<String?> {
+  @override
+  String? build() => null;
+
+  void select(String? id) => state = id;
+}
+
+final selectedTemplateProvider = NotifierProvider<SelectedTemplate, String?>(SelectedTemplate.new);
+
+class FavouriteTemplates extends Notifier<Set<String>> {
+  @override
+  Set<String> build() => const {};
+
+  /// Returns whether the template is a favourite now.
+  bool toggle(String id) {
+    final add = !state.contains(id);
+    state = add ? {...state, id} : state.difference({id});
+    return add;
+  }
+}
+
+final favouriteTemplatesProvider =
+    NotifierProvider<FavouriteTemplates, Set<String>>(FavouriteTemplates.new);

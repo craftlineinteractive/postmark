@@ -435,6 +435,354 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{albums} · {stamps}'**
   String albumsAndStamps(String albums, String stamps);
+
+  /// No description provided for @stampLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'The stamp library'**
+  String get stampLibrary;
+
+  /// No description provided for @exploreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find your style.'**
+  String get exploreTitle;
+
+  /// No description provided for @exploreSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Beautiful designs for every little memory.'**
+  String get exploreSubtitle;
+
+  /// No description provided for @searchTemplatesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search stamp styles, themes...'**
+  String get searchTemplatesHint;
+
+  /// No description provided for @searchTemplatesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search stamp styles, themes'**
+  String get searchTemplatesLabel;
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get clearSearch;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// No description provided for @free.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get free;
+
+  /// No description provided for @filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get filter;
+
+  /// No description provided for @editorsPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Editor\'s pick'**
+  String get editorsPick;
+
+  /// No description provided for @editorsPickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A little piece of everywhere'**
+  String get editorsPickTitle;
+
+  /// No description provided for @editorsPickBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A beautiful travel-inspired collection.'**
+  String get editorsPickBody;
+
+  /// No description provided for @exploreCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore collection'**
+  String get exploreCollection;
+
+  /// No description provided for @exploreDesigns.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore designs'**
+  String get exploreDesigns;
+
+  /// No description provided for @noStampsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No stamps found.'**
+  String get noStampsFound;
+
+  /// No description provided for @noStampsFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different search or explore another style.'**
+  String get noStampsFoundBody;
+
+  /// No description provided for @freshlyAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Freshly added'**
+  String get freshlyAdded;
+
+  /// No description provided for @freshlyAddedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'New designs for your next memory.'**
+  String get freshlyAddedBody;
+
+  /// No description provided for @newLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get newLabel;
+
+  /// No description provided for @filterAndSort.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter & Sort'**
+  String get filterAndSort;
+
+  /// No description provided for @format.
+  ///
+  /// In en, this message translates to:
+  /// **'Format'**
+  String get format;
+
+  /// No description provided for @style.
+  ///
+  /// In en, this message translates to:
+  /// **'Style'**
+  String get style;
+
+  /// No description provided for @sortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get sortBy;
+
+  /// No description provided for @clearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear All'**
+  String get clearAll;
+
+  /// No description provided for @apply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get apply;
+
+  /// No description provided for @template.
+  ///
+  /// In en, this message translates to:
+  /// **'Template'**
+  String get template;
+
+  /// No description provided for @addToFavourites.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favourites'**
+  String get addToFavourites;
+
+  /// No description provided for @removeFromFavourites.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favourites'**
+  String get removeFromFavourites;
+
+  /// No description provided for @savedToFavourites.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to favourites'**
+  String get savedToFavourites;
+
+  /// No description provided for @removedFromFavourites.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from favourites'**
+  String get removedFromFavourites;
+
+  /// No description provided for @shareTemplatePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Share template preview'**
+  String get shareTemplatePreview;
+
+  /// No description provided for @sharingPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing {name} preview'**
+  String sharingPreview(String name);
+
+  /// No description provided for @designPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Design preview'**
+  String get designPreview;
+
+  /// No description provided for @original.
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get original;
+
+  /// No description provided for @alternate.
+  ///
+  /// In en, this message translates to:
+  /// **'Alternate'**
+  String get alternate;
+
+  /// No description provided for @photoWillReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photo will replace the sample image.'**
+  String get photoWillReplace;
+
+  /// No description provided for @specifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Specifications'**
+  String get specifications;
+
+  /// No description provided for @specOrientation.
+  ///
+  /// In en, this message translates to:
+  /// **'Orientation'**
+  String get specOrientation;
+
+  /// No description provided for @specShape.
+  ///
+  /// In en, this message translates to:
+  /// **'Shape'**
+  String get specShape;
+
+  /// No description provided for @specPhotoLayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo layout'**
+  String get specPhotoLayout;
+
+  /// No description provided for @specDesignStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Design style'**
+  String get specDesignStyle;
+
+  /// No description provided for @specBorder.
+  ///
+  /// In en, this message translates to:
+  /// **'Border'**
+  String get specBorder;
+
+  /// No description provided for @whatsIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s included'**
+  String get whatsIncluded;
+
+  /// No description provided for @youMightAlsoLike.
+  ///
+  /// In en, this message translates to:
+  /// **'You might also like'**
+  String get youMightAlsoLike;
+
+  /// No description provided for @unlockPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock Premium'**
+  String get unlockPremium;
+
+  /// No description provided for @useThisTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Use This Template'**
+  String get useThisTemplate;
+
+  /// No description provided for @exploreFreeTemplates.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore Free Templates'**
+  String get exploreFreeTemplates;
+
+  /// No description provided for @postmarkStudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Postmark Studio'**
+  String get postmarkStudio;
+
+  /// No description provided for @unlockAllDesigns.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock all stamp designs'**
+  String get unlockAllDesigns;
+
+  /// No description provided for @unlockAllDesignsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Get unlimited access to every collectible template, signature border, and curated travel edition.'**
+  String get unlockAllDesignsBody;
+
+  /// No description provided for @unlockAndUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock & Use This Template'**
+  String get unlockAndUse;
+
+  /// No description provided for @planYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get planYearly;
+
+  /// No description provided for @planMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get planMonthly;
+
+  /// No description provided for @planWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get planWeekly;
+
+  /// No description provided for @pricePerYear.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} / yr'**
+  String pricePerYear(String price);
+
+  /// No description provided for @pricePerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} / mo'**
+  String pricePerMonth(String price);
+
+  /// No description provided for @pricePerWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} / wk'**
+  String pricePerWeek(String price);
+
+  /// No description provided for @designCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 design} other{{n} designs}}'**
+  String designCount(int n);
 }
 
 class _AppLocalizationsDelegate

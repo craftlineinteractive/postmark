@@ -18,6 +18,7 @@ const _scrimOpacity = .35;
 Future<T?> showPmSheet<T>(
   BuildContext context, {
   required String title,
+  String? eyebrow,
   required WidgetBuilder builder,
   bool handle = true,
   double gap = 12,
@@ -31,14 +32,17 @@ Future<T?> showPmSheet<T>(
     backgroundColor: Colors.transparent,
     elevation: 0,
     barrierColor: c.onSurface.withValues(alpha: _scrimOpacity),
-    builder: (context) => _PmSheet(title: title, handle: handle, gap: gap, child: builder(context)),
+    builder: (context) => _PmSheet(title: title, eyebrow: eyebrow, handle: handle, gap: gap, child: builder(context)),
   );
 }
 
 class _PmSheet extends StatelessWidget {
-  const _PmSheet({required this.title, required this.handle, required this.gap, required this.child});
+  const _PmSheet({required this.title, required this.eyebrow, required this.handle, required this.gap, required this.child});
 
   final String title;
+
+  /// A small line above the title.
+  final String? eyebrow;
   final bool handle;
   final double gap;
   final Widget child;
@@ -73,12 +77,16 @@ class _PmSheet extends StatelessWidget {
                   ),
                 ),
               ),
-            Row(children: [
+            Row(crossAxisAlignment: eyebrow == null ? CrossAxisAlignment.center : CrossAxisAlignment.start, children: [
               Expanded(
-                child: Semantics(
-                  header: true,
-                  child: Text(title, style: PmText.headlineMd.copyWith(color: c.onSurface)),
-                ),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, spacing: 4, children: [
+                  if (eyebrow != null)
+                    Text(eyebrow!.toUpperCase(), style: PmText.labelMd.copyWith(color: c.primary)),
+                  Semantics(
+                    header: true,
+                    child: Text(title, style: PmText.headlineMd.copyWith(color: c.onSurface)),
+                  ),
+                ]),
               ),
               PmIconButton(
                 icon: Symbols.close,

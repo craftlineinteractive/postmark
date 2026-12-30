@@ -214,4 +214,196 @@ class AppLocalizationsEn extends AppLocalizations {
   String albumsAndStamps(String albums, String stamps) {
     return '$albums · $stamps';
   }
+
+  @override
+  String get stampLibrary => 'The stamp library';
+
+  @override
+  String get exploreTitle => 'Find your style.';
+
+  @override
+  String get exploreSubtitle => 'Beautiful designs for every little memory.';
+
+  @override
+  String get searchTemplatesHint => 'Search stamp styles, themes...';
+
+  @override
+  String get searchTemplatesLabel => 'Search stamp styles, themes';
+
+  @override
+  String get clearSearch => 'Clear search';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get free => 'Free';
+
+  @override
+  String get filter => 'Filter';
+
+  @override
+  String get editorsPick => 'Editor\'s pick';
+
+  @override
+  String get editorsPickTitle => 'A little piece of everywhere';
+
+  @override
+  String get editorsPickBody => 'A beautiful travel-inspired collection.';
+
+  @override
+  String get exploreCollection => 'Explore collection';
+
+  @override
+  String get exploreDesigns => 'Explore designs';
+
+  @override
+  String get noStampsFound => 'No stamps found.';
+
+  @override
+  String get noStampsFoundBody =>
+      'Try a different search or explore another style.';
+
+  @override
+  String get freshlyAdded => 'Freshly added';
+
+  @override
+  String get freshlyAddedBody => 'New designs for your next memory.';
+
+  @override
+  String get newLabel => 'New';
+
+  @override
+  String get filterAndSort => 'Filter & Sort';
+
+  @override
+  String get format => 'Format';
+
+  @override
+  String get style => 'Style';
+
+  @override
+  String get sortBy => 'Sort by';
+
+  @override
+  String get clearAll => 'Clear All';
+
+  @override
+  String get apply => 'Apply';
+
+  @override
+  String get template => 'Template';
+
+  @override
+  String get addToFavourites => 'Add to favourites';
+
+  @override
+  String get removeFromFavourites => 'Remove from favourites';
+
+  @override
+  String get savedToFavourites => 'Saved to favourites';
+
+  @override
+  String get removedFromFavourites => 'Removed from favourites';
+
+  @override
+  String get shareTemplatePreview => 'Share template preview';
+
+  @override
+  String sharingPreview(String name) {
+    return 'Sharing $name preview';
+  }
+
+  @override
+  String get designPreview => 'Design preview';
+
+  @override
+  String get original => 'Original';
+
+  @override
+  String get alternate => 'Alternate';
+
+  @override
+  String get photoWillReplace => 'Your photo will replace the sample image.';
+
+  @override
+  String get specifications => 'Specifications';
+
+  @override
+  String get specOrientation => 'Orientation';
+
+  @override
+  String get specShape => 'Shape';
+
+  @override
+  String get specPhotoLayout => 'Photo layout';
+
+  @override
+  String get specDesignStyle => 'Design style';
+
+  @override
+  String get specBorder => 'Border';
+
+  @override
+  String get whatsIncluded => 'What\'s included';
+
+  @override
+  String get youMightAlsoLike => 'You might also like';
+
+  @override
+  String get unlockPremium => 'Unlock Premium';
+
+  @override
+  String get useThisTemplate => 'Use This Template';
+
+  @override
+  String get exploreFreeTemplates => 'Explore Free Templates';
+
+  @override
+  String get postmarkStudio => 'Postmark Studio';
+
+  @override
+  String get unlockAllDesigns => 'Unlock all stamp designs';
+
+  @override
+  String get unlockAllDesignsBody =>
+      'Get unlimited access to every collectible template, signature border, and curated travel edition.';
+
+  @override
+  String get unlockAndUse => 'Unlock & Use This Template';
+
+  @override
+  String get planYearly => 'Yearly';
+
+  @override
+  String get planMonthly => 'Monthly';
+
+  @override
+  String get planWeekly => 'Weekly';
+
+  @override
+  String pricePerYear(String price) {
+    return '$price / yr';
+  }
+
+  @override
+  String pricePerMonth(String price) {
+    return '$price / mo';
+  }
+
+  @override
+  String pricePerWeek(String price) {
+    return '$price / wk';
+  }
+
+  @override
+  String designCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n designs',
+      one: '1 design',
+    );
+    return '$_temp0';
+  }
 }

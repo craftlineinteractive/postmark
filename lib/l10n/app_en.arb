@@ -111,5 +111,98 @@
         "type": "String"
       }
     }
+  },
+  "stampLibrary": "The stamp library",
+  "exploreTitle": "Find your style.",
+  "exploreSubtitle": "Beautiful designs for every little memory.",
+  "searchTemplatesHint": "Search stamp styles, themes...",
+  "searchTemplatesLabel": "Search stamp styles, themes",
+  "clearSearch": "Clear search",
+  "filterAll": "All",
+  "free": "Free",
+  "filter": "Filter",
+  "editorsPick": "Editor's pick",
+  "editorsPickTitle": "A little piece of everywhere",
+  "editorsPickBody": "A beautiful travel-inspired collection.",
+  "exploreCollection": "Explore collection",
+  "exploreDesigns": "Explore designs",
+  "noStampsFound": "No stamps found.",
+  "noStampsFoundBody": "Try a different search or explore another style.",
+  "freshlyAdded": "Freshly added",
+  "freshlyAddedBody": "New designs for your next memory.",
+  "newLabel": "New",
+  "filterAndSort": "Filter & Sort",
+  "format": "Format",
+  "style": "Style",
+  "sortBy": "Sort by",
+  "clearAll": "Clear All",
+  "apply": "Apply",
+  "template": "Template",
+  "addToFavourites": "Add to favourites",
+  "removeFromFavourites": "Remove from favourites",
+  "savedToFavourites": "Saved to favourites",
+  "removedFromFavourites": "Removed from favourites",
+  "shareTemplatePreview": "Share template preview",
+  "sharingPreview": "Sharing {name} preview",
+  "@sharingPreview": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "designPreview": "Design preview",
+  "original": "Original",
+  "alternate": "Alternate",
+  "photoWillReplace": "Your photo will replace the sample image.",
+  "specifications": "Specifications",
+  "specOrientation": "Orientation",
+  "specShape": "Shape",
+  "specPhotoLayout": "Photo layout",
+  "specDesignStyle": "Design style",
+  "specBorder": "Border",
+  "whatsIncluded": "What's included",
+  "youMightAlsoLike": "You might also like",
+  "unlockPremium": "Unlock Premium",
+  "useThisTemplate": "Use This Template",
+  "exploreFreeTemplates": "Explore Free Templates",
+  "postmarkStudio": "Postmark Studio",
+  "unlockAllDesigns": "Unlock all stamp designs",
+  "unlockAllDesignsBody": "Get unlimited access to every collectible template, signature border, and curated travel edition.",
+  "unlockAndUse": "Unlock & Use This Template",
+  "planYearly": "Yearly",
+  "planMonthly": "Monthly",
+  "planWeekly": "Weekly",
+  "pricePerYear": "{price} / yr",
+  "@pricePerYear": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "pricePerMonth": "{price} / mo",
+  "@pricePerMonth": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "pricePerWeek": "{price} / wk",
+  "@pricePerWeek": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "designCount": "{n, plural, =1{1 design} other{{n} designs}}",
+  "@designCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
   }
 }
