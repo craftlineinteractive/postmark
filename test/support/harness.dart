@@ -15,15 +15,18 @@ import 'package:postmark/data/photo_import.dart';
 import 'package:postmark/data/photo_library.dart';
 import 'package:postmark/data/repositories.dart';
 import 'package:postmark/data/settings_store.dart';
+import 'package:postmark/data/share_service.dart';
 import 'package:postmark/data/storage_usage.dart';
 import 'package:postmark/features/camera/camera_gateway.dart';
 import 'package:postmark/l10n/app_localizations.dart';
+import 'package:postmark/stamp/stamp_exporter.dart';
 
 import 'fixtures.dart';
 import 'memory_drafts.dart';
 import 'memory_settings.dart';
 import 'sample_camera.dart';
 import 'sample_library.dart';
+import 'sample_share.dart';
 
 /// The app's stores, in memory.
 List<Override> _stores() => [
@@ -35,6 +38,8 @@ List<Override> _stores() => [
       photoLibraryProvider.overrideWith((ref) => ref.watch(testLibraryProvider)),
       importPhotoProvider.overrideWith((ref) => ref.watch(testImportProvider)),
       cameraGatewayProvider.overrideWith((ref) => ref.watch(testCameraProvider)),
+      shareServiceProvider.overrideWith((ref) => ref.watch(testShareProvider)),
+      stampExporterProvider.overrideWith((ref) => ref.watch(testShareProvider)),
       importCaptureProvider.overrideWith((ref) => ref.watch(testCaptureProvider)),
     ];
 

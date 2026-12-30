@@ -1909,4 +1909,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get discard => 'Discard';
+
+  @override
+  String get madeWithPostmark => 'Made with POSTMARK';
+
+  @override
+  String get preparingImage => 'Preparing your stamp…';
+
+  @override
+  String get galleryRefused =>
+      'To save stamps, allow POSTMARK to add photos in your phone\'s settings.';
+
+  @override
+  String get noRoomForStamp =>
+      'There is no room for this stamp. Free some space and try again.';
+
+  @override
+  String get imageNotMade => 'This picture couldn\'t be made. Try again.';
 }

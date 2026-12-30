@@ -20,10 +20,12 @@ import '../../core/widgets/pm_timeline.dart';
 import '../../l10n/l10n.dart';
 import '../../premium/plans.dart';
 import '../../stamp/stamp_view.dart';
+import '../../stamp/stamp_design.dart';
 import '../../stamp/template_catalog.dart';
 import '../create/start_stamp.dart';
 import '../explore/template_card.dart';
 import '../explore/template_query.dart';
+import '../share/share_stamp.dart';
 
 const _side = EdgeInsets.symmetric(horizontal: 20);
 const _toastBottom = 112.0;
@@ -136,7 +138,7 @@ class _TemplatePreviewScreenState extends ConsumerState<TemplatePreviewScreen> {
               PmIconButton(
                 icon: Symbols.share,
                 label: l.shareTemplatePreview,
-                onTap: () => showPmToast(context, l.sharingPreview(t.name), bottom: _toastBottom),
+                onTap: () => shareStamp(context, ref, (design: _sample(t, _alternate), number: 1, name: t.name)),
               ),
             ],
           ),
@@ -285,6 +287,13 @@ class _TemplatePreviewScreenState extends ConsumerState<TemplatePreviewScreen> {
   }
 }
 
+/// The template with one of its sample photos.
+StampDesign _sample(StampTemplate t, bool alternate) => t.design.copyWith(
+      photoHash: () => alternate ? t.alternateAsset! : t.sampleAsset,
+      caption: alternate ? t.alternateCaption : null,
+      topRight: () => alternate ? t.alternateTopRight : t.sampleTopRight,
+    );
+
 class _Hero extends StatelessWidget {
   const _Hero({required this.template, required this.alternate, required this.dimmed});
 
@@ -332,13 +341,9 @@ class _Hero extends StatelessWidget {
                 image: true,
                 label: t.name,
                 child: StampView(
-                  design: t.design.copyWith(
-                    caption: alternate ? t.alternateCaption : null,
-                    topRight: () => alternate ? t.alternateTopRight : t.sampleTopRight,
-                  ),
+                  design: _sample(t, alternate),
                   number: 1,
                   width: 240,
-                  photo: AssetImage(alternate ? t.alternateAsset! : t.sampleAsset),
                   shadows: [cssShadow(18, 36, .14, spread: -12), cssShadow(4, 12, .06, spread: -2)],
                 ),
               ),

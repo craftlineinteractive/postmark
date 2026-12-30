@@ -89,7 +89,7 @@ void main() {
     await t.pumpAndSettle();
     expect(hero().design.caption, 'SUNLIT STREETS');
     expect(hero().design.topRight, 'EDITION II');
-    expect((hero().photo! as AssetImage).assetName, endsWith('pastel_street.jpg'));
+    expect(hero().design.photoHash, endsWith('pastel_street.jpg'));
   });
 
   testWidgets('the bookmark saves and removes a favourite', (t) async {

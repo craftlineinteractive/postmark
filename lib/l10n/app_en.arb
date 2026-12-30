@@ -1043,5 +1043,10 @@
   "effectDusk": "Dusk",
   "saveChangesTitle": "Save your changes?",
   "saveChangesBody": "They are not kept as a draft yet.",
-  "discard": "Discard"
+  "discard": "Discard",
+  "madeWithPostmark": "Made with POSTMARK",
+  "preparingImage": "Preparing your stamp…",
+  "galleryRefused": "To save stamps, allow POSTMARK to add photos in your phone's settings.",
+  "noRoomForStamp": "There is no room for this stamp. Free some space and try again.",
+  "imageNotMade": "This picture couldn't be made. Try again."
 }

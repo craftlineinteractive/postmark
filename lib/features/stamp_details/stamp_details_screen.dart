@@ -23,6 +23,7 @@ import '../../stamp/stamp_geometry.dart';
 import '../../stamp/stamp_view.dart';
 import '../collections/album_cover.dart';
 import '../collections/collection_tiles.dart';
+import '../share/share_stamp.dart';
 import 'stamp_actions.dart';
 
 /// One saved stamp with everything that can be done with it.
@@ -279,10 +280,11 @@ class _Actions extends ConsumerWidget {
             ),
           ),
         );
+    final picture = (design: stamp.design, number: stamp.number, name: stamp.name);
     return Row(spacing: 8, children: [
       action(Symbols.edit, l.edit, () => editStamp(context, ref, stamp), primary: true),
-      action(Symbols.share, l.share, () => shareStamp(context, ref, stamp)),
-      action(Symbols.download, l.save, () => showPmToast(context, l.savedToGallery)),
+      action(Symbols.share, l.share, () => shareStamp(context, ref, picture)),
+      action(Symbols.download, l.save, () => saveStampImage(context, ref, picture)),
     ]);
   }
 }

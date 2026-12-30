@@ -8,13 +8,11 @@ import 'package:material_symbols_icons/symbols.dart';
 import '../../core/theme/pm_colors.dart';
 import '../../core/theme/pm_text.dart';
 import '../../core/theme/pm_theme.dart';
-import '../../core/widgets/pm_menu.dart';
 import '../../core/widgets/pm_overlays.dart';
 import '../../core/widgets/pm_pressable.dart';
 import '../../data/models.dart';
 import '../../data/repositories.dart';
 import '../../l10n/l10n.dart';
-import '../../premium/plans.dart';
 import '../collections/album_cover.dart';
 import '../create/stamp_draft.dart';
 import '../create/start_stamp.dart';
@@ -81,36 +79,4 @@ class _MoveList extends ConsumerWidget {
       row(null, l.unsorted, Icon(Symbols.folder_open, size: 18, color: c.onSurfaceVariant)),
     ]);
   }
-}
-
-/// The ways to share a stamp. Phase 2 makes the image and sends it.
-Future<void> shareStamp(BuildContext context, WidgetRef ref, Stamp stamp) async {
-  final l = context.l10n;
-  final premium = ref.read(isPremiumProvider);
-  final share = await showPmSheet<bool>(
-    context,
-    title: l.shareStamp,
-    builder: (context) {
-      final primary = context.pm.primary;
-      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 4, children: [
-        for (final (icon, label) in [
-          (Symbols.amp_stories, l.instagramStory),
-          (Symbols.photo_camera, l.instagramPost),
-          (Symbols.share, l.moreApps),
-        ])
-          PmSheetRow(icon: icon, label: label, onTap: () => Navigator.pop(context, true)),
-        if (!premium) ...[
-          const PmMenuDivider(),
-          PmSheetRow(
-            icon: Symbols.workspace_premium,
-            iconColor: primary,
-            label: l.removeLabel,
-            onTap: () => Navigator.pop(context, false),
-          ),
-        ],
-      ]);
-    },
-  );
-  if (share == null || !context.mounted) return;
-  share ? showPmToast(context, l.readyToShare(stamp.name)) : context.push('/premium');
 }

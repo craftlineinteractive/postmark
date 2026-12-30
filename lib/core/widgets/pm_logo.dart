@@ -14,12 +14,13 @@ class PmLogo extends StatelessWidget {
   @override
   Widget build(BuildContext context) => CustomPaint(
         size: Size(width, width * 1.2),
-        painter: _LogoPainter(context.pm, color ?? context.pm.accent),
+        painter: PmLogoPainter(context.pm, color ?? context.pm.accent),
       );
 }
 
-class _LogoPainter extends CustomPainter {
-  _LogoPainter(this.colors, this.paper);
+/// Also drawn into the pictures people share.
+class PmLogoPainter extends CustomPainter {
+  PmLogoPainter(this.colors, this.paper);
 
   final PmColors colors;
   final Color paper;
@@ -68,5 +69,5 @@ class _LogoPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_LogoPainter old) => old.colors != colors || old.paper != paper;
+  bool shouldRepaint(PmLogoPainter old) => old.colors != colors || old.paper != paper;
 }

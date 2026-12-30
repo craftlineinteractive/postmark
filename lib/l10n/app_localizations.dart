@@ -3507,6 +3507,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Discard'**
   String get discard;
+
+  /// No description provided for @madeWithPostmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Made with POSTMARK'**
+  String get madeWithPostmark;
+
+  /// No description provided for @preparingImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing your stamp…'**
+  String get preparingImage;
+
+  /// No description provided for @galleryRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'To save stamps, allow POSTMARK to add photos in your phone\'s settings.'**
+  String get galleryRefused;
+
+  /// No description provided for @noRoomForStamp.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no room for this stamp. Free some space and try again.'**
+  String get noRoomForStamp;
+
+  /// No description provided for @imageNotMade.
+  ///
+  /// In en, this message translates to:
+  /// **'This picture couldn\'t be made. Try again.'**
+  String get imageNotMade;
 }
 
 class _AppLocalizationsDelegate

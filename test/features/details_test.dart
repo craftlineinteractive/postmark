@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:postmark/core/theme/pm_text.dart';
 import 'package:postmark/data/models.dart';
-import 'package:postmark/premium/plans.dart';
 import 'package:postmark/stamp/stamp_design.dart';
 
 import '../support/fixtures.dart';
@@ -265,31 +264,6 @@ void main() {
       expect(await now(t, data.stamps.watchCount()), 0);
       expect(router.state.uri.path, '/collections');
       await toastGone(t);
-    });
-
-    testWidgets('Share opens a sheet: Instagram Story, Instagram Post, More apps, and Remove POSTMARK label',
-        (t) async {
-      final data = MemoryData.sample();
-      final stamp = await newest(t, data);
-      final router = await open(t, data, at: '/stamps/${stamp.id}');
-      for (final way in ['Instagram Story', 'Instagram Post', 'More apps']) {
-        await tap(t, find.text('Share'));
-        await tap(t, find.text(way));
-        expect(find.text('Ready to share "${stamp.name}"'), findsOneWidget);
-        await toastGone(t);
-      }
-      await tap(t, find.text('Share'));
-      await tap(t, find.text('Remove POSTMARK label'));
-      expect(router.state.uri.path, '/premium');
-    });
-
-    testWidgets('premium hides Remove POSTMARK label', (t) async {
-      final data = MemoryData.sample();
-      final stamp = await newest(t, data);
-      await open(t, data, at: '/stamps/${stamp.id}', overrides: [isPremiumProvider.overrideWithValue(true)]);
-      await tap(t, find.text('Share'));
-      expect(find.text('More apps'), findsOneWidget);
-      expect(find.text('Remove POSTMARK label'), findsNothing);
     });
 
     testWidgets('favourite, full screen and the album pill work', (t) async {
